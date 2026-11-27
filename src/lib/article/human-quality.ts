@@ -3259,7 +3259,7 @@ export function evaluateHumanWritingQuality(
   }
 
   // --------------------------------------------------------------------------
-  // 8. Keyword Forcing / Stuffing in Headings & Body (Impacts: Editorial Voice & Rhythm)
+  // 8. Keyword Forcing / Stuffing in Headings & Body & Mandatory Placement (Sentence #1 & Final)
   // --------------------------------------------------------------------------
   if (options.focusKeyword && options.focusKeyword.trim()) {
     const kw = options.focusKeyword.trim().toLowerCase();
@@ -3281,6 +3281,35 @@ export function evaluateHumanWritingQuality(
       });
       dimVoice = Math.max(0, dimVoice - 4);
       dimRhythm = Math.max(0, dimRhythm - 2);
+    }
+
+    // Mandatory Editorial V2 Placement Check (Sentence #1 & Final Sentence)
+    const bodyParagraphs = paragraphs.filter(p => !p.startsWith('#') && !p.startsWith('|') && p.length > 0);
+    const firstP = bodyParagraphs[0] || '';
+    const lastP = bodyParagraphs[bodyParagraphs.length - 1] || '';
+    const firstSent = (firstP.split(/(?<=[.?!])\s+/).filter(s => s.trim().length > 5)[0] || firstP).toLowerCase();
+    const lastSent = (lastP.split(/(?<=[.?!])\s+/).filter(s => s.trim().length > 5).pop() || lastP).toLowerCase();
+
+    if (!firstSent.includes(kw)) {
+      issues.push({
+        code: 'MANDATORY_KEYWORD_FIRST_SENTENCE_MISSING',
+        category: 'KEYWORD_FORCING',
+        severity: 'CRITICAL',
+        description: `Kata kunci fokus "${options.focusKeyword}" tidak ditemukan pada kalimat pertama pembuka naskah. Wajib hadir secara alami sesuai Editorial V2.`,
+        penalty: 25
+      });
+      dimVoice = Math.max(0, dimVoice - 15);
+    }
+
+    if (!lastSent.includes(kw)) {
+      issues.push({
+        code: 'MANDATORY_KEYWORD_FINAL_SENTENCE_MISSING',
+        category: 'KEYWORD_FORCING',
+        severity: 'CRITICAL',
+        description: `Kata kunci fokus "${options.focusKeyword}" tidak ditemukan pada kalimat terakhir penutup naskah. Wajib hadir secara alami sesuai Editorial V2.`,
+        penalty: 15
+      });
+      dimVoice = Math.max(0, dimVoice - 10);
     }
   }
 
@@ -3761,6 +3790,8 @@ export function evaluateHumanWritingQuality(
            i.code === 'CLAIM_SOURCE_PROVENANCE_MISSING' ||
            i.code === 'FAKE_FIRST_HAND_AUTHORITY' ||
            i.code === 'ILLUSTRATIVE_SCENARIO_PRESENTED_AS_REAL' ||
+           i.code === 'MANDATORY_KEYWORD_FIRST_SENTENCE_MISSING' ||
+           i.code === 'MANDATORY_KEYWORD_FINAL_SENTENCE_MISSING' ||
            (i.code === 'UNSUPPORTED_NUMERICAL_CLAIM' && i.severity === 'CRITICAL')
   );
 
