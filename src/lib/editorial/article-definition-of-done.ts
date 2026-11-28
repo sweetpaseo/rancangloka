@@ -1142,3 +1142,59 @@ export async function evaluateArticleDoDFromDb(
     published_slugs_whitelist: options?.publishedSlugsWhitelist
   });
 }
+
+// ============================================================================
+// TEXT-ONLY EDITORIAL ACCEPTANCE (Gate A projection)
+// Milestone: STAFF-CAPABILITY-COMPLETION-1
+//
+// This is NOT a competing DoD framework. It is a thin projection over the SAME
+// canonical evaluator (evaluateArticleDoD) that exposes ONLY Gate A
+// (EDITORIAL DRAFT READY). It exists so the text-only pilot can assert
+// "is this manuscript editorially acceptable?" WITHOUT requiring media,
+// publication, or Owner authorization — exactly as Gate A was designed.
+//
+// Invariants preserved:
+//   - Media availability NEVER blocks text-only acceptance (Gate B is ignored).
+//   - Owner authorization (manual_hold) is NOT part of text acceptance.
+//   - The Gate A rule set itself is unchanged: it is delegated verbatim.
+// ============================================================================
+
+export interface TextOnlyEditorialAcceptance {
+  accepted: boolean;
+  basis: 'GATE_A_ONLY_TEXT_ACCEPTANCE';
+  gateAStatus: 'PASS' | 'BLOCKED';
+  gateAScore: number;
+  checks: GateCheckItem[];
+  blockingReasons: string[];
+  /** Explicit: media is intentionally out of scope for this projection. */
+  mediaRequired: false;
+  publicationRequired: false;
+  note: string;
+}
+
+/**
+ * Evaluate a manuscript for TEXT-ONLY editorial acceptance by delegating to the
+ * canonical Article DoD evaluator and projecting Gate A only.
+ */
+export function evaluateTextOnlyEditorialAcceptance(
+  input: ArticleInputForDoD
+): TextOnlyEditorialAcceptance {
+  const full = evaluateArticleDoD(input);
+  const blockingReasons = full.gateA.checks
+    .filter((c) => c.status === 'BLOCKED')
+    .map((c) => `${c.id}: ${c.message}`);
+
+  return {
+    accepted: full.gateA.status === 'PASS',
+    basis: 'GATE_A_ONLY_TEXT_ACCEPTANCE',
+    gateAStatus: full.gateA.status,
+    gateAScore: full.gateA.score,
+    checks: full.gateA.checks,
+    blockingReasons,
+    mediaRequired: false,
+    publicationRequired: false,
+    note:
+      'Gate A (EDITORIAL DRAFT READY) only. Media (Gate B) and Owner authorization ' +
+      '(manual_hold) are intentionally NOT evaluated for text-only acceptance.'
+  };
+}

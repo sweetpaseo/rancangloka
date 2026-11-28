@@ -62,6 +62,17 @@ import type { VisualPlacementManifest } from '../media/manifest-loader.ts';
 import type { EvidencePackInput } from '../article/human-quality.ts';
 import { getStaffPrimaryBrain } from './olci-manager.ts';
 import { registerAllCanonicalStaffMembers } from '../mission-control/staff-registry.ts';
+import {
+  observeCandidateShadowDecision,
+  type DecisionObservation,
+  type DecisionProvider,
+  type CandidateDecisionState
+} from '../decision/index.ts';
+import {
+  executeMayaSeonTopicGate,
+  type TopicGateResult,
+  type TopicGateMode
+} from './maya-seon-topic-gate.ts';
 
 export interface AutonomousEditorialInput {
   taskId: string;
@@ -90,6 +101,22 @@ export interface AutonomousEditorialInput {
     enableVoiceL4?: boolean;
     enableVoiceL5?: boolean;
     dryRun?: boolean;
+    /** Test/agent injection: custom JEV decision provider (spy-friendly). Never real transport by default. */
+    jevProvider?: DecisionProvider;
+    /** Test/agent injection: env overrides for JEV config (e.g. JEV_ENABLED='false'). */
+    jevEnv?: Record<string, string>;
+    /** F-02: Topic gate mode. Defaults to OWNER_SELECTED_TOPIC (safe). */
+    topicGateMode?: TopicGateMode;
+    /** F-02: Owner-provided category id (Mode A). */
+    ownerCategoryId?: string;
+    /** F-02: read-only corpus preflight result from the runner (Mode A/B). */
+    corpusPreflight?: {
+      publishedCount: number;
+      isCannibalizing: boolean;
+      collidingSlugs: string[];
+      keywordTaken: boolean;
+      status: string;
+    } | null;
   };
 }
 
@@ -109,6 +136,8 @@ export interface AutonomousWorkflowResult {
   expectedCount: number;
   totalSpendUsd: number;
   gravyManualStepsRemaining: number;
+  jevSupervision?: JevSupervisionResult;
+  topicGate?: TopicGateResult;
   traceLog: Array<{ step: string; status: 'PASS' | 'WARN' | 'FAIL'; message: string }>;
   editorialJobResult?: EditorialJobResult | null;
   markdown?: string;
@@ -191,6 +220,98 @@ function upsertArticleRecord(
 }
 
 /**
+ * Genuine JEV Shadow Supervision.
+ *
+ * Constructs the minimal-state-principle signals (metadata only, never full
+ * manuscript) and invokes the REAL TypeSafe JEV shadow observer. The verdict is
+ * strictly advisory: it is recorded for telemetry and can never publish, hold,
+ * or mutate the article. Returning status is honest:
+ *   - ACTIVE_SHADOW  -> JEV observer ran and returned an observation
+ *   - SKIPPED_DISABLED -> JEV disabled/unconfigured (recorded FALLBACK, not PASS)
+ *   - NOT_EXECUTED   -> an unexpected error prevented invocation (never masked)
+ */
+export type JevSupervisionStatus =
+  | 'ACTIVE_SHADOW'
+  | 'SKIPPED_DISABLED'
+  | 'NOT_EXECUTED';
+
+export interface JevSupervisionResult {
+  status: JevSupervisionStatus;
+  traceStatus: 'PASS' | 'WARN';
+  traceMessage: string;
+  observation: DecisionObservation | null;
+}
+
+async function runJevShadowSupervision(
+  input: AutonomousEditorialInput,
+  ctx: {
+    articleId: number | string;
+    slug: string;
+    title: string;
+    contentMd: string;
+    anchorCheckPassed: boolean;
+    mediaResult: BudiMediaPipelineResult;
+    editorialJobResult: EditorialJobResult | null;
+  }
+): Promise<JevSupervisionResult> {
+  const opts = input.options || {};
+  // Minimal State Principle: JEV receives factual metadata signals only.
+  const signals: CandidateDecisionState = {
+    project: 'RancangLoka',
+    articleId: ctx.articleId,
+    slug: ctx.slug,
+    articleGenerationCompleted: Boolean(ctx.contentMd && ctx.contentMd.trim().length > 0),
+    editorialValidationPassed: Boolean(ctx.editorialJobResult?.qaResult?.passed ?? false),
+    referencesPresent: Boolean(
+      Array.isArray((input.evidencePack as any)?.sources) &&
+        (input.evidencePack as any).sources.length > 0
+    ),
+    heroImagePresent: Boolean(ctx.mediaResult.manifest?.featured?.src),
+    duplicateSlug: false,
+    readinessStatus: ctx.anchorCheckPassed ? 'READY_TO_SCHEDULE' : 'NOT_READY'
+  };
+
+  // Test/agent injection points (spy-friendly, never paid by default).
+  const provider = (opts as any).jevProvider as DecisionProvider | undefined;
+  const jevEnv = (opts as any).jevEnv as Record<string, string> | undefined;
+
+  try {
+    const observation = await observeCandidateShadowDecision(signals, {
+      provider,
+      env: jevEnv,
+      db: input.db,
+      correlationId: input.taskId,
+      authoritativeDecision: 'continue',
+      authoritativeReasons: ['DETERMINISTIC_AUTHORITY_UNCHANGED', 'OWNER_PUBLISHING_GATE_ACTIVE']
+    });
+
+    if (!observation || observation.status === 'FALLBACK') {
+      return {
+        status: 'SKIPPED_DISABLED',
+        traceStatus: 'WARN',
+        traceMessage: `JEV shadow not executed (${observation?.fallbackReason || 'JEV_DISABLED'}). Advisory only; deterministic authority unchanged.`,
+        observation: observation || null
+      };
+    }
+
+    return {
+      status: 'ACTIVE_SHADOW',
+      traceStatus: 'PASS',
+      traceMessage: `JEV shadow observed (nextAction=${String(observation.recommendations?.nextAction ?? observation.jev_decision ?? 'n/a')}, risk=${String(observation.recommendations?.publicationRisk ?? 'n/a')}). Advisory only; zero publishing authority.`,
+      observation
+    };
+  } catch (err: any) {
+    // Never fabricate a PASS. Report NOT_EXECUTED honestly.
+    return {
+      status: 'NOT_EXECUTED',
+      traceStatus: 'WARN',
+      traceMessage: `JEV shadow supervision NOT_EXECUTED: ${err?.message || err}. Advisory only; deterministic authority unchanged.`,
+      observation: null
+    };
+  }
+}
+
+/**
  * Executes the Hermes Autonomous Editorial V1 Master Pipeline.
  */
 export async function executeAutonomousEditorialWorkflow(
@@ -226,6 +347,62 @@ export async function executeAutonomousEditorialWorkflow(
       : `SEON Primary Brain not found in shared memory, continuing with default topic intent.`
   });
 
+  // Step 0b: Maya + SEON Topic Gate (F-02 integration)
+  // Explicit modes: OWNER_SELECTED_TOPIC (default, safe) or AUTONOMOUS_TOPIC_SELECTION.
+  // In OWNER mode the topic is preserved verbatim; neither staff replaces it.
+  const gateMode: TopicGateMode = input.options?.topicGateMode || 'OWNER_SELECTED_TOPIC';
+  const topicGate: TopicGateResult = executeMayaSeonTopicGate({
+    mode: gateMode,
+    ownerTopic: input.topic,
+    ownerFocusKeyword: input.focusKeyword || input.focus_keyword,
+    ownerRequestedTitle: input.requestedTitle || input.topic,
+    ownerCategoryId: input.options?.ownerCategoryId,
+    corpusPreflight: input.options?.corpusPreflight ?? null
+  });
+  for (const r of topicGate.receipts) {
+    traceLog.push({
+      step: r.step,
+      status: r.status === 'DETERMINISTIC_EXECUTED' ? 'PASS' : r.status === 'BLOCKED' ? 'FAIL' : 'WARN',
+      message: `${r.staff_name} [${r.status}]: ${r.detail}`
+    });
+  }
+
+  // Fail-closed: if the topic gate is not eligible, stop before any authoring.
+  if (!topicGate.eligible) {
+    traceLog.push({
+      step: 'TOPIC_GATE_BLOCK',
+      status: 'FAIL',
+      message: `Topic gate blocked (${topicGate.blockedReason}). No authoring performed.`
+    });
+    return {
+      success: false,
+      taskId: input.taskId,
+      articleId: input.articleId || 10001,
+      articleSlug: slug,
+      articleTitle: title,
+      status: 'DRAFT',
+      publicationDecision: 'HUMAN_REVIEW_REQUIRED',
+      readabilityAudit: null as any,
+      storyboard: null as any,
+      mediaPipeline: null as any,
+      manifest: null as any,
+      placedCount: 0,
+      expectedCount: 0,
+      totalSpendUsd: 0,
+      gravyManualStepsRemaining: 0,
+      topicGate,
+      jevSupervision: {
+        status: 'NOT_EXECUTED',
+        traceStatus: 'WARN',
+        traceMessage: 'JEV shadow supervision NOT_EXECUTED: blocked at topic gate.',
+        observation: null
+      },
+      traceLog,
+      editorialJobResult: null,
+      error: topicGate.blockedReason || 'TOPIC_GATE_BLOCKED'
+    };
+  }
+
   // Step 1: Draft Acquisition / Joko Authoring
   let rawDraft = input.manuscriptMd;
   let editorialJobResult: EditorialJobResult | null = null;
@@ -246,8 +423,12 @@ export async function executeAutonomousEditorialWorkflow(
       editorialVoiceLevel: input.options?.editorialVoiceLevel || 'L4'
     };
 
+    // F-03: API key presence must NEVER constitute Owner consent.
+    // Paid LLM execution requires an EXPLICIT opt-in flag (or a verified
+    // Ed25519 grant enforced downstream by the provider authorization layer).
+    // Legacy `Boolean(process.env.SUMOPOD_API_KEY)` authorization is removed.
     const draftOptions: EditorialRuntimeOptions = {
-      allowPaidExecution: input.options?.allowPaidLlm ?? (input.options?.allowPaidGeneration || Boolean(process.env.AUTHORIZE_PAID_EDITORIAL_LLM === 'true' || process.env.SUMOPOD_API_KEY)),
+      allowPaidExecution: input.options?.allowPaidLlm === true,
       allowTestAdapter: input.options?.allowTestAdapter
     };
 
@@ -367,6 +548,13 @@ export async function executeAutonomousEditorialWorkflow(
       expectedCount: mediaResult.expectedCount,
       totalSpendUsd: mediaResult.totalSpendUsd,
       gravyManualStepsRemaining: 0,
+      topicGate,
+      jevSupervision: {
+        status: 'NOT_EXECUTED',
+        traceStatus: 'WARN',
+        traceMessage: 'JEV shadow supervision NOT_EXECUTED: pipeline halted before supervision stage.',
+        observation: null
+      },
       traceLog,
       editorialJobResult,
       markdown: polishedDraft,
@@ -414,13 +602,37 @@ export async function executeAutonomousEditorialWorkflow(
     message: `Resolved ${placementCheck.placedCount} of ${storyboard.inline_slots.length} inline anchors in CMS HTML.`
   });
 
-  // Step 7: Final JEV Invariant Supervision Check
-  const finalSuccess = anchorCheckPassed && mediaResult.totalSpendUsd <= 0.30;
+  // Step 7: Deterministic Invariant Sanity Check (NOT a JEV decision)
+  // This is a deterministic engineering gate only. It does not invoke or
+  // represent any JEV/TypeSafe judgment. Labelled honestly as such.
+  const invariantSuccess = anchorCheckPassed && mediaResult.totalSpendUsd <= 0.30;
+  traceLog.push({
+    step: 'INVARIANT_SANITY_CHECK',
+    status: invariantSuccess ? 'PASS' : 'FAIL',
+    message: `Deterministic invariants: anchors ${anchorCheckPassed ? 'resolved' : 'unresolved'}, spend $${mediaResult.totalSpendUsd.toFixed(4)} <= $0.30.`
+  });
+
+  // Step 8: Genuine JEV Shadow Supervision (advisory only, zero publishing authority)
+  // Invokes the real TypeSafe JEV shadow implementation against the minimal state
+  // principle signals. JEV verdict NEVER overrides deterministic authority or the
+  // Owner publishing gate. If JEV is disabled/unavailable, the observation is
+  // recorded honestly (FALLBACK / NOT_EXECUTED) — never fabricated as a PASS.
+  const jevSupervision = await runJevShadowSupervision(input, {
+    articleId,
+    slug,
+    title,
+    contentMd: polishedDraft,
+    anchorCheckPassed,
+    mediaResult,
+    editorialJobResult
+  });
   traceLog.push({
     step: 'JEV_QUALITY_SUPERVISION',
-    status: finalSuccess ? 'PASS' : 'FAIL',
-    message: `JEV Verified: Zero Gravy steps, status DRAFT, Spend <= $0.30 ($${mediaResult.totalSpendUsd.toFixed(4)}).`
+    status: jevSupervision.traceStatus,
+    message: jevSupervision.traceMessage
   });
+
+  const finalSuccess = invariantSuccess;
 
   return {
     success: finalSuccess,
@@ -438,6 +650,8 @@ export async function executeAutonomousEditorialWorkflow(
     expectedCount: storyboard.inline_slots.length,
     totalSpendUsd: mediaResult.totalSpendUsd,
     gravyManualStepsRemaining: 0,
+    topicGate,
+    jevSupervision,
     traceLog,
     editorialJobResult,
     markdown: polishedDraft,

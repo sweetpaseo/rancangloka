@@ -100,6 +100,7 @@ import {
 } from './source-provenance-verifier.ts';
 
 import type { MediaJobRecord } from '../media/jobs-service.ts';
+import { evaluateEditorialCuriosityPrinciple } from './editorial-curiosity-principle.ts';
 
 export type EditorialRuntimeEventType =
   | 'EDITORIAL_JOB_STARTED'
@@ -126,7 +127,8 @@ export type EditorialRuntimeEventType =
   | 'VISUAL_BRIEFS_GENERATED'
   | 'VISUAL_BRIEFS_DISPATCHED'
   | 'AUTHORING_EXECUTION_REQUIRES_AUTHORIZATION'
-  | 'HUMAN_REVIEW_REQUIRED';
+  | 'HUMAN_REVIEW_REQUIRED'
+  | 'FINAL_MANUSCRIPT_POLICY_BLOCKED';
 
 export interface EditorialRuntimeEvent {
   event_id: string;
@@ -225,7 +227,8 @@ export type FinalEditorialDecision =
   | 'PROVIDER_MISSING_CONTENT'
   | 'PROVIDER_CONTEXT_LIMIT'
   | 'PROVIDER_TRANSPORT_ERROR'
-  | 'WRITER_PROMPT_DOMAIN_LEAK';
+  | 'WRITER_PROMPT_DOMAIN_LEAK'
+  | 'EDITORIAL_CURIOSITY_POLICY_BLOCKED';
 
 export interface EditorialJobResult {
   jobId: string;
@@ -250,6 +253,7 @@ export interface EditorialJobResult {
   visualBriefs?: VisualBrief[];
   dispatchedMediaJobs?: MediaJobRecord[];
   voice3L4Assessment?: Voice3L4AssessmentResult | null;
+  finalCuriosityCheck?: ReturnType<typeof evaluateEditorialCuriosityPrinciple> | null;
   editorialVoiceLevel?: 'L3' | 'L4' | 'L5';
   error?: string;
   errorCategory?: string;
@@ -264,8 +268,17 @@ export interface EditorialRuntimeOptions {
   enableVoiceL4?: boolean;
   enableVoiceL5?: boolean;
   allowPaidExecution?: boolean;
+  paidAuthorizationToken?: string;
+  /** Mint a fresh single-use grant for each dispatch attempt (bounded repair). */
+  paidAuthorizationTokenProvider?: (attempt: number) => string | Promise<string>;
   expectedContentHash?: string;
   allowTestAdapter?: boolean;
+  /**
+   * Strict text-only execution. When true, any D1-backed media dispatch is
+   * refused even if a `db` handle is passed, guaranteeing no media/R2/D1 side
+   * effects during the isolated text-only pilot.
+   */
+  textOnly?: boolean;
 }
 
 /**
@@ -573,7 +586,7 @@ export async function executeEditorialDraftJob(
     // Invariant: External/paid LLM calls require explicit operator authorization
     const isCustomMock = Boolean((provider as any).hasCustomFetchFn);
     const isLiveExternalProvider = (provider.providerName === 'sumopod' || provider.providerName === 'openrouter') && !isCustomMock;
-    const hasPaidAuth = Boolean(options.allowPaidExecution || process.env.AUTHORIZE_PAID_EDITORIAL_LLM === 'true');
+    const hasPaidAuth = Boolean(options.paidAuthorizationToken || options.paidAuthorizationTokenProvider);
     if (isLiveExternalProvider && !hasPaidAuth) {
       addTraceEvent(
         'AUTHORING_EXECUTION_REQUIRES_AUTHORIZATION',
@@ -595,10 +608,24 @@ export async function executeEditorialDraftJob(
       { attempt, provider: provider.providerName, model: provider.modelName }
     );
 
+    // A single-use grant authorizes exactly one provider dispatch. A bounded repair
+    // retry therefore needs a distinct token per attempt; callers may supply a
+    // token provider to mint one grant per dispatch. A static string is still
+    // accepted and (correctly) permits only the first attempt to reach transport.
+    const authorizationToken = options.paidAuthorizationTokenProvider
+      ? await options.paidAuthorizationTokenProvider(attempt)
+      : attempt === 1 ? options.paidAuthorizationToken : undefined;
+
     const llmResult = await provider.generate({
       messages: compiledPrompt.messages,
       jobId: taskId,
-      taskId
+      taskId,
+      paidAuthorization: authorizationToken ? {
+        token: authorizationToken,
+        operation: 'editorial.v2.text-only-pilot',
+        topic: input.topic,
+        focusKeyword: input.focusKeyword || ''
+      } : undefined
     });
 
     lastLlmResult = llmResult;
@@ -656,6 +683,8 @@ export async function executeEditorialDraftJob(
     const nadiaResult = await executeNadiaReaderVoiceEdit({
       draftMarkdown: currentDraft,
       topic: input.topic,
+      focusKeyword: input.focusKeyword,
+      requireQuestionHeadline: true,
       intent: intent.primary_intent,
       provider: nadiaProvider,
       taskId,
@@ -700,7 +729,7 @@ export async function executeEditorialDraftJob(
           articleId: typeof input.articleId === 'number' ? input.articleId : 0,
           slug: articleSlug,
           candidateContent: currentDraft,
-          focusKeyword: input.topic || editorialBrief?.topic || '',
+          focusKeyword: input.focusKeyword || '',
           nadiaResult: {
             decision: nadiaResult.readerVoiceEvaluation.decision,
             overallScore: nadiaResult.readerVoiceEvaluation.overallScore
@@ -920,6 +949,7 @@ export async function executeEditorialDraftJob(
       const blockedQa = evaluateHumanWritingQuality(currentDraft, {
         articleId,
         taskId,
+        focusKeyword: input.focusKeyword,
         evidencePack: input.evidencePack
       });
       lastQaResult = blockedQa;
@@ -944,6 +974,7 @@ export async function executeEditorialDraftJob(
     const qaResult = evaluateHumanWritingQuality(currentDraft, {
       articleId,
       taskId,
+      focusKeyword: input.focusKeyword,
       evidencePack: input.evidencePack,
       hasTradeOffEvidence: (input.evidencePack as any)?.has_trade_off_evidence ?? (input.evidencePack as any)?.hasTradeOffEvidence,
       hasMissingClaimProvenance: (input.evidencePack as any)?.has_missing_claim_provenance ?? (input.evidencePack as any)?.hasMissingClaimProvenance
@@ -1028,6 +1059,49 @@ export async function executeEditorialDraftJob(
     }
   }
 
+  // Validate the actual reader-facing output after Nadia and the final QA pass.
+  const finalCuriosityCheck = currentDraft ? (() => {
+    const manuscriptHeadline = currentDraft.match(/^#\s+(.+)$/m)?.[1]?.trim();
+    const headline = manuscriptHeadline || input.requestedTitle || input.topic;
+    const manuscriptCheck = evaluateEditorialCuriosityPrinciple({
+      headline,
+      manuscript: currentDraft,
+      focusKeyword: input.focusKeyword || ''
+    });
+    const requestedTitle = (input.requestedTitle || input.topic).trim();
+    if (!manuscriptHeadline || requestedTitle === headline) return manuscriptCheck;
+    const titleCheck = evaluateEditorialCuriosityPrinciple({
+      headline: requestedTitle,
+      manuscript: currentDraft,
+      focusKeyword: input.focusKeyword || ''
+    });
+    return {
+      ...manuscriptCheck,
+      // The curiosity contract only defines PASS / REVISION_REQUIRED. A combined
+      // failure (manuscript or requested title) is a non-PASS evaluation, which the
+      // gate below already treats as blocking, so no new status is introduced.
+      status: manuscriptCheck.status === 'PASS' && titleCheck.status === 'PASS' ? 'PASS' as const : 'REVISION_REQUIRED' as const,
+      actionable_findings: [...manuscriptCheck.actionable_findings, ...titleCheck.actionable_findings]
+    };
+  })() : null;
+  if (finalCuriosityCheck && finalCuriosityCheck.status !== 'PASS') {
+    // Do not let the curiosity policy overwrite an earlier, more specific decision
+    // (grounding violation, QA rewrite exhaustion, etc.). The policy gate only
+    // escalates a run that would otherwise proceed to human review.
+    const hasTerminalDecision = !shouldContinue || finalStatus === 'BLOCKED';
+    if (!hasTerminalDecision) {
+      finalStatus = 'BLOCKED';
+      finalDecision = 'EDITORIAL_CURIOSITY_POLICY_BLOCKED';
+      stopGateStatus = 'OPERATOR_INTERVENTION_REQUIRED';
+      addTraceEvent(
+        'FINAL_MANUSCRIPT_POLICY_BLOCKED',
+        'pipeline_supervisor',
+        'Final manuscript did not pass the reader-facing headline policy.',
+        { findings: finalCuriosityCheck.actionable_findings }
+      );
+    }
+  }
+
   // 8. Always enforce Human Review Stop Gate
   addTraceEvent(
     'HUMAN_REVIEW_REQUIRED',
@@ -1058,7 +1132,7 @@ export async function executeEditorialDraftJob(
   let visualBriefs: VisualBrief[] = [];
   let dispatchedMediaJobs: MediaJobRecord[] = [];
 
-  if (currentDraft) {
+  if (currentDraft && finalCuriosityCheck?.status === 'PASS') {
     const contentFamily = intent?.primary_intent === 'COMPARISON' ? 'comparison' : 'explainer';
     premiumDepthCheck = evaluatePremiumEditorialDepth(currentDraft, {
       contentFamily,
@@ -1077,7 +1151,7 @@ export async function executeEditorialDraftJob(
         evidenceReferences: (input.evidencePack as any)?.primary_sources?.map((s: any) => s.name || s.title) || []
       });
 
-      if (input.db && visualBriefs.length > 0) {
+      if (input.db && visualBriefs.length > 0 && !options.textOnly) {
         const rawId = input.articleId ? Number(String(input.articleId).replace(/\D/g, '')) : null;
         if (rawId && !isNaN(rawId) && rawId > 0) {
           const dispatchRes = await dispatchEditorialVisualBriefs(input.db, {
@@ -1127,6 +1201,7 @@ export async function executeEditorialDraftJob(
     groundingAudit: lastAttempt?.groundingAudit || null,
     assertionReconciliation: lastAttempt?.assertionReconciliation || null,
     refinementAudit,
+    finalCuriosityCheck,
     editorialBrief,
     premiumDepthCheck,
     visualBriefs,

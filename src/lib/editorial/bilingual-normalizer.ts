@@ -141,7 +141,23 @@ export const CANONICAL_CONCEPTS = {
   SOLAR_ALTITUDE_ANGLE: 'CONCEPT_SOLAR_ALTITUDE_ANGLE',
   SOLAR_ORIENTATION: 'CONCEPT_SOLAR_ORIENTATION',
   SECONDARY_FACADE: 'CONCEPT_SECONDARY_FACADE',
-  AIR_CAVITY: 'CONCEPT_AIR_CAVITY'
+  AIR_CAVITY: 'CONCEPT_AIR_CAVITY',
+
+  // 14. Health & Occupant Environment (cross-lingual evidence grounding)
+  // Concept-level correspondence, NOT translation similarity: a health claim
+  // and a health excerpt are entailed only when BOTH assert the same
+  // occupant-health relation, never merely because surface tokens match.
+  MOLD: 'CONCEPT_MOLD',
+  RESPIRATORY_HEALTH: 'CONCEPT_RESPIRATORY_HEALTH',
+  ALLERGIC_REACTION: 'CONCEPT_ALLERGIC_REACTION',
+  OCCUPANT: 'CONCEPT_OCCUPANT',
+
+  // 15. Structural Movement & Material Stiffness (cross-lingual evidence grounding)
+  // A crack-movement claim and a rigid-material claim are entailed only through
+  // genuine concept correspondence (retak<->crack movement, kaku<->rigid), never
+  // through raw token overlap.
+  CRACK_MOVEMENT: 'CONCEPT_CRACK_MOVEMENT',
+  RIGIDITY: 'CONCEPT_RIGIDITY'
 } as const;
 
 interface ConceptMapping {
@@ -452,6 +468,36 @@ export const BILINGUAL_CONCEPT_MAPPINGS: ConceptMapping[] = [
     concept: CANONICAL_CONCEPTS.AIR_CAVITY,
     idPatterns: [/\b(?:rongga\s+udara|celah\s+udara|ruang\s+antara)\b/i],
     enPatterns: [/\b(?:air\s+cavity|air\s+gap|cavity|intermediate\s+space)\b/i]
+  },
+  {
+    concept: CANONICAL_CONCEPTS.MOLD,
+    idPatterns: [/\b(?:jamur|kapang|cendawan)\b/i],
+    enPatterns: [/\b(?:mold|mould|fungal\s+growth|mildew)\b/i]
+  },
+  {
+    concept: CANONICAL_CONCEPTS.RESPIRATORY_HEALTH,
+    idPatterns: [/\b(?:pernapasan|respirasi|saluran\s+napas|paru-paru|asma)\b/i],
+    enPatterns: [/\b(?:respiratory|respiration|asthma|breath(?:ing)?|airway|lung)\b/i]
+  },
+  {
+    concept: CANONICAL_CONCEPTS.ALLERGIC_REACTION,
+    idPatterns: [/\b(?:alergi|reaksi\s+alergi)\b/i],
+    enPatterns: [/\b(?:allerg(?:y|ies|ic)|allergic\s+reactions?)\b/i]
+  },
+  {
+    concept: CANONICAL_CONCEPTS.OCCUPANT,
+    idPatterns: [/\b(?:penghuni|penyewa|pemilik\s+rumah)\b/i],
+    enPatterns: [/\b(?:occupants?|residents?|dwellers?|tenants?)\b/i]
+  },
+  {
+    concept: CANONICAL_CONCEPTS.CRACK_MOVEMENT,
+    idPatterns: [/\b(?:pergerakan\s+retak|retak\s+bergerak|retak\s+yang\s+bergerak|retak\s+bergeser|pergeseran\s+retak)\b/i],
+    enPatterns: [/\b(?:crack\s+movement|movement\s+of\s+cracks?|cracks?\s+mov(?:e|es|ing)|differential\s+movement)\b/i]
+  },
+  {
+    concept: CANONICAL_CONCEPTS.RIGIDITY,
+    idPatterns: [/\b(?:kaku|kekakuan|tidak\s+fleksibel|rapuh|getas)\b/i],
+    enPatterns: [/\b(?:rigid|rigidity|inflexible|brittle)\b/i]
   }
 ];
 
