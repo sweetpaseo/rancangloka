@@ -140,7 +140,48 @@ def source_git(source, git, env):
             "pinned release SHA is unavailable to hermes")
     return source, safe
 
-def make_candidate(source, candidate, git, env):
+def git_blob_bytes(git, mirror, revision, rel_path, env):
+    result = subprocess.run(
+        [git, "--git-dir", str(mirror), "cat-file", "blob", f"{revision}:{rel_path}"],
+        env=env, close_fds=True, check=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    require(result.returncode == 0,
+            f"pinned Git blob unavailable for extracted path: {rel_path}")
+    return result.stdout
+
+def validate_portable_manifest(tree, mirror, git, env, node):
+    """Use the pinned builder's real import closure and verify extracted bytes."""
+    manifest_env = dict(env)
+    manifest_env["GIT_DIR"] = str(mirror)
+    manifest_env["GIT_WORK_TREE"] = str(tree)
+    manifest_env.pop("GIT_INDEX_FILE", None)
+    builder = tree / "scripts/build-remediation-release-manifest.mjs"
+    require(builder.is_file(), "pinned manifest builder was not extracted")
+    result = run([node, str(builder), "--baseline", SHA],
+                 env=manifest_env, cwd=tree, capture=True)
+    require(result.returncode == 0,
+            f"pinned manifest builder failed: {result.stderr[-1200:]}")
+    manifest_path = tree / "state/hosted-release-staging/remediation-manifest.json"
+    require(manifest_path.is_file(), "pinned manifest output is missing")
+    manifest = json.loads(manifest_path.read_text())
+    require(manifest.get("baseline_commit") == SHA,
+            "manifest baseline does not match pinned release")
+    entries = {entry.get("path"): entry
+               for entry in manifest.get("hosted_portable_tests", [])}
+    for rel_path in (*SUITES, *FIXTURES):
+        entry = entries.get(rel_path)
+        require(entry is not None and entry.get("hosted_portable") is True,
+                f"portable suite/fixture absent from actual manifest closure: {rel_path}")
+        extracted = (tree / rel_path).read_bytes()
+        pinned = git_blob_bytes(git, mirror, SHA, rel_path, env)
+        extracted_hash = hashlib.sha256(extracted).hexdigest()
+        pinned_hash = hashlib.sha256(pinned).hexdigest()
+        require(entry.get("bytes") == len(extracted)
+                and entry.get("sha256") == extracted_hash
+                and extracted_hash == pinned_hash,
+                f"manifest or extracted fixture integrity mismatch: {rel_path}")
+    print("PORTABLE_MANIFEST_MEMBERSHIP=PASS SUITES=8 FIXTURES=2")
+    print("EXTRACTED_PINNED_FILE_INTEGRITY=PASS FILES=10")
+
     """Validate shell-created dir first, then initialize it exactly once."""
     prepare_candidate_layout(candidate)
     source, source_git_cmd = source_git(source, git, env)
@@ -177,12 +218,10 @@ def make_candidate(source, candidate, git, env):
                 target.chmod(0o755 if member.mode & 0o111 else 0o644)
             # Links and special files are intentionally never extracted.
     require(proc.wait() == 0, "git archive from isolated mirror failed")
+    node = shutil.which("node")
+    require(node is not None, "node unavailable for pinned manifest validation")
+    validate_portable_manifest(tree, mirror, git, env, node)
     shutil.rmtree(mirror)
-
-    builder = (tree / "scripts/build-remediation-release-manifest.mjs").read_text()
-    for path in (*SUITES, *FIXTURES):
-        require(path in builder and (tree / path).is_file(),
-                f"portable suite/fixture missing from pinned manifest: {path}")
 
     lock_path = tree / "package-lock.json"
     require(lock_path.is_file() and (tree / "package.json").is_file(),
