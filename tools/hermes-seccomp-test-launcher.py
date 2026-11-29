@@ -9,6 +9,7 @@ import os
 import platform
 import shutil
 import socket
+import stat
 import subprocess
 import sys
 import tarfile
@@ -16,6 +17,7 @@ import tempfile
 from pathlib import Path, PurePosixPath
 
 SHA = "816ca52cb2196c5d9dc8f7e1da0dc5829d674061"
+OPENSSL_CONFIG = Path("/etc/ssl/openssl.cnf")
 NODE_RUNTIME_ROOT = Path("/opt/hermes/tools/node-26.12.1-linux-x64")
 PYTHON_RUNTIME_ROOT = Path("/opt/hermes/tools/python-3.14.9+20261021-linux-x64")
 SUITES = (
@@ -312,6 +314,25 @@ def verify_runtime_paths(node, python, *, tools_root=Path("/opt/hermes/tools"),
         print(f"{label.upper()}_EXECUTABLE_CANONICAL={actual}")
     return roots
 
+def verify_openssl_config(config_path=OPENSSL_CONFIG, canonical=OPENSSL_CONFIG):
+    """Require the exact canonical OpenSSL config to be a regular, non-symlink file."""
+    path, expected = Path(config_path), Path(canonical)
+    require(path.is_absolute() and expected.is_absolute() and path == expected,
+            f"unexpected OpenSSL config path: {path}")
+    try:
+        metadata = path.lstat()
+        resolved = path.resolve(strict=True)
+    except OSError as exc:
+        raise LauncherError(f"OpenSSL configuration unavailable: {path}; errno={exc.errno}") from exc
+    require(not stat.S_ISLNK(metadata.st_mode),
+            f"OpenSSL configuration must not be a symlink: {path}")
+    require(stat.S_ISREG(metadata.st_mode),
+            f"OpenSSL configuration is not a regular file: {path}")
+    require(resolved == expected,
+            f"OpenSSL configuration resolves unexpectedly: {resolved}")
+    print(f"OPENSSL_CONFIG_VALIDATED={resolved} TYPE=REGULAR SYMLINK=NO")
+    return path
+
 def install_landlock(libc, candidate, executables, runtime_roots):
     require(platform.machine().lower() in {"x86_64", "amd64"}, "x86_64 required")
     CREATE, ADD_RULE, RESTRICT = 444, 445, 446
@@ -349,6 +370,19 @@ def install_landlock(libc, candidate, executables, runtime_roots):
                       if Path(p).exists())
         for root in roots:
             add_path(root, readonly_dirs)
+        openssl_config = verify_openssl_config()
+        for directory in (openssl_config.parent.parent, openssl_config.parent):
+            try:
+                metadata = directory.lstat()
+                resolved = directory.resolve(strict=True)
+            except OSError as exc:
+                raise LauncherError(
+                    f"OpenSSL parent directory unavailable: {directory}; errno={exc.errno}") from exc
+            require(stat.S_ISDIR(metadata.st_mode) and resolved == directory,
+                    f"unexpected OpenSSL parent directory or symlink: {directory}")
+            add_path(directory, 1 << 0)  # EXECUTE only for pathname traversal.
+        add_path(openssl_config, 1 << 2)  # READ_FILE only; no writes.
+        print("OPENSSL_CONFIG_ALLOWLIST=/etc/ssl/openssl.cnf READ_FILE_ONLY")
         tools_root = Path("/opt/hermes/tools").resolve(strict=True)
         canonical_runtime_roots = tuple(Path(root).resolve(strict=True)
                                         for root in runtime_roots)
@@ -579,6 +613,58 @@ main().catch(e=>{{console.error("NODE_PARENT_FAILURE",e&&e.stack||String(e));pro
             "Node/descendant probes did not complete successfully")
     print("PARENT_AND_DESCENDANT_FILESYSTEM_NETWORK_UNIX_IO_URING=PASS")
 
+def sanitized_environment(candidate, node, git, python):
+    return {
+        "PATH": ":".join(dict.fromkeys([str(Path(node).resolve().parent),
+            str(Path(git).resolve().parent), str(Path(python).parent),
+            "/usr/local/bin", "/usr/bin", "/bin"])),
+        "HOME": str(candidate / "home"), "TMPDIR": str(candidate / "tmp"),
+        "TMP": str(candidate / "tmp"), "TEMP": str(candidate / "tmp"),
+        "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "TZ": "UTC", "CI": "1",
+        "NO_COLOR": "1", "PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1",
+        "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+    }
+
+def sandbox_probe_only(candidate, outside):
+    candidate, outside = candidate.resolve(), outside.resolve()
+    require(candidate != outside and candidate not in outside.parents
+            and outside not in candidate.parents,
+            "sentinel must be outside diagnostic candidate")
+    require(outside.is_file(), "synthetic outside sentinel missing")
+    prepare_candidate_layout(candidate)
+    node, git = shutil.which("node"), shutil.which("git")
+    python = str(Path(sys.executable).resolve(strict=True))
+    seccomp_name = ctypes.util.find_library("seccomp")
+    require(node and git and seccomp_name,
+            "node/git/libseccomp unavailable for sandbox diagnostic")
+    runtime_roots = verify_runtime_paths(node, python)
+    node = str(Path(node).resolve(strict=True))
+    env = sanitized_environment(candidate, node, git, python)
+    version = run([node, "--version"], env=env, cwd=candidate, capture=True)
+    require(version.returncode == 0 and version.stdout.strip() == "v26.12.1",
+            "Node v26.12.1 required for sandbox diagnostic")
+    require(platform.python_version() == "3.14.9", "Python 3.14.9 required")
+    libc = ctypes.CDLL(None, use_errno=True)
+    seccomp = ctypes.CDLL(seccomp_name, use_errno=True)
+    listener, clients, unix_path = make_unix_probe(candidate, outside)
+    try:
+        install_landlock(libc, candidate, (node, python, git), runtime_roots)
+        install_seccomp(seccomp)
+        for exe, expected in ((node, "v26.12.1"), (python, "3.14.9")):
+            check = subprocess.run([exe, "--version"], cwd=candidate, env=env,
+                                   close_fds=True, text=True, capture_output=True)
+            require(check.returncode == 0 and expected in check.stdout,
+                    f"executable blocked after Landlock: {exe}")
+        verify_restrictions(node, python, env, candidate, outside, libc,
+                            clients, unix_path)
+    finally:
+        for client in clients:
+            client.close()
+        listener.close()
+    print("SANDBOX_PROBE_ONLY=PASS RELEASE_ACCEPTANCE=NOT_RUN")
+    return 0
+
 def main(argv):
     if argv == ["--self-test-lifecycle"]:
         directory_lifecycle_self_test()
@@ -588,6 +674,10 @@ def main(argv):
             "must run as hermes UID/GID 10000")
     require(platform.machine().lower() in {"x86_64", "amd64"}, "x86_64 required")
     require(platform.python_version() == "3.14.9", "Python 3.14.9 required")
+    if argv and argv[0] == "--sandbox-probe-only":
+        require(len(argv) == 3,
+                "usage: launcher --sandbox-probe-only CANDIDATE_DIR OUTSIDE_SENTINEL")
+        return sandbox_probe_only(Path(argv[1]), Path(argv[2]))
     require(len(argv) == 3, "usage: launcher SOURCE_REPO CANDIDATE_DIR OUTSIDE_SENTINEL")
     source, candidate, outside = map(Path, argv)
     source, candidate, outside = source.resolve(), candidate.resolve(), outside.resolve()
@@ -600,17 +690,7 @@ def main(argv):
     runtime_roots = verify_runtime_paths(node, sys.executable)
     node = str(Path(node).resolve(strict=True))
     python = str(Path(sys.executable).resolve(strict=True))
-    env = {
-        "PATH": ":".join(dict.fromkeys([str(Path(node).resolve().parent),
-            str(Path(git).resolve().parent), str(Path(python).parent),
-            "/usr/local/bin", "/usr/bin", "/bin"])),
-        "HOME": str(candidate / "home"), "TMPDIR": str(candidate / "tmp"),
-        "TMP": str(candidate / "tmp"), "TEMP": str(candidate / "tmp"),
-        "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "TZ": "UTC", "CI": "1",
-        "NO_COLOR": "1", "PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1",
-        "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null",
-        "GIT_TERMINAL_PROMPT": "0",
-    }
+    env = sanitized_environment(candidate, node, git, python)
     tree = make_candidate(source, candidate, git, env)
     version = run([node, "--version"], env=env, cwd=tree, capture=True)
     require(version.returncode == 0 and version.stdout.strip() == "v26.12.1",
