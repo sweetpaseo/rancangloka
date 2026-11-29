@@ -380,7 +380,6 @@ def install_landlock(libc, candidate, executables, runtime_roots):
                     f"OpenSSL parent directory unavailable: {directory}; errno={exc.errno}") from exc
             require(stat.S_ISDIR(metadata.st_mode) and resolved == directory,
                     f"unexpected OpenSSL parent directory or symlink: {directory}")
-            add_path(directory, 1 << 0)  # EXECUTE only for pathname traversal.
         add_path(openssl_config, 1 << 2)  # READ_FILE only; no writes.
         print("OPENSSL_CONFIG_ALLOWLIST=/etc/ssl/openssl.cnf READ_FILE_ONLY")
         tools_root = Path("/opt/hermes/tools").resolve(strict=True)
