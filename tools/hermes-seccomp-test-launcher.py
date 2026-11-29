@@ -1,0 +1,451 @@
+#!/usr/bin/env python3
+"""Hermes isolated regression launcher. Pinned to release 816ca52..."""
+import ctypes
+import ctypes.util
+import errno
+import hashlib
+import json
+import os
+import platform
+import shutil
+import socket
+import subprocess
+import sys
+import tarfile
+import tempfile
+from pathlib import Path, PurePosixPath
+
+SHA = "816ca52cb2196c5d9dc8f7e1da0dc5829d674061"
+SUITES = (
+    "scripts/test-boundary-negative.js",
+    "scripts/test-canonical-runner-parameterization.mjs",
+    "scripts/test-editorial-grounding-generalization-v2.js",
+    "scripts/test-execution-integrity-governance.mjs",
+    "scripts/test-integrity-and-editorial-remediation.mjs",
+    "scripts/test-olci-writeback.js",
+    "scripts/test-staff-experience-brief.js",
+    "scripts/test-text-only-boundary.mjs",
+)
+FIXTURES = (
+    "scripts/fixtures/test-host-attestation.mjs",
+    "scripts/fixtures/test-paid-authorization-fixture.mjs",
+)
+DENY_SYSCALLS = (
+    "socket", "socketpair", "connect", "accept", "accept4", "bind", "listen",
+    "sendto", "recvfrom", "sendmsg", "recvmsg", "sendmmsg", "recvmmsg",
+    "shutdown", "io_uring_setup", "io_uring_enter", "io_uring_register",
+)
+BLOCKED_DIRS = {
+    ".git", ".aws", ".codex", ".wrangler", "shared-memory",
+    "secrets", "credentials", "state", "audit-export", "data-sample-articles",
+}
+SENSITIVE_SUFFIXES = {".pem", ".key", ".p12", ".pfx", ".sqlite", ".sqlite3", ".db"}
+
+class LauncherError(RuntimeError):
+    pass
+
+def require(condition, message):
+    if not condition:
+        raise LauncherError(message)
+
+def fail(message, code=2):
+    print(f"FAIL_CLOSED: {message}", file=sys.stderr, flush=True)
+    raise SystemExit(code)
+
+def prepare_candidate_layout(candidate):
+    """Shell mktemp owns candidate creation; validate emptiness before children."""
+    require(candidate.is_dir(), "candidate must already exist (create it with mktemp)")
+    require(next(candidate.iterdir(), None) is None, "candidate directory is not empty")
+    (candidate / "home").mkdir(mode=0o700)
+    (candidate / "tmp").mkdir(mode=0o700)
+
+def directory_lifecycle_self_test():
+    with tempfile.TemporaryDirectory(prefix="hermes-lifecycle-") as root:
+        shell_mktemp_dir = Path(root) / "candidate"
+        shell_mktemp_dir.mkdir()
+        prepare_candidate_layout(shell_mktemp_dir)
+        assert (shell_mktemp_dir / "home").is_dir()
+        assert (shell_mktemp_dir / "tmp").is_dir()
+        assert len(list(shell_mktemp_dir.iterdir())) == 2
+        try:
+            prepare_candidate_layout(shell_mktemp_dir)
+        except LauncherError:
+            pass
+        else:
+            raise AssertionError("second initialization must reject the non-empty candidate")
+        prepopulated = Path(root) / "prepopulated"
+        prepopulated.mkdir()
+        (prepopulated / "sentinel").write_text("keep")
+        try:
+            prepare_candidate_layout(prepopulated)
+        except LauncherError:
+            pass
+        else:
+            raise AssertionError("pre-populated candidate must be rejected")
+        assert not (prepopulated / "home").exists()
+        assert not (prepopulated / "tmp").exists()
+        assert (prepopulated / "sentinel").read_text() == "keep"
+    print("DIRECTORY_LIFECYCLE_FIXTURES=PASS")
+
+def close_inherited_fds():
+    if hasattr(os, "close_range"):
+        os.close_range(3, 2**31 - 1)
+    else:
+        for fd in range(3, os.sysconf("SC_OPEN_MAX")):
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+
+def sensitive_name(name):
+    low = name.lower()
+    return (low.startswith(".env") or low in {".dev.vars", ".npmrc"}
+            or "credential" in low or "secret" in low
+            or Path(low).suffix in SENSITIVE_SUFFIXES)
+
+def archive_path_allowed(name):
+    p = PurePosixPath(name)
+    if p.is_absolute() or ".." in p.parts or not p.parts:
+        return False
+    if p.parts[0] not in {"scripts", "src", "db"} and name not in {
+        "package.json", "package-lock.json"
+    }:
+        return False
+    parts = {part.lower() for part in p.parts}
+    if parts & BLOCKED_DIRS or any(sensitive_name(part) for part in p.parts):
+        return False
+    if any(p.parts[i:i+2] == ("storage", "masters")
+           for i in range(len(p.parts) - 1)):
+        return False
+    return True
+
+def run(argv, *, env, cwd=None, capture=False):
+    return subprocess.run(argv, cwd=cwd, env=env, close_fds=True, check=False,
+                          text=True, capture_output=capture)
+
+def source_git(source, git, env):
+    source = source.resolve(strict=True)
+    require(os.access(source, os.R_OK | os.X_OK), "hermes cannot read/traverse source checkout")
+    st = source.stat()
+    safe = [git, "-c", f"safe.directory={source}", "-C", str(source)]
+    git_dir = run(safe + ["rev-parse", "--absolute-git-dir"], env=env, capture=True)
+    require(git_dir.returncode == 0, "Git metadata is unreadable to hermes")
+    gd = Path(git_dir.stdout.strip())
+    require(os.access(gd, os.R_OK | os.X_OK), "hermes cannot read/traverse Git object directory")
+    gdst = gd.stat()
+    print(f"SOURCE_REPO_OWNER={st.st_uid}:{st.st_gid} GIT_DIR_OWNER={gdst.st_uid}:{gdst.st_gid} HERMES={os.getuid()}:{os.getgid()}")
+    print(f"SOURCE_GIT_DIR={gd} ACCESS=PASS SAFE_DIRECTORY=COMMAND_SCOPED")
+    resolved = run(safe + ["rev-parse", "--verify", f"{SHA}^{{commit}}"], env=env, capture=True)
+    require(resolved.returncode == 0 and resolved.stdout.strip() == SHA,
+            "pinned release SHA is unavailable to hermes")
+    return source, safe
+
+def make_candidate(source, candidate, git, env):
+    """Validate shell-created dir first, then initialize it exactly once."""
+    prepare_candidate_layout(candidate)
+    source, source_git_cmd = source_git(source, git, env)
+    mirror = candidate / "source.git"
+    init = run([git, "init", "--bare", "--quiet", str(mirror)], env=env, capture=True)
+    require(init.returncode == 0, "isolated bare mirror initialization failed")
+    fetch = run([git, "-c", f"safe.directory={source}", "-c", f"safe.directory={mirror}",
+                 "-C", str(mirror), "fetch", "--no-tags", "--depth=1", str(source), SHA],
+                env=env, capture=True)
+    print(f"ISOLATED_FETCH_EXIT={fetch.returncode}")
+    require(fetch.returncode == 0, f"isolated SHA fetch failed: {fetch.stderr[-1200:]}")
+    have = run([git, "-C", str(mirror), "rev-parse", "--verify", f"{SHA}^{{commit}}"],
+               env=env, capture=True)
+    require(have.returncode == 0 and have.stdout.strip() == SHA,
+            "isolated mirror does not contain the pinned SHA")
+
+    tree = candidate / "repo"
+    tree.mkdir()
+    proc = subprocess.Popen([git, "-C", str(mirror), "archive", "--format=tar", SHA],
+                            env=env, close_fds=True, stdout=subprocess.PIPE)
+    with tarfile.open(fileobj=proc.stdout, mode="r|") as archive:
+        for member in archive:
+            if not archive_path_allowed(member.name):
+                continue
+            target = tree.joinpath(*PurePosixPath(member.name).parts)
+            if member.isdir():
+                target.mkdir(parents=True, exist_ok=True)
+            elif member.isfile():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                source_file = archive.extractfile(member)
+                require(source_file is not None, f"cannot read archived path: {member.name}")
+                with source_file, target.open("xb") as out:
+                    shutil.copyfileobj(source_file, out)
+                target.chmod(0o755 if member.mode & 0o111 else 0o644)
+            # Links and special files are intentionally never extracted.
+    require(proc.wait() == 0, "git archive from isolated mirror failed")
+    shutil.rmtree(mirror)
+
+    builder = (tree / "scripts/build-remediation-release-manifest.mjs").read_text()
+    for path in (*SUITES, *FIXTURES):
+        require(path in builder and (tree / path).is_file(),
+                f"portable suite/fixture missing from pinned manifest: {path}")
+
+    lock_path = tree / "package-lock.json"
+    require(lock_path.is_file() and (tree / "package.json").is_file(),
+            "pinned package files are missing")
+    lock_hash = hashlib.sha256(lock_path.read_bytes()).hexdigest()
+    npm = shutil.which("npm")
+    require(npm is not None, "npm unavailable for locked dependency installation")
+    npm_env = dict(env)
+    npm_env.update({
+        "NPM_CONFIG_USERCONFIG": "/dev/null",
+        "NPM_CONFIG_GLOBALCONFIG": "/dev/null",
+        "NPM_CONFIG_CACHE": str(candidate / "npm-cache"),
+        "NPM_CONFIG_AUDIT": "false", "NPM_CONFIG_FUND": "false",
+        "NPM_CONFIG_UPDATE_NOTIFIER": "false",
+    })
+    install = run([npm, "ci", "--prefix", str(tree), "--ignore-scripts",
+                   "--no-audit", "--no-fund", "--strict-ssl=true"],
+                  env=npm_env, cwd=tree, capture=True)
+    print(f"NPM_CI_EXIT={install.returncode}")
+    require(install.returncode == 0, f"locked npm ci failed: {install.stderr[-1200:]}")
+    require(hashlib.sha256(lock_path.read_bytes()).hexdigest() == lock_hash,
+            "npm changed package-lock.json")
+    installed_path = tree / "node_modules/.package-lock.json"
+    require(installed_path.is_file(), "npm installed lock record is missing")
+    lock, installed = json.loads(lock_path.read_text()), json.loads(installed_path.read_text())
+    require(lock.get("lockfileVersion") == installed.get("lockfileVersion"),
+            "installed and committed lockfile formats differ")
+    checked = 0
+    for rel, expected in lock.get("packages", {}).items():
+        if not rel or not expected.get("version"):
+            continue
+        actual = installed.get("packages", {}).get(rel)
+        if actual is None and expected.get("optional"):
+            continue
+        require(actual is not None, f"locked package absent after npm ci: {rel}")
+        for key in ("version", "resolved", "integrity"):
+            if expected.get(key):
+                require(actual.get(key) == expected[key], f"lock provenance mismatch: {rel}/{key}")
+        checked += 1
+    print(f"LOCK_PROVENANCE=PASS SHA256={lock_hash} ENTRIES={checked}")
+    return tree
+
+def syscall(libc, number, *args):
+    return libc.syscall(ctypes.c_long(number), *args)
+
+def install_landlock(libc, candidate, executables):
+    require(platform.machine().lower() in {"x86_64", "amd64"}, "x86_64 required")
+    CREATE, ADD_RULE, RESTRICT = 444, 445, 446
+    class RulesetAttr(ctypes.Structure):
+        _fields_ = [("handled_access_fs", ctypes.c_uint64),
+                    ("handled_access_net", ctypes.c_uint64),
+                    ("scoped", ctypes.c_uint64)]
+    class PathBeneathAttr(ctypes.Structure):
+        _fields_ = [("allowed_access", ctypes.c_uint64),
+                    ("parent_fd", ctypes.c_int), ("reserved", ctypes.c_uint32)]
+    abi = syscall(libc, CREATE, ctypes.c_void_p(), ctypes.c_size_t(0), ctypes.c_uint(1))
+    require(abi >= 1, f"Landlock unavailable: errno={ctypes.get_errno()}")
+    handled = (1 << 13) - 1
+    if abi >= 2: handled |= 1 << 13
+    if abi >= 3: handled |= 1 << 14
+    if abi >= 5: handled |= 1 << 15
+    attr = RulesetAttr(handled, 0, 0)
+    ruleset = syscall(libc, CREATE, ctypes.cast(ctypes.byref(attr), ctypes.c_void_p),
+                      ctypes.c_size_t(ctypes.sizeof(attr)), ctypes.c_uint(0))
+    require(ruleset >= 0, f"Landlock ruleset create failed: errno={ctypes.get_errno()}")
+
+    def add_path(path, mask):
+        fd = os.open(path, getattr(os, "O_PATH", 0o10000000) | os.O_CLOEXEC)
+        try:
+            rule = PathBeneathAttr(mask, fd, 0)
+            rc = syscall(libc, ADD_RULE, ctypes.c_int(ruleset), ctypes.c_int(1),
+                         ctypes.cast(ctypes.byref(rule), ctypes.c_void_p), ctypes.c_uint(0))
+            require(rc == 0, f"Landlock path rule failed: {path}; errno={ctypes.get_errno()}")
+        finally:
+            os.close(fd)
+    try:
+        add_path(candidate, handled)  # Full access only inside disposable candidate.
+        readonly_dirs = (1 << 0) | (1 << 2) | (1 << 3)  # EXECUTE, READ_FILE, READ_DIR
+        roots = tuple(Path(p).resolve() for p in ("/usr", "/bin", "/sbin", "/lib", "/lib64")
+                      if Path(p).exists())
+        for root in roots:
+            add_path(root, readonly_dirs)
+        if Path("/etc/ld.so.cache").exists():
+            add_path("/etc/ld.so.cache", 1 << 2)  # regular file: READ_FILE only
+        if Path("/dev/null").exists():
+            add_path("/dev/null", (1 << 1) | (1 << 2))  # device: READ_FILE | WRITE_FILE
+        for device in ("/dev/urandom", "/dev/random"):
+            if Path(device).exists():
+                add_path(device, 1 << 2)  # device: READ_FILE only
+        for exe in executables:
+            resolved = Path(exe).resolve(strict=True)
+            require(any(resolved.is_relative_to(root) for root in roots),
+                    f"executable path not permitted by Landlock: {resolved}")
+            print(f"PERMITTED_EXECUTABLE={resolved}")
+        libc.prctl.argtypes = [ctypes.c_int, ctypes.c_ulong, ctypes.c_ulong,
+                               ctypes.c_ulong, ctypes.c_ulong]
+        libc.prctl.restype = ctypes.c_int
+        require(libc.prctl(38, 1, 0, 0, 0) == 0,
+                f"PR_SET_NO_NEW_PRIVS failed: errno={ctypes.get_errno()}")
+        rc = syscall(libc, RESTRICT, ctypes.c_int(ruleset), ctypes.c_uint(0))
+        require(rc == 0, f"Landlock restrict_self failed: errno={ctypes.get_errno()}")
+    finally:
+        os.close(ruleset)
+    print(f"LANDLOCK_ABI={abi} EXIT=0")
+
+def install_seccomp(lib):
+    lib.seccomp_init.argtypes = [ctypes.c_uint32]
+    lib.seccomp_init.restype = ctypes.c_void_p
+    lib.seccomp_syscall_resolve_name.argtypes = [ctypes.c_char_p]
+    lib.seccomp_syscall_resolve_name.restype = ctypes.c_int
+    lib.seccomp_attr_set.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_uint32]
+    lib.seccomp_attr_set.restype = ctypes.c_int
+    lib.seccomp_rule_add.argtypes = [ctypes.c_void_p, ctypes.c_uint32,
+                                     ctypes.c_int, ctypes.c_uint]
+    lib.seccomp_rule_add.restype = ctypes.c_int
+    lib.seccomp_load.argtypes = [ctypes.c_void_p]
+    lib.seccomp_load.restype = ctypes.c_int
+    lib.seccomp_release.argtypes = [ctypes.c_void_p]
+    lib.seccomp_release.restype = None
+    ctx = lib.seccomp_init(0x7FFF0000)  # SCMP_ACT_ALLOW; explicit deny rules below.
+    require(bool(ctx), "seccomp_init failed")
+    try:
+        require(lib.seccomp_attr_set(ctx, 4, 1) == 0, "seccomp TSYNC failed")
+        deny = 0x00050000 | errno.EPERM  # SCMP_ACT_ERRNO(EPERM)
+        for name in DENY_SYSCALLS:
+            nr = lib.seccomp_syscall_resolve_name(name.encode())
+            require(nr >= 0 and lib.seccomp_rule_add(ctx, deny, nr, 0) == 0,
+                    f"mandatory seccomp denial unavailable: {name}")
+        require(lib.seccomp_load(ctx) == 0, "seccomp_load failed")
+    finally:
+        lib.seccomp_release(ctx)
+    print("SECCOMP_LOAD_EXIT=0")
+
+def fs_denied(path):
+    try:
+        Path(path).read_bytes()
+    except OSError as exc:
+        require(exc.errno in (errno.EACCES, errno.EPERM),
+                f"outside sentinel returned unexpected errno={exc.errno}")
+        return
+    raise LauncherError("Landlock allowed the outside synthetic sentinel")
+
+def verify_restrictions(node, python, env, candidate, outside, libc):
+    inside = candidate / "probe-inside.txt"
+    inside.write_text("HERMES_SANDBOX_SENTINEL")
+    require(inside.read_text() == "HERMES_SANDBOX_SENTINEL", "inside sentinel unreadable")
+    fs_denied(outside)
+
+    py_probe = r'''import ctypes,errno,os,socket,sys
+from pathlib import Path
+o,i=sys.argv[1:3]
+assert Path(i).read_text()=="HERMES_SANDBOX_SENTINEL"
+try: Path(o).read_bytes()
+except OSError as e: assert e.errno in (errno.EACCES,errno.EPERM),e
+else: raise SystemExit("outside file readable")
+for f in (socket.AF_INET,socket.AF_INET6):
+ try: socket.socket(f,socket.SOCK_STREAM)
+ except OSError as e: assert e.errno==errno.EPERM,e
+ else: raise SystemExit("socket allowed")
+l=ctypes.CDLL(None,use_errno=True); l.syscall.restype=ctypes.c_long
+p=ctypes.create_string_buffer(256)
+r=l.syscall(ctypes.c_long(425),ctypes.c_uint(1),ctypes.cast(p,ctypes.c_void_p))
+if r>=0: os.close(r); raise SystemExit("io_uring allowed")
+assert ctypes.get_errno()==errno.EPERM
+'''
+    child = subprocess.run([python, "-c", py_probe, str(outside), str(inside)],
+                           cwd=candidate, env=env, close_fds=True, capture_output=True)
+    print(f"PYTHON_CHILD_PROBE_EXIT={child.returncode}")
+    require(child.returncode == 0, "Python subprocess did not inherit restrictions")
+
+    shared = f'''const fs=require("node:fs"),net=require("node:net");
+const o={json.dumps(str(outside))},i={json.dumps(str(inside))};
+function fileOk(){{if(fs.readFileSync(i,"utf8")!=="HERMES_SANDBOX_SENTINEL")return false;
+ try{{fs.readFileSync(o);return false}}catch(e){{return e.code==="EACCES"||e.code==="EPERM"}}}}
+async function netOk(){{for(const h of ["127.0.0.1","::1"]){{const c=await new Promise(r=>{{
+ const s=new net.Socket();let d=false;const t=setTimeout(()=>f("NOT_BLOCKED"),1200);
+ function f(x){{if(d)return;d=true;clearTimeout(t);s.destroy();r(x)}}
+ s.once("error",e=>f(e.code));try{{s.connect(9,h)}}catch(e){{f(e.code)}}}});
+ if(c!=="EPERM")return false}}return true}}
+'''
+    child_js = shared + ' (async()=>{if(!fileOk()||!(await netOk()))process.exit(41)})();'
+    parent_js = shared + f'''const {{spawnSync}}=require("node:child_process");
+(async()=>{{if(!fileOk()||!(await netOk()))process.exit(42);
+ const c=spawnSync(process.execPath,["-e",{json.dumps(child_js)}],{{timeout:5000}});
+ if(c.status!==0)process.exit(43)}})();'''
+    node_probe = run([node, "-e", parent_js], env=env, cwd=candidate, capture=True)
+    print(f"NODE_AND_CHILD_PROBE_EXIT={node_probe.returncode}")
+    require(node_probe.returncode == 0, "Node or Node child did not inherit restrictions")
+
+    for family in (socket.AF_INET, socket.AF_INET6):
+        try:
+            socket.socket(family, socket.SOCK_STREAM)
+        except OSError as exc:
+            require(exc.errno == errno.EPERM, f"socket denial errno={exc.errno}")
+        else:
+            raise LauncherError(f"socket family {family} was allowed")
+    params = ctypes.create_string_buffer(256)
+    rc = libc.syscall(ctypes.c_long(425), ctypes.c_uint(1),
+                      ctypes.cast(params, ctypes.c_void_p))
+    if rc >= 0:
+        os.close(rc)
+        raise LauncherError("io_uring_setup was allowed")
+    require(ctypes.get_errno() == errno.EPERM, "io_uring denial was not EPERM")
+    print("FILESYSTEM_IPV4_IPV6_IO_URING_PROBES=PASS")
+
+def main(argv):
+    if argv == ["--self-test-lifecycle"]:
+        directory_lifecycle_self_test()
+        return 0
+    close_inherited_fds()
+    require(os.getuid() == 10000 and os.getgid() == 10000,
+            "must run as hermes UID/GID 10000")
+    require(platform.machine().lower() in {"x86_64", "amd64"}, "x86_64 required")
+    require(platform.python_version() == "3.14.9", "Python 3.14.9 required")
+    require(len(argv) == 3, "usage: launcher SOURCE_REPO CANDIDATE_DIR OUTSIDE_SENTINEL")
+    source, candidate, outside = map(Path, argv)
+    source, candidate, outside = source.resolve(), candidate.resolve(), outside.resolve()
+    require(candidate != outside and candidate not in outside.parents
+            and outside not in candidate.parents, "sentinel must be outside candidate")
+    require(outside.is_file(), "synthetic outside sentinel missing")
+    node, git, npm = shutil.which("node"), shutil.which("git"), shutil.which("npm")
+    seccomp_name = ctypes.util.find_library("seccomp")
+    require(node and git and npm and seccomp_name, "node/git/npm/libseccomp unavailable")
+    env = {
+        "PATH": ":".join(dict.fromkeys([str(Path(node).resolve().parent),
+            str(Path(git).resolve().parent), str(Path(sys.executable).resolve().parent),
+            "/usr/local/bin", "/usr/bin", "/bin"])),
+        "HOME": str(candidate / "home"), "TMPDIR": str(candidate / "tmp"),
+        "TMP": str(candidate / "tmp"), "TEMP": str(candidate / "tmp"),
+        "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "TZ": "UTC", "CI": "1",
+        "NO_COLOR": "1", "PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1",
+        "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+    }
+    tree = make_candidate(source, candidate, git, env)
+    version = run([node, "--version"], env=env, cwd=tree, capture=True)
+    require(version.returncode == 0 and version.stdout.strip() == "v26.12.1",
+            "Node v26.12.1 required")
+    print(f"RELEASE_SHA={SHA} NODE={Path(node).resolve()} {version.stdout.strip()}")
+    print(f"PYTHON={Path(sys.executable).resolve()} {platform.python_version()}")
+    libc = ctypes.CDLL(None, use_errno=True)
+    seccomp = ctypes.CDLL(seccomp_name, use_errno=True)
+    install_landlock(libc, candidate, (node, sys.executable, git))
+    install_seccomp(seccomp)
+    for exe, expected in ((node, "v26.12.1"), (sys.executable, "3.14.9")):
+        check = subprocess.run([exe, "--version"], cwd=tree, env=env, close_fds=True,
+                                text=True, capture_output=True)
+        require(check.returncode == 0 and expected in check.stdout,
+                f"executable blocked after Landlock: {exe}")
+    verify_restrictions(node, sys.executable, env, tree, outside, libc)
+    for suite in SUITES:
+        print(f"RUN={suite}", flush=True)
+        result = subprocess.run([node, suite], cwd=tree, env=env, close_fds=True)
+        print(f"EXIT={suite}:{result.returncode}", flush=True)
+        if result.returncode:
+            return result.returncode
+    print("PORTABLE_SUITES=8/8 PASS")
+    return 0
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main(sys.argv[1:]))
+    except SystemExit:
+        raise
+    except Exception as exc:
+        fail(f"{type(exc).__name__}: {exc}")
