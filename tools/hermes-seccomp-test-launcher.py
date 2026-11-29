@@ -16,6 +16,8 @@ import tempfile
 from pathlib import Path, PurePosixPath
 
 SHA = "816ca52cb2196c5d9dc8f7e1da0dc5829d674061"
+NODE_RUNTIME_ROOT = Path("/opt/hermes/tools/node-26.12.1-linux-x64")
+PYTHON_RUNTIME_ROOT = Path("/opt/hermes/tools/python-3.14.9+20261021-linux-x64")
 SUITES = (
     "scripts/test-boundary-negative.js",
     "scripts/test-canonical-runner-parameterization.mjs",
@@ -289,7 +291,28 @@ def make_candidate(source, candidate, git, env):
 def syscall(libc, number, *args):
     return libc.syscall(ctypes.c_long(number), *args)
 
-def install_landlock(libc, candidate, executables):
+def verify_runtime_paths(node, python, *, tools_root=Path("/opt/hermes/tools"),
+                         node_root=NODE_RUNTIME_ROOT, python_root=PYTHON_RUNTIME_ROOT):
+    """Resolve and pin runtime executables to their versioned tools installs."""
+    tools = Path(tools_root).resolve(strict=True)
+    roots = (Path(node_root).resolve(strict=True), Path(python_root).resolve(strict=True))
+    require(tools.is_dir(), "Hermes tools root is not a directory")
+    for label, root in zip(("Node", "Python"), roots):
+        require(root.is_dir() and root.is_relative_to(tools),
+                f"{label} runtime root escapes the approved tools directory: {root}")
+    expected_paths = (roots[0] / "bin/node", roots[1] / "bin/python3.14")
+    actual_paths = (Path(node).resolve(strict=True), Path(python).resolve(strict=True))
+    for label, actual, expected, root in zip(
+            ("Node", "Python"), actual_paths, expected_paths, roots):
+        expected = expected.resolve(strict=True)
+        require(actual == expected and actual.is_relative_to(root),
+                f"unexpected {label} executable or symlink target: {actual}")
+        require(actual.is_file() and os.access(actual, os.R_OK | os.X_OK),
+                f"{label} runtime executable is not readable/executable: {actual}")
+        print(f"{label.upper()}_EXECUTABLE_CANONICAL={actual}")
+    return roots
+
+def install_landlock(libc, candidate, executables, runtime_roots):
     require(platform.machine().lower() in {"x86_64", "amd64"}, "x86_64 required")
     CREATE, ADD_RULE, RESTRICT = 444, 445, 446
     class RulesetAttr(ctypes.Structure):
@@ -326,6 +349,24 @@ def install_landlock(libc, candidate, executables):
                       if Path(p).exists())
         for root in roots:
             add_path(root, readonly_dirs)
+        tools_root = Path("/opt/hermes/tools").resolve(strict=True)
+        canonical_runtime_roots = tuple(Path(root).resolve(strict=True)
+                                        for root in runtime_roots)
+        require(len(canonical_runtime_roots) == 2
+                and all(root.is_relative_to(tools_root) for root in canonical_runtime_roots),
+                "runtime allowlist is outside the approved versioned tools tree")
+        runtime_readonly = (1 << 2) | (1 << 3)  # READ_FILE | READ_DIR; no writes/exec.
+        for root in canonical_runtime_roots:
+            require(root.is_dir(), f"runtime installation missing: {root}")
+            add_path(root, runtime_readonly)
+        runtime_executables = (
+            (canonical_runtime_roots[0] / "bin/node").resolve(strict=True),
+            (canonical_runtime_roots[1] / "bin/python3.14").resolve(strict=True),
+        )
+        for executable, root in zip(runtime_executables, canonical_runtime_roots):
+            require(executable.is_relative_to(root) and executable.is_file(),
+                    f"runtime executable escapes its versioned installation: {executable}")
+            add_path(executable, (1 << 0) | (1 << 2))  # EXECUTE | READ_FILE only.
         if Path("/etc/ld.so.cache").exists():
             add_path("/etc/ld.so.cache", 1 << 2)  # regular file: READ_FILE only
         if Path("/dev/null").exists():
@@ -335,7 +376,7 @@ def install_landlock(libc, candidate, executables):
                 add_path(device, 1 << 2)  # device: READ_FILE only
         for exe in executables:
             resolved = Path(exe).resolve(strict=True)
-            require(any(resolved.is_relative_to(root) for root in roots),
+            require(any(resolved.is_relative_to(root) for root in (*roots, *canonical_runtime_roots)),
                     f"executable path not permitted by Landlock: {resolved}")
             print(f"PERMITTED_EXECUTABLE={resolved}")
         libc.prctl.argtypes = [ctypes.c_int, ctypes.c_ulong, ctypes.c_ulong,
@@ -467,9 +508,12 @@ def main(argv):
     node, git, npm = shutil.which("node"), shutil.which("git"), shutil.which("npm")
     seccomp_name = ctypes.util.find_library("seccomp")
     require(node and git and npm and seccomp_name, "node/git/npm/libseccomp unavailable")
+    runtime_roots = verify_runtime_paths(node, sys.executable)
+    node = str(Path(node).resolve(strict=True))
+    python = str(Path(sys.executable).resolve(strict=True))
     env = {
         "PATH": ":".join(dict.fromkeys([str(Path(node).resolve().parent),
-            str(Path(git).resolve().parent), str(Path(sys.executable).resolve().parent),
+            str(Path(git).resolve().parent), str(Path(python).parent),
             "/usr/local/bin", "/usr/bin", "/bin"])),
         "HOME": str(candidate / "home"), "TMPDIR": str(candidate / "tmp"),
         "TMP": str(candidate / "tmp"), "TEMP": str(candidate / "tmp"),
@@ -483,17 +527,17 @@ def main(argv):
     require(version.returncode == 0 and version.stdout.strip() == "v26.12.1",
             "Node v26.12.1 required")
     print(f"RELEASE_SHA={SHA} NODE={Path(node).resolve()} {version.stdout.strip()}")
-    print(f"PYTHON={Path(sys.executable).resolve()} {platform.python_version()}")
+    print(f"PYTHON={python} {platform.python_version()}")
     libc = ctypes.CDLL(None, use_errno=True)
     seccomp = ctypes.CDLL(seccomp_name, use_errno=True)
-    install_landlock(libc, candidate, (node, sys.executable, git))
+    install_landlock(libc, candidate, (node, python, git), runtime_roots)
     install_seccomp(seccomp)
-    for exe, expected in ((node, "v26.12.1"), (sys.executable, "3.14.9")):
+    for exe, expected in ((node, "v26.12.1"), (python, "3.14.9")):
         check = subprocess.run([exe, "--version"], cwd=tree, env=env, close_fds=True,
                                 text=True, capture_output=True)
         require(check.returncode == 0 and expected in check.stdout,
                 f"executable blocked after Landlock: {exe}")
-    verify_restrictions(node, sys.executable, env, tree, outside, libc)
+    verify_restrictions(node, python, env, tree, outside, libc)
     for suite in SUITES:
         print(f"RUN={suite}", flush=True)
         result = subprocess.run([node, suite], cwd=tree, env=env, close_fds=True)
