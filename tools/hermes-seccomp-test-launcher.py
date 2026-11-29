@@ -59,6 +59,13 @@ def prepare_candidate_layout(candidate):
     (candidate / "home").mkdir(mode=0o700)
     (candidate / "tmp").mkdir(mode=0o700)
 
+def remove_tree(path):
+    """Remove a disposable tree, clearing read-only bits when required by Windows."""
+    def make_writable(function, target, exc):
+        os.chmod(target, 0o700)
+        function(target)
+    shutil.rmtree(path, onexc=make_writable)
+
 def directory_lifecycle_self_test():
     with tempfile.TemporaryDirectory(prefix="hermes-lifecycle-") as root:
         shell_mktemp_dir = Path(root) / "candidate"
@@ -85,7 +92,15 @@ def directory_lifecycle_self_test():
         assert not (prepopulated / "home").exists()
         assert not (prepopulated / "tmp").exists()
         assert (prepopulated / "sentinel").read_text() == "keep"
-    print("DIRECTORY_LIFECYCLE_FIXTURES=PASS")
+    with tempfile.TemporaryDirectory(prefix="hermes-cleanup-") as root:
+        disposable = Path(root) / "candidate"
+        disposable.mkdir()
+        readonly = disposable / "readonly-fixture"
+        readonly.write_text("synthetic", encoding="utf-8")
+        readonly.chmod(0o400)
+        remove_tree(disposable)
+        assert not disposable.exists()
+    print("DIRECTORY_LIFECYCLE_AND_CLEANUP_FIXTURES=PASS")
 
 def close_inherited_fds():
     if hasattr(os, "close_range"):
@@ -182,6 +197,7 @@ def validate_portable_manifest(tree, mirror, git, env, node):
     print("PORTABLE_MANIFEST_MEMBERSHIP=PASS SUITES=8 FIXTURES=2")
     print("EXTRACTED_PINNED_FILE_INTEGRITY=PASS FILES=10")
 
+def make_candidate(source, candidate, git, env):
     """Validate shell-created dir first, then initialize it exactly once."""
     prepare_candidate_layout(candidate)
     source, source_git_cmd = source_git(source, git, env)
@@ -221,7 +237,7 @@ def validate_portable_manifest(tree, mirror, git, env, node):
     node = shutil.which("node")
     require(node is not None, "node unavailable for pinned manifest validation")
     validate_portable_manifest(tree, mirror, git, env, node)
-    shutil.rmtree(mirror)
+    remove_tree(mirror)
 
     lock_path = tree / "package-lock.json"
     require(lock_path.is_file() and (tree / "package.json").is_file(),
