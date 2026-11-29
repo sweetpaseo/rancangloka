@@ -33,7 +33,7 @@ FIXTURES = (
     "scripts/fixtures/test-paid-authorization-fixture.mjs",
 )
 DENY_SYSCALLS = (
-    "socket", "socketpair", "connect", "accept", "accept4", "bind", "listen",
+    "socket", "connect", "accept", "accept4", "bind", "listen",
     "sendto", "recvfrom", "sendmsg", "recvmsg", "sendmmsg", "recvmmsg",
     "shutdown", "io_uring_setup", "io_uring_enter", "io_uring_register",
 )
@@ -390,6 +390,27 @@ def install_landlock(libc, candidate, executables, runtime_roots):
         os.close(ruleset)
     print(f"LANDLOCK_ABI={abi} EXIT=0")
 
+class ScmpArgCmp(ctypes.Structure):
+    _fields_ = [("arg", ctypes.c_uint), ("op", ctypes.c_int),
+                ("datum_a", ctypes.c_uint64), ("datum_b", ctypes.c_uint64)]
+
+def add_socketpair_compatibility_rules(lib, ctx, deny):
+    """Allow only Node's AF_UNIX/SOCK_STREAM|SOCK_CLOEXEC socketpair tuple."""
+    require(hasattr(socket, "SOCK_CLOEXEC"), "SOCK_CLOEXEC unavailable")
+    lib.seccomp_rule_add_array.argtypes = [
+        ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int, ctypes.c_uint,
+        ctypes.POINTER(ScmpArgCmp)]
+    lib.seccomp_rule_add_array.restype = ctypes.c_int
+    nr = lib.seccomp_syscall_resolve_name(b"socketpair")
+    require(nr >= 0, "mandatory socketpair syscall resolution unavailable")
+    allowed = (socket.AF_UNIX, socket.SOCK_STREAM | socket.SOCK_CLOEXEC, 0)
+    # Separate deny rules are ORed: any one argument mismatch is denied.
+    for arg, value in enumerate(allowed):
+        cmp = ScmpArgCmp(arg, 1, value, 0)  # SCMP_CMP_NE
+        rc = lib.seccomp_rule_add_array(ctx, deny, nr, 1, ctypes.byref(cmp))
+        require(rc == 0, f"socketpair argument filter unavailable: arg{arg}")
+    print("SECCOMP_SOCKETPAIR_ALLOWLIST=AF_UNIX_STREAM_CLOEXEC_ONLY")
+
 def install_seccomp(lib):
     lib.seccomp_init.argtypes = [ctypes.c_uint32]
     lib.seccomp_init.restype = ctypes.c_void_p
@@ -413,6 +434,7 @@ def install_seccomp(lib):
             nr = lib.seccomp_syscall_resolve_name(name.encode())
             require(nr >= 0 and lib.seccomp_rule_add(ctx, deny, nr, 0) == 0,
                     f"mandatory seccomp denial unavailable: {name}")
+        add_socketpair_compatibility_rules(lib, ctx, deny)
         require(lib.seccomp_load(ctx) == 0, "seccomp_load failed")
     finally:
         lib.seccomp_release(ctx)
@@ -427,15 +449,57 @@ def fs_denied(path):
         return
     raise LauncherError("Landlock allowed the outside synthetic sentinel")
 
-def verify_restrictions(node, python, env, candidate, outside, libc):
+def make_unix_probe(candidate, outside):
+    path = outside.parent / f"unix-connect-probe-{os.getpid()}.sock"
+    require(not path.exists() and not path.resolve().is_relative_to(candidate),
+            "external Unix socket probe path is occupied or inside candidate")
+    listener = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    listener.bind(str(path))
+    listener.listen(1)
+    clients = [socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) for _ in range(3)]
+    preflight = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    preflight.settimeout(2)
+    preflight.connect(str(path))
+    accepted, _ = listener.accept()
+    accepted.close()
+    preflight.close()
+    return listener, clients, path
+
+def verify_restrictions(node, python, env, candidate, outside, libc,
+                        unix_clients, unix_path):
     inside = candidate / "probe-inside.txt"
     inside.write_text("HERMES_SANDBOX_SENTINEL")
     require(inside.read_text() == "HERMES_SANDBOX_SENTINEL", "inside sentinel unreadable")
     fs_denied(outside)
+    for family in (socket.AF_INET, socket.AF_INET6):
+        try:
+            socket.socket(family, socket.SOCK_STREAM)
+        except OSError as exc:
+            require(exc.errno == errno.EPERM, f"parent socket denial errno={exc.errno}")
+        else:
+            raise LauncherError(f"parent socket family {family} was allowed")
+    try:
+        unix_clients[0].connect(str(unix_path))
+    except OSError as exc:
+        require(exc.errno in (errno.EACCES, errno.EPERM),
+                f"parent AF_UNIX connect errno={exc.errno}")
+        print(f"PYTHON_PARENT_UNIX_CONNECT_DENIED_ERRNO={exc.errno}")
+    else:
+        raise LauncherError("parent AF_UNIX connect was allowed")
+    libc.syscall.restype = ctypes.c_long
+    params = ctypes.create_string_buffer(256)
+    ring = libc.syscall(ctypes.c_long(425), ctypes.c_uint(1),
+                       ctypes.cast(params, ctypes.c_void_p))
+    if ring >= 0:
+        os.close(ring)
+        raise LauncherError("parent io_uring_setup was allowed")
+    require(ctypes.get_errno() == errno.EPERM,
+            f"parent io_uring_setup denial errno={ctypes.get_errno()}")
+    print("PYTHON_PARENT_PROBES_PASS", flush=True)
 
     py_probe = r'''import ctypes,errno,os,socket,sys
 from pathlib import Path
-o,i=sys.argv[1:3]
+o,i,fd,unix_path=sys.argv[1:5]
 assert Path(i).read_text()=="HERMES_SANDBOX_SENTINEL"
 try: Path(o).read_bytes()
 except OSError as e: assert e.errno in (errno.EACCES,errno.EPERM),e
@@ -444,51 +508,76 @@ for f in (socket.AF_INET,socket.AF_INET6):
  try: socket.socket(f,socket.SOCK_STREAM)
  except OSError as e: assert e.errno==errno.EPERM,e
  else: raise SystemExit("socket allowed")
+s=socket.socket(fileno=int(fd))
+try: s.connect(unix_path)
+except OSError as e:
+ assert e.errno in (errno.EACCES,errno.EPERM),e
+ print("PYTHON_CHILD_UNIX_CONNECT_DENIED_ERRNO="+str(e.errno),flush=True)
+else: raise SystemExit("AF_UNIX connect allowed")
 l=ctypes.CDLL(None,use_errno=True); l.syscall.restype=ctypes.c_long
 p=ctypes.create_string_buffer(256)
 r=l.syscall(ctypes.c_long(425),ctypes.c_uint(1),ctypes.cast(p,ctypes.c_void_p))
 if r>=0: os.close(r); raise SystemExit("io_uring allowed")
 assert ctypes.get_errno()==errno.EPERM
+print("PYTHON_CHILD_PROBES_PASS",flush=True)
 '''
-    child = subprocess.run([python, "-c", py_probe, str(outside), str(inside)],
-                           cwd=candidate, env=env, close_fds=True, capture_output=True)
+    py_args = [python, "-c", py_probe, str(outside), str(inside),
+               str(unix_clients[1].fileno()), str(unix_path)]
+    child = subprocess.run(py_args, cwd=candidate, env=env, close_fds=True,
+                           pass_fds=(unix_clients[1].fileno(),), capture_output=True,
+                           text=True, timeout=8)
     print(f"PYTHON_CHILD_PROBE_EXIT={child.returncode}")
-    require(child.returncode == 0, "Python subprocess did not inherit restrictions")
+    print(f"PYTHON_CHILD_STDOUT={child.stdout[-1200:]!r}")
+    print(f"PYTHON_CHILD_STDERR={child.stderr[-1200:]!r}")
+    require(child.returncode == 0 and "PYTHON_CHILD_PROBES_PASS" in child.stdout,
+            "Python subprocess probes did not complete successfully")
 
     shared = f'''const fs=require("node:fs"),net=require("node:net");
-const o={json.dumps(str(outside))},i={json.dumps(str(inside))};
-function fileOk(){{if(fs.readFileSync(i,"utf8")!=="HERMES_SANDBOX_SENTINEL")return false;
- try{{fs.readFileSync(o);return false}}catch(e){{return e.code==="EACCES"||e.code==="EPERM"}}}}
-async function netOk(){{for(const h of ["127.0.0.1","::1"]){{const c=await new Promise(r=>{{
- const s=new net.Socket();let d=false;const t=setTimeout(()=>f("NOT_BLOCKED"),1200);
- function f(x){{if(d)return;d=true;clearTimeout(t);s.destroy();r(x)}}
- s.once("error",e=>f(e.code));try{{s.connect(9,h)}}catch(e){{f(e.code)}}}});
- if(c!=="EPERM")return false}}return true}}
+const o=OUTSIDE,i=INSIDE;
+const unixPath=process.env.PROBE_UNIX_PATH, py=PYTHON;
+function checkFile(){{if(fs.readFileSync(i,"utf8")!=="HERMES_SANDBOX_SENTINEL")throw Error("inside file mismatch");
+ try{{fs.readFileSync(o);throw Error("outside file readable")}}catch(e){{if(e.message==="outside file readable"||!(e.code==="EACCES"||e.code==="EPERM"))throw e}}}}
+async function deniedNet(){{for(const h of ["127.0.0.1","::1"]){{const code=await new Promise(resolve=>{{
+ const s=new net.Socket();let done=false;const timer=setTimeout(()=>finish("TIMEOUT"),1500);
+ function finish(v){{if(done)return;done=true;clearTimeout(timer);s.destroy();resolve(v)}}
+ s.once("error",e=>finish(e.code));try{{s.connect(9,h)}}catch(e){{finish(e.code)}}}});
+ if(code!=="EPERM")throw Error("network probe "+h+" returned "+code)}}}}
+function diag(label,c){{return label+" "+JSON.stringify({{status:c.status,signal:c.signal,error:c.error&&{{code:c.error.code,message:c.error.message}},stdout:String(c.stdout||"").slice(0,1200),stderr:String(c.stderr||"").slice(0,1200)}})}}
 '''
-    child_js = shared + ' (async()=>{if(!fileOk()||!(await netOk()))process.exit(41)})();'
-    parent_js = shared + f'''const {{spawnSync}}=require("node:child_process");
-(async()=>{{if(!fileOk()||!(await netOk()))process.exit(42);
- const c=spawnSync(process.execPath,["-e",{json.dumps(child_js)}],{{timeout:5000}});
- if(c.status!==0)process.exit(43)}})();'''
-    node_probe = run([node, "-e", parent_js], env=env, cwd=candidate, capture=True)
-    print(f"NODE_AND_CHILD_PROBE_EXIT={node_probe.returncode}")
-    require(node_probe.returncode == 0, "Node or Node child did not inherit restrictions")
-
-    for family in (socket.AF_INET, socket.AF_INET6):
-        try:
-            socket.socket(family, socket.SOCK_STREAM)
-        except OSError as exc:
-            require(exc.errno == errno.EPERM, f"socket denial errno={exc.errno}")
-        else:
-            raise LauncherError(f"socket family {family} was allowed")
-    params = ctypes.create_string_buffer(256)
-    rc = libc.syscall(ctypes.c_long(425), ctypes.c_uint(1),
-                      ctypes.cast(params, ctypes.c_void_p))
-    if rc >= 0:
-        os.close(rc)
-        raise LauncherError("io_uring_setup was allowed")
-    require(ctypes.get_errno() == errno.EPERM, "io_uring denial was not EPERM")
-    print("FILESYSTEM_IPV4_IPV6_IO_URING_PROBES=PASS")
+    shared = shared.replace("OUTSIDE", json.dumps(str(outside)))
+    shared = shared.replace("INSIDE", json.dumps(str(inside)))
+    shared = shared.replace("PYTHON", json.dumps(python))
+    child_js = shared + f'''async function main(){{checkFile();await deniedNet();
+ const c=require("node:child_process").spawnSync(py,["-c",PYPROBE,o,i,"3",unixPath],
+   {{timeout:6000,encoding:"utf8",maxBuffer:8192,stdio:["ignore","pipe","pipe",3]}});
+ console.error(diag("PYTHON_GRANDCHILD",c));
+ if(c.error||c.status!==0||!c.stdout.includes("PYTHON_CHILD_PROBES_PASS"))throw Error("Python grandchild isolation/marker failed");
+ console.log("NODE_CHILD_PROBES_PASS")}}
+main().catch(e=>{{console.error("NODE_CHILD_FAILURE",e&&e.stack||String(e));process.exitCode=51}});
+'''
+    child_js = child_js.replace("PYPROBE", json.dumps(py_probe))
+    parent_js = shared + f'''async function main(){{checkFile();await deniedNet();
+ const c=require("node:child_process").spawnSync(process.execPath,["-e",CHILDJS],
+   {{timeout:10000,encoding:"utf8",maxBuffer:8192,stdio:["ignore","pipe","pipe",Number(process.env.PROBE_UNIX_GRANDCHILD_FD)]}});
+ console.error(diag("NODE_CHILD",c));
+ if(c.error||c.status!==0||!c.stdout.includes("NODE_CHILD_PROBES_PASS"))throw Error("Node child failure or completion marker missing");
+ console.log("NODE_PARENT_PROBES_PASS")}}
+main().catch(e=>{{console.error("NODE_PARENT_FAILURE",e&&e.stack||String(e));process.exitCode=52}});
+'''
+    parent_js = parent_js.replace("CHILDJS", json.dumps(child_js))
+    node_env = dict(env)
+    node_env["PROBE_UNIX_GRANDCHILD_FD"] = str(unix_clients[2].fileno())
+    node_env["PROBE_UNIX_PATH"] = str(unix_path)
+    node_probe = subprocess.run([node, "-e", parent_js], env=node_env, cwd=candidate,
+                               close_fds=True,
+                               pass_fds=(unix_clients[2].fileno(),),
+                               capture_output=True, text=True, timeout=15)
+    print(f"NODE_AND_DESCENDANT_PROBE_EXIT={node_probe.returncode}")
+    print(f"NODE_PROBE_STDOUT={node_probe.stdout[-2000:]!r}")
+    print(f"NODE_PROBE_STDERR={node_probe.stderr[-3000:]!r}")
+    require(node_probe.returncode == 0 and "NODE_PARENT_PROBES_PASS" in node_probe.stdout,
+            "Node/descendant probes did not complete successfully")
+    print("PARENT_AND_DESCENDANT_FILESYSTEM_NETWORK_UNIX_IO_URING=PASS")
 
 def main(argv):
     if argv == ["--self-test-lifecycle"]:
@@ -530,6 +619,7 @@ def main(argv):
     print(f"PYTHON={python} {platform.python_version()}")
     libc = ctypes.CDLL(None, use_errno=True)
     seccomp = ctypes.CDLL(seccomp_name, use_errno=True)
+    unix_listener, unix_clients, unix_path = make_unix_probe(candidate, outside)
     install_landlock(libc, candidate, (node, python, git), runtime_roots)
     install_seccomp(seccomp)
     for exe, expected in ((node, "v26.12.1"), (python, "3.14.9")):
@@ -537,7 +627,13 @@ def main(argv):
                                 text=True, capture_output=True)
         require(check.returncode == 0 and expected in check.stdout,
                 f"executable blocked after Landlock: {exe}")
-    verify_restrictions(node, python, env, tree, outside, libc)
+    try:
+        verify_restrictions(node, python, env, tree, outside, libc,
+                            unix_clients, unix_path)
+    finally:
+        for client in unix_clients:
+            client.close()
+        unix_listener.close()
     for suite in SUITES:
         print(f"RUN={suite}", flush=True)
         result = subprocess.run([node, suite], cwd=tree, env=env, close_fds=True)
