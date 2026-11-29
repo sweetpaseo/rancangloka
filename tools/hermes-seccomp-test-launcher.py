@@ -245,10 +245,16 @@ def make_candidate(source, candidate, git, env):
     lock_hash = hashlib.sha256(lock_path.read_bytes()).hexdigest()
     npm = shutil.which("npm")
     require(npm is not None, "npm unavailable for locked dependency installation")
+    npm_userconfig = candidate / "npm-userconfig.empty"
+    npm_globalconfig = candidate / "npm-globalconfig.empty"
+    for config_path in (npm_userconfig, npm_globalconfig):
+        with config_path.open("xb"):
+            pass
+        config_path.chmod(0o600)
     npm_env = dict(env)
     npm_env.update({
-        "NPM_CONFIG_USERCONFIG": "/dev/null",
-        "NPM_CONFIG_GLOBALCONFIG": "/dev/null",
+        "NPM_CONFIG_USERCONFIG": str(npm_userconfig),
+        "NPM_CONFIG_GLOBALCONFIG": str(npm_globalconfig),
         "NPM_CONFIG_CACHE": str(candidate / "npm-cache"),
         "NPM_CONFIG_AUDIT": "false", "NPM_CONFIG_FUND": "false",
         "NPM_CONFIG_UPDATE_NOTIFIER": "false",
