@@ -22,7 +22,8 @@ import { slugifyText } from '../seo.ts';
 import {
   normalizeSimilarityText,
   extractWordTokens,
-  computeMinhashSignature
+  computeMinhashSignature,
+  computeCanonicalContentHash
 } from '../content-protection/publication-dna.ts';
 import {
   MAX_LEGITIMATE_ANGLES_PER_TOPIC,
@@ -79,6 +80,12 @@ const DOMAIN_SYNONYM_CANONICAL: Record<string, string> = {
   atap: 'atap',
   kanopi: 'kanopi'
 };
+
+const IN_FLIGHT_TOPIC_STATUSES = new Set([
+  'KEYWORD_VALIDATED', 'PRIORITIZED', 'READY_FOR_RESEARCH', 'RESERVED',
+  'IN_RESEARCH', 'RESEARCH_READY', 'READY_FOR_WRITING', 'IN_WRITING',
+  'EDITORIAL_REVIEW', 'MEDIA_PRODUCTION', 'STAGED_IN_REVIEW', 'SCHEDULED'
+]);
 
 /**
  * Normalizes Bahasa Indonesia text into canonical domain tokens.
@@ -149,6 +156,7 @@ export function computeMinHashSimilarity(sigA: string[], sigB: string[]): number
 
 export interface CorpusComparisonRecord {
   recordType: 'TOPIC' | 'ARTICLE' | 'IDENTITY_MAP';
+  articleId?: number;
   topicId?: string | null;
   canonicalTopicKey?: string | null;
   angleKey?: string | null;
@@ -199,7 +207,10 @@ export function evaluateDuplicateScreeningAgainstRecords(
 
   for (const rec of corpus) {
     // Skip self when updating an existing topic/article
-    if (input.topic_id && rec.topicId && input.topic_id === rec.topicId) {
+    const sameTopic = Boolean(input.topic_id && rec.topicId && input.topic_id === rec.topicId);
+    const isInFlightTopic = rec.recordType === 'TOPIC' &&
+      IN_FLIGHT_TOPIC_STATUSES.has(String(rec.status || '').toUpperCase());
+    if (sameTopic && !rec.hasActiveReservation && !isInFlightTopic) {
       continue;
     }
 
@@ -217,7 +228,21 @@ export function evaluateDuplicateScreeningAgainstRecords(
     }
 
     // --- LAYER 1: Exact Slug / Title / Active Reservation ---
-    if (rec.hasActiveReservation && input.topic_id && rec.topicId === input.topic_id) {
+    const sameCanonicalAngle = Boolean(
+      input.canonical_topic_key && rec.canonicalTopicKey &&
+      input.canonical_topic_key === rec.canonicalTopicKey &&
+      (!input.angle_key || !rec.angleKey || input.angle_key === rec.angleKey)
+    );
+    const exactCandidateIdentity = Boolean(
+      (normSlug && recSlug && normSlug === recSlug) ||
+      (normTitle && recTitle && normTitle === recTitle) ||
+      (normKw && recKw && normKw === recKw && normIntent === recIntent)
+    );
+    const inFlightConflict = rec.recordType === 'TOPIC' &&
+      isInFlightTopic &&
+      (sameTopic || sameCanonicalAngle || exactCandidateIdentity);
+
+    if (rec.hasActiveReservation && (sameTopic || sameCanonicalAngle || exactCandidateIdentity)) {
       matches.push({
         layer: 'LAYER_1_EXACT',
         matched_topic_id: rec.topicId,
@@ -228,8 +253,25 @@ export function evaluateDuplicateScreeningAgainstRecords(
         matched_status: rec.status,
         similarity_score: 1.0,
         conflict_type: 'ACTIVE_RESERVATION',
-        evidence_detail: `Topik ${rec.topicId} sedang memiliki active reservation (${rec.status}).`
+        evidence_detail: `Topik ${rec.topicId} memiliki reservasi aktif; dispatch duplikat dihentikan.`
       });
+      continue;
+    }
+
+    if (inFlightConflict) {
+      matches.push({
+        layer: 'LAYER_1_EXACT',
+        matched_topic_id: rec.topicId,
+        matched_article_uid: rec.articleUid,
+        matched_title: rec.title,
+        matched_slug: rec.slug,
+        matched_focus_keyword: rec.focusKeyword,
+        matched_status: rec.status,
+        similarity_score: 1.0,
+        conflict_type: 'IN_FLIGHT_TOPIC_CONFLICT',
+        evidence_detail: `Topik ${rec.topicId} sedang berada pada tahap ${rec.status}; dispatch konflik dihentikan.`
+      });
+      continue;
     }
 
     if (normSlug && recSlug && normSlug === recSlug) {
@@ -386,6 +428,7 @@ export function evaluateDuplicateScreeningAgainstRecords(
       topMatch.conflict_type === 'EXACT_SLUG' ||
       topMatch.conflict_type === 'EXACT_TITLE' ||
       topMatch.conflict_type === 'ACTIVE_RESERVATION' ||
+      topMatch.conflict_type === 'IN_FLIGHT_TOPIC_CONFLICT' ||
       topMatch.conflict_type === 'EXACT_KEYWORD_AND_INTENT' ||
       topMatch.conflict_type === 'MULTI_ANGLE_CAP_EXCEEDED' ||
       (topMatch.conflict_type === 'CONTENT_DNA_SHINGLE_OVERLAP' && topMatch.similarity_score >= 0.75)
@@ -425,117 +468,217 @@ export function evaluateDuplicateScreeningAgainstRecords(
   };
 }
 
-/**
- * Loads all non-fixture records from Cloudflare D1 (editorial_topics, global_article_identity_map,
- * articles, and article_dna_signatures) and executes the 5-layer duplicate screening.
- */
+type LoadedEditorialCorpus = {
+  corpus: CorpusComparisonRecord[];
+  articleRows: Array<Record<string, any>>;
+  dnaRequiredSlugs: string[];
+  dnaCoveredSlugs: string[];
+};
+
+async function readD1Rows(db: any, source: string, sql: string): Promise<Array<Record<string, any>>> {
+  let result: any;
+  try {
+    result = await db.prepare(sql).all();
+  } catch {
+    throw new Error(`CORPUS_SOURCE_UNAVAILABLE:${source}`);
+  }
+  if (result?.success === false || !Array.isArray(result?.results)) {
+    throw new Error(`CORPUS_SOURCE_INCOMPLETE:${source}`);
+  }
+  return result.results;
+}
+
+async function loadEditorialCorpus(db: any, includeDna: boolean): Promise<LoadedEditorialCorpus> {
+  if (!db || typeof db.prepare !== 'function') throw new Error('CORPUS_SOURCE_UNAVAILABLE:d1_binding');
+  const corpus: CorpusComparisonRecord[] = [];
+
+  const topicRows = await readD1Rows(db, 'editorial_topics/topic_reservations', `
+    SELECT t.topic_id, t.canonical_topic_key, t.angle_key, t.candidate_title,
+           t.canonical_slug, t.focus_keyword, t.search_intent, t.content_angle,
+           t.reader_need, t.lifecycle_status,
+           (SELECT COUNT(*) FROM topic_reservations r
+             WHERE r.topic_id = t.topic_id AND r.reservation_status = 'ACTIVE') AS active_res
+    FROM editorial_topics t
+    WHERE t.is_test_fixture = 0
+      AND t.lifecycle_status NOT IN ('REJECTED', 'CANCELLED', 'ARCHIVED', 'MERGED')
+  `);
+  for (const row of topicRows) {
+    if (!row.topic_id || !row.candidate_title || !row.lifecycle_status) {
+      throw new Error('CORPUS_SOURCE_INCOMPLETE:editorial_topics');
+    }
+    corpus.push({
+      recordType: 'TOPIC', topicId: row.topic_id,
+      canonicalTopicKey: row.canonical_topic_key, angleKey: row.angle_key,
+      title: row.candidate_title, slug: row.canonical_slug,
+      focusKeyword: row.focus_keyword, searchIntent: row.search_intent,
+      contentAngle: row.content_angle, readerNeed: row.reader_need,
+      status: row.lifecycle_status, hasActiveReservation: Number(row.active_res || 0) > 0
+    });
+  }
+
+  const identityRows = await readD1Rows(db, 'global_article_identity_map', `
+    SELECT canonical_article_uid, topic_id, angle_key, canonical_slug, title,
+           focus_keyword, article_status
+    FROM global_article_identity_map
+    WHERE is_test_fixture = 0
+  `);
+  for (const row of identityRows) {
+    if (!row.canonical_article_uid || !row.canonical_slug || !row.title || !row.article_status) {
+      throw new Error('CORPUS_SOURCE_INCOMPLETE:global_article_identity_map');
+    }
+    corpus.push({
+      recordType: 'IDENTITY_MAP', topicId: row.topic_id,
+      articleUid: row.canonical_article_uid, angleKey: row.angle_key,
+      title: row.title, slug: row.canonical_slug,
+      focusKeyword: row.focus_keyword, status: row.article_status
+    });
+  }
+
+  const articleSql = includeDna ? `
+    SELECT a.id, a.title, a.slug, a.focus_keyword, a.status, a.topic_id,
+           a.canonical_article_uid, a.content_hash, d.provenance_class,
+           d.published_content_hash, d.minhash_signature_json,
+           CASE WHEN EXISTS (
+             SELECT 1 FROM article_dna_signatures d3
+             WHERE d3.article_id = a.id
+               AND d3.provenance_class = 'CURRENT_CONTENT_REVALIDATION'
+           ) THEN a.content_md ELSE NULL END AS current_content_markdown
+    FROM articles a
+    LEFT JOIN article_dna_signatures d ON d.dna_id = (
+      SELECT d2.dna_id FROM article_dna_signatures d2
+      WHERE d2.article_id = a.id
+      ORDER BY d2.created_at DESC LIMIT 1
+    )
+    WHERE LOWER(a.title) NOT LIKE '%smoke test%'
+      AND LOWER(a.title) NOT LIKE '%uji ingest%'
+      AND LOWER(a.title) NOT LIKE '%uji coba%'
+      AND LOWER(a.title) NOT LIKE '%canary%'
+  ` : `
+    SELECT a.id, a.title, a.slug, a.focus_keyword, a.status, a.topic_id,
+           a.canonical_article_uid
+    FROM articles a
+    WHERE LOWER(a.title) NOT LIKE '%smoke test%'
+      AND LOWER(a.title) NOT LIKE '%uji ingest%'
+      AND LOWER(a.title) NOT LIKE '%uji coba%'
+      AND LOWER(a.title) NOT LIKE '%canary%'
+  `;
+  const articleRows = await readD1Rows(
+    db,
+    includeDna ? 'articles/article_dna_signatures' : 'articles',
+    articleSql
+  );
+  for (const row of articleRows) {
+    if (!Number.isInteger(Number(row.id)) || !row.title || !row.slug || !row.status) {
+      throw new Error('CORPUS_SOURCE_INCOMPLETE:articles');
+    }
+  }
+
+  const seenSlugs = new Set(corpus.map(c => (c.slug || '').toLowerCase()).filter(Boolean));
+  const uniqueArticleRows = new Map<number, Record<string, any>>();
+  const dnaRequiredSlugs = new Set<string>();
+  const dnaCoveredSlugs = new Set<string>();
+  for (const row of articleRows) {
+    const slug = String(row.slug).toLowerCase();
+    if (includeDna && String(row.status).toLowerCase() === 'published') dnaRequiredSlugs.add(slug);
+    let minhash: string[] | null = null;
+    const dnaContentHashValid = row.provenance_class === 'CURRENT_CONTENT_REVALIDATION'
+      ? typeof row.current_content_markdown === 'string' &&
+        computeCanonicalContentHash(row.current_content_markdown) === row.published_content_hash
+      : row.published_content_hash === row.content_hash;
+    if (includeDna && dnaContentHashValid && row.minhash_signature_json) {
+      try {
+        const parsed = JSON.parse(row.minhash_signature_json);
+        if (Array.isArray(parsed) && parsed.length === 64 && parsed.every((v) => typeof v === 'string' && /^[a-f0-9]{16}$/i.test(v))) {
+          minhash = parsed.map((v: string) => v.toLowerCase());
+          dnaCoveredSlugs.add(slug);
+        }
+      } catch { /* Invalid stored signatures count as uncovered below. */ }
+    }
+    if (slug && seenSlugs.has(slug)) {
+      const existing = corpus.find(c => (c.slug || '').toLowerCase() === slug);
+      if (existing && minhash) existing.minhashSignature = minhash;
+    } else {
+      corpus.push({
+        recordType: 'ARTICLE', articleId: Number(row.id), topicId: row.topic_id || null,
+        articleUid: row.canonical_article_uid || `local_art_${row.id}`,
+        title: row.title, slug: row.slug, focusKeyword: row.focus_keyword,
+        status: row.status, minhashSignature: minhash
+      });
+      seenSlugs.add(slug);
+    }
+    uniqueArticleRows.set(Number(row.id), row);
+  }
+  return {
+    corpus,
+    articleRows: [...uniqueArticleRows.values()],
+    dnaRequiredSlugs: [...dnaRequiredSlugs],
+    dnaCoveredSlugs: [...dnaCoveredSlugs]
+  };
+}
+
+function failClosedScreening(
+  stage: 'PRE_AUTHORING_METADATA' | 'POST_AUTHORING_DNA',
+  source: string,
+  message: string
+): DuplicateScreeningResult {
+  return {
+    action: 'BLOCK', is_allowed: false, requires_editorial_review: true,
+    conflict_type: source, matched_topic_id: null, matched_article_uid: null,
+    matched_title: null, highest_similarity_score: 1, matches: [],
+    decision_rationale: message, multi_angle_eligible: false,
+    existing_angle_count: 0, screened_at: new Date().toISOString(),
+    corpus_load_status: 'INCOMPLETE', corpus_record_count: 0, screening_stage: stage
+  };
+}
+
+/** Metadata-only duplicate check before authoring or dispatch. */
 export async function screenTopicCandidateWithD1(
   db: any,
   input: TopicScreeningInput
 ): Promise<DuplicateScreeningResult> {
-  const corpus: CorpusComparisonRecord[] = [];
-
-  if (db && typeof db.prepare === 'function') {
-    try {
-      // 1. Load editorial_topics (excluding test fixtures & rejected/cancelled/archived)
-      const topicRows = await db
-        .prepare(`
-          SELECT t.topic_id, t.canonical_topic_key, t.angle_key, t.candidate_title,
-                 t.canonical_slug, t.focus_keyword, t.search_intent, t.content_angle,
-                 t.reader_need, t.lifecycle_status,
-                 (SELECT COUNT(*) FROM topic_reservations r WHERE r.topic_id = t.topic_id AND r.reservation_status = 'ACTIVE') as active_res
-          FROM editorial_topics t
-          WHERE t.is_test_fixture = 0
-            AND t.lifecycle_status NOT IN ('REJECTED', 'CANCELLED', 'ARCHIVED', 'MERGED')
-        `)
-        .all();
-
-      for (const row of topicRows?.results || []) {
-        corpus.push({
-          recordType: 'TOPIC',
-          topicId: row.topic_id,
-          canonicalTopicKey: row.canonical_topic_key,
-          angleKey: row.angle_key,
-          title: row.candidate_title,
-          slug: row.canonical_slug,
-          focusKeyword: row.focus_keyword,
-          searchIntent: row.search_intent,
-          contentAngle: row.content_angle,
-          readerNeed: row.reader_need,
-          status: row.lifecycle_status,
-          hasActiveReservation: Number(row.active_res || 0) > 0
-        });
-      }
-    } catch (_) {
-      // Graceful if table not yet migrated in isolated unit test
-    }
-
-    try {
-      // 2. Load global_article_identity_map (covers Production + Staging + Drafts)
-      const gaimRows = await db
-        .prepare(`
-          SELECT canonical_article_uid, topic_id, angle_key, canonical_slug, title,
-                 focus_keyword, article_status
-          FROM global_article_identity_map
-          WHERE is_test_fixture = 0
-        `)
-        .all();
-
-      for (const row of gaimRows?.results || []) {
-        corpus.push({
-          recordType: 'IDENTITY_MAP',
-          topicId: row.topic_id,
-          articleUid: row.canonical_article_uid,
-          angleKey: row.angle_key,
-          title: row.title,
-          slug: row.canonical_slug,
-          focusKeyword: row.focus_keyword,
-          status: row.article_status
-        });
-      }
-    } catch (_) {}
-
-    try {
-      // 3. Load articles directly (catches any manual/unreconciled articles + DNA signatures)
-      const artRows = await db
-        .prepare(`
-          SELECT a.id, a.title, a.slug, a.focus_keyword, a.status, a.topic_id, a.canonical_article_uid,
-                 d.minhash_signature_json
-          FROM articles a
-          LEFT JOIN article_dna_signatures d ON d.article_id = a.id
-          WHERE LOWER(a.title) NOT LIKE '%smoke test%'
-            AND LOWER(a.title) NOT LIKE '%uji ingest%'
-            AND LOWER(a.title) NOT LIKE '%uji coba%'
-            AND LOWER(a.title) NOT LIKE '%canary%'
-        `)
-        .all();
-
-      const seenSlugs = new Set(corpus.map(c => (c.slug || '').toLowerCase()).filter(Boolean));
-      for (const row of artRows?.results || []) {
-        const s = (row.slug || '').toLowerCase();
-        let minhash: string[] | null = null;
-        if (row.minhash_signature_json) {
-          try { minhash = JSON.parse(row.minhash_signature_json); } catch (_) {}
-        }
-        if (s && seenSlugs.has(s)) {
-          // Attach minhash signature to existing corpus record
-          const existing = corpus.find(c => (c.slug || '').toLowerCase() === s);
-          if (existing && minhash) existing.minhashSignature = minhash;
-          continue;
-        }
-        corpus.push({
-          recordType: 'ARTICLE',
-          topicId: row.topic_id || null,
-          articleUid: row.canonical_article_uid || `local_art_${row.id}`,
-          title: row.title,
-          slug: row.slug,
-          focusKeyword: row.focus_keyword,
-          status: row.status,
-          minhashSignature: minhash
-        });
-      }
-    } catch (_) {}
+  let loaded: LoadedEditorialCorpus;
+  try {
+    loaded = await loadEditorialCorpus(db, false);
+  } catch (err: any) {
+    const source = String(err?.message || 'CORPUS_SOURCE_UNAVAILABLE').split(':')[1] || 'unknown';
+    return failClosedScreening('PRE_AUTHORING_METADATA', source,
+      `Screening diblokir karena corpus tidak lengkap (${source}).`);
   }
+  const result = evaluateDuplicateScreeningAgainstRecords({ ...input, content_md: undefined }, loaded.corpus);
+  return {
+    ...result, corpus_load_status: 'COMPLETE', corpus_record_count: loaded.corpus.length,
+    screening_stage: 'PRE_AUTHORING_METADATA'
+  };
+}
 
-  return evaluateDuplicateScreeningAgainstRecords(input, corpus);
+/** Content DNA gate for a real manuscript before staging/review/publication. */
+export async function screenAuthoredContentWithD1(
+  db: any,
+  input: TopicScreeningInput
+): Promise<DuplicateScreeningResult> {
+  if (!input.content_md || input.content_md.trim().length <= 100) {
+    return failClosedScreening('POST_AUTHORING_DNA', 'AUTHORED_CONTENT_REQUIRED',
+      'DNA screening membutuhkan naskah aktual lebih dari 100 karakter.');
+  }
+  let loaded: LoadedEditorialCorpus;
+  try {
+    loaded = await loadEditorialCorpus(db, true);
+  } catch (err: any) {
+    const source = String(err?.message || 'CORPUS_SOURCE_UNAVAILABLE').split(':')[1] || 'unknown';
+    return failClosedScreening('POST_AUTHORING_DNA', source,
+      `DNA screening diblokir karena corpus tidak lengkap (${source}).`);
+  }
+  const missingDnaCount = loaded.dnaRequiredSlugs.filter((slug) => !loaded.dnaCoveredSlugs.includes(slug)).length;
+  if (missingDnaCount) {
+    return failClosedScreening('POST_AUTHORING_DNA', 'DNA_COVERAGE_INCOMPLETE',
+      `DNA screening diblokir: ${missingDnaCount} dari ${loaded.dnaRequiredSlugs.length} identitas/artikel belum memiliki MinHash valid.`);
+  }
+  const comparisonCorpus = input.article_id
+    ? loaded.corpus.filter((record) => record.recordType !== 'ARTICLE' || record.articleId !== input.article_id)
+    : loaded.corpus;
+  const result = evaluateDuplicateScreeningAgainstRecords(input, comparisonCorpus);
+  return {
+    ...result, corpus_load_status: 'COMPLETE', corpus_record_count: loaded.corpus.length,
+    screening_stage: 'POST_AUTHORING_DNA'
+  };
 }

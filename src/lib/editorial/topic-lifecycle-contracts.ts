@@ -259,6 +259,7 @@ export interface DuplicateMatchEvidence {
     | 'EXACT_TITLE'
     | 'EXACT_KEYWORD_AND_INTENT'
     | 'ACTIVE_RESERVATION'
+    | 'IN_FLIGHT_TOPIC_CONFLICT'
     | 'LEXICAL_OVERLAP'
     | 'SEMANTIC_INTENT_OVERLAP'
     | 'CONTENT_DNA_SHINGLE_OVERLAP'
@@ -280,9 +281,13 @@ export interface DuplicateScreeningResult {
   multi_angle_eligible: boolean;
   existing_angle_count: number;
   screened_at: string;
+  corpus_load_status?: 'COMPLETE' | 'INCOMPLETE';
+  corpus_record_count?: number;
+  screening_stage?: 'PRE_AUTHORING_METADATA' | 'POST_AUTHORING_DNA';
 }
 
 export interface TopicScreeningInput {
+  article_id?: number;
   topic_id?: string;
   canonical_topic_key?: string;
   angle_key?: string;

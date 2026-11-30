@@ -104,6 +104,104 @@ function mayaReadOnlyCorpusPreflight({ snapshotPath, topic, focusKeyword }) {
   }
 }
 
+/** Open one environment-specific full D1 SQLite snapshot as the minimal read-only
+ * D1 API consumed by canonical UTLIS. Production and staging stay separate so
+ * their environment-local article IDs cannot collide. */
+function openReadOnlyUtlisSnapshot(snapshotPath) {
+  if (!snapshotPath || !fs.existsSync(snapshotPath)) return null;
+  const sqlite = new DatabaseSync(snapshotPath, { readOnly: true });
+  return {
+    db: {
+      prepare(sql) {
+        const statement = sqlite.prepare(sql);
+        let parameters = [];
+        return {
+          bind(...values) { parameters = values; return this; },
+          async all() {
+            return { success: true, results: statement.all(...parameters) };
+          }
+        };
+      }
+    },
+    close() { sqlite.close(); }
+  };
+}
+
+function summarizeUtlisSnapshotCounts(result) {
+  const counts = (result.corpus_source_results || []).map((source) => `${source.environment}=${Number(source.corpus_record_count || 0)}`);
+  return counts.length ? counts.join(', ') + ' source records' : `${Number(result.corpus_record_count || 0)} records`;
+}
+async function runCanonicalUtlisSnapshotScreen({ topic, focusKeyword, title, contentMd }) {
+  const stage = contentMd === undefined ? 'PRE_AUTHORING_METADATA' : 'POST_AUTHORING_DNA';
+  const snapshotPaths = [
+    ['production', process.env.HERMES_UTLIS_PRODUCTION_CORPUS_SNAPSHOT],
+    ['staging', process.env.HERMES_UTLIS_STAGING_CORPUS_SNAPSHOT]
+  ];
+  const input = {
+    title: title || topic,
+    slug: String(title || topic).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+    focus_keyword: focusKeyword,
+    search_intent: 'Informational',
+    content_angle: 'Hermes text-only owner topic',
+    content_md: contentMd
+  };
+  const { screenTopicCandidateWithD1, screenAuthoredContentWithD1 } =
+    await import('../src/lib/editorial/duplicate-prevention-service.ts');
+  const screen = contentMd === undefined ? screenTopicCandidateWithD1 : screenAuthoredContentWithD1;
+  const missing = snapshotPaths.filter(([, snapshotPath]) => !snapshotPath).map(([name]) => name);
+  if (missing.length) {
+    return {
+      action: 'BLOCK', is_allowed: false, corpus_load_status: 'INCOMPLETE',
+      corpus_record_count: 0, corpus_source_count: 2, screening_stage: stage,
+      conflict_type: 'UTLIS_CORPUS_SNAPSHOT_CONFIGURATION',
+      decision_rationale: `UTLIS diblokir: snapshot produksi dan staging wajib tersedia; hilang: ${missing.join(', ')}.`
+    };
+  }
+
+  const sourceResults = [];
+  for (const [environment, snapshotPath] of snapshotPaths) {
+    let snapshot = null;
+    try {
+      snapshot = openReadOnlyUtlisSnapshot(snapshotPath);
+      if (!snapshot) throw new Error('snapshot path unavailable');
+      const result = contentMd === undefined
+        ? await screen(snapshot.db, { ...input, screening_stage: 'PRE_DISPATCH' })
+        : await screen(snapshot.db, input);
+      sourceResults.push({ environment, ...result });
+    } catch (err) {
+      const blocked = await screen(null, input);
+      sourceResults.push({
+        environment, ...blocked,
+        conflict_type: 'UTLIS_CORPUS_SNAPSHOT_UNAVAILABLE',
+        decision_rationale: `UTLIS ${environment} diblokir: snapshot tidak dapat dibaca (${String(err?.message || err)}).`
+      });
+    } finally {
+      try { snapshot?.close(); } catch {}
+    }
+  }
+
+  const allComplete = sourceResults.every((result) => result.corpus_load_status === 'COMPLETE');
+  const blocked = sourceResults.filter((result) =>
+    result.corpus_load_status !== 'COMPLETE' || result.action !== 'ALLOW'
+  );
+  const representative = blocked[0] || sourceResults[0];
+  return {
+    ...representative,
+    action: blocked.length ? 'BLOCK' : 'ALLOW',
+    is_allowed: blocked.length === 0,
+    corpus_load_status: allComplete ? 'COMPLETE' : 'INCOMPLETE',
+    corpus_record_count: allComplete
+      ? sourceResults.reduce((sum, result) => sum + Number(result.corpus_record_count || 0), 0)
+      : 0,
+    corpus_source_count: sourceResults.length,
+    corpus_source_results: sourceResults.map(({ environment, action, corpus_load_status, corpus_record_count, conflict_type, decision_rationale }) => ({
+      environment, action, corpus_load_status, corpus_record_count, conflict_type, decision_rationale
+    })),
+    decision_rationale: blocked.length
+      ? `UTLIS gabungan diblokir oleh ${blocked.map((result) => result.environment).join(', ')}: ${blocked.map((result) => result.decision_rationale).join(' | ')}`
+      : 'UTLIS gabungan produksi dan staging lengkap; kedua sumber mengizinkan kandidat.'
+  };
+}
 function verifyHostedAttestation(token) {
   try {
     // Trust anchor is provisioned read-only by the host administrator. Never
@@ -1393,6 +1491,14 @@ Gunakan cat dasar tahan alkali dan cat akhir khusus area basah yang mengandung f
     // Invariants: Owner topic + focus keyword are preserved VERBATIM; neither
     // staff silently replaces them. If the gate blocks, the pilot fails closed.
     // ---------------------------------------------------------------------
+    const utlisMetadataScreen = await runCanonicalUtlisSnapshotScreen({
+      topic, focusKeyword, title: requestedTitle || topic
+    });
+    console.log(`Workflow Gate         : Canonical UTLIS metadata ${utlisMetadataScreen.action} (${utlisMetadataScreen.corpus_load_status || 'UNKNOWN'}; ${summarizeUtlisSnapshotCounts(utlisMetadataScreen)}).`);
+    if (utlisMetadataScreen.corpus_load_status !== 'COMPLETE' || utlisMetadataScreen.action !== 'ALLOW') {
+      throw new Error(`UTLIS_METADATA_PREFLIGHT_BLOCKED: ${utlisMetadataScreen.decision_rationale}`);
+    }
+
     const mayaCorpus = mayaReadOnlyCorpusPreflight({
       snapshotPath: process.env.HERMES_MAYA_CORPUS_SNAPSHOT || '/opt/data/rancangloka/corpus/editorial-corpus-readonly.sqlite',
       topic,
@@ -2283,6 +2389,16 @@ ${finalMarkdown}`;
     markdown: finalMarkdown,
     visual_manifest: visualManifest
   };
+
+  if (isTextOnly) {
+    const authoredDnaScreen = await runCanonicalUtlisSnapshotScreen({
+      topic, focusKeyword, title: stagingTitle, contentMd: finalMarkdown
+    });
+    console.log(`Workflow Gate         : Canonical UTLIS authored DNA ${authoredDnaScreen.action} (${authoredDnaScreen.corpus_load_status || 'UNKNOWN'}; ${summarizeUtlisSnapshotCounts(authoredDnaScreen)}).`);
+    if (authoredDnaScreen.corpus_load_status !== 'COMPLETE' || authoredDnaScreen.action !== 'ALLOW') {
+      throw new Error(`UTLIS_AUTHORED_DNA_SCREEN_BLOCKED: ${authoredDnaScreen.decision_rationale}`);
+    }
+  }
 
   const payloadJson = JSON.stringify(transportPayload);
   const rawBodyBytes = new TextEncoder().encode(payloadJson);

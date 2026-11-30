@@ -88,6 +88,12 @@ async function runTests() {
     assert(authors.length === 1 && authors[0].id === 3, 'Test A: getAllAuthors returns canonical author from DB');
     const resolved = resolveAuthor('RancangLoka Editorial Desk', authors);
     assert(resolved !== null && resolved.author.slug === 'dewan-redaksi-spasial', 'Test A: resolution succeeds for canonical author');
+    const legacyProfile = resolveAuthor('rancangloka-editorial-desk', authors);
+    assert(legacyProfile !== null && legacyProfile.author.id === 3, 'Test A: legacy public author slug resolves to the existing author identity');
+    const punctuatedNameSlug = resolveAuthor('dimas-prasetyo,-iai', [
+      { id: 9, name: 'Dimas Prasetyo, IAI', slug: 'dimas-prasetyo', bio: '', avatar: '', role: '' }
+    ]);
+    assert(punctuatedNameSlug !== null && punctuatedNameSlug.author.id === 9, 'Test A: punctuation-bearing author name slug resolves to its existing row');
   }
 
   // Test B: DB query returns [] -> getAllAuthors returns []

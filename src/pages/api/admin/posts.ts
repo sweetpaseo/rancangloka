@@ -4,7 +4,7 @@ import { generateContentHash, calculateReadingTime, slugifyText } from '../../..
 import { renderArticleMarkdownSafely } from '../../../lib/article/renderer.ts';
 import { synchronizeVisualManifestOnContentEdit } from '../../../lib/media/manifest-synchronizer.ts';
 import { computeCanonicalContentHash, resolveVisualPlacements } from '../../../lib/media/anchor-resolver.ts';
-import { screenTopicCandidateWithD1 } from '../../../lib/editorial/duplicate-prevention-service.ts';
+import { screenTopicCandidateWithD1, screenAuthoredContentWithD1 } from '../../../lib/editorial/duplicate-prevention-service.ts';
 import {
   registerOrUpdateEditorialTopic,
   recordOwnerDuplicateOverride
@@ -40,29 +40,46 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     // UTLIS-V1: Unified Duplicate Screening for Manual Owner Articles
     let screening: any = null;
-    try {
-      screening = await screenTopicCandidateWithD1(db, {
-        title,
-        slug,
-        focus_keyword: body.focus_keyword || '',
+    screening = await screenTopicCandidateWithD1(db, {
+      title,
+      slug,
+      focus_keyword: body.focus_keyword || '',
+      search_intent: body.search_intent || 'Informational',
+      content_angle: body.content_angle || 'Manual Owner Article',
+      content_md: contentMd,
+      screening_stage: 'PRE_DISPATCH'
+    });
+
+    if (screening.corpus_load_status !== 'COMPLETE') {
+      return new Response(JSON.stringify({ status: 'error', code: 'UTLIS_CORPUS_INCOMPLETE', screening }), { status: 503 });
+    }
+    if (screening.action === 'BLOCK' && !body.override_duplicate_warning) {
+      return new Response(
+        JSON.stringify({
+          status: 'error',
+          code: 'DUPLICATE_TOPIC_WARNING',
+          message: `Peringatan Duplikasi: ${screening.decision_rationale}`,
+          screening
+        }),
+        { status: 409 }
+      );
+    }
+
+    let dnaScreening: any = null;
+    if (contentMd.trim().length > 100) {
+      dnaScreening = await screenAuthoredContentWithD1(db, {
+        title, slug, focus_keyword: body.focus_keyword || '',
         search_intent: body.search_intent || 'Informational',
         content_angle: body.content_angle || 'Manual Owner Article',
-        content_md: contentMd,
-        screening_stage: 'PRE_DISPATCH'
+        content_md: contentMd
       });
-
-      if (screening.action === 'BLOCK' && !body.override_duplicate_warning) {
-        return new Response(
-          JSON.stringify({
-            status: 'error',
-            code: 'DUPLICATE_TOPIC_WARNING',
-            message: `Peringatan Duplikasi: ${screening.decision_rationale}`,
-            screening
-          }),
-          { status: 409 }
-        );
+      if (dnaScreening.corpus_load_status !== 'COMPLETE') {
+        return new Response(JSON.stringify({ status: 'error', code: 'UTLIS_DNA_CORPUS_INCOMPLETE', screening: dnaScreening }), { status: 503 });
       }
-    } catch (_) {}
+      if (dnaScreening.action === 'BLOCK' && !body.override_duplicate_warning) {
+        return new Response(JSON.stringify({ status: 'error', code: 'DUPLICATE_CONTENT_WARNING', screening: dnaScreening }), { status: 409 });
+      }
+    }
 
     const article = await insertArticle(db, {
       title,
@@ -117,7 +134,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       }
     } catch (_) {}
 
-    return new Response(JSON.stringify({ status: 'success', article, screening }), { status: 200 });
+    return new Response(JSON.stringify({ status: 'success', article, screening, dna_screening: dnaScreening }), { status: 200 });
   } catch (err: any) {
     return new Response(JSON.stringify({ status: 'error', message: err.message }), { status: 500 });
   }
@@ -217,11 +234,30 @@ export const PUT: APIRoute = async ({ request, locals }) => {
     if (body.is_sponsored !== undefined) updates.is_sponsored = body.is_sponsored ? 1 : 0;
     if (body.disable_internal_links !== undefined) updates.disable_internal_links = body.disable_internal_links ? 1 : 0;
 
+    let updateDnaScreening: any = null;
+    if (body.content_md !== undefined && body.content_md.trim().length > 100) {
+      updateDnaScreening = await screenAuthoredContentWithD1(db, {
+        article_id: id, title: updates.title || existingArticle.title,
+        slug: updates.slug || existingArticle.slug,
+        focus_keyword: updates.focus_keyword || existingArticle.focus_keyword || '',
+        search_intent: existingArticle.search_intent || 'Informational',
+        content_angle: existingArticle.content_angle || 'Manual Owner Article',
+        content_md: body.content_md
+      });
+      if (updateDnaScreening.corpus_load_status !== 'COMPLETE') {
+        return new Response(JSON.stringify({ status: 'error', code: 'UTLIS_DNA_CORPUS_INCOMPLETE', screening: updateDnaScreening }), { status: 503 });
+      }
+      if (updateDnaScreening.action === 'BLOCK') {
+        return new Response(JSON.stringify({ status: 'error', code: 'DUPLICATE_CONTENT_WARNING', screening: updateDnaScreening }), { status: 409 });
+      }
+    }
+
     const ctx = (locals as any)?.runtime?.ctx || (locals as any)?.ctx;
     const article = await updateArticle(db, id, updates, { ctx });
     return new Response(JSON.stringify({
       status: 'success',
       article,
+      dna_screening: updateDnaScreening,
       manifest: syncResult?.manifest,
       placedCount: syncResult?.placedCount
     }), {

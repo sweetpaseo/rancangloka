@@ -49,6 +49,7 @@ export interface PublicationDnaSourceSnapshot {
   receiptId?: string | null;
   actualPublishedAt?: string | null;
   historicalPublishedAt?: string | null;
+  historicalContentHash?: string | null;
   provenanceClass?: ProvenanceClass;
   contentHashContract?: ContentHashContract;
   sourceFidelity?: SourceFidelity;
@@ -91,6 +92,8 @@ function logDnaOperationalEvent(
     published_content_hash: snapshot.contentHash,
     content_hash_contract: result.contentHashContract,
     source_fidelity: result.sourceFidelity || snapshot.sourceFidelity || null,
+    provenance_class: snapshot.provenanceClass || 'FULL_PROVENANCE',
+    historical_content_hash: snapshot.historicalContentHash || null,
     dna_version: DNA_VERSION,
     generator_version: GENERATOR_VERSION,
     error_class: result.status,
@@ -154,7 +157,8 @@ export async function materializePublicationDna(
       provenanceClass,
       publicationReceiptId: snapshot.receiptId,
       articleId: snapshot.articleId,
-      publishedContentHash: snapshot.contentHash
+      publishedContentHash: snapshot.contentHash,
+      historicalContentHash: snapshot.historicalContentHash
     });
   } catch (keyErr: any) {
     const res: MaterializePublicationDnaResult = {
@@ -181,6 +185,7 @@ export async function materializePublicationDna(
       // Check whether existing record matches all immutable critical fields
       const isIdentical =
         existing.article_id === snapshot.articleId &&
+        existing.provenance_class === provenanceClass &&
         existing.published_content_hash === snapshot.contentHash &&
         existing.content_hash_contract === contract &&
         existing.source_fidelity === sourceFidelity &&

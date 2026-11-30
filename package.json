@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "deploy": "astro build && wrangler deploy",
+    "deploy": "node scripts/check-d1-migration-readiness.mjs production && astro build && wrangler deploy --keep-vars",
+    "deploy:staging": "node scripts/check-d1-migration-readiness.mjs staging && astro build && wrangler deploy --env staging --keep-vars",
     "article:import": "node scripts/import-article.js"
   },
   "dependencies": {

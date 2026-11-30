@@ -13,6 +13,7 @@ import type { Author } from './db.ts';
  * Maps lowercase alias variants to canonical author slug.
  */
 export const AUTHOR_ALIAS_MAP: Record<string, string> = {
+  'rancangloka-editorial-desk': 'dewan-redaksi-spasial',
   'rancangloka editorial desk': 'dewan-redaksi-spasial',
   'editorial desk': 'dewan-redaksi-spasial',
   'dewan redaksi spasial': 'dewan-redaksi-spasial',
@@ -29,6 +30,15 @@ export const AUTHOR_ALIAS_MAP: Record<string, string> = {
 export interface ResolvedAuthorResult {
   author: Author;
   resolvedBy: 'id' | 'exact' | 'slug' | 'alias';
+}
+
+function normalizeAuthorSlug(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 }
 
 /**
@@ -52,15 +62,20 @@ export function resolveAuthor(
   if (!raw) return null;
 
   const normalized = raw.toLowerCase();
-  const slugified = normalized.replace(/\s+/g, '-');
+  const slugified = normalizeAuthorSlug(normalized);
 
   // 2. Exact name match (case-insensitive)
   const byName = authorsList.find((a) => a.name.toLowerCase().trim() === normalized);
   if (byName) return { author: byName, resolvedBy: 'exact' };
 
   // 3. Exact slug match
-  const bySlug = authorsList.find((a) => a.slug.toLowerCase().trim() === slugified);
+  const bySlug = authorsList.find((a) => normalizeAuthorSlug(a.slug) === slugified);
   if (bySlug) return { author: bySlug, resolvedBy: 'slug' };
+
+  // Older article links derive the author path from the display name, including
+  // punctuation. Resolve that path to the existing canonical author row.
+  const byNameSlug = authorsList.find((a) => normalizeAuthorSlug(a.name) === slugified);
+  if (byNameSlug) return { author: byNameSlug, resolvedBy: 'slug' };
 
   // 4. Alias lookup
   const targetSlug = AUTHOR_ALIAS_MAP[normalized] || AUTHOR_ALIAS_MAP[slugified];

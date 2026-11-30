@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllArticles, getAllAuthors, getAllCategories, getDb, getSiteSettings, isPubliclyDiscoverable } from '../../lib/db';
+import { AUTHOR_ALIAS_MAP, resolveAuthor } from '../../lib/authors';
+import { buildAuthorProfileSchema, getCanonicalAuthorUrl } from '../../lib/author-profile';
+
+const requestedSlug = (Astro.params.slug || '').trim().toLowerCase();
+const aliasName = requestedSlug.replace(/-/g, ' ');
+const aliasTarget = AUTHOR_ALIAS_MAP[requestedSlug] || AUTHOR_ALIAS_MAP[aliasName];
+const db = await getDb(Astro.locals);
+
+// Public profile data must come from the canonical D1 author row. DB failures surface.
+const [authors, categories, siteSettings] = await Promise.all([
+  getAllAuthors(db),
+  getAllCategories(db),
+  getSiteSettings(db)
+]);
+const resolved = resolveAuthor(aliasTarget || requestedSlug, authors) || resolveAuthor(aliasName, authors);
+const author = resolved?.author || null;
+let articles: Awaited<ReturnType<typeof getAllArticles>> = [];
+
+if (author && db?.prepare) {
+  let offset = 0;
+  const pageSize = 100;
+  while (offset < 10000) {
+    const page = await getAllArticles(db, pageSize, offset, 'published', { includeQuarantined: true });
+    articles.push(...page.filter((article) => article.author_id === author.id && isPubliclyDiscoverable(article)));
+    if (page.length < pageSize) break;
+    offset += page.length;
+  }
+} else if (author) {
+  articles = (await getAllArticles(db, 1000, 0, 'published', { includeQuarantined: true }))
+    .filter((article) => article.author_id === author.id && isPubliclyDiscoverable(article));
+}
+
+const siteUrl = siteSettings.site_url || 'https://rancangloka.com';
+const canonicalUrl = author ? getCanonicalAuthorUrl(author, siteUrl) : `${siteUrl}/author/${encodeURIComponent(requestedSlug)}`;
+if (!author) Astro.response.status = 404;
+const jsonLdSchema = author ? buildAuthorProfileSchema(author, canonicalUrl) : undefined;
+---
+
+<BaseLayout
+  title={author ? `${author.name} — Profil Penulis` : 'Penulis Tidak Ditemukan'}
+  description={author?.bio || 'Profil penulis dan artikel RancangLoka.'}
+  canonicalUrl={canonicalUrl}
+  categories={categories}
+  siteSettings={siteSettings}
+  jsonLdSchema={jsonLdSchema}
+>
+  <main class="editorial-container max-w-[1080px] py-10">
+    {author ? (
+      <>
+        <header class="mb-10">
+          <p class="eyebrow">PROFIL REDAKSI</p>
+          <h1 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-[var(--ink)]">{author.name}</h1>
+          {author.role && <p class="mt-2 text-sm text-[var(--muted)]">{author.role}</p>}
+          {author.bio && <p class="mt-4 max-w-3xl text-base leading-relaxed text-[var(--muted)]">{author.bio}</p>}
+        </header>
+
+        <section aria-labelledby="author-articles-heading">
+          <h2 id="author-articles-heading" class="mb-5 font-display text-2xl font-bold text-[var(--ink)]">Artikel oleh {author.name}</h2>
+          {articles.length ? (
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {articles.map((article) => (
+                <article class="rounded-xl border border-[var(--line)] bg-white p-5 dark:bg-slate-900">
+                  <a href={`/${article.slug}`} class="font-semibold text-[var(--ink)] hover:text-[var(--primary)]">{article.title}</a>
+                  {article.description && <p class="mt-2 line-clamp-3 text-sm text-[var(--muted)]">{article.description}</p>}
+                  {article.published_at && <time class="mt-3 block text-xs text-[var(--muted)]" datetime={article.published_at}>{new Date(article.published_at).toLocaleDateString('id-ID')}</time>}
+                </article>
+              ))}
+            </div>
+          ) : <p class="text-sm text-[var(--muted)]">Belum ada artikel terbit.</p>}
+        </section>
+      </>
+    ) : (
+      <section>
+        <h1 class="font-display text-3xl font-bold text-[var(--ink)]">Profil penulis tidak ditemukan</h1>
+        <p class="mt-3 text-[var(--muted)]">Profil yang diminta tidak tersedia.</p>
+      </section>
+    )}
+  </main>
+</BaseLayout>

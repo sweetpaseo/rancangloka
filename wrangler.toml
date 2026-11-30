@@ -1,7 +1,7 @@
 name = "rancangloka"
 main = "src/worker.ts"
 assets = { directory = "dist" }
-compatibility_date = "2024-09-01"
+compatibility_date = "2024-11-01"
 compatibility_flags = ["nodejs_compat"]
 
 # Cloudflare Workers Caching (CONTENT_PROTECTION-1A)

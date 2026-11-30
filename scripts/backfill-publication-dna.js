@@ -6,7 +6,8 @@
  * Implements authoritative historical Publication DNA backfill for Articles 5–9.
  *
  * Invariants:
- * - Scope is STRICTLY: article_id IN (5, 6, 7, 8, 9).
+ * - Default scope remains article_id IN (5, 6, 7, 8, 9).
+ * - Expansion requires explicit article IDs and per-article provenance manifest.
  * - SOURCE TABLES ARE STRICTLY READ-ONLY (no mutation on articles, receipts, etc).
  * - The ONLY future write target is article_dna_signatures.
  * - Idempotent materialization: ALREADY_EXISTS_IDENTICAL, BLOCKED_VERSION_CONFLICT.
@@ -15,7 +16,7 @@
  * ============================================================================
  */
 
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
 
 import {
@@ -63,7 +64,8 @@ import path from 'node:path';
 /**
  * Creates a remote Wrangler D1 read-only adapter (with controlled INSERT-only capability when authorized).
  */
-export function createRemoteWranglerAdapter(databaseBinding = 'DB') {
+export function createRemoteWranglerAdapter(databaseBinding = 'DB', environment = null) {
+  if (environment && environment !== 'staging') throw new Error('Unsupported D1 environment.');
   return {
     isRemote: true,
     prepare(sql) {
@@ -82,21 +84,25 @@ export function createRemoteWranglerAdapter(databaseBinding = 'DB') {
               formattedSql = formattedSql.replace('?', String(val));
             }
           }
-          const escapedCommand = formattedSql.replace(/"/g, '\\"');
-          const cmd = `npx wrangler d1 execute ${databaseBinding} --remote --json --command "${escapedCommand}"`;
-          const raw = execSync(cmd, { encoding: 'utf8', maxBuffer: 25 * 1024 * 1024 });
+          const wranglerPath = path.resolve(process.cwd(), 'node_modules/wrangler/bin/wrangler.js');
+          const args = ['d1', 'execute', databaseBinding];
+          if (environment) args.push('--env', environment);
+          args.push('--remote', '--json', '--command', formattedSql);
+          const raw = execFileSync(process.execPath, [wranglerPath, ...args], {
+            cwd: process.cwd(), encoding: 'utf8', maxBuffer: 25 * 1024 * 1024, env: process.env
+          });
           const parsed = JSON.parse(raw);
           if (parsed.error) {
             throw new Error(parsed.error.text || JSON.stringify(parsed.error));
           }
           if (parsed[0] && Array.isArray(parsed[0].results)) {
-            return parsed[0].results;
+            return { success: true, results: parsed[0].results };
           }
-          return [];
+          return { success: false, results: [] };
         },
         async first() {
-          const results = await this.all();
-          return results[0] || null;
+          const result = await this.all();
+          return result.results?.[0] || null;
         },
         async run() {
           const trimmed = sql.trim();
@@ -118,17 +124,21 @@ export function createRemoteWranglerAdapter(databaseBinding = 'DB') {
             }
           }
 
-          const tempFile = path.resolve(process.cwd(), `.temp_dna_insert_${Date.now()}_${Math.random().toString(36).substring(2, 8)}.sql`);
-          try {
-            fs.writeFileSync(tempFile, formattedSql, 'utf8');
-            const cmd = `npx wrangler d1 execute ${databaseBinding} --remote --file="${tempFile}"`;
-            execSync(cmd, { encoding: 'utf8', maxBuffer: 25 * 1024 * 1024 });
-            return { success: true };
-          } finally {
-            if (fs.existsSync(tempFile)) {
-              fs.unlinkSync(tempFile);
-            }
+          const wranglerPath = path.resolve(process.cwd(), 'node_modules/wrangler/bin/wrangler.js');
+          const args = ['d1', 'execute', databaseBinding];
+          if (environment) args.push('--env', environment);
+          args.push('--remote', '--json', '--command', formattedSql);
+          const raw = execFileSync(process.execPath, [wranglerPath, ...args], {
+            cwd: process.cwd(),
+            encoding: 'utf8',
+            maxBuffer: 25 * 1024 * 1024,
+            env: process.env
+          });
+          const parsed = JSON.parse(raw);
+          if (parsed?.error || parsed?.some((result) => result?.success === false)) {
+            throw new Error('REMOTE_DNA_INSERT_REJECTED');
           }
+          return { success: true };
         }
       };
     }
@@ -136,13 +146,26 @@ export function createRemoteWranglerAdapter(databaseBinding = 'DB') {
 }
 
 /**
- * Builds the authoritative backfill plan for Articles 5–9 from source tables.
+ * Builds an authoritative content/provenance plan for explicit article IDs.
+ * The default set remains the previously approved historical scope (5–9).
  */
-export async function buildBackfillPlans(db) {
+export async function buildBackfillPlans(db, requestedIds = TARGET_BACKFILL_ARTICLE_IDS, provenanceManifest = null) {
+  const articleIds = [...new Set(requestedIds.map(Number))].sort((a, b) => a - b);
+  if (!articleIds.length || articleIds.some((id) => !Number.isInteger(id) || id <= 0)) {
+    throw new Error('INVALID_ARTICLE_BACKFILL_SCOPE');
+  }
+  const idsSql = articleIds.join(', ');
+  const manifest = new Map();
+  if (Array.isArray(provenanceManifest)) {
+    for (const entry of provenanceManifest) manifest.set(Number(entry.article_id), entry);
+  } else if (provenanceManifest && typeof provenanceManifest === 'object') {
+    for (const [id, entry] of Object.entries(provenanceManifest)) manifest.set(Number(id), entry);
+  }
+
   // 1. Fetch articles
   const articles = await executeD1Query(
     db,
-    'SELECT id, slug, status, content_hash, content_md, published_at FROM articles WHERE id IN (5, 6, 7, 8, 9) ORDER BY id'
+    `SELECT id, slug, status, content_hash, content_md, published_at FROM articles WHERE id IN (${idsSql}) ORDER BY id`
   );
 
   // 2. Fetch editorial approvals
@@ -150,7 +173,7 @@ export async function buildBackfillPlans(db) {
   try {
     approvals = await executeD1Query(
       db,
-      "SELECT id, article_id, approval_status, approved_content_hash, approved_asset_id, created_at FROM article_editorial_approvals WHERE article_id IN (5, 6, 7, 8, 9) AND approval_status = 'APPROVED' ORDER BY created_at DESC, id DESC"
+      `SELECT id, article_id, approval_status, approved_content_hash, approved_asset_id, created_at FROM article_editorial_approvals WHERE article_id IN (${idsSql}) AND approval_status = 'APPROVED' ORDER BY created_at DESC, id DESC`
     );
   } catch {
     // Non-fatal if table not yet populated in mock
@@ -161,7 +184,7 @@ export async function buildBackfillPlans(db) {
   try {
     receipts = await executeD1Query(
       db,
-      'SELECT receipt_id, execution_id, article_id, content_hash, actual_published_at, featured_asset_id FROM publication_execution_receipts WHERE article_id IN (5, 6, 7, 8, 9) ORDER BY actual_published_at DESC'
+      `SELECT receipt_id, execution_id, article_id, content_hash, actual_published_at, featured_asset_id FROM publication_execution_receipts WHERE article_id IN (${idsSql}) ORDER BY actual_published_at DESC`
     );
   } catch {
     // Non-fatal if table not yet populated
@@ -186,7 +209,7 @@ export async function buildBackfillPlans(db) {
   try {
     activeMedia = await executeD1Query(
       db,
-      "SELECT article_id, asset_id, role, is_active FROM article_media WHERE article_id IN (5, 6, 7, 8, 9) AND role = 'featured' AND is_active = 1"
+      `SELECT article_id, asset_id, role, is_active FROM article_media WHERE article_id IN (${idsSql}) AND role = 'featured' AND is_active = 1`
     );
   } catch {
     // Non-fatal
@@ -201,7 +224,7 @@ export async function buildBackfillPlans(db) {
   // 6. Check existing DNA signatures (if table exists)
   let existingDnaMap = new Map();
   try {
-    const existingRows = await executeD1Query(db, 'SELECT * FROM article_dna_signatures WHERE article_id IN (5, 6, 7, 8, 9)');
+    const existingRows = await executeD1Query(db, `SELECT * FROM article_dna_signatures WHERE article_id IN (${idsSql})`);
     for (const r of existingRows) {
       if (r.version_key) {
         existingDnaMap.set(r.version_key, r);
@@ -213,7 +236,7 @@ export async function buildBackfillPlans(db) {
 
   const plans = [];
 
-  for (const articleId of TARGET_BACKFILL_ARTICLE_IDS) {
+  for (const articleId of articleIds) {
     const art = articles.find(a => a.id === articleId);
     if (!art) {
       plans.push({
@@ -233,6 +256,28 @@ export async function buildBackfillPlans(db) {
       continue;
     }
 
+    // Publication DNA describes an actual published version, not an editorial
+    // draft. Draft manuscripts are screened ephemerally by the post-authoring
+    // duplicate gate and become eligible for persistent publication DNA only
+    // after publication.
+    if (String(art.status).toLowerCase() !== 'published') {
+      plans.push({
+        article_id: articleId,
+        slug: art.slug,
+        version_key: 'NOT_PUBLISHED',
+        provenance_class: 'UNVERIFIED',
+        content_hash_contract: 'UNVERIFIED',
+        source_fidelity: 'UNVERIFIED',
+        hash_verification: 'NOT_RUN',
+        approval_state: 'NOT_RUN',
+        receipt_state: 'NOT_RUN',
+        featured_asset_state: 'NOT_RUN',
+        planned_action: 'BLOCKED_NOT_PUBLISHED',
+        block_reason: `Article ${articleId} is not published; persistent Publication DNA is created only for published versions.`
+      });
+      continue;
+    }
+
     const approval = approvals.find(ap => ap.article_id === articleId);
     const receipt = receipts.find(rc => rc.article_id === articleId);
 
@@ -241,24 +286,64 @@ export async function buildBackfillPlans(db) {
     let contract;
     let sourceFidelity;
 
-    if (articleId === 5) {
+    const manifestEntry = manifest.get(articleId);
+    if (manifestEntry) {
+      provenanceClass = manifestEntry.provenance_class;
+      contract = manifestEntry.content_hash_contract;
+    } else if (TARGET_BACKFILL_ARTICLE_IDS.includes(articleId) && articleId === 5) {
       provenanceClass = 'FULL_PROVENANCE';
       contract = CONTENT_HASH_CONTRACT_LEGACY_V0;
-      sourceFidelity = SOURCE_FIDELITY_NORMALIZED;
-    } else if (articleId === 6) {
+    } else if (TARGET_BACKFILL_ARTICLE_IDS.includes(articleId) && articleId === 6) {
       provenanceClass = 'PARTIAL_HISTORICAL_PROVENANCE';
       contract = CONTENT_HASH_CONTRACT_LEGACY_V0;
-      sourceFidelity = SOURCE_FIDELITY_NORMALIZED;
-    } else {
+    } else if (TARGET_BACKFILL_ARTICLE_IDS.includes(articleId)) {
       provenanceClass = 'FULL_PROVENANCE';
       contract = CONTENT_HASH_CONTRACT_MARKDOWN_V1;
-      sourceFidelity = SOURCE_FIDELITY_BYTE_EXACT;
+    } else {
+      plans.push({
+        article_id: articleId, slug: art.slug, version_key: 'UNVERIFIED_PROVENANCE',
+        provenance_class: 'UNVERIFIED', content_hash_contract: 'UNVERIFIED',
+        source_fidelity: 'UNVERIFIED', hash_verification: 'NOT_RUN',
+        approval_state: 'NOT_RUN', receipt_state: 'NOT_RUN', featured_asset_state: 'NOT_RUN',
+        planned_action: 'BLOCKED_PROVENANCE_MANIFEST_MISSING',
+        block_reason: `Article ${articleId} requires an explicit provenance class and content-hash contract.`
+      });
+      continue;
     }
+
+    if (
+      !['FULL_PROVENANCE', 'PARTIAL_HISTORICAL_PROVENANCE', 'CURRENT_CONTENT_REVALIDATION'].includes(provenanceClass) ||
+      ![CONTENT_HASH_CONTRACT_LEGACY_V0, CONTENT_HASH_CONTRACT_MARKDOWN_V1].includes(contract)
+      || (provenanceClass === 'CURRENT_CONTENT_REVALIDATION' && contract !== CONTENT_HASH_CONTRACT_MARKDOWN_V1)
+    ) {
+      plans.push({
+        article_id: articleId, slug: art.slug, version_key: 'INVALID_PROVENANCE_MANIFEST',
+        provenance_class: provenanceClass || 'UNVERIFIED', content_hash_contract: contract || 'UNVERIFIED',
+        source_fidelity: 'UNVERIFIED', hash_verification: 'NOT_RUN',
+        approval_state: 'NOT_RUN', receipt_state: 'NOT_RUN', featured_asset_state: 'NOT_RUN',
+        planned_action: 'BLOCKED_PROVENANCE_MANIFEST_INVALID',
+        block_reason: `Article ${articleId} has an invalid provenance class or hash contract.`
+      });
+      continue;
+    }
+    sourceFidelity = contract === CONTENT_HASH_CONTRACT_LEGACY_V0
+      ? SOURCE_FIDELITY_NORMALIZED
+      : SOURCE_FIDELITY_BYTE_EXACT;
 
     // 1. Hash verification
     let hashVerification;
     let hashMatch = false;
-    if (contract === CONTENT_HASH_CONTRACT_LEGACY_V0) {
+    if (provenanceClass === 'CURRENT_CONTENT_REVALIDATION') {
+      const computedCurrent = computeCanonicalContentHash(art.content_md || '');
+      if (!/^[a-f0-9]{64}$/i.test(String(art.content_hash || ''))) {
+        hashVerification = 'BLOCKED_INVALID_HISTORICAL_HASH';
+      } else if (computedCurrent === art.content_hash) {
+        hashVerification = 'BLOCKED_NO_HISTORICAL_HASH_MISMATCH';
+      } else {
+        hashVerification = `PASS_CURRENT_CONTENT_REVALIDATION (current:${computedCurrent} != historical:${art.content_hash})`;
+        hashMatch = true;
+      }
+    } else if (contract === CONTENT_HASH_CONTRACT_LEGACY_V0) {
       const computedLegacy = computeLegacyContentHashV0(art.content_md || '');
       if (computedLegacy === art.content_hash) {
         hashVerification = 'PASS_NORMALIZED_MATCH';
@@ -279,7 +364,10 @@ export async function buildBackfillPlans(db) {
     // 2. Approval verification
     let approvalState;
     let approvalMatch = false;
-    if (provenanceClass === 'FULL_PROVENANCE') {
+    if (provenanceClass === 'CURRENT_CONTENT_REVALIDATION') {
+      approvalState = 'NOT_CLAIMED_CURRENT_CONTENT_ONLY';
+      approvalMatch = true;
+    } else if (provenanceClass === 'FULL_PROVENANCE') {
       if (approval && approval.approved_content_hash === art.content_hash) {
         approvalState = `FULL_MATCH (id:${approval.id})`;
         approvalMatch = true;
@@ -296,7 +384,10 @@ export async function buildBackfillPlans(db) {
     // 3. Receipt verification
     let receiptState;
     let receiptMatch = false;
-    if (provenanceClass === 'FULL_PROVENANCE') {
+    if (provenanceClass === 'CURRENT_CONTENT_REVALIDATION') {
+      receiptState = 'NOT_CLAIMED_CURRENT_CONTENT_ONLY';
+      receiptMatch = true;
+    } else if (provenanceClass === 'FULL_PROVENANCE') {
       if (receipt && receipt.content_hash === art.content_hash) {
         receiptState = `FULL_MATCH (${receipt.receipt_id})`;
         receiptMatch = true;
@@ -311,12 +402,18 @@ export async function buildBackfillPlans(db) {
     }
 
     // 4. Version key
-    const versionKey = buildPublicationVersionKey({
-      provenanceClass,
-      publicationReceiptId: receipt?.receipt_id || null,
-      articleId,
-      publishedContentHash: art.content_hash
-    });
+    const currentContentHash = provenanceClass === 'CURRENT_CONTENT_REVALIDATION'
+      ? computeCanonicalContentHash(art.content_md || '')
+      : art.content_hash;
+    const versionKey = provenanceClass === 'FULL_PROVENANCE' && !receipt?.receipt_id
+      ? `UNAVAILABLE_RECEIPT:${articleId}`
+      : buildPublicationVersionKey({
+          provenanceClass,
+          publicationReceiptId: receipt?.receipt_id || null,
+          articleId,
+          publishedContentHash: currentContentHash,
+          historicalContentHash: provenanceClass === 'CURRENT_CONTENT_REVALIDATION' ? art.content_hash : null
+        });
 
     // 5. Featured asset resolution
     const candidateAssetId = receipt?.featured_asset_id || activeMediaMap.get(articleId) || null;
@@ -325,6 +422,10 @@ export async function buildBackfillPlans(db) {
     if (candidateAssetId) {
       candidateAssetSha = mediaAssetMap.get(candidateAssetId) || null;
       featuredAssetState = candidateAssetSha ? `RESOLVED (${candidateAssetId})` : `SHA_UNRESOLVED (${candidateAssetId})`;
+    } else if (provenanceClass === 'PARTIAL_HISTORICAL_PROVENANCE' &&
+               (String(art.status).toLowerCase() !== 'published' || !art.published_at)) {
+      plannedAction = 'BLOCKED_PROVENANCE_MISMATCH';
+      blockReason = `Article ${articleId} lacks published status or historical publication timestamp for partial provenance.`;
     } else {
       featuredAssetState = 'NONE_NULL';
     }
@@ -333,16 +434,17 @@ export async function buildBackfillPlans(db) {
     const snapshot = {
       articleId,
       contentMarkdown: art.content_md || '',
-      contentHash: art.content_hash,
+      contentHash: currentContentHash,
+      historicalContentHash: provenanceClass === 'CURRENT_CONTENT_REVALIDATION' ? art.content_hash : null,
       slug: art.slug,
       canonicalUrl: `https://rancangloka.com/${art.slug}`,
-      approvedContentHash: approval?.approved_content_hash || null,
-      approvedRecordedAt: approval?.created_at || null,
+      approvedContentHash: provenanceClass === 'CURRENT_CONTENT_REVALIDATION' ? null : (approval?.approved_content_hash || null),
+      approvedRecordedAt: provenanceClass === 'CURRENT_CONTENT_REVALIDATION' ? null : (approval?.created_at || null),
       featuredAssetId: candidateAssetId,
       featuredAssetSha256: candidateAssetSha,
-      executionId: receipt?.execution_id || null,
-      receiptId: receipt?.receipt_id || null,
-      actualPublishedAt: receipt?.actual_published_at || null,
+      executionId: provenanceClass === 'CURRENT_CONTENT_REVALIDATION' ? null : (receipt?.execution_id || null),
+      receiptId: provenanceClass === 'CURRENT_CONTENT_REVALIDATION' ? null : (receipt?.receipt_id || null),
+      actualPublishedAt: provenanceClass === 'CURRENT_CONTENT_REVALIDATION' ? null : (receipt?.actual_published_at || null),
       historicalPublishedAt: provenanceClass === 'PARTIAL_HISTORICAL_PROVENANCE' ? art.published_at : null,
       provenanceClass,
       contentHashContract: contract,
@@ -368,10 +470,11 @@ export async function buildBackfillPlans(db) {
       if (existing) {
         const isIdentical =
           existing.article_id === articleId &&
-          existing.published_content_hash === art.content_hash &&
+          existing.published_content_hash === currentContentHash &&
           existing.content_hash_contract === contract &&
           existing.source_fidelity === sourceFidelity &&
-          existing.publication_receipt_id === (snapshot.receiptId || null);
+          existing.publication_receipt_id === (snapshot.receiptId || null) &&
+          existing.provenance_class === provenanceClass;
 
         if (isIdentical) {
           plannedAction = 'ALREADY_EXISTS_IDENTICAL';
@@ -388,6 +491,8 @@ export async function buildBackfillPlans(db) {
       article_id: articleId,
       slug: art.slug,
       version_key: versionKey,
+      historical_content_hash: provenanceClass === 'CURRENT_CONTENT_REVALIDATION' ? art.content_hash : null,
+      current_content_hash: currentContentHash,
       provenance_class: provenanceClass,
       content_hash_contract: contract,
       source_fidelity: sourceFidelity,
@@ -414,7 +519,8 @@ export async function runPublicationDnaBackfill(options = {}) {
   // Write mode strictly requires BOTH --apply AND confirmation flag
   const isWriteMode = isApplyRequested && isConfirmProvided;
 
-  const plans = await buildBackfillPlans(options.db);
+  const articleIds = options.articleIds || TARGET_BACKFILL_ARTICLE_IDS;
+  const plans = await buildBackfillPlans(options.db, articleIds, options.provenanceManifest || null);
 
   const allValid = plans.every(
     p => p.planned_action === 'WOULD_INSERT' || p.planned_action === 'ALREADY_EXISTS_IDENTICAL'
@@ -423,6 +529,7 @@ export async function runPublicationDnaBackfill(options = {}) {
   let insertedCount = 0;
   let alreadyExistsCount = 0;
   let blockedCount = 0;
+  let stoppedOnWriteError = false;
 
   for (const p of plans) {
     if (p.planned_action === 'WOULD_INSERT') {
@@ -436,6 +543,8 @@ export async function runPublicationDnaBackfill(options = {}) {
           alreadyExistsCount++;
         } else {
           blockedCount++;
+          stoppedOnWriteError = true;
+          break;
         }
       }
     } else if (p.planned_action === 'ALREADY_EXISTS_IDENTICAL') {
@@ -451,7 +560,8 @@ export async function runPublicationDnaBackfill(options = {}) {
     allValid,
     insertedCount,
     alreadyExistsCount,
-    blockedCount
+    blockedCount,
+    stoppedOnWriteError
   };
 }
 
@@ -477,12 +587,15 @@ export function formatDryRunTable(plans) {
     String(p.article_id),
     p.slug.length > 24 ? p.slug.substring(0, 21) + '...' : p.slug,
     p.version_key.length > 26 ? p.version_key.substring(0, 23) + '...' : p.version_key,
-    p.provenance_class === 'FULL_PROVENANCE' ? 'FULL' : 'PARTIAL',
+    p.provenance_class === 'FULL_PROVENANCE' ? 'FULL' :
+      p.provenance_class === 'CURRENT_CONTENT_REVALIDATION' ? 'CURRENT_REVALIDATION' : 'PARTIAL',
     p.content_hash_contract === 'canonical-markdown-sha256-v1' ? 'v1-markdown' : 'v0-legacy',
     p.source_fidelity === 'BYTE_EXACT_HASH_VERIFIED' ? 'BYTE_EXACT' : 'NORMALIZED',
     p.hash_verification.startsWith('PASS') ? 'PASS' : 'FAIL',
-    p.approval_state.startsWith('FULL') ? 'VALID' : p.approval_state.startsWith('NONE') ? 'PARTIAL_OK' : 'MISMATCH',
-    p.receipt_state.startsWith('FULL') ? 'VALID' : p.receipt_state.startsWith('NONE') ? 'PARTIAL_OK' : 'MISMATCH',
+    p.provenance_class === 'CURRENT_CONTENT_REVALIDATION' ? 'CURRENT_ONLY' :
+      p.approval_state.startsWith('FULL') ? 'VALID' : p.approval_state.startsWith('NONE') ? 'PARTIAL_OK' : 'MISMATCH',
+    p.provenance_class === 'CURRENT_CONTENT_REVALIDATION' ? 'CURRENT_ONLY' :
+      p.receipt_state.startsWith('FULL') ? 'VALID' : p.receipt_state.startsWith('NONE') ? 'PARTIAL_OK' : 'MISMATCH',
     p.featured_asset_state.startsWith('RESOLVED') ? 'RESOLVED' : p.featured_asset_state.startsWith('NONE') ? 'NONE' : 'UNRESOLVED',
     p.planned_action
   ]);
@@ -513,13 +626,26 @@ if (process.argv[1] && path.resolve(fileURLToPath(import.meta.url)) === path.res
   const isRemote = args.includes('--remote');
   const isApply = args.includes('--apply');
   const isConfirm = args.includes('--confirm-production-dna-backfill');
+  const stagingTarget = args.includes('--env') && args[args.indexOf('--env') + 1] === 'staging';
   const dbFileArg = args.find(a => a.startsWith('--db-file='));
   const dbFilePath = dbFileArg ? dbFileArg.split('=')[1] : null;
+  const articleIdsArg = args.find(a => a.startsWith('--article-ids='));
+  const articleIds = articleIdsArg
+    ? articleIdsArg.slice('--article-ids='.length).split(',').map(Number)
+    : TARGET_BACKFILL_ARTICLE_IDS;
+  const manifestArg = args.find(a => a.startsWith('--provenance-manifest='));
+  let provenanceManifest = null;
+  if (manifestArg) {
+    const manifestPath = path.resolve(manifestArg.slice('--provenance-manifest='.length));
+    provenanceManifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    provenanceManifest = Array.isArray(provenanceManifest) ? provenanceManifest : provenanceManifest.articles;
+  }
 
   console.log('================================================================');
   console.log('RancangLoka Publication DNA Backfill (CONTENT_PROTECTION-1B-C)');
   console.log(`Execution Mode: ${isApply && isConfirm ? 'APPLY (WRITE)' : 'DRY RUN (READ-ONLY)'}`);
-  console.log(`Target Scope:   article_id IN (5, 6, 7, 8, 9)`);
+  console.log(`Target Scope:   article_id IN (${articleIds.join(', ')})`);
+  console.log(`Environment:    ${stagingTarget ? 'staging' : 'production'}`);
   console.log('================================================================\n');
 
   if (isRemote && isApply && !isConfirm) {
@@ -530,7 +656,7 @@ if (process.argv[1] && path.resolve(fileURLToPath(import.meta.url)) === path.res
 
   let db;
   if (isRemote) {
-    db = createRemoteWranglerAdapter('DB');
+    db = createRemoteWranglerAdapter('DB', stagingTarget ? 'staging' : null);
   } else if (dbFilePath) {
     const rawSqlite = new DatabaseSync(dbFilePath);
     db = {
@@ -556,15 +682,18 @@ if (process.argv[1] && path.resolve(fileURLToPath(import.meta.url)) === path.res
   } else {
     // Default to remote read-only dry-run when executed directly from CLI without db-file
     console.log('[Backfill] Defaulting to Cloudflare D1 production read-only dry-run...');
-    db = createRemoteWranglerAdapter('DB');
+    db = createRemoteWranglerAdapter('DB', stagingTarget ? 'staging' : null);
   }
 
-  runPublicationDnaBackfill({ db, apply: isApply, confirm: isConfirm })
+  runPublicationDnaBackfill({ db, apply: isApply, confirm: isConfirm, articleIds, provenanceManifest })
     .then(result => {
       console.log(formatDryRunTable(result.plans));
+      for (const p of result.plans.filter((plan) => plan.provenance_class === 'CURRENT_CONTENT_REVALIDATION')) {
+        console.log(`CURRENT_CONTENT_REVALIDATION_EVIDENCE article_id=${p.article_id} historical_hash=${p.historical_content_hash} current_content_hash=${p.current_content_hash} approval=NOT_CLAIMED receipt=NOT_CLAIMED`);
+      }
       console.log('\n--- Backfill Summary ---');
       console.log(`Mode:                   ${result.mode}`);
-      console.log(`All Valid:              ${result.allValid ? 'YES (5 x WOULD_INSERT / ALREADY_EXISTS)' : 'NO (Blocked items detected)'}`);
+      console.log(`All Valid:              ${result.allValid ? `YES (${result.plans.length} x WOULD_INSERT / ALREADY_EXISTS)` : 'NO (Blocked items detected)'}`);
       console.log(`Planned WOULD_INSERT:   ${result.plans.filter(p => p.planned_action === 'WOULD_INSERT').length}`);
       console.log(`Already Exists:         ${result.alreadyExistsCount}`);
       console.log(`Blocked Count:          ${result.blockedCount}`);

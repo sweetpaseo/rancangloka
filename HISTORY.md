@@ -7383,3 +7383,19 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - Approval: `PENDING`.
   - Auto Publish: `OFF`.
   - Total pengeluaran Kling hari ini: 40 units (24 + 16 units) = ~US$0.098 (~Rp 1.597 IDR), saldo aman di atas 900 units.
+
+## AUTHOR-PAGE-HTTP-500-HOTFIX (2026-11-30)
+
+- **Akar masalah:** request profil author memicu `TypeError: Cannot read properties of undefined (reading 'fetch')` di generated Astro SSR adapter. Source yang diperiksa tidak menyediakan route publik `/author/[slug]`, sedangkan halaman artikel membentuk URL author tersebut. Beranda, halaman statis, artikel dan search API mengembalikan 200 pada jendela verifikasi yang sama. UTM bukan pemicu; URL author live menghasilkan 500 dengan maupun tanpa parameter tersebut.
+- **Perbaikan lokal:** route profil author memakai DB helper dan filter discoverability yang ada, mempertahankan ID/relasi author, mendukung slug lama/name-derived, canonical tanpa UTM serta structured data `ProfilePage`/`Person`. Tidak ada perubahan data D1.
+- **Bukti:** Cloudflare Worker error tail menangkap exception; query baca-saja mencatat production 3 author/21 artikel terbit dan staging 2 author/2 artikel terbit. Local dev smoke checks profil Editorial Desk/Research Desk (alias dan kanonis, termasuk UTM) HTTP 200. Tes author 13/13, UTLIS regression, Astro transform dan whitespace checks PASS.
+- **Status:** staging dan production belum dideploy. Full build terhalang oleh launcher npm yang rusak dan binary `workerd` platform yang tidak cocok. Hotfix production menunggu build bersih serta penerimaan staging; perubahan UTLIS uncommitted tetap dipertahankan.
+- **Checkpoint:** `state/AUTHOR_PAGE_HTTP_500_HOTFIX_CHECKPOINT_20261130.md`; branch `remediation/utlis-schema-gap-20261129`, baseline `816ca52cb2196c5d9dc8f7e1da0dc5829d674061`.
+
+## EDITORIAL-V2-UTLIS-DNA-AND-AUTHOR-CLOSEOUT (2026-11-30)
+
+- Production Article DNA coverage reached 21/21; staging remains 2/2. Articles 25–28 received append-only `CURRENT_CONTENT_REVALIDATION` signatures; their historical hashes and provenance were preserved and are not represented as recovered historical manuscript evidence.
+- Refreshed production/staging binary UTLIS corpus snapshots from their distinct D1 UUIDs. Both passed SQLite integrity, pre-authoring and post-authoring screening, and source-to-snapshot table fingerprints. Snapshot provenance is stored outside Git in the restricted backup directory.
+- Author page hotfix `4a59419778d808c77689dde8055202c8fe3e4ca6` was accepted and deployed. Initial production config discrepancy (compatibility date and AUTO_PUBLISH variable) was corrected in the final Worker version; details are in `state/AUTHOR_PAGE_HTTP_500_DEPLOYMENT_20261130.md`.
+- UTLIS worktree preserves the author implementation, legacy slug alias, `2024-11-01` compatibility date, `nodejs_compat`, migration/schema deploy prechecks, and Wrangler `--keep-vars` on production and staging deployment commands.
+- Local regression suites and Astro build passed. Hosted UTLIS runner/snapshot adoption remains pending; no inference or publication was performed.

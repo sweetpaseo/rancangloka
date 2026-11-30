@@ -165,7 +165,7 @@ export async function registerOrUpdateEditorialTopic(
       screening_stage: 'DISCOVERY'
     });
 
-    if (screening.action === 'BLOCK' && !input.override_duplicate_warning) {
+    if (screening.corpus_load_status !== 'COMPLETE' || (screening.action === 'BLOCK' && !input.override_duplicate_warning)) {
       return {
         success: false,
         topic_id: topicId,
@@ -669,6 +669,8 @@ export interface ReconciliationArticleSource {
   environment: 'production' | 'staging';
   published_url?: string | null;
   topic_id?: string | null;
+  canonical_article_uid?: string | null;
+  angle_key?: string | null;
 }
 
 export interface ReconciliationPreviewReport {
@@ -771,31 +773,36 @@ export async function reconcileUnifiedInventoryToD1(
 ): Promise<{
   topics_upserted: number;
   identity_maps_upserted: number;
+  identity_conflicts_repaired: number;
   research_indexed: number;
   fixtures_isolated: number;
 }> {
   if (!db || typeof db.prepare !== 'function') {
-    return { topics_upserted: 0, identity_maps_upserted: 0, research_indexed: 0, fixtures_isolated: 0 };
+    return { topics_upserted: 0, identity_maps_upserted: 0, identity_conflicts_repaired: 0, research_indexed: 0, fixtures_isolated: 0 };
   }
 
   let topicsUpserted = 0;
   let identityUpserted = 0;
+  let identityConflictsRepaired = 0;
   let researchIndexed = 0;
   let fixturesIsolated = 0;
 
   // Group prod & staging by canonical slug (never merging by ID!)
   const bySlug = new Map<string, { prod?: ReconciliationArticleSource; staging?: ReconciliationArticleSource }>();
   for (const a of inputs.productionArticles) {
+    if (isTestFixtureTitleOrSlug(a.title, a.slug)) { fixturesIsolated++; continue; }
     const s = slugifyText(a.slug || a.title);
     bySlug.set(s, { ...(bySlug.get(s) || {}), prod: a });
   }
   for (const a of inputs.stagingArticles) {
+    if (isTestFixtureTitleOrSlug(a.title, a.slug)) { fixturesIsolated++; continue; }
     const s = slugifyText(a.slug || a.title);
     bySlug.set(s, { ...(bySlug.get(s) || {}), staging: a });
   }
 
   // 1. Upsert Backlog Topics first, aligning status if already in staging/production
   for (const b of inputs.backlogTopics) {
+    if (isTestFixtureTitleOrSlug(b.candidate_title, b.canonical_slug)) { fixturesIsolated++; continue; }
     const slug = slugifyText(b.canonical_slug || b.candidate_title);
     const matchedEnv = bySlug.get(slug);
     let resolvedStatus: TopicLifecycleStatus = b.lifecycle_status || 'READY_FOR_RESEARCH';
@@ -834,12 +841,77 @@ export async function reconcileUnifiedInventoryToD1(
   const nowIso = new Date().toISOString();
   for (const [slug, pair] of bySlug.entries()) {
     const primary = pair.prod || pair.staging!;
-    const isFixture = isTestFixtureTitleOrSlug(primary.title, slug) ? 1 : 0;
-    if (isFixture) fixturesIsolated++;
+    const isFixture = 0;
 
-    const uid = `artuid_${crypto.createHash('sha256').update(slug).digest('hex').slice(0, 16)}`;
     const matchedBacklog = inputs.backlogTopics.find((b) => slugifyText(b.canonical_slug || b.candidate_title) === slug);
-    const topicId = primary.topic_id || matchedBacklog?.topic_id || `TOPIC-ART-${primary.id}`;
+    const existingMap = await db
+      .prepare(`SELECT canonical_article_uid, topic_id, angle_key, staging_article_id, production_article_id, is_test_fixture
+                FROM global_article_identity_map WHERE canonical_slug = ?`)
+      .bind(slug)
+      .first();
+    const existingTopicResult = await db
+      .prepare(`SELECT topic_id, canonical_article_uid, angle_key FROM editorial_topics
+                WHERE canonical_slug = ?`)
+      .bind(slug)
+      .all();
+    if (existingTopicResult?.success === false || !Array.isArray(existingTopicResult?.results)) {
+      throw new Error(`ARTICLE_IDENTITY_LOOKUP_INCOMPLETE:${slug}`);
+    }
+    const existingTopics = existingTopicResult.results;
+    const mappedTopicOwner = existingMap?.topic_id
+      ? await db.prepare(`SELECT topic_id, canonical_slug, canonical_article_uid, angle_key, is_test_fixture
+                          FROM editorial_topics WHERE topic_id = ?`).bind(existingMap.topic_id).first()
+      : null;
+    const mapTopicIsFixtureCollision = !!existingMap && existingMap.is_test_fixture === 0 && !!mappedTopicOwner &&
+      mappedTopicOwner.is_test_fixture === 1 && slugifyText(mappedTopicOwner.canonical_slug || '') !== slug;
+    if (existingMap && existingMap.is_test_fixture === 0 && mappedTopicOwner &&
+        slugifyText(mappedTopicOwner.canonical_slug || '') !== slug && !mapTopicIsFixtureCollision) {
+      throw new Error(`ARTICLE_IDENTITY_CONFLICT:topic_id_slug:${slug}`);
+    }
+    if (mapTopicIsFixtureCollision) identityConflictsRepaired++;
+    const mappedTopicId = mapTopicIsFixtureCollision ? null : existingMap?.topic_id;
+    const localArticleIdentities: Array<{ source: ReconciliationArticleSource; identity: any }> = [];
+    for (const source of [pair.prod, pair.staging]) {
+      if (!source) continue;
+      const identity = await db
+        .prepare('SELECT topic_id, canonical_article_uid FROM articles WHERE id = ? AND slug = ?')
+        .bind(source.id, source.slug)
+        .first();
+      if (identity) localArticleIdentities.push({ source, identity });
+    }
+    const suppliedUids = [
+      pair.prod?.canonical_article_uid, pair.staging?.canonical_article_uid,
+      existingMap?.canonical_article_uid,
+      ...existingTopics.map((row: any) => row.canonical_article_uid),
+      ...localArticleIdentities.map((row) => row.identity.canonical_article_uid)
+    ].filter(Boolean);
+    if (new Set(suppliedUids).size > 1) throw new Error(`ARTICLE_IDENTITY_CONFLICT:canonical_uid:${slug}`);
+    const uid = suppliedUids[0] || `artuid_${crypto.createHash('sha256').update(slug).digest('hex').slice(0, 16)}`;
+    const suppliedTopicIds = [
+      pair.prod?.topic_id, pair.staging?.topic_id, matchedBacklog?.topic_id,
+      mappedTopicId, ...existingTopics.map((row: any) => row.topic_id),
+      ...localArticleIdentities.map((row) => row.identity.topic_id)
+    ].filter(Boolean);
+    if (new Set(suppliedTopicIds).size > 1) throw new Error(`ARTICLE_IDENTITY_CONFLICT:topic_id:${slug}`);
+    const topicId = suppliedTopicIds[0] || `TOPIC-ART-${slug}`;
+    const topicIdOwner = (mappedTopicId && mappedTopicOwner) || await db
+      .prepare(`SELECT topic_id, canonical_slug, canonical_article_uid, angle_key
+                FROM editorial_topics WHERE topic_id = ?`).bind(topicId).first();
+    if (topicIdOwner && slugifyText(topicIdOwner.canonical_slug || '') !== slug) {
+      throw new Error(`ARTICLE_IDENTITY_CONFLICT:topic_id_slug:${slug}`);
+    }
+    const suppliedAngleKeys = [
+      pair.prod?.angle_key, pair.staging?.angle_key, matchedBacklog?.angle_key,
+      existingMap?.angle_key, ...existingTopics.map((row: any) => row.angle_key)
+    ].filter(Boolean);
+    if (new Set(suppliedAngleKeys).size > 1) throw new Error(`ARTICLE_IDENTITY_CONFLICT:angle_key:${slug}`);
+    const angleKey = suppliedAngleKeys[0] || 'primary';
+    if (existingMap?.staging_article_id != null && existingMap.staging_article_id !== (pair.staging?.id ?? null)) {
+      throw new Error(`ARTICLE_IDENTITY_CONFLICT:staging_id:${slug}`);
+    }
+    if (existingMap?.production_article_id != null && existingMap.production_article_id !== (pair.prod?.id ?? null)) {
+      throw new Error(`ARTICLE_IDENTITY_CONFLICT:production_id:${slug}`);
+    }
 
     const articleStatus: GlobalArticleIdentityRecord['article_status'] =
       pair.prod?.status === 'published'
@@ -857,31 +929,47 @@ export async function reconcileUnifiedInventoryToD1(
 
     const pubUrl = pair.prod?.status === 'published' ? (pair.prod.published_url || `https://rancangloka.com/${slug}`) : null;
 
-    // Ensure topic row exists in editorial_topics
-    await registerOrUpdateEditorialTopic(
-      db,
-      {
-        topic_id: topicId,
-        canonical_topic_key: slugifyText(primary.focus_keyword || slug),
-        angle_key: matchedBacklog?.angle_key || 'primary',
-        category_id: primary.category_id || 1,
-        topic_family: primary.topic_family || matchedBacklog?.topic_family || null,
-        candidate_title: primary.title,
-        canonical_slug: slug,
-        focus_keyword: primary.focus_keyword || slug.replace(/-/g, ' ').split(' ').slice(0, 4).join(' '),
-        discovery_source: matchedBacklog ? 'MAYA_STRATEGY' : 'EXISTING_CORPUS_RECONCILIATION',
-        proposing_staff: matchedBacklog?.proposing_staff || 'maya',
-        lifecycle_status: mapArticleStatusToTopicStatus(articleStatus, pair.prod ? 'production' : 'staging', primary.manual_hold || 0),
-        related_article_id: pair.prod?.id ?? pair.staging?.id ?? null,
-        canonical_article_uid: uid,
-        published_url: pubUrl,
-        environment_scope: isFixture ? 'fixture' : pair.prod ? 'production' : 'staging',
-        is_test_fixture: isFixture === 1
-      },
-      actor,
-      { skipDuplicateScreening: true }
-    );
-    topicsUpserted++;
+    // Preserve existing editorial metadata; only create missing topic records.
+    const existingCanonicalTopic = existingTopics.find((row: any) => row.topic_id === topicId) || topicIdOwner;
+    if (existingCanonicalTopic) {
+      if (existingCanonicalTopic.angle_key && existingCanonicalTopic.angle_key !== angleKey) {
+        throw new Error(`ARTICLE_IDENTITY_CONFLICT:angle_key:${slug}`);
+      }
+      if (existingCanonicalTopic.canonical_article_uid && existingCanonicalTopic.canonical_article_uid !== uid) {
+        throw new Error(`ARTICLE_IDENTITY_CONFLICT:canonical_uid:${slug}`);
+      }
+      if (!existingCanonicalTopic.canonical_article_uid) {
+        await db
+          .prepare(`UPDATE editorial_topics SET canonical_article_uid = ?
+                    WHERE topic_id = ? AND canonical_slug = ? AND canonical_article_uid IS NULL`)
+          .bind(uid, topicId, slug)
+          .run();
+      }
+    } else {
+      await registerOrUpdateEditorialTopic(
+        db,
+        {
+          topic_id: topicId,
+          canonical_topic_key: slugifyText(primary.focus_keyword || slug),
+          angle_key: angleKey,
+          category_id: primary.category_id || 1,
+          candidate_title: primary.title,
+          canonical_slug: slug,
+          focus_keyword: primary.focus_keyword || slug.replace(/-/g, ' ').split(' ').slice(0, 4).join(' '),
+          discovery_source: matchedBacklog ? 'MAYA_STRATEGY' : 'EXISTING_CORPUS_RECONCILIATION',
+          proposing_staff: matchedBacklog?.proposing_staff || 'maya',
+          lifecycle_status: mapArticleStatusToTopicStatus(articleStatus, pair.prod ? 'production' : 'staging', primary.manual_hold || 0),
+          related_article_id: pair.prod?.id ?? pair.staging?.id ?? null,
+          canonical_article_uid: uid,
+          published_url: pubUrl,
+          environment_scope: isFixture ? 'fixture' : pair.prod ? 'production' : 'staging',
+          is_test_fixture: isFixture === 1
+        },
+        actor,
+        { skipDuplicateScreening: true }
+      );
+      topicsUpserted++;
+    }
 
     await db
       .prepare(`
@@ -892,7 +980,9 @@ export async function reconcileUnifiedInventoryToD1(
           environment_freshness_at, sync_status, lineage_proof_json, updated_at
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
         ON CONFLICT(canonical_slug) DO UPDATE SET
+          canonical_article_uid = COALESCE(global_article_identity_map.canonical_article_uid, excluded.canonical_article_uid),
           topic_id = COALESCE(excluded.topic_id, global_article_identity_map.topic_id),
+          angle_key = COALESCE(global_article_identity_map.angle_key, excluded.angle_key),
           staging_article_id = COALESCE(excluded.staging_article_id, global_article_identity_map.staging_article_id),
           production_article_id = COALESCE(excluded.production_article_id, global_article_identity_map.production_article_id),
           published_url = COALESCE(excluded.published_url, global_article_identity_map.published_url),
@@ -901,11 +991,20 @@ export async function reconcileUnifiedInventoryToD1(
           sync_status = excluded.sync_status,
           lineage_proof_json = excluded.lineage_proof_json,
           updated_at = CURRENT_TIMESTAMP
+        WHERE global_article_identity_map.canonical_article_uid IS NOT excluded.canonical_article_uid
+           OR global_article_identity_map.topic_id IS NOT excluded.topic_id
+           OR global_article_identity_map.angle_key IS NOT excluded.angle_key
+           OR global_article_identity_map.staging_article_id IS NOT COALESCE(global_article_identity_map.staging_article_id, excluded.staging_article_id)
+           OR global_article_identity_map.production_article_id IS NOT COALESCE(global_article_identity_map.production_article_id, excluded.production_article_id)
+           OR global_article_identity_map.published_url IS NOT COALESCE(excluded.published_url, global_article_identity_map.published_url)
+           OR global_article_identity_map.article_status IS NOT excluded.article_status
+           OR global_article_identity_map.sync_status IS NOT excluded.sync_status
+           OR global_article_identity_map.lineage_proof_json IS NOT excluded.lineage_proof_json
       `)
       .bind(
         uid,
         topicId,
-        matchedBacklog?.angle_key || 'primary',
+        angleKey,
         slug,
         primary.title,
         primary.focus_keyword || null,
@@ -927,6 +1026,29 @@ export async function reconcileUnifiedInventoryToD1(
       )
       .run();
     identityUpserted++;
+
+    // Backfill this D1's article row only when both local ID and canonical slug
+    // match. Staging and production IDs are never treated as interchangeable.
+    for (const { source } of localArticleIdentities) {
+      await db
+        .prepare(`
+          UPDATE articles
+          SET topic_id = ?, canonical_article_uid = ?
+          WHERE id = ? AND slug = ?
+            AND (topic_id IS NULL OR topic_id = ?)
+            AND (canonical_article_uid IS NULL OR canonical_article_uid = ?)
+            AND (topic_id IS NULL OR canonical_article_uid IS NULL)
+        `)
+        .bind(topicId, uid, source.id, source.slug, topicId, uid)
+        .run();
+      const verifiedIdentity = await db
+        .prepare('SELECT topic_id, canonical_article_uid FROM articles WHERE id = ? AND slug = ?')
+        .bind(source.id, source.slug)
+        .first();
+      if (verifiedIdentity?.topic_id !== topicId || verifiedIdentity?.canonical_article_uid !== uid) {
+        throw new Error(`ARTICLE_IDENTITY_CONFLICT:${source.environment}:${source.slug}`);
+      }
+    }
   }
 
   // 3. Index Research Evidence Packs
@@ -938,6 +1060,7 @@ export async function reconcileUnifiedInventoryToD1(
   return {
     topics_upserted: topicsUpserted,
     identity_maps_upserted: identityUpserted,
+    identity_conflicts_repaired: identityConflictsRepaired,
     research_indexed: researchIndexed,
     fixtures_isolated: fixturesIsolated
   };

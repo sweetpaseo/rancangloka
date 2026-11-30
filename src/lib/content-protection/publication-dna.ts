@@ -128,13 +128,14 @@ export const EMPTY_MINHASH_IS_SENTINEL = true;
 // 2. Types & Interfaces
 // ============================================================================
 
-export type ProvenanceClass = 'FULL_PROVENANCE' | 'PARTIAL_HISTORICAL_PROVENANCE';
+export type ProvenanceClass = 'FULL_PROVENANCE' | 'PARTIAL_HISTORICAL_PROVENANCE' | 'CURRENT_CONTENT_REVALIDATION';
 
 export interface VersionKeyParams {
   provenanceClass: ProvenanceClass;
   publicationReceiptId?: string | null;
   articleId: number;
   publishedContentHash: string;
+  historicalContentHash?: string | null;
 }
 
 export type SemanticBlockType = 'heading' | 'paragraph' | 'list' | 'table' | 'quote' | 'code';
@@ -194,6 +195,7 @@ export function generateDnaId(): string {
  * Builds the canonical, deterministic publication-version key.
  * - FULL_PROVENANCE: receipt:<publication_receipt_id>
  * - PARTIAL_HISTORICAL_PROVENANCE: historical:<article_id>:<published_content_hash>
+ * - CURRENT_CONTENT_REVALIDATION: revalidation:current:<article_id>:<current_hash>:prior:<historical_hash>
  */
 export function buildPublicationVersionKey(params: VersionKeyParams): string {
   if (!params || !params.provenanceClass) {
@@ -223,6 +225,24 @@ export function buildPublicationVersionKey(params: VersionKeyParams): string {
       throw new Error('VERSION_KEY_ERROR: publishedContentHash is required for PARTIAL_HISTORICAL_PROVENANCE');
     }
     return `historical:${params.articleId}:${params.publishedContentHash.trim()}`;
+  }
+
+  if (params.provenanceClass === 'CURRENT_CONTENT_REVALIDATION') {
+    if (!Number.isInteger(params.articleId) || params.articleId <= 0) {
+      throw new Error('VERSION_KEY_ERROR: valid positive integer articleId is required for CURRENT_CONTENT_REVALIDATION');
+    }
+    const currentHash = params.publishedContentHash?.trim();
+    const historicalHash = params.historicalContentHash?.trim();
+    if (!currentHash || !/^[a-f0-9]{64}$/i.test(currentHash)) {
+      throw new Error('VERSION_KEY_ERROR: current publishedContentHash must be a SHA-256 hex digest');
+    }
+    if (!historicalHash || !/^[a-f0-9]{64}$/i.test(historicalHash)) {
+      throw new Error('VERSION_KEY_ERROR: historicalContentHash is required for CURRENT_CONTENT_REVALIDATION');
+    }
+    if (currentHash.toLowerCase() === historicalHash.toLowerCase()) {
+      throw new Error('VERSION_KEY_ERROR: current and historical hashes must differ for CURRENT_CONTENT_REVALIDATION');
+    }
+    return `revalidation:current:${params.articleId}:${currentHash.toLowerCase()}:prior:${historicalHash.toLowerCase()}`;
   }
 
   throw new Error(`VERSION_KEY_ERROR: Unsupported provenance class '${String((params as any).provenanceClass)}'`);
