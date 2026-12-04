@@ -1,6 +1,7 @@
 name = "rancangloka"
 main = "src/worker.ts"
 assets = { directory = "dist" }
+routes = [{ pattern = "rancangloka.com", custom_domain = true }]
 compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat"]
 
@@ -35,6 +36,7 @@ crons = [
 
 # Decision Platform (JEV-6 + JEV-7A)
 [vars]
+AUTO_PUBLISH = "false"
 JEV_ENABLED = "true"
 JEV_MODE = "shadow"
 JEV_SHADOW_COLLECTOR_ENABLED = "true"
