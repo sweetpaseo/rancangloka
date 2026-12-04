@@ -43,3 +43,11 @@ Implemented:
 
 
 - Credential hygiene: the initial temporary OAuth client was deleted and replaced before the production secret deployment. Only the replacement client is active; no credential values were written to the repository.
+
+
+## Release checkpoint ? 2026-12-04
+Production release complete on the existing Cloudflare Worker. Commit `fe3d924` implements the dashboard and connectors; `915ab0c` explicitly preserves the production custom domain and `AUTO_PUBLISH=false`. Worker version: `60c73879-87cd-4175-b552-fd86cdedbb1b`. D1 migration `0043_google_growth_integrations.sql` applied remotely (9 statements).
+
+Verified: build passed; targeted tests 9/9 passed; Wrangler dry-run passed; homepage 200; admin routes redirect unauthenticated visitors (302); research and keyword APIs reject unauthenticated calls (401). `AUTO_PUBLISH` is explicitly false in the deployed binding. Existing analytics page remains at `/admin/analytics`, Google dashboard is `/admin/google`.
+
+Still pending for end-to-end Google data: open `/admin/google` in an authenticated RancangLoka admin session, complete Google OAuth consent for read-only GSC/GA4 scopes, then select and validate the properties. No OAuth refresh token is yet stored by the app. Hermes MCP bearer endpoint is implemented but not activated against hosted Hermes because no Hermes token was provisioned; do not treat its live handshake as verified. No content was published and no paid service/inference was used.

@@ -7426,3 +7426,10 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 
 
 - Credential hygiene: the initial temporary OAuth client was deleted and replaced before the production secret deployment. Only the replacement client is active; no credential values were written to the repository.
+
+
+## 2026-12-04 ? Google Growth Dashboard production release
+- Released commit `fe3d924` plus production config follow-up `915ab0c` to the existing `rancangloka` Worker (version `60c73879-87cd-4175-b552-fd86cdedbb1b`).
+- Applied remote D1 migration `0043_google_growth_integrations.sql` (9 statements). Added explicit production custom domain and `AUTO_PUBLISH = false` in Wrangler config; existing cron schedules and service bindings were retained.
+- Verification: Astro production build passed; targeted unit tests 9/9 passed; Wrangler dry-run passed. Production root returned 200, `/admin/google` and `/admin/analytics` returned expected unauthenticated login redirect 302, growth research and keyword APIs rejected unauthenticated requests with 401.
+- Scope remains read-only Google Search Console/GA4. Google account OAuth consent/property selection has not yet been completed in an authenticated admin browser, so live property data is not yet verified. Hermes bearer endpoint remains protected; no Hermes token was created or exposed. No publication action was run.

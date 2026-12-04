@@ -903,3 +903,10 @@ Implemented:
 
 
 - Credential hygiene: the initial temporary OAuth client was deleted and replaced before the production secret deployment. Only the replacement client is active; no credential values were written to the repository.
+
+
+## 2026-12-04 ? Google Growth production release
+- Production Worker deployed, version `60c73879-87cd-4175-b552-fd86cdedbb1b`; commits `fe3d924` and `915ab0c` on `feat/google-growth-dashboard-20261203`.
+- D1 migration `0043_google_growth_integrations.sql` applied. Wrangler config now explicitly includes `rancangloka.com` custom domain and `AUTO_PUBLISH=false`, preserving the existing production safety setting. Cron triggers and bindings retained.
+- Verified build, relevant tests 9/9, Wrangler dry-run, root 200, admin unauthenticated redirects 302, API unauthorized rejection 401. Existing analytics screen preserved; new Google panel at `/admin/google`.
+- Remaining owner-session step: authenticate to admin and complete read-only Google OAuth consent/property selection to validate live GSC and GA4 data. Hosted Hermes connection is not verified: no bearer token was provisioned; no token may be inferred or printed. Publishing was untouched; no paid resources or inference used.
