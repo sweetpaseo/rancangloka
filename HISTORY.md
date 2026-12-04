@@ -7383,3 +7383,46 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - Approval: `PENDING`.
   - Auto Publish: `OFF`.
   - Total pengeluaran Kling hari ini: 40 units (24 + 16 units) = ~US$0.098 (~Rp 1.597 IDR), saldo aman di atas 900 units.
+
+
+## 2026-12-03 — Google Growth Dashboard (development checkpoint)
+- Added admin navigation under **Pertumbuhan** for **Analitik & Google** and **Distribusi & UTM**.
+- Replaced static sample analytics values with real-data states and read-only Google Search Console + GA4 integration, OAuth callback, encrypted refresh-token storage, and property selection.
+- Added manually shareable UTM campaign links with host validation; no social autopost or publication integration.
+- Added D1 migration `0043_google_growth_integrations.sql` and operator setup guide `docs/GOOGLE_GROWTH_DASHBOARD.md`.
+- Verification: `npm run build` completed successfully, exit code 0. No test suite was run.
+- Isolation: branch `feat/google-growth-dashboard-20261203` based on `db99207`, worktree `E:\\antigravity\\rancangloka\\scratch\\google-growth-dashboard-20261203`. Main worktree left untouched.
+- Not done: production deploy, remote D1 migration, Worker secret configuration, Google OAuth consent/connection. These require the production release/setup step; no paid service or inference was introduced.
+
+
+## 2026-12-03 — Research connectors + Hermes adapter
+- Added **Riset Topik & Keyword** admin menu and dashboard.
+- Added Google News RSS topic fetch/parser with attribution and bounded response size; observed live feed smoke returned 5 results.
+- Added Search Console 90-day finalized query retrieval and Indonesian question extraction (only if Google OAuth/property is configured).
+- Added manual Google Trends observation capture with explicit alpha-access status; no synthetic trend data.
+- Added Keyword Planner CSV import, avoiding Ads OAuth write permissions or any ad-spend operation.
+- Added read-only Hermes HTTP adapter \`GET /api/internal/v1/growth-research?topic=...\`, protected by separate \`HERMES_GROWTH_RESEARCH_TOKEN\` and constant-time hash comparison; bridge tool registration/deployment is still a release configuration task.
+- Tests: \`node --test tests/unit/growth-*.test.mjs\` passed 9/9. \`npm run build\` passed. Migration SQL/constraints passed in-memory SQLite test. Live News RSS smoke returned 5 items.
+- Local Wrangler D1 application could not start because bundled Workerd rejects compatibility flag \`enhanced_error_serialization\`; no remote D1 was contacted or modified.
+- Google OAuth, GA4/GSC live APIs, Trends alpha, Hermes bridge registration, secret setup, and production deployment remain unverified/release-blocked. No publication or social systems changed.
+
+
+## 2026-12-04 — Google API connection preflight
+- Read-only preflight found no Google OAuth credentials in local config, production Worker secrets, or staging Worker secrets. Secret values were never read or printed.
+- Existing Google Cloud project \`SEO Tools\` has OAuth Platform not configured and no client. The default project page showed an account alert; it was not selected for changes. No API, OAuth app, credential, or billing setting was changed.
+- The code requests only \`webmasters.readonly\` and \`analytics.readonly\`. Search Console API is officially documented as free of charge; GA4 Data API uses quotas. No Gemini/paid inference or billing action is included.
+- Waiting on Owner's action-time choice: create a dedicated no-billing Google Cloud project, or reuse \`SEO Tools\`; authorization also names exact data path for storing OAuth Client ID/Secret and KEK as RancangLoka Worker secrets.
+- Wrangler targets: Worker \`rancangloka\`, staging \`rancangloka-staging\`; neither currently has Google OAuth/growth secrets. No deployment or database mutation performed.
+
+
+## 2026-12-04 — Google OAuth/Worker configuration update
+
+- Owner approved a dedicated free/no-billing Google Cloud project and read-only OAuth setup. Project **RancangLoka Google Growth** was created with no billing account. Search Console API, Google Analytics Admin API, and Google Analytics Data API are enabled.
+- OAuth consent configuration was created in **Testing** mode with the owner as the only test user. A Web application OAuth client uses the exact callback `https://rancangloka.com/admin/google/callback`. The scopes implemented in the branch remain read-only: Search Console `webmasters.readonly` and GA4 `analytics.readonly`. End-user Google consent and property selection have not yet run.
+- After owner approval, production Worker `rancangloka` received encrypted secrets `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, and `GOOGLE_GROWTH_KEK`. Cloudflare showed the new version at **100% Ready**. Secret values were not recorded in files or output.
+- External smoke: homepage and Worker root return HTTP 200; known admin settings endpoint returns 401 without a session. Growth admin and Hermes research endpoints returned HTTP 500, as did a deliberately nonexistent API path. This confirms the public error behavior but does **not** validate Google API access; the feature route/code is not yet proven present in production.
+- Feature implementation remains on development branch `feat/google-growth-dashboard-20261203`, HEAD `db992075f2a232a73a1ed0220d9ff6e7331e0f07`. No code release and no D1 migration were performed. Migration `0043_google_growth_integrations.sql` remains unapplied. The dashboard, external OAuth callback, and Search Console/GA4 calls therefore remain unverified end-to-end.
+- Remaining release gates: review and approve feature code release; separately approve/apply migration 0043; deploy the feature; then run owner consent, select GSC/GA4 properties, and verify real read-only reports. Hermes MCP bridge registration remains separate; its bearer token is not configured or transmitted. No billing, paid inference, content publishing, or publication-system change occurred.
+
+
+- Credential hygiene: the initial temporary OAuth client was deleted and replaced before the production secret deployment. Only the replacement client is active; no credential values were written to the repository.
