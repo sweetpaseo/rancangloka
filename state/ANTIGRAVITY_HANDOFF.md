@@ -963,3 +963,11 @@ Remaining follow-up: investigate Google News feed availability, keep Trends labe
 - Cloudflare check on first commit failed: captured build configuration had `Build command=None`, so deploy could not find `dist`. Manual retry replayed the same snapshot and failed the same way.
 - Current Worker Settings > Builds visibly reports `npm run build` and `npx wrangler deploy`. Push this documentation follow-up and inspect the new PR status check to confirm it picked up current settings.
 - Production remains healthy on version `9adf8a4a-f92a-42c8-ac0f-6615c683d599`; live home, admin research auth, MCP mandatory Bearer, and research dashboard were checked. Cloudflare dependency install reported 17 advisories (including 1 critical); leave dependencies unchanged pending a focused audit.
+
+## 2026-12-05 PR scope checkpoint
+- Pushed docs follow-up commit `e563fa5` to `feat/google-growth-dashboard-20261203`.
+- PR #1 remains open and unmerged. Its current target `main` is stale: compare reports 372 commits ahead, 14 behind, 1,159 files, and 402,251 additions. Do not merge this PR as-is.
+- Compared against `feat/jev-lokamedia-integration`, the Google Growth branch is 7 commits ahead, 0 behind, with 39 files. This appears to be the appropriate stacked comparison base for a focused review, subject to repository-owner confirmation of branch integration order.
+- GitHub connector rejected both PR retarget and focused PR creation with HTTP 403 Resource not accessible by integration. No PR metadata was changed; no PR was merged.
+- Latest pushed commit has no GitHub commit status or workflow runs reported. Cloudflare's existing failed build snapshot still uses stale `Build command=None` and `Deploy command=npx wrangler versions upload`, despite current Worker settings showing `npm run build` and `npx wrangler deploy`.
+- Production Worker remains deployed as `9adf8a4a-f92a-42c8-ac0f-6615c683d599`; live API/auth checks and Google source statuses are unchanged. Known Google News timeout and GA4 no-data state remain documented.

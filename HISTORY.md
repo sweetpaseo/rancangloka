@@ -7492,3 +7492,11 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - Cloudflare's first CI build failed because its captured build snapshot had no build command and ran `npx wrangler versions upload` before creating `dist`. Retrying the same build repeated the captured configuration and is not a valid check of the latest configuration.
 - The current Worker Settings > Builds page shows build command `npm run build` and deploy command `npx wrangler deploy`; a documentation follow-up commit is being pushed to trigger CI against the current settings. Production was already deployed and live smoke passed independently.
 - Cloudflare dependency installation reported 17 advisories (4 moderate, 12 high, 1 critical); no automatic dependency upgrades were applied. Review dependency advisories separately before updating packages.
+
+## 2026-12-05 PR scope checkpoint
+- Pushed docs follow-up commit `e563fa5` to `feat/google-growth-dashboard-20261203`.
+- PR #1 remains open and unmerged. Its current target `main` is stale: compare reports 372 commits ahead, 14 behind, 1,159 files, and 402,251 additions. Do not merge this PR as-is.
+- Compared against `feat/jev-lokamedia-integration`, the Google Growth branch is 7 commits ahead, 0 behind, with 39 files. This appears to be the appropriate stacked comparison base for a focused review, subject to repository-owner confirmation of branch integration order.
+- GitHub connector rejected both PR retarget and focused PR creation with HTTP 403 Resource not accessible by integration. No PR metadata was changed; no PR was merged.
+- Latest pushed commit has no GitHub commit status or workflow runs reported. Cloudflare's existing failed build snapshot still uses stale `Build command=None` and `Deploy command=npx wrangler versions upload`, despite current Worker settings showing `npm run build` and `npx wrangler deploy`.
+- Production Worker remains deployed as `9adf8a4a-f92a-42c8-ac0f-6615c683d599`; live API/auth checks and Google source statuses are unchanged. Known Google News timeout and GA4 no-data state remain documented.

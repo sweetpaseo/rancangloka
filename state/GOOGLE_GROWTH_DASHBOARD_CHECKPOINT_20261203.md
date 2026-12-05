@@ -6,16 +6,16 @@ Branch: feat/google-growth-dashboard-20261203; baseline commit ea74960; isolated
 - Remote D1 migration check passed: no migrations to apply. The migration list and targeted property-row reads were read-only; property selection was saved through the authenticated admin form.
 - Production deployment includes the OAuth callback SameSite repair and independent Google service reporting. Latest Worker version: bc2d7d96-b34c-44c7-be1e-dcc90ac127c1.
 - Google OAuth is connected with read-only Search Console and Analytics scopes; refresh token storage remains encrypted. The admin dashboard and D1 confirm the selected GSC property https://rancangloka.com/.
-- Live Search Console data loaded for 6 Nov–3 Dec 2026: 1 click, 144 impressions, CTR 0.7%, and five query rows. This confirms real read-only data retrieval, not just OAuth connection.
-- The connected Google account has no GA4 property available: Analytics shows “Welcome to Google Analytics / Start measuring”; ga4_property_id is null. GA4 reports remain unavailable until an existing GA4 property is shared with this account or the owner creates one and decides whether to install its measurement tag.
+- Live Search Console data loaded for 6 Novâ€“3 Dec 2026: 1 click, 144 impressions, CTR 0.7%, and five query rows. This confirms real read-only data retrieval, not just OAuth connection.
+- The connected Google account has no GA4 property available: Analytics shows â€œWelcome to Google Analytics / Start measuringâ€; ga4_property_id is null. GA4 reports remain unavailable until an existing GA4 property is shared with this account or the owner creates one and decides whether to install its measurement tag.
 - Verification: production build passed; targeted OAuth state and migration tests passed 4/4; git diff --check passed (only expected Windows LF/CRLF notices). No billing, paid service, or publication-system change occurred.
 
 Next: connect an existing GA4 property or obtain owner direction to create one. Installing a measurement tag changes the published site and is outside this repair's approved scope. Search Console is live.
 
-## 2026-12-03 — Google Growth Dashboard checkpoint
+## 2026-12-03 â€” Google Growth Dashboard checkpoint
 **Safe point:** isolated development branch `feat/google-growth-dashboard-20261203` at worktree `E:\\antigravity\\rancangloka\\scratch\\google-growth-dashboard-20261203`, based on `db99207`. The main worktree was not modified.
 
-- Dashboard menu: **Pertumbuhan → Analitik & Google** and **Distribusi & UTM**.
+- Dashboard menu: **Pertumbuhan â†’ Analitik & Google** and **Distribusi & UTM**.
 - Google integration: read-only Search Console + GA4 OAuth, encrypted refresh-token storage, accessible-property selection, 28-day reporting.
 - Distribution: manually generated UTM campaign links only; no auto-posting or publication changes.
 - Migration: `db/migrations/0043_google_growth_integrations.sql` (not applied remotely).
@@ -24,11 +24,11 @@ Next: connect an existing GA4 property or obtain owner direction to create one. 
 - Production unchanged. Still pending explicit release/configuration work: Google Cloud API/OAuth client setup, Worker secrets, approved production D1 migration, deploy, then operator Google consent and external smoke check. No credentials or tokens were exposed.
 
 
-## 2026-12-03 — Research functions implementation checkpoint
+## 2026-12-03 â€” Research functions implementation checkpoint
 Safe worktree: \`E:\\antigravity\\rancangloka\\scratch\\google-growth-dashboard-20261203\`, branch \`feat/google-growth-dashboard-20261203\`. Main worktree and production remain untouched.
 
 Implemented:
-- Admin navigation **Pertumbuhan → Riset Topik & Keyword**.
+- Admin navigation **Pertumbuhan â†’ Riset Topik & Keyword**.
 - Search Console finalized query retrieval (90 days, 3-day freshness buffer), question extraction, topic-specific Google News RSS, manual Trends notes, and Keyword Planner CSV import.
 - Read-only Hermes HTTP adapter at \`/api/internal/v1/growth-research?topic=...\`; requires separately stored Worker secret \`HERMES_GROWTH_RESEARCH_TOKEN\`. Tool descriptor contract: \`docs/HERMES_GROWTH_RESEARCH_MCP.md\`.
 - Manual Trend observations are explicitly labeled; official Trends API alpha access is not assumed. Ads CSV import only; no Ads write scope or ad spend.
@@ -37,14 +37,14 @@ Implemented:
 - Still needs release setup before Hermes can call it: configure Worker token and Google OAuth secrets, apply reviewed D1 migration, deploy code, register the tool on the hosted MCP bridge, then run live authenticated GSC/GA4 and MCP calls. Do not claim these as active until verified.
 
 
-## 2026-12-04 — Google API access preflight
+## 2026-12-04 â€” Google API access preflight
 - Google OAuth isn't configured in selected GCP project \`SEO Tools\`; there are no OAuth clients there. No API enabling, OAuth credentials, billing, or D1 changes have been made.
 - No Google-related secrets exist in the checked production or staging RancangLoka Worker secret-name lists. Values were not read.
 - The GCP console showed a potential account policy alert for the default selected project; that project was not used. Search Console API pricing documentation says the API is free of charge; GA4 APIs are quota-limited. No paid API/inference is planned.
 - Owner approval requested for dedicated no-billing project versus reusing \`SEO Tools\`, and for transmitting OAuth Client ID/Secret + encryption key into RancangLoka Worker secrets. Wait before any security-sensitive changes.
 
 
-## 2026-12-04 — Google OAuth/Worker configuration update
+## 2026-12-04 â€” Google OAuth/Worker configuration update
 
 - Owner approved a dedicated free/no-billing Google Cloud project and read-only OAuth setup. Project **RancangLoka Google Growth** was created with no billing account. Search Console API, Google Analytics Admin API, and Google Analytics Data API are enabled.
 - OAuth consent configuration was created in **Testing** mode with the owner as the only test user. A Web application OAuth client uses the exact callback `https://rancangloka.com/admin/google/callback`. The scopes implemented in the branch remain read-only: Search Console `webmasters.readonly` and GA4 `analytics.readonly`. End-user Google consent and property selection have not yet run.
@@ -95,3 +95,11 @@ Validation: 20/20 focused unit tests pass; production Astro build and Wrangler d
 ## PR checkpoint - 2026-12-05
 
 PR #1 is open and unmerged at https://github.com/sweetpaseo/rancangloka/pull/1 (head `5c3a3cfe86668728aacf89d7b6ba3b38d1d98c61`). The Cloudflare check initially failed because its captured build snapshot omitted the Astro build step, leaving no `dist` for Wrangler. Retry repeated the same snapshot. Current Worker build settings show `npm run build` then `npx wrangler deploy`; a follow-up commit should trigger the current settings. Production already runs version `9adf8a4a-f92a-42c8-ac0f-6615c683d599` and passed live smoke. Dependency install reported 17 advisories (1 critical); none were changed in this task.
+
+## 2026-12-05 PR scope checkpoint
+- Pushed docs follow-up commit `e563fa5` to `feat/google-growth-dashboard-20261203`.
+- PR #1 remains open and unmerged. Its current target `main` is stale: compare reports 372 commits ahead, 14 behind, 1,159 files, and 402,251 additions. Do not merge this PR as-is.
+- Compared against `feat/jev-lokamedia-integration`, the Google Growth branch is 7 commits ahead, 0 behind, with 39 files. This appears to be the appropriate stacked comparison base for a focused review, subject to repository-owner confirmation of branch integration order.
+- GitHub connector rejected both PR retarget and focused PR creation with HTTP 403 Resource not accessible by integration. No PR metadata was changed; no PR was merged.
+- Latest pushed commit has no GitHub commit status or workflow runs reported. Cloudflare's existing failed build snapshot still uses stale `Build command=None` and `Deploy command=npx wrangler versions upload`, despite current Worker settings showing `npm run build` and `npx wrangler deploy`.
+- Production Worker remains deployed as `9adf8a4a-f92a-42c8-ac0f-6615c683d599`; live API/auth checks and Google source statuses are unchanged. Known Google News timeout and GA4 no-data state remain documented.
