@@ -7500,3 +7500,11 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - GitHub connector rejected both PR retarget and focused PR creation with HTTP 403 Resource not accessible by integration. No PR metadata was changed; no PR was merged.
 - Latest pushed commit has no GitHub commit status or workflow runs reported. Cloudflare's existing failed build snapshot still uses stale `Build command=None` and `Deploy command=npx wrangler versions upload`, despite current Worker settings showing `npm run build` and `npx wrangler deploy`.
 - Production Worker remains deployed as `9adf8a4a-f92a-42c8-ac0f-6615c683d599`; live API/auth checks and Google source statuses are unchanged. Known Google News timeout and GA4 no-data state remain documented.
+
+## 2026-12-05 follow-up: PR and preview build
+- Closed PR #1 against stale `main` without merge. Opened draft PR #2 against `feat/jev-lokamedia-integration`; it is mergeable, 8 commits / 39 files, and remains draft.
+- PR #2 head advanced on GitHub to `b1ee129` after the MCP status note was updated through the browser. Cloudflare build `f6b6d850-de1b-466f-8457-7bacfa60b962` failed again and its snapshot still shows no build command plus `npx wrangler versions upload`.
+- Cloudflare current production Build settings show `npm run build` and `npx wrangler deploy`; however, this Worker is still on the legacy preview flow, where non-production branch build settings are separate/stale.
+- Inspected Cloudflare's one-way “Switch to Worker Previews” dialog. It requires preview variables/secrets/bindings to be configured first and cannot be reversed. Did not switch or alter production settings because preview access was not provisioned and would require copying/configuring resources.
+- Production Worker remains version `9adf8a4a-f92a-42c8-ac0f-6615c683d599`; no runtime, publication, or billing settings changed.
+- GitHub connector write calls returned 403; local git push still fails DNS. Local docs commit `cc2f59f` is based on `e563fa5`; remote branch currently includes browser commit `b1ee129`. Reconcile/rebase local docs commit before pushing when Git DNS is available. Exclude timestamped backup files.
