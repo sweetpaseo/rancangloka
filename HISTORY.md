@@ -7517,3 +7517,8 @@ Owner approved the one-way migration after Preview Base was configured. Cloudfla
 Preview Base is isolated from Production: D1 binds to `rancangloka_staging_db` and R2 to `rancangloka-media-staging`; `AUTO_PUBLISH=false` and `MEDIA_WORKER_ENABLED=false`. Preview Base does not contain the Production OAuth, admin, Hermes, or media credentials. Production tab verified unchanged: D1 `rancangloka_db`, R2 `rancangloka-media`, existing secrets retained, and `AUTO_PUBLISH=false`.
 
 PR #2 remains draft at head `7b094fa`; its old failed Cloudflare check captured the legacy settings and does not yet verify the new configuration. A post-migration build is still pending. No Worker production deployment, publication-system change, D1 migration, billing resource, or paid inference occurred.
+
+
+### WORKER_PREVIEWS_CONFIG_PARITY — 2026-12-05
+
+First post-migration PR build `ac72a8c2-9694-4201-9ce0-f4d715209c68` captured `npm run build` and `npx wrangler preview`; the Astro build passed. Wrangler required a top-level `[previews]` block in checked-in `wrangler.toml` matching the Dashboard Preview Base. Added only Preview vars and staging D1/R2 bindings. This does not change the Production environment or enable public Preview URLs. A new build after pushing the config repair remains pending.

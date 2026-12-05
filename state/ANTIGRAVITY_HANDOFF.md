@@ -986,3 +986,8 @@ Remaining follow-up: investigate Google News feed availability, keep Trends labe
 Worker Previews one-way migration is complete with Owner approval. Preview Base is isolated to staging D1 `rancangloka_staging_db` and staging R2 `rancangloka-media-staging`; `AUTO_PUBLISH=false`, `MEDIA_WORKER_ENABLED=false`; Production OAuth/admin/Hermes/media secrets were not copied. Production bindings and `AUTO_PUBLISH=false` were rechecked and unchanged. Preview build config is `npm run build` plus `npx wrangler preview`. Preview URLs are still disabled; branch builds are enabled.
 
 **Next action:** trigger a fresh PR #2 build from the current head and verify Cloudflare's captured settings and result. The currently visible failed GitHub check is the older legacy snapshot (`Build command=None`, `npx wrangler versions upload`) and is not a result of the new setup. Do not enable public Preview URLs until preview routes/auth and staging data exposure are reviewed. PR #2 remains a draft; its description still says 7 commits while GitHub shows 10. Keep timestamped backup files untracked/excluded. No production deploy, publication changes, billing, or paid inference occurred.
+
+
+### 2026-12-05 — Preview config parity follow-up
+
+Post-migration build `ac72a8c2-9694-4201-9ce0-f4d715209c68` proved the corrected CI commands and passed the Astro build. Wrangler's `npx wrangler preview` then failed with a missing `[previews]` block. The top-level Preview config is now added to `wrangler.toml` with the dashboard's two fail-closed vars and staging D1/R2 resources only. Commit/push and observe the next Cloudflare PR build. Preview URLs remain disabled; production has not been deployed or changed.

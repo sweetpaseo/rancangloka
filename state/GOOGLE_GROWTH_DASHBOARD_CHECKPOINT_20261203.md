@@ -126,3 +126,8 @@ Owner approved completing the one-way Worker Previews migration after preparing 
 - No public Preview URL is enabled. Review staged routes/auth behavior before enabling Preview URLs.
 
 No publication systems were modified.
+
+
+### 2026-12-05 — First post-migration build result
+
+Fresh Cloudflare PR build `ac72a8c2-9694-4201-9ce0-f4d715209c68` captured the corrected commands (`npm run build`, `npx wrangler preview`). Astro build completed successfully and emitted `dist`. Wrangler then stopped because the checked-in `wrangler.toml` lacked its required `[previews]` block. Added a top-level Preview-only section mirroring the already verified dashboard staging settings: `AUTO_PUBLISH=false`, `MEDIA_WORKER_ENABLED=false`, D1 staging, and R2 staging. Production settings are unchanged. Commit/push this config repair and verify a fresh build; Preview URLs remain disabled.
