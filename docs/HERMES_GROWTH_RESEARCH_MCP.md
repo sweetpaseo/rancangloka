@@ -18,11 +18,11 @@ Missing or invalid Bearer authentication returns HTTP 401. A missing Worker secr
 
 ## Verified 2026-12-05
 
-- Production Worker version e69b06b8-2582-4736-a410-21bae1bf5a11.
+- Earlier MCP handshake verification was on Worker version e69b06b8-2582-4736-a410-21bae1bf5a11; the final dashboard/data update is active on version `9adf8a4a-f92a-42c8-ac0f-6615c683d599`.
 - Hermes connection test lists rancangloka_growth_research.
 - External client: initialize 200, initialized notification 202, tools/list 200 with one tool, and tools/call 200 with status success.
 - Missing-token external request: HTTP 401.
-- Live topic check: Search Console ok (one matching query), Google Analytics ok (aggregate analytics present), Trends manual_observations, Keyword Planner csv_import_ready, Google News unavailable during the test.
+- Earlier topic check returned Search Console ok (one matching query) and aggregate GA4 data; the later dashboard range currently returns GA4 `no_data`. Trends was manual_observations, Keyword Planner csv_import_ready, and Google News unavailable.
 
 The previous REST GET adapter remains available at /api/internal/v1/growth-research?topic=... with the same Bearer requirement. Keep all bearer values in encrypted service secret storage and redact them from logs.
 ## 2026-12-05 - Hermes Gateway restart persistence
@@ -41,4 +41,9 @@ The previous REST GET adapter remains available at /api/internal/v1/growth-resea
 - Current live dashboard smoke: GSC `ok`; GA4 `no_data`; Trends `csv_and_manual_ready`; Keyword Planner `csv_import_ready`; News `NEWS_TIMEOUT`. Public home 200; missing Bearer MCP 401. Tests 20/20; build and Wrangler dry-run passed.
 
 
-- Review PR #1 (open, unmerged): https://github.com/sweetpaseo/rancangloka/pull/1. Its first Cloudflare build snapshot omitted `npm run build`, so CI failed when Wrangler could not find `dist`; a repeat used the same snapshot. Current Worker settings show `npm run build` and `npx wrangler deploy`; confirm a fresh commit picks up these settings. Production deployment is already active and verified independently.
+## PR and build checkpoint - 2026-12-05
+
+- PR #1 targeting stale `main` was closed without merging; it showed 1,159 files and 372 commits because `main` is 14 commits behind the working line.
+- Draft PR #2 is open against `feat/jev-lokamedia-integration`: 7 commits, 39 files, mergeable with no conflicts. It remains draft and must not be merged until the Cloudflare check passes and the base integration order is confirmed.
+- Current Worker Settings > Builds in Cloudflare visibly shows build command `npm run build` and deploy command `npx wrangler deploy`. The latest failed build snapshot still shows old settings (`None` and `npx wrangler versions upload`), so a fresh commit/build is needed to confirm the corrected settings are picked up.
+- Production remains active on Worker version `9adf8a4a-f92a-42c8-ac0f-6615c683d599`. Source-specific limitations remain documented above. No publication or billing changes.
