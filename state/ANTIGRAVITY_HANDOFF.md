@@ -1,3 +1,21 @@
+# CURRENT HANDOFF - GOOGLE GROWTH LIVE SEARCH CONSOLE (2026-12-04)
+
+## Verified production state
+- Worktree: E:\antigravity\rancangloka\scratch\google-growth-dashboard-20261203
+- Branch: feat/google-growth-dashboard-20261203; baseline ea74960.
+- Cloudflare Wrangler grant is restricted to the RancangLoka owner account only. The prior all-account grant was revoked. Optional scopes: Workers Scripts Write, Workers Routes Write, D1 Write, Account Zone Read; Wrangler's required background access is also present.
+- Remote D1 migration check succeeded: no migrations to apply.
+- Production Worker includes the OAuth callback state-cookie fix and independent Search Console / GA4 property handling. Latest deployed version: bc2d7d96-b34c-44c7-be1e-dcc90ac127c1.
+- Google OAuth is connected with read-only Search Console and Analytics scopes; refresh token remains encrypted.
+- Search Console property https://rancangloka.com/ is saved in D1. Live 28-day report loaded for 6 Nov–3 Dec 2026: 1 click, 144 impressions, CTR 0.7%, and query rows returned.
+- The connected Google account has no GA4 property: Google Analytics shows “Welcome to Google Analytics / Start measuring”; D1 ga4_property_id remains null. GA4 metrics are therefore not available yet.
+- Verification: Astro build passed; targeted OAuth / migration tests 4/4 passed; git diff --check passed. No paid service, billing change, or publication-system change.
+
+## Next step for GA4
+- Use an existing GA4 property by granting the connected account access or reconnecting the account that owns it.
+- If no property exists, the owner must decide whether to create one and install its measurement tag. Installing a site tag is a publication-system change and remains outside this repair's approved scope.
+- Once an accessible property exists, select it on Analitik & Google and verify live GA4 reports. Search Console is already working.
+
 # 🤖 Antigravity Master Milestone Handoff: CRITICAL_HISTORY_PRESERVATION_CORRECTION
 
 **Tanggal / Waktu:** 2026-11-27T19:05:00+07:00  
@@ -858,3 +876,126 @@ Pengujian visual telah dieksekusi langsung pada browser nyata via `browser_subag
   - `ARTICLE_PUBLISHED = NO` (Status tetap `DRAFT`, HTTP 404 pada URL publik, nihil di `post-sitemap.xml`)
   - `PRODUCTION_APPROVALS = 0` (Wajib disetujui manual oleh Chief Editor / Owner melalui antarmuka admin)
 - **Production Review URL:** `https://rancangloka.com/admin/preview/menata-denah-rumah-lebar-5-6-meter-solusi-sirkulasi-bukaan-ruang-tengah-tidak-pengap`
+
+
+## 2026-12-03 — Google Growth Dashboard checkpoint
+**Safe point:** isolated development branch `feat/google-growth-dashboard-20261203` at worktree `E:\\antigravity\\rancangloka\\scratch\\google-growth-dashboard-20261203`, based on `db99207`. The main worktree was not modified.
+
+- Dashboard menu: **Pertumbuhan → Analitik & Google** and **Distribusi & UTM**.
+- Google integration: read-only Search Console + GA4 OAuth, encrypted refresh-token storage, accessible-property selection, 28-day reporting.
+- Distribution: manually generated UTM campaign links only; no auto-posting or publication changes.
+- Migration: `db/migrations/0043_google_growth_integrations.sql` (not applied remotely).
+- Build: `npm run build` passed (exit code 0); no test suite run.
+- Operator instructions: `docs/GOOGLE_GROWTH_DASHBOARD.md`.
+- Production unchanged. Still pending explicit release/configuration work: Google Cloud API/OAuth client setup, Worker secrets, approved production D1 migration, deploy, then operator Google consent and external smoke check. No credentials or tokens were exposed.
+
+
+## 2026-12-03 — Research functions implementation checkpoint
+Safe worktree: \`E:\\antigravity\\rancangloka\\scratch\\google-growth-dashboard-20261203\`, branch \`feat/google-growth-dashboard-20261203\`. Main worktree and production remain untouched.
+
+Implemented:
+- Admin navigation **Pertumbuhan → Riset Topik & Keyword**.
+- Search Console finalized query retrieval (90 days, 3-day freshness buffer), question extraction, topic-specific Google News RSS, manual Trends notes, and Keyword Planner CSV import.
+- Read-only Hermes HTTP adapter at \`/api/internal/v1/growth-research?topic=...\`; requires separately stored Worker secret \`HERMES_GROWTH_RESEARCH_TOKEN\`. Tool descriptor contract: \`docs/HERMES_GROWTH_RESEARCH_MCP.md\`.
+- Manual Trend observations are explicitly labeled; official Trends API alpha access is not assumed. Ads CSV import only; no Ads write scope or ad spend.
+- Verification: 9/9 unit tests passed; build passed; live Google News RSS smoke returned 5 entries; migration SQL and constraints passed in-memory SQLite.
+- Local Wrangler D1 migration command failed before applying because Workerd does not accept \`enhanced_error_serialization\`; no remote D1 migration was attempted.
+- Still needs release setup before Hermes can call it: configure Worker token and Google OAuth secrets, apply reviewed D1 migration, deploy code, register the tool on the hosted MCP bridge, then run live authenticated GSC/GA4 and MCP calls. Do not claim these as active until verified.
+
+
+## 2026-12-04 — Google API access preflight
+- Google OAuth isn't configured in selected GCP project \`SEO Tools\`; there are no OAuth clients there. No API enabling, OAuth credentials, billing, or D1 changes have been made.
+- No Google-related secrets exist in the checked production or staging RancangLoka Worker secret-name lists. Values were not read.
+- The GCP console showed a potential account policy alert for the default selected project; that project was not used. Search Console API pricing documentation says the API is free of charge; GA4 APIs are quota-limited. No paid API/inference is planned.
+- Owner approval requested for dedicated no-billing project versus reusing \`SEO Tools\`, and for transmitting OAuth Client ID/Secret + encryption key into RancangLoka Worker secrets. Wait before any security-sensitive changes.
+
+
+## 2026-12-04 — Google OAuth/Worker configuration update
+
+- Owner approved a dedicated free/no-billing Google Cloud project and read-only OAuth setup. Project **RancangLoka Google Growth** was created with no billing account. Search Console API, Google Analytics Admin API, and Google Analytics Data API are enabled.
+- OAuth consent configuration was created in **Testing** mode with the owner as the only test user. A Web application OAuth client uses the exact callback `https://rancangloka.com/admin/google/callback`. The scopes implemented in the branch remain read-only: Search Console `webmasters.readonly` and GA4 `analytics.readonly`. End-user Google consent and property selection have not yet run.
+- After owner approval, production Worker `rancangloka` received encrypted secrets `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, and `GOOGLE_GROWTH_KEK`. Cloudflare showed the new version at **100% Ready**. Secret values were not recorded in files or output.
+- External smoke: homepage and Worker root return HTTP 200; known admin settings endpoint returns 401 without a session. Growth admin and Hermes research endpoints returned HTTP 500, as did a deliberately nonexistent API path. This confirms the public error behavior but does **not** validate Google API access; the feature route/code is not yet proven present in production.
+- Feature implementation remains on development branch `feat/google-growth-dashboard-20261203`, HEAD `db992075f2a232a73a1ed0220d9ff6e7331e0f07`. No code release and no D1 migration were performed. Migration `0043_google_growth_integrations.sql` remains unapplied. The dashboard, external OAuth callback, and Search Console/GA4 calls therefore remain unverified end-to-end.
+- Remaining release gates: review and approve feature code release; separately approve/apply migration 0043; deploy the feature; then run owner consent, select GSC/GA4 properties, and verify real read-only reports. Hermes MCP bridge registration remains separate; its bearer token is not configured or transmitted. No billing, paid inference, content publishing, or publication-system change occurred.
+
+
+- Credential hygiene: the initial temporary OAuth client was deleted and replaced before the production secret deployment. Only the replacement client is active; no credential values were written to the repository.
+
+
+## 2026-12-04 ? Google Growth production release
+- Production Worker deployed, version `60c73879-87cd-4175-b552-fd86cdedbb1b`; commits `fe3d924` and `915ab0c` on `feat/google-growth-dashboard-20261203`.
+- D1 migration `0043_google_growth_integrations.sql` applied. Wrangler config now explicitly includes `rancangloka.com` custom domain and `AUTO_PUBLISH=false`, preserving the existing production safety setting. Cron triggers and bindings retained.
+- Verified build, relevant tests 9/9, Wrangler dry-run, root 200, admin unauthenticated redirects 302, API unauthorized rejection 401. Existing analytics screen preserved; new Google panel at `/admin/google`.
+- Remaining owner-session step: authenticate to admin and complete read-only Google OAuth consent/property selection to validate live GSC and GA4 data. Hosted Hermes connection is not verified: no bearer token was provisioned; no token may be inferred or printed. Publishing was untouched; no paid resources or inference used.
+## 2026-12-05 - Google Growth MCP safe checkpoint
+
+Production state is verified on the existing Worker:
+- MCP endpoint: https://rancangloka.com/api/internal/v1/growth-research/mcp
+- Production Worker version: e69b06b8-2582-4736-a410-21bae1bf5a11
+- Dedicated encrypted production secret HERMES_GROWTH_RESEARCH_TOKEN is configured; never put its value in notes, files, or output.
+- Hermes default profile has active HTTP transport server rancangloka-growth-research with mandatory Bearer authentication. Hermes Test connection lists rancangloka_growth_research.
+- External MCP protocol probe passed initialize (200, protocol 2025-03-26), initialized notification (202), tools/list (200, one tool), and tools/call (200, status success). Missing Bearer auth was rejected with HTTP 401.
+- Live read-only topic probe confirmed Search Console ok (one matching query) and Google Analytics ok (aggregate data present). Google News was unavailable; Trends remains manual observations; Keyword Planner CSV import is ready.
+- Build passed, growth unit tests 15/15 passed, Wrangler dry-run passed. Existing D1/R2/AI bindings, AUTO_PUBLISH=false, and four cron schedules were retained. No publication or paid inference was performed.
+- Workspace branch is feat/google-growth-dashboard-20261203, HEAD ea74960, with 17 dirty paths. No commit or PR was created; do not reset or stage the pre-existing working changes.
+
+Remaining follow-up: investigate Google News feed availability, keep Trends labeled as manual until official access exists, and prepare a clean review commit/PR without including unrelated or pre-existing work. A Codex-specific MCP client configuration was not installed; protocol interoperability was checked using an external JSON-RPC MCP client and Hermes' own connection test.
+## 2026-12-05 - Hermes Gateway restart persistence
+
+- Restarted the SumoPod Hermes Gateway after confirming zero active sessions. The Gateway briefly reported stopped during the restart, then returned to Running.
+- The default-profile rancangloka-growth-research server remained enabled after restart. Re-running Test connection listed rancangloka_growth_research (one tool).
+- The Gateway restart event log surfaced its recurring install-out-of-sync warning (pnpm missing or outdated); the service nevertheless returned to Running and the MCP connection test passed. Investigate before any future Hermes package rebuild or upgrade.
+
+
+## 2026-12-05 - Google Growth research release handoff
+
+- Active production Worker version: `9adf8a4a-f92a-42c8-ac0f-6615c683d599`; deployed to the existing top-level `rancangloka.com` route/account. No migrations, environment changes, or publication behavior changes.
+- Current verified source statuses for `plafon gypsum`: GSC `ok`; GA4 `no_data` for the reporting range (tag is present in public HTML); Trends `csv_and_manual_ready`; Keyword Planner `csv_import_ready`; News `NEWS_TIMEOUT` with browser fallback URL.
+- CSV workflows: Google Trends CSV imports its actual score points and stores range/final score/derived direction; Keyword Planner CSV uses exact counts, treats ranges as unavailable volume, and deduplicates within and across imports.
+- QA: 20 focused tests pass; build, Wrangler dry-run, and diff check pass. Live UI smoke passed. Home 200, admin research unauthenticated 401, MCP no-Bearer 401. Hermes connection and authenticated protocol checks were verified on Dec 5 before this UI/data-status follow-up.
+- Next: prepare or update a focused PR from `feat/google-growth-dashboard-20261203`; exclude `*.bak-20261204-*`. If desired, diagnose Cloudflare Worker outbound access to Google News RSS separately; do not claim source availability until a live result is observed. GA4 will need real visits and processing before reports populate. No secret values are in this handoff.
+
+
+## PR/build status - 2026-12-05
+
+- PR #1 is open and not merged: https://github.com/sweetpaseo/rancangloka/pull/1.
+- Cloudflare check on first commit failed: captured build configuration had `Build command=None`, so deploy could not find `dist`. Manual retry replayed the same snapshot and failed the same way.
+- Current Worker Settings > Builds visibly reports `npm run build` and `npx wrangler deploy`. Push this documentation follow-up and inspect the new PR status check to confirm it picked up current settings.
+- Production remains healthy on version `9adf8a4a-f92a-42c8-ac0f-6615c683d599`; live home, admin research auth, MCP mandatory Bearer, and research dashboard were checked. Cloudflare dependency install reported 17 advisories (including 1 critical); leave dependencies unchanged pending a focused audit.
+
+## 2026-12-05 PR scope checkpoint
+- Pushed docs follow-up commit `e563fa5` to `feat/google-growth-dashboard-20261203`.
+- PR #1 remains open and unmerged. Its current target `main` is stale: compare reports 372 commits ahead, 14 behind, 1,159 files, and 402,251 additions. Do not merge this PR as-is.
+- Compared against `feat/jev-lokamedia-integration`, the Google Growth branch is 7 commits ahead, 0 behind, with 39 files. This appears to be the appropriate stacked comparison base for a focused review, subject to repository-owner confirmation of branch integration order.
+- GitHub connector rejected both PR retarget and focused PR creation with HTTP 403 Resource not accessible by integration. No PR metadata was changed; no PR was merged.
+- Latest pushed commit has no GitHub commit status or workflow runs reported. Cloudflare's existing failed build snapshot still uses stale `Build command=None` and `Deploy command=npx wrangler versions upload`, despite current Worker settings showing `npm run build` and `npx wrangler deploy`.
+- Production Worker remains deployed as `9adf8a4a-f92a-42c8-ac0f-6615c683d599`; live API/auth checks and Google source statuses are unchanged. Known Google News timeout and GA4 no-data state remain documented.
+
+## 2026-12-05 follow-up: PR and preview build
+- Closed PR #1 against stale `main` without merge. Opened draft PR #2 against `feat/jev-lokamedia-integration`; it is mergeable, 8 commits / 39 files, and remains draft.
+- PR #2 head advanced on GitHub to `b1ee129` after the MCP status note was updated through the browser. Cloudflare build `f6b6d850-de1b-466f-8457-7bacfa60b962` failed again and its snapshot still shows no build command plus `npx wrangler versions upload`.
+- Cloudflare current production Build settings show `npm run build` and `npx wrangler deploy`; however, this Worker is still on the legacy preview flow, where non-production branch build settings are separate/stale.
+- Inspected Cloudflare's one-way “Switch to Worker Previews” dialog. It requires preview variables/secrets/bindings to be configured first and cannot be reversed. Did not switch or alter production settings because preview access was not provisioned and would require copying/configuring resources.
+- Production Worker remains version `9adf8a4a-f92a-42c8-ac0f-6615c683d599`; no runtime, publication, or billing settings changed.
+- GitHub connector write calls returned 403; local git push still fails DNS. Local docs commit `cc2f59f` is based on `e563fa5`; remote branch currently includes browser commit `b1ee129`. Reconcile/rebase local docs commit before pushing when Git DNS is available. Exclude timestamped backup files.
+
+
+## 2026-12-05 — Cloudflare preview build follow-up
+
+Worker Previews one-way migration is complete with Owner approval. Preview Base is isolated to staging D1 `rancangloka_staging_db` and staging R2 `rancangloka-media-staging`; `AUTO_PUBLISH=false`, `MEDIA_WORKER_ENABLED=false`; Production OAuth/admin/Hermes/media secrets were not copied. Production bindings and `AUTO_PUBLISH=false` were rechecked and unchanged. Preview build config is `npm run build` plus `npx wrangler preview`. Preview URLs are still disabled; branch builds are enabled.
+
+**Next action:** trigger a fresh PR #2 build from the current head and verify Cloudflare's captured settings and result. The currently visible failed GitHub check is the older legacy snapshot (`Build command=None`, `npx wrangler versions upload`) and is not a result of the new setup. Do not enable public Preview URLs until preview routes/auth and staging data exposure are reviewed. PR #2 remains a draft; its description still says 7 commits while GitHub shows 10. Keep timestamped backup files untracked/excluded. No production deploy, publication changes, billing, or paid inference occurred.
+
+
+### 2026-12-05 — Preview config parity follow-up
+
+Post-migration build `ac72a8c2-9694-4201-9ce0-f4d715209c68` proved the corrected CI commands and passed the Astro build. Wrangler's `npx wrangler preview` then failed with a missing `[previews]` block. The top-level Preview config is now added to `wrangler.toml` with the dashboard's two fail-closed vars and staging D1/R2 resources only. Commit/push and observe the next Cloudflare PR build. Preview URLs remain disabled; production has not been deployed or changed.
+
+
+### 2026-12-05 — Worker Previews 504 verification
+
+- Commit `a2151d0` added the checked-in `[previews]` configuration matching the already configured Preview Base: fail-closed vars plus staging D1/R2 only. It does not change Production.
+- Cloudflare PR build `bb38ee2d-eab1-4fd1-b645-fbf7201fd758` captured `npm run build` and `npx wrangler preview`. Astro build passed; Wrangler read the static assets, then failed while requesting Cloudflare's Worker Preview API with HTTP 504 Gateway Timeout. One explicit retry failed at the same Cloudflare API request, after the build/upload step. This is an infrastructure/API timeout after successful compilation, not the earlier missing-config error.
+- Preview URLs remain disabled. No Preview Worker version was created in either attempt. The Production deployment was not invoked by these Preview builds; the last verified Production version remains `9adf8a4a-f92a-42c8-ac0f-6615c683d599` at 100% traffic. Production bindings and `AUTO_PUBLISH=false` remain unchanged.
+- Result: Preview configuration and Astro compilation are verified; full Worker Preview execution is still blocked by Cloudflare's 504. Stop retrying until the Cloudflare API recovers or support confirms the outage. No publication system, credentials, billing resource, or paid inference was changed.

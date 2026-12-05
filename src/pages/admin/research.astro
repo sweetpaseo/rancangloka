@@ -1,0 +1,141 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { buildGoogleTrendsExploreUrl } from '../../lib/growth/research.mjs';
+
+const topic = String(Astro.url.searchParams.get('topic') || '').trim().slice(0, 120);
+const error = Astro.url.searchParams.get('error') || '';
+const saved = Astro.url.searchParams.get('trend') === 'saved';
+const imported = Astro.url.searchParams.get('keywords') || '';
+const keywordDuplicates = Astro.url.searchParams.get('keyword_duplicates') || '0';
+const trendsImported = Astro.url.searchParams.get('trends_imported') === '1';
+let trendsUrl = 'https://trends.google.com/trends/';
+try { if (topic.length >= 2) trendsUrl = buildGoogleTrendsExploreUrl(topic, 'ID'); } catch {}
+---
+<AdminLayout title="Riset Topik Google">
+  <main class="mx-auto max-w-6xl space-y-6">
+    <header class="border-b border-slate-200 pb-5">
+      <p class="text-xs font-bold uppercase tracking-wide text-blue-700">Pertumbuhan · Riset</p>
+      <h1 class="mt-1 text-2xl font-bold text-slate-900">Riset Topik & Keyword</h1>
+      <p class="mt-2 max-w-3xl text-sm text-slate-600">Gabungkan kueri RancangLoka, berita baru, catatan Google Trends, dan ekspor Keyword Planner. Setiap sumber ditandai agar sinyal tidak tertukar dengan fakta.</p>
+    </header>
+    {error && <p role="status" class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Aksi belum tersimpan ({error}). Periksa skema database dan format masukan.</p>}
+    {saved && <p role="status" class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">Catatan Trends tersimpan dengan label input manual.</p>}
+    {imported && <p role="status" class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">{imported} ide baru tersimpan; {keywordDuplicates} duplikat dalam file atau database dilewati.</p>}
+    {trendsImported && <p role="status" class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">Ringkasan rentang dan arah minat dari CSV Trends tersimpan. Skor yang disimpan adalah titik terakhir pada file.</p>}
+
+    <section class="rounded-2xl border border-slate-200 bg-white p-5">
+      <h2 class="font-bold text-slate-900">Temukan sinyal untuk satu topik</h2>
+      <form id="research-form" class="mt-4 flex flex-col gap-3 sm:flex-row">
+        <label class="sr-only" for="topic">Topik riset</label>
+        <input id="topic" name="topic" value={topic} minlength="2" maxlength="120" required placeholder="Contoh: ventilasi rumah tropis" class="min-w-0 flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm">
+        <button class="rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800" type="submit">Cari sinyal</button>
+        <a id="trends-link" href={trendsUrl} target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-300 px-4 py-2 text-center text-sm font-semibold text-slate-700">Buka Google Trends</a>
+      </form>
+      <p class="mt-3 text-xs leading-5 text-slate-500">News memakai feed RSS Google News sebagai penemuan awal; detail dan klaim tetap perlu diverifikasi di penerbit. Kueri dan pertanyaan Search Console hanya mencerminkan properti RancangLoka.</p>
+      <div id="research-status" class="mt-4 text-sm text-slate-600" aria-live="polite">Masukkan topik untuk memuat sumber riset.</div>
+      <div id="research-results" class="mt-4 space-y-5"></div>
+    </section>
+
+    <div class="grid gap-6 lg:grid-cols-2">
+      <section class="rounded-2xl border border-slate-200 bg-white p-5">
+        <h2 class="font-bold text-slate-900">Catat pengamatan Google Trends</h2>
+        <p class="mt-1 text-sm text-slate-600">API Trends resmi masih memerlukan akses alpha. Untuk data tanpa API, ekspor CSV dari Google Trends lalu impor di bawah; kamu juga bisa mencatat pengamatan manual. Sistem tidak mengarang skor.</p>
+        <form method="post" enctype="multipart/form-data" action="/api/admin/growth/trends" class="mt-4 space-y-3 rounded-xl bg-slate-50 p-3">
+          <label class="block text-sm font-medium">Topik CSV<input name="topic" value={topic} required minlength="2" maxlength="120" placeholder="Harus sama dengan topik di Google Trends" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></label>
+          <input type="file" name="trendsCsv" accept=".csv,text/csv" required class="block w-full text-sm">
+          <p class="text-xs text-slate-500">Ekspor CSV dari Google Trends. Sistem menyimpan skor terakhir dan membandingkan titik pertama/terakhir (perubahan minimal 3 poin) untuk label arah.</p>
+          <button class="rounded-xl bg-slate-800 px-4 py-2 text-sm font-semibold text-white">Impor CSV Trends</button>
+        </form>
+        <form method="post" action="/api/admin/growth/trends" class="mt-4 space-y-3">
+          <label class="block text-sm font-medium">Topik<input name="topic" value={topic} required minlength="2" maxlength="120" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></label>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="block text-sm font-medium">Periode yang diamati<input name="period" required maxlength="80" placeholder="Contoh: 12 bulan terakhir" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></label>
+            <label class="block text-sm font-medium">Arah tren
+              <select name="direction" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+                <option value="UNASSESSED">Belum dinilai</option><option value="RISING">Naik</option><option value="STABLE">Stabil</option><option value="FALLING">Turun</option>
+              </select>
+            </label>
+          </div>
+          <label class="block text-sm font-medium">Indeks minat 0–100, opsional<input name="score" type="number" min="0" max="100" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></label>
+          <label class="block text-sm font-medium">Catatan<textarea name="notes" maxlength="800" rows="2" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></textarea></label>
+          <button class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800">Simpan catatan manual</button>
+        </form>
+      </section>
+      <section class="rounded-2xl border border-slate-200 bg-white p-5">
+        <h2 class="font-bold text-slate-900">Impor Keyword Planner</h2>
+        <p class="mt-1 text-sm text-slate-600">Impor CSV yang diekspor dari Google Keyword Planner. Tidak perlu memberi Hermes akses Ads atau izin mengubah kampanye.</p>
+        <form method="post" enctype="multipart/form-data" action="/api/admin/growth/keywords" class="mt-4 space-y-3">
+          <input type="file" name="keywordCsv" accept=".csv,text/csv" required class="block w-full text-sm">
+          <p class="text-xs text-slate-500">CSV perlu kolom “Keyword” dan opsional “Avg. monthly searches”. Maksimum 2 MB.</p>
+          <button class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800">Impor CSV</button>
+        </form>
+      </section>
+    </div>
+    <section class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-xs leading-5 text-blue-950">
+      Hermes terhubung lewat endpoint MCP internal dengan Bearer wajib dan cakupan hanya-baca. Hasil riset tidak menerbitkan artikel, mengubah jadwal, atau membuat posting.
+    </section>
+  </main>
+</AdminLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#research-form');
+  const input = document.querySelector<HTMLInputElement>('#topic');
+  const statusNode = document.querySelector<HTMLElement>('#research-status');
+  const resultsNode = document.querySelector<HTMLElement>('#research-results');
+  const trendsLink = document.querySelector<HTMLAnchorElement>('#trends-link');
+  const mk = (tag: string, text: string, className = '') => {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (className) el.className = className;
+    return el;
+  };
+  const section = (title: string, rows: any[], render: (row: any) => HTMLElement) => {
+    const box = mk('section', '', 'border-t border-slate-200 pt-4');
+    box.append(mk('h3', title, 'font-semibold text-slate-900'));
+    if (!rows?.length) box.append(mk('p', 'Belum ada data dari sumber ini.', 'mt-2 text-sm text-slate-500'));
+    else {
+      const list = mk('ul', '', 'mt-2 space-y-2');
+      rows.forEach((row) => { const li = mk('li', '', 'rounded-lg bg-slate-50 p-3 text-sm'); li.append(render(row)); list.append(li); });
+      box.append(list);
+    }
+    return box;
+  };
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const topic = input?.value.trim() || '';
+    if (topic.length < 2) return;
+    if (trendsLink) trendsLink.href = 'https://trends.google.com/trends/explore?geo=ID&q=' + encodeURIComponent(topic);
+    if (statusNode) statusNode.textContent = 'Mengambil Google News dan sinyal Search Console…';
+    if (resultsNode) resultsNode.replaceChildren();
+    try {
+      const response = await fetch('/api/admin/growth/research?topic=' + encodeURIComponent(topic), { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data?.error || 'Permintaan gagal');
+      if (statusNode) statusNode.textContent = 'Diperbarui ' + new Date(data.fetchedAt).toLocaleString('id-ID') + ' · status sumber ditampilkan di bawah.';
+      if (!resultsNode) return;
+      const statuses = Object.entries(data.sources || {}).map(([name, value]: [string, any]) => name + ': ' + value.status + (value.code ? ' (' + value.code + ')' : '')).join(' · ');
+      resultsNode.append(mk('p', statuses, 'text-xs text-slate-500'));
+      if (data.sources?.googleNews?.fallbackUrl) {
+        const newsSearch = document.createElement('a'); newsSearch.href = data.sources.googleNews.fallbackUrl; newsSearch.target = '_blank'; newsSearch.rel = 'noopener noreferrer'; newsSearch.textContent = 'Buka hasil Google News di browser'; newsSearch.className = 'inline-block text-sm font-medium text-blue-700 hover:underline';
+        resultsNode.append(newsSearch);
+      }
+      resultsNode.append(section('Pertanyaan dari kueri Search Console', data.questions, (row) => mk('span', row.query + ' · ' + row.impressions + ' tayangan', 'text-slate-800')));
+      if (data.sources?.googleAnalytics?.status === 'no_data') resultsNode.append(mk('p', 'GA4 belum memiliki baris data pada rentang ini. Tag pengukuran terlihat pada situs, tetapi laporan baru akan muncul setelah Google menerima kunjungan.', 'rounded-lg bg-amber-50 p-3 text-xs text-amber-900'));
+      if (data.analytics) {
+        const summary = data.analytics.summary;
+        if (summary) resultsNode.append(mk('p', 'GA4 agregat (' + (data.analytics.range?.startDate || '') + '–' + (data.analytics.range?.endDate || '') + '): ' + summary.users + ' pengguna, ' + summary.sessions + ' sesi, ' + summary.views + ' tampilan. Konteks seluruh properti; tidak diatribusikan ke topik ini.', 'rounded-lg bg-blue-50 p-3 text-xs text-blue-950'));
+        resultsNode.append(section('Negara teratas di GA4 (agregat properti)', data.analytics.countries, (row) => mk('span', row.value + ' · ' + row.sessions + ' sesi · ' + row.users + ' pengguna', 'text-slate-800')));
+        resultsNode.append(section('Perangkat di GA4 (agregat properti)', data.analytics.devices, (row) => mk('span', row.value + ' · ' + row.sessions + ' sesi · ' + row.users + ' pengguna', 'text-slate-800')));
+      }
+      resultsNode.append(section('Berita Google News untuk ditinjau', data.news, (row) => {
+        const a = document.createElement('a'); a.href = row.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = row.title; a.className = 'font-medium text-blue-800 hover:underline';
+        const wrap = mk('div', row.publisher + (row.publishedAt ? ' · ' + new Date(row.publishedAt).toLocaleDateString('id-ID') : ''), 'mt-1 text-xs text-slate-500'); wrap.prepend(a); return wrap;
+      }));
+      resultsNode.append(section('Ide Keyword Planner yang pernah diimpor', data.keywordIdeas, (row) => mk('span', row.keyword + (row.avg_monthly_searches !== null ? ' · ' + row.avg_monthly_searches + ' pencarian/bulan' : ''), 'text-slate-800')));
+      resultsNode.append(section('Catatan tren manual tersimpan', data.trends, (row) => mk('span', row.topic + ' · ' + row.trend_direction + (row.interest_score !== null ? ' · indeks ' + row.interest_score : '') + ' · ' + row.period_label, 'text-slate-800')));
+    } catch (error: any) {
+      if (statusNode) statusNode.textContent = 'Riset gagal dimuat: ' + String(error?.message || 'kesalahan jaringan');
+    }
+  });
+  if (input?.value.trim().length >= 2) form?.requestSubmit();
+</script>

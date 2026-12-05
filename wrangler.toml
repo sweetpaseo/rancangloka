@@ -1,7 +1,8 @@
 name = "rancangloka"
 main = "src/worker.ts"
 assets = { directory = "dist" }
-compatibility_date = "2024-09-01"
+routes = [{ pattern = "rancangloka.com", custom_domain = true }]
+compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat"]
 
 # Cloudflare Workers Caching (CONTENT_PROTECTION-1A)
@@ -35,10 +36,24 @@ crons = [
 
 # Decision Platform (JEV-6 + JEV-7A)
 [vars]
+AUTO_PUBLISH = "false"
 JEV_ENABLED = "true"
 JEV_MODE = "shadow"
 JEV_SHADOW_COLLECTOR_ENABLED = "true"
 MEDIA_WORKER_ENABLED = "true"
+
+# Cloudflare Worker Previews (isolated from Production)
+[previews.vars]
+AUTO_PUBLISH = "false"
+MEDIA_WORKER_ENABLED = "false"
+
+[[previews.d1_databases]]
+binding = "DB"
+database_id = "9e889739-0488-4667-8de8-5a731a0ae5b0"
+
+[[previews.r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "rancangloka-media-staging"
 
 # ==============================================================================
 # STAGING ENVIRONMENT (STRICTLY ISOLATED FROM PRODUCTION)

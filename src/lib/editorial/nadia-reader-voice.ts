@@ -745,6 +745,7 @@ export function evaluateReaderVoice(
     enableVoiceL4?: boolean;
     enableVoiceL5?: boolean;
     enforceAllBlockBreathing?: boolean;
+    requireQuestionHeadline?: boolean;
     focusKeyword?: string;
     goldenExemplar?: string;
     semanticEvaluator?: SemanticVoiceEvaluatorFn | null;
@@ -1455,13 +1456,70 @@ export function evaluateReaderVoice(
   // Decision Resolution (Strict Fail Closed Hierarchy & State Semantics Separation)
   // Invariant:
   // READER_VOICE_BLOCKED: ONLY for technical ambiguity / meaning-preservation risk / claim strengthening / raw syntax leakage
-  // READER_VOICE_REVISION_REQUIRED: ONLY for language/readability problems
+  // READER_VOICE_REVISION_REQUIRED: ONLY for language/readability problems or mandatory compliance failures
   // --------------------------------------------------------------------------
   let decision: ReaderVoiceWorkflowState = 'READER_VOICE_PASS';
+
+  // Mandatory Editorial V2 Invariants:
+  // 1. Mandatory Focus Keyword in Sentence #1
+  // 2. Mandatory Focus Keyword in Final Sentence
+  // 3. Genuine Question Headline ending with '?'
+  let mandatoryComplianceFailed = false;
+  if (options.focusKeyword && options.focusKeyword.trim()) {
+    const kw = options.focusKeyword.trim().toLowerCase();
+    const bodyText = content.replace(/^---[\s\S]*?---\s*/, '').replace(/<!--[\s\S]*?-->/g, '').trim();
+    const rawParagraphs = bodyText.split(/\n\s*\n/).map(p => p.trim()).filter(p => p.length > 0 && !p.startsWith('#') && !p.startsWith('|'));
+    const firstP = rawParagraphs[0] || '';
+    const lastP = rawParagraphs[rawParagraphs.length - 1] || '';
+    const firstSent = (firstP.split(/(?<=[.?!])\s+/).filter(s => s.trim().length > 5)[0] || firstP).toLowerCase();
+    const lastSent = (lastP.split(/(?<=[.?!])\s+/).filter(s => s.trim().length > 5).pop() || lastP).toLowerCase();
+
+    if (!firstSent.includes(kw)) {
+      mandatoryComplianceFailed = true;
+      revisionRequests.push({
+        section: 'Kalimat Pembuka (Mandatory Keyword Missing)',
+        currentPhrasing: firstP.slice(0, 100),
+        requestedImprovement: `MANDATORY_KEYWORD_FIRST_SENTENCE_MISSING: Kata kunci fokus "${options.focusKeyword}" wajib hadir secara alami di kalimat pertama pembuka naskah.`
+      });
+    }
+
+    if (!lastSent.includes(kw)) {
+      mandatoryComplianceFailed = true;
+      revisionRequests.push({
+        section: 'Kalimat Penutup (Mandatory Keyword Missing)',
+        currentPhrasing: lastP.slice(0, 100),
+        requestedImprovement: `MANDATORY_KEYWORD_FINAL_SENTENCE_MISSING: Kata kunci fokus "${options.focusKeyword}" wajib hadir secara alami di kalimat terakhir penutup naskah.`
+      });
+    }
+  }
+
+  const h1Match = content.match(/^#\s+(.+)$/m);
+  if (h1Match) {
+    const headline = h1Match[1].trim();
+    const isInterrogative = /\b(mana|kenapa|mengapa|bagaimana|apakah|benarkah|sudahkah|kapan|siapa|adakah|haruskah|mungkinkah|atau)\b|\bkah\b|vs\b/i.test(headline);
+
+    if (options.requireQuestionHeadline && (!headline.endsWith('?') || !isInterrogative)) {
+      mandatoryComplianceFailed = true;
+      revisionRequests.push({
+        section: 'Judul Artikel (Headline Form)',
+        currentPhrasing: headline,
+        requestedImprovement: `GENUINE_QUESTION_HEADLINE_REQUIRED: Judul artikel ("${headline}") wajib berupa pertanyaan rasa penasaran alami yang substantif.`
+      });
+    } else if (headline.endsWith('?') && !isInterrogative) {
+      // Headline mechanically ends with '?' but lacks interrogative curiosity structure
+      mandatoryComplianceFailed = true;
+      revisionRequests.push({
+        section: 'Judul Artikel (Genuine Question)',
+        currentPhrasing: headline,
+        requestedImprovement: `GENUINE_QUESTION_HEADLINE_REQUIRED: Judul artikel ("${headline}") hanya menempelkan tanda tanya tanpa struktur pertanyaan rasa penasaran alami yang substantif.`
+      });
+    }
+  }
 
   if (blockingIssues.length > 0) {
     decision = 'READER_VOICE_BLOCKED';
   } else if (
+    mandatoryComplianceFailed ||
     !problemFirstOpening.passed ||
     !spokenIndonesian.passed ||
     !translationese.passed ||
@@ -1834,25 +1892,9 @@ export function applyNadiaDeterministicPolish(
     }
   }
 
-  // 6. Automated Warm Decision Handoff for Comparison Articles
-  const isComparison = options?.isComparison ?? isComparisonContent(text, { title: options?.title });
-  if (isComparison) {
-    const paras = text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
-    const closingText = paras.slice(-2).join(' ');
-    const hasHandoff = AGENCY_HANDOFF_INDICATORS.some(ind => ind.test(closingText));
-    if (!hasHandoff && paras.length > 0) {
-      const handoffSentence = 'Pilihan akhir tetap kembali kepada kamu untuk menyesuaikan dengan kondisi nyata rumah kamu, batas kelembapan ruang, dan kesiapan pemeliharaan berkala.';
-      const lastIndex = paras.length - 1;
-      const lastP = paras[lastIndex];
-      if (options?.focusKeyword && lastP.toLowerCase().includes(options.focusKeyword.toLowerCase())) {
-        paras[lastIndex] = `${handoffSentence}\n\n${lastP}`;
-      } else {
-        paras[lastIndex] = `${lastP}\n\n${handoffSentence}`;
-      }
-      text = paras.join('\n\n');
-      changes.push('Otomasi penambahan serah-terima keputusan hangat (COMPARISON_WARM_DECISION_HANDOFF)');
-    }
-  }
+  // 6. Warm Decision Handoff Integrity (Editorial V2)
+  // Invariant: Warm advisory tone must emerge organically from the author's prose.
+  // Prohibit injecting hardcoded generic sentences or cross-domain boilerplate (e.g. bathroom/humidity text into roofs).
 
   // 7. Automated Short Paragraph Reflow (Conversational 2.1 & JEV Paragraph Compliance)
   const reflowed = refineParagraphsToShortBlocks(text, options?.maxWordsPerBlock || 55);
@@ -1869,6 +1911,11 @@ export function applyNadiaDeterministicPolish(
 
 /**
  * Builds the LLM prompt for Nadia's Language & Reader Voice editing pass.
+ * Strictly adheres to Editorial V2 Five-Pillar Framework:
+ * - Preserves natural conversational curiosity openings (banning rigid legacy Answer First destruction).
+ * - Preserves mandatory primary focus keyword in the first sentence.
+ * - Provides direct, calm reader value without forcing formulaic answers or academic stiffness.
+ * - Preserves Joko's authentic authorial voice and personal consultative presence.
  */
 export function buildNadiaEditingPrompt(
   draftMarkdown: string,
@@ -1879,11 +1926,17 @@ export function buildNadiaEditingPrompt(
   userPrompt: string;
 } {
   const systemPrompt = `Anda adalah Nadia, Audience & Language Editor di Dewan Redaksi RancangLoka.
-Peran Anda: Menyunting draf naskah hunian dari Joko agar memiliki suara redaksi Dewan Redaksi RancangLoka V3: santun, jernih, membumi, dan enak dibaca mengalir seperti majalah hunian berkualitas (misal: HGTV / Real Simple), bukan seperti teks terjemahan atau khotbah AI.
+Peran Anda: Menyunting draf naskah hunian dari Joko agar memiliki suara redaksi Dewan Redaksi RancangLoka V2: santun, jernih, membumi, dan enak dibaca mengalir seperti majalah hunian berkualitas (misal: HGTV / Real Simple), bukan seperti teks terjemahan atau khotbah AI.
 
-PRINSIP PENYUNTINGAN NADIA (EDITORIAL VOICE V3):
-1. ANSWER FIRST: Paragraf pertama (1–3 kalimat awal) WAJIB langsung menjawab pertanyaan inti topik atau menjelaskan topik dengan lugas dan ramah. Dilarang membuka dengan masalah fiktif ("Memilih X sering terasa rumit...") atau drama retoris ("Di sinilah dilema utamanya...").
-2. NATURAL STORYTELLING: Setelah jawaban awal, bawa pembaca masuk ke situasi nyata, ruang nyata (ruang tamu, kamar tidur, dapur), benda nyata, dan kebiasaan harian dengan alur santai.
+PRINSIP PENYUNTINGAN NADIA (EDITORIAL VOICE V2):
+1. PRESERVE CURIOSITY OPENING & FOCUS KEYWORD:
+   - DILARANG MENGHAPUS, MENGUBAH, ATAU MENGGANTI kalimat pembuka Joko jika sudah alami, memuat kata kunci fokus, dan memicu rasa penasaran pembaca.
+   - Kehadiran kata kunci semata BUKAN alasan untuk mempertahankan pembuka yang tidak akurat, menyesatkan, atau canggung.
+   - Nadia berhak memperbaiki atau memoles pembuka bila diperlukan, asalkan tetap mempertahankan penempatan kata kunci fokus alami di kalimat pertama, rasa penasaran alami (genuine curiosity), akurasi faktual, authorial voice, dan gaya L5 santai berisi.
+   - Jangan memaksakan pembukaan jawaban kaku (legacy Answer First) yang merusak pembuka rasa penasaran alami pembaca.
+   - Pastikan kata kunci fokus tetap hadir secara alami pada kalimat pertama dan kalimat penutup naskah.
+2. NATURAL STORYTELLING:
+   - Pertahankan alur santai yang membawa pembaca masuk ke situasi nyata, ruang nyata (ruang tamu, kamar tidur, dapur, atap), benda nyata, dan kebiasaan harian.
 3. BAHASA INDONESIA ALAMI (ANTI-TRANSLATIONESE):
    - Hapus struktur kalimat bahasa Inggris kaku (misal: "pertemuannya menekankan", "ruang kosong yang sulit digunakan", "diberikan melalui nada kayu", "penegasan struktural").
    - Ganti dengan Bahasa Indonesia wajar yang hidup (misal: "perpaduan kedua gaya ini mengutamakan", "ruangan yang terlalu kosong", "warna kayu alami", "aksen kontras agar tidak monoton").
@@ -1900,7 +1953,7 @@ PRINSIP PENYUNTINGAN NADIA (EDITORIAL VOICE V3):
 6. BATAS OTORITAS KETAT (STRICT INVARIANTS):
    - DILARANG mengubah atau menambahkan angka, persentase, satuan, standar SNI, atau klaim teknis.
    - DILARANG memperkuat klaim ("bisa mengurangi" DILARANG diubah jadi "pasti menghilangkan").
-   - DILARANG mengarang fakta baru.
+   - DILARANG mengarang fakta baru atau menyuntikkan testimoni fiktif.
    - Otoritas publikasi Anda adalah 0 (hanya menyunting bahasa).
 7. PERLINDUNGAN SUARA PERSONAL JOKO & EDITORIAL STANCE:
    - ${CANONICAL_SIGNATURE_EDITORIAL_VOICE.five_capability_pillars.editorial_intelligence.authorial_presence.guideline}

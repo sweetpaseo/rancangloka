@@ -82,6 +82,9 @@ const breadcrumbMap: Record<string, string[]> = {
   '/admin/watermark': ['Media Settings', 'Watermark'],
   '/admin/seo-audit': ['Audit SEO Konten'],
   '/admin/analytics': ['Kesehatan Sistem'],
+  '/admin/google': ['Pertumbuhan', 'Analitik & Google'],
+  '/admin/research': ['Pertumbuhan', 'Riset Topik & Keyword'],
+  '/admin/distribution': ['Pertumbuhan', 'Distribusi & UTM'],
   '/admin/subscribers': ['Pelanggan Newsletter'],
   '/admin/settings': ['Pengaturan Situs']
 };
@@ -132,6 +135,14 @@ const groups = [
     items: [
       { href: '/admin/seo-audit', label: 'Audit SEO Konten', icon: 'chart' },
       { href: '/admin/analytics', label: 'Kesehatan Sistem', icon: 'monitor' }
+    ]
+  },
+  {
+    label: 'PERTUMBUHAN',
+    items: [
+      { href: '/admin/research', label: 'Riset Topik & Keyword', icon: 'search' },
+      { href: '/admin/google', label: 'Analitik & Google', icon: 'chart' },
+      { href: '/admin/distribution', label: 'Distribusi & UTM', icon: 'upload' }
     ]
   },
   {
