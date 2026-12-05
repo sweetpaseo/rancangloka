@@ -7484,3 +7484,11 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - Live browser verification: GSC `ok` with one topic-matched query; GA4 `no_data`; Trends `csv_and_manual_ready`; Keyword Planner `csv_import_ready`; Google News `unavailable (NEWS_TIMEOUT)`. Public homepage returned 200; admin research and MCP without credentials returned 401. Previously verified authenticated external MCP initialize/tools/list/tools/call and Hermes Test connection remain registered; no Bearer value was printed or stored in these logs.
 - Validation: growth/OAuth/MCP unit suites 20/20 passed; Astro production build passed; Wrangler dry-run passed; `git diff --check` passed. One deploy attempt timed out before a successful retry; final deployment version above is confirmed active.
 - Cost and scope: existing Cloudflare resources only; no paid service or paid inference; no content publish, article mutation, scheduling change, or social post.
+
+
+## 2026-12-05 - PR and Cloudflare build follow-up
+
+- Created PR #1: https://github.com/sweetpaseo/rancangloka/pull/1 (head commit `5c3a3cfe86668728aacf89d7b6ba3b38d1d98c61`). The PR remains open and unmerged.
+- Cloudflare's first CI build failed because its captured build snapshot had no build command and ran `npx wrangler versions upload` before creating `dist`. Retrying the same build repeated the captured configuration and is not a valid check of the latest configuration.
+- The current Worker Settings > Builds page shows build command `npm run build` and deploy command `npx wrangler deploy`; a documentation follow-up commit is being pushed to trigger CI against the current settings. Production was already deployed and live smoke passed independently.
+- Cloudflare dependency installation reported 17 advisories (4 moderate, 12 high, 1 critical); no automatic dependency upgrades were applied. Review dependency advisories separately before updating packages.

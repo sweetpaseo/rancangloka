@@ -90,3 +90,8 @@ Production Worker `rancangloka` version `9adf8a4a-f92a-42c8-ac0f-6615c683d599` i
 Verified live admin research screen `/admin/research`: Search Console responds for topic research; GA4 endpoint responds but returns no report rows yet (`no_data`); public HTML includes the GA4 tag. Trends CSV/manual inputs are available (`csv_and_manual_ready`). Keyword Planner CSV import is available and deduplicates. Google News RSS still times out from Worker; direct browser-search fallback is surfaced and RSS stays marked unavailable. Hermes MCP remains mandatory-Bearer/read-only; unauthorized checks return 401, and previously verified external initialize/tools/list/call and Hermes Test connection remain recorded above.
 
 Validation: 20/20 focused unit tests pass; production Astro build and Wrangler dry-run pass; public home 200; research API and MCP missing Bearer 401; final Worker version confirmed. Backup files remain untouched and excluded from any commit. PR/commit preparation is the remaining repository housekeeping item.
+
+
+## PR checkpoint - 2026-12-05
+
+PR #1 is open and unmerged at https://github.com/sweetpaseo/rancangloka/pull/1 (head `5c3a3cfe86668728aacf89d7b6ba3b38d1d98c61`). The Cloudflare check initially failed because its captured build snapshot omitted the Astro build step, leaving no `dist` for Wrangler. Retry repeated the same snapshot. Current Worker build settings show `npm run build` then `npx wrangler deploy`; a follow-up commit should trigger the current settings. Production already runs version `9adf8a4a-f92a-42c8-ac0f-6615c683d599` and passed live smoke. Dependency install reported 17 advisories (1 critical); none were changed in this task.

@@ -39,3 +39,6 @@ The previous REST GET adapter remains available at /api/internal/v1/growth-resea
 - Trends status is `csv_and_manual_ready`; importing Google Trends CSV stores a bounded summary of actual values. Trends API status continues to identify alpha access as required.
 - News RSS retries one transient failure; on current live worker calls, source status remains unavailable (`NEWS_TIMEOUT`). `sourceStatus.googleNews.fallbackUrl` points staff to a Google News browser search. Do not treat the fallback as machine-retrieved RSS evidence.
 - Current live dashboard smoke: GSC `ok`; GA4 `no_data`; Trends `csv_and_manual_ready`; Keyword Planner `csv_import_ready`; News `NEWS_TIMEOUT`. Public home 200; missing Bearer MCP 401. Tests 20/20; build and Wrangler dry-run passed.
+
+
+- Review PR #1 (open, unmerged): https://github.com/sweetpaseo/rancangloka/pull/1. Its first Cloudflare build snapshot omitted `npm run build`, so CI failed when Wrangler could not find `dist`; a repeat used the same snapshot. Current Worker settings show `npm run build` and `npx wrangler deploy`; confirm a fresh commit picks up these settings. Production deployment is already active and verified independently.

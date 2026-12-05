@@ -955,3 +955,11 @@ Remaining follow-up: investigate Google News feed availability, keep Trends labe
 - CSV workflows: Google Trends CSV imports its actual score points and stores range/final score/derived direction; Keyword Planner CSV uses exact counts, treats ranges as unavailable volume, and deduplicates within and across imports.
 - QA: 20 focused tests pass; build, Wrangler dry-run, and diff check pass. Live UI smoke passed. Home 200, admin research unauthenticated 401, MCP no-Bearer 401. Hermes connection and authenticated protocol checks were verified on Dec 5 before this UI/data-status follow-up.
 - Next: prepare or update a focused PR from `feat/google-growth-dashboard-20261203`; exclude `*.bak-20261204-*`. If desired, diagnose Cloudflare Worker outbound access to Google News RSS separately; do not claim source availability until a live result is observed. GA4 will need real visits and processing before reports populate. No secret values are in this handoff.
+
+
+## PR/build status - 2026-12-05
+
+- PR #1 is open and not merged: https://github.com/sweetpaseo/rancangloka/pull/1.
+- Cloudflare check on first commit failed: captured build configuration had `Build command=None`, so deploy could not find `dist`. Manual retry replayed the same snapshot and failed the same way.
+- Current Worker Settings > Builds visibly reports `npm run build` and `npx wrangler deploy`. Push this documentation follow-up and inspect the new PR status check to confirm it picked up current settings.
+- Production remains healthy on version `9adf8a4a-f92a-42c8-ac0f-6615c683d599`; live home, admin research auth, MCP mandatory Bearer, and research dashboard were checked. Cloudflare dependency install reported 17 advisories (including 1 critical); leave dependencies unchanged pending a focused audit.
