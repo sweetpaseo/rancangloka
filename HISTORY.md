@@ -7508,3 +7508,12 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - Inspected Cloudflare's one-way “Switch to Worker Previews” dialog. It requires preview variables/secrets/bindings to be configured first and cannot be reversed. Did not switch or alter production settings because preview access was not provisioned and would require copying/configuring resources.
 - Production Worker remains version `9adf8a4a-f92a-42c8-ac0f-6615c683d599`; no runtime, publication, or billing settings changed.
 - GitHub connector write calls returned 403; local git push still fails DNS. Local docs commit `cc2f59f` is based on `e563fa5`; remote branch currently includes browser commit `b1ee129`. Reconcile/rebase local docs commit before pushing when Git DNS is available. Exclude timestamped backup files.
+
+
+## CLOUDFLARE_WORKER_PREVIEWS_ISOLATION — 2026-12-05
+
+Owner approved the one-way migration after Preview Base was configured. Cloudflare now uses Worker Previews instead of the legacy branch preview model. Preview build command is `npm run build` and Preview command is `npx wrangler preview`; Preview branch builds are enabled, but Preview URLs remain disabled.
+
+Preview Base is isolated from Production: D1 binds to `rancangloka_staging_db` and R2 to `rancangloka-media-staging`; `AUTO_PUBLISH=false` and `MEDIA_WORKER_ENABLED=false`. Preview Base does not contain the Production OAuth, admin, Hermes, or media credentials. Production tab verified unchanged: D1 `rancangloka_db`, R2 `rancangloka-media`, existing secrets retained, and `AUTO_PUBLISH=false`.
+
+PR #2 remains draft at head `7b094fa`; its old failed Cloudflare check captured the legacy settings and does not yet verify the new configuration. A post-migration build is still pending. No Worker production deployment, publication-system change, D1 migration, billing resource, or paid inference occurred.

@@ -979,3 +979,10 @@ Remaining follow-up: investigate Google News feed availability, keep Trends labe
 - Inspected Cloudflare's one-way “Switch to Worker Previews” dialog. It requires preview variables/secrets/bindings to be configured first and cannot be reversed. Did not switch or alter production settings because preview access was not provisioned and would require copying/configuring resources.
 - Production Worker remains version `9adf8a4a-f92a-42c8-ac0f-6615c683d599`; no runtime, publication, or billing settings changed.
 - GitHub connector write calls returned 403; local git push still fails DNS. Local docs commit `cc2f59f` is based on `e563fa5`; remote branch currently includes browser commit `b1ee129`. Reconcile/rebase local docs commit before pushing when Git DNS is available. Exclude timestamped backup files.
+
+
+## 2026-12-05 — Cloudflare preview build follow-up
+
+Worker Previews one-way migration is complete with Owner approval. Preview Base is isolated to staging D1 `rancangloka_staging_db` and staging R2 `rancangloka-media-staging`; `AUTO_PUBLISH=false`, `MEDIA_WORKER_ENABLED=false`; Production OAuth/admin/Hermes/media secrets were not copied. Production bindings and `AUTO_PUBLISH=false` were rechecked and unchanged. Preview build config is `npm run build` plus `npx wrangler preview`. Preview URLs are still disabled; branch builds are enabled.
+
+**Next action:** trigger a fresh PR #2 build from the current head and verify Cloudflare's captured settings and result. The currently visible failed GitHub check is the older legacy snapshot (`Build command=None`, `npx wrangler versions upload`) and is not a result of the new setup. Do not enable public Preview URLs until preview routes/auth and staging data exposure are reviewed. PR #2 remains a draft; its description still says 7 commits while GitHub shows 10. Keep timestamped backup files untracked/excluded. No production deploy, publication changes, billing, or paid inference occurred.

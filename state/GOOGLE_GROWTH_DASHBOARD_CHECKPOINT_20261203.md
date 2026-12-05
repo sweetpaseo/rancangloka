@@ -111,3 +111,18 @@ PR #1 is open and unmerged at https://github.com/sweetpaseo/rancangloka/pull/1 (
 - Inspected Cloudflare's one-way “Switch to Worker Previews” dialog. It requires preview variables/secrets/bindings to be configured first and cannot be reversed. Did not switch or alter production settings because preview access was not provisioned and would require copying/configuring resources.
 - Production Worker remains version `9adf8a4a-f92a-42c8-ac0f-6615c683d599`; no runtime, publication, or billing settings changed.
 - GitHub connector write calls returned 403; local git push still fails DNS. Local docs commit `cc2f59f` is based on `e563fa5`; remote branch currently includes browser commit `b1ee129`. Reconcile/rebase local docs commit before pushing when Git DNS is available. Exclude timestamped backup files.
+
+
+## 2026-12-05 — Cloudflare Worker Previews migration safe point
+
+Owner approved completing the one-way Worker Previews migration after preparing an isolated Preview Base. The switch is complete; the old legacy preview model cannot be restored.
+
+- Preview build command: `npm run build`; Preview command: `npx wrangler preview`. Builds for Preview branches are enabled.
+- Preview URLs remain disabled, so branch builds do not expose a public preview endpoint.
+- Preview Base bindings point only to staging: D1 `rancangloka_staging_db` (`9e889739-0488-4667-8de8-5a731a0ae5b0`) and R2 `rancangloka-media-staging`. Preview vars include `AUTO_PUBLISH=false` and `MEDIA_WORKER_ENABLED=false`. Preview Base was empty before setup; production OAuth, admin, Hermes, and media secrets were not copied into Preview Base.
+- Production settings were verified unchanged: `AUTO_PUBLISH=false`, D1 `rancangloka_db`, R2 `rancangloka-media`, and existing production secrets remain under Production. No Production deployment, code change, D1 migration, publication action, billing change, or paid inference was performed.
+- PR #2 remains draft at head `7b094fa` (10 commits, 39 files). Its existing failed check reflects the pre-migration snapshot (`Build command=None`, legacy `npx wrangler versions upload`); a new post-migration PR build has not yet been observed. Trigger it with a documentation-only commit/push or an explicit build retry, then verify the build picked up `npm run build` and `npx wrangler preview`.
+- Repo worktree before this checkpoint update had only the three timestamped backup files untracked; keep them excluded. Current branch is `feat/google-growth-dashboard-20261203`.
+- No public Preview URL is enabled. Review staged routes/auth behavior before enabling Preview URLs.
+
+No publication systems were modified.
