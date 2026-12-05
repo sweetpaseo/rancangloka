@@ -37,8 +37,10 @@ type GoogleConnectionRow = {
 export type GoogleGrowthReport = {
   startDate: string;
   endDate: string;
-  search: { clicks: number; impressions: number; ctr: number; position: number };
-  analytics: { users: number; sessions: number; views: number; engagementRate: number };
+  search: { clicks: number; impressions: number; ctr: number; position: number } | null;
+  analytics: { users: number; sessions: number; views: number; engagementRate: number } | null;
+  searchError: string;
+  analyticsError: string;
   topQueries: Array<{ query: string; clicks: number; impressions: number }>;
   topPages: Array<{ page: string; clicks: number; impressions: number }>;
   campaigns: Array<{ sourceMedium: string; campaign: string; sessions: number; users: number }>;
@@ -175,10 +177,15 @@ async function googleApiJson(accessToken: string, url: string, init?: RequestIni
 }
 export async function listGoogleProperties(db: any, env: Env) {
   const accessToken = await getGoogleAccessToken(db, env);
-  const [sites, accounts] = await Promise.all([
+  const [sitesResult, accountsResult] = await Promise.allSettled([
     googleApiJson(accessToken, 'https://www.googleapis.com/webmasters/v3/sites'),
     googleApiJson(accessToken, 'https://analyticsadmin.googleapis.com/v1beta/accountSummaries?pageSize=200'),
   ]);
+  const resultError = (result: PromiseSettledResult<any>) => result.status === 'rejected'
+    ? safeErrorCode(result.reason?.message)
+    : '';
+  const sites = sitesResult.status === 'fulfilled' ? sitesResult.value : {};
+  const accounts = accountsResult.status === 'fulfilled' ? accountsResult.value : {};
   const gscSites = Array.isArray(sites.siteEntry) ? sites.siteEntry.map((entry: any) => ({
     siteUrl: String(entry.siteUrl || ''), permissionLevel: String(entry.permissionLevel || ''),
   })).filter((entry: any) => isRancangLokaSite(entry.siteUrl)) : [];
@@ -192,7 +199,12 @@ export async function listGoogleProperties(db: any, env: Env) {
       });
     }
   }
-  return { gscSites, ga4Properties };
+  return {
+    gscSites,
+    ga4Properties,
+    gscError: resultError(sitesResult),
+    ga4Error: resultError(accountsResult),
+  };
 }
 function isRancangLokaSite(siteUrl: string) {
   if (siteUrl === 'sc-domain:rancangloka.com') return true;
@@ -202,14 +214,33 @@ function isRancangLokaSite(siteUrl: string) {
       (parsed.hostname === 'rancangloka.com' || parsed.hostname === 'www.rancangloka.com');
   } catch { return false; }
 }
-export async function saveGoogleProperties(db: any, env: Env, siteUrl: string, ga4PropertyId: string) {
-  if (!isRancangLokaSite(siteUrl) || !/^\d{4,20}$/.test(ga4PropertyId)) throw new Error('GOOGLE_PROPERTY_SELECTION_INVALID');
+export async function saveGoogleProperties(db: any, env: Env, siteUrlInput: string, ga4PropertyIdInput: string) {
+  const siteUrl = siteUrlInput.trim();
+  const ga4PropertyId = ga4PropertyIdInput.trim();
+  if ((!siteUrl && !ga4PropertyId) ||
+      (siteUrl && !isRancangLokaSite(siteUrl)) ||
+      (ga4PropertyId && !/^\d{4,20}$/.test(ga4PropertyId))) {
+    throw new Error('GOOGLE_PROPERTY_SELECTION_INVALID');
+  }
   const available = await listGoogleProperties(db, env);
-  if (!available.gscSites.some((site: { siteUrl: string; permissionLevel: string }) => site.siteUrl === siteUrl)) throw new Error('GOOGLE_SEARCH_CONSOLE_PROPERTY_NOT_ACCESSIBLE');
-  if (!available.ga4Properties.some((property) => property.propertyId === ga4PropertyId)) throw new Error('GOOGLE_ANALYTICS_PROPERTY_NOT_ACCESSIBLE');
+  if (siteUrl) {
+    if (available.gscError) throw new Error(available.gscError);
+    if (!available.gscSites.some((site: { siteUrl: string; permissionLevel: string }) => site.siteUrl === siteUrl)) {
+      throw new Error('GOOGLE_SEARCH_CONSOLE_PROPERTY_NOT_ACCESSIBLE');
+    }
+  }
+  if (ga4PropertyId) {
+    if (available.ga4Error) throw new Error(available.ga4Error);
+    if (!available.ga4Properties.some((property) => property.propertyId === ga4PropertyId)) {
+      throw new Error('GOOGLE_ANALYTICS_PROPERTY_NOT_ACCESSIBLE');
+    }
+  }
+  const current = await getConnectionRow(db);
+  const nextSiteUrl = siteUrl || current?.gsc_site_url || null;
+  const nextGa4PropertyId = ga4PropertyId || current?.ga4_property_id || null;
   await db.prepare(
     'UPDATE google_growth_connections SET gsc_site_url = ?, ga4_property_id = ?, updated_at = ? WHERE connection_id = ?'
-  ).bind(siteUrl, ga4PropertyId, new Date().toISOString(), CONNECTION_ID).run();
+  ).bind(nextSiteUrl, nextGa4PropertyId, new Date().toISOString(), CONNECTION_ID).run();
 }
 function getDateWindow() {
   const end = new Date();
@@ -235,36 +266,71 @@ function metric(row: any, index: number) {
 }
 export async function getGoogleGrowthReport(db: any, env: Env): Promise<GoogleGrowthReport> {
   const connection = await getConnectionRow(db);
-  if (!connection?.gsc_site_url || !connection?.ga4_property_id) throw new Error('GOOGLE_PROPERTIES_NOT_CONFIGURED');
+  const siteUrl = connection?.gsc_site_url || '';
+  const propertyId = connection?.ga4_property_id || '';
+  if (!siteUrl && !propertyId) throw new Error('GOOGLE_PROPERTIES_NOT_CONFIGURED');
   const window = getDateWindow();
-  const cacheKey = connection.gsc_site_url + ':' + connection.ga4_property_id + ':' + window.startDate + ':' + window.endDate;
+  const cacheKey = siteUrl + ':' + propertyId + ':' + window.startDate + ':' + window.endDate;
   const cached = reportCache.get(cacheKey);
   if (cached && cached.expiresAt > Date.now()) return cached.report;
   const accessToken = await getGoogleAccessToken(db, env);
-  const [searchSummary, queries, pages, analyticsSummary, campaigns] = await Promise.all([
-    searchConsoleQuery(accessToken, connection.gsc_site_url, { startDate: window.startDate, endDate: window.endDate, rowLimit: 1 }),
-    searchConsoleQuery(accessToken, connection.gsc_site_url, { startDate: window.startDate, endDate: window.endDate, dimensions: ['query'], rowLimit: 10 }),
-    searchConsoleQuery(accessToken, connection.gsc_site_url, { startDate: window.startDate, endDate: window.endDate, dimensions: ['page'], rowLimit: 10 }),
-    analyticsReport(accessToken, connection.ga4_property_id, {
-      dateRanges: [{ startDate: window.startDate, endDate: window.endDate }],
-      metrics: [{ name: 'totalUsers' }, { name: 'sessions' }, { name: 'screenPageViews' }, { name: 'engagementRate' }],
-    }),
-    analyticsReport(accessToken, connection.ga4_property_id, {
-      dateRanges: [{ startDate: window.startDate, endDate: window.endDate }],
-      dimensions: [{ name: 'sessionSourceMedium' }, { name: 'sessionCampaignName' }],
-      metrics: [{ name: 'sessions' }, { name: 'totalUsers' }],
-      orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
-      limit: 15,
-    }),
-  ]);
-  const summary = searchSummary.rows?.[0] || {};
+
+  let searchSummary: any = null;
+  let queries: any = { rows: [] };
+  let pages: any = { rows: [] };
+  let analyticsSummary: any = null;
+  let campaigns: any = { rows: [] };
+  let searchError = '';
+  let analyticsError = '';
+
+  if (siteUrl) {
+    try {
+      [searchSummary, queries, pages] = await Promise.all([
+        searchConsoleQuery(accessToken, siteUrl, { startDate: window.startDate, endDate: window.endDate, rowLimit: 1 }),
+        searchConsoleQuery(accessToken, siteUrl, { startDate: window.startDate, endDate: window.endDate, dimensions: ['query'], rowLimit: 10 }),
+        searchConsoleQuery(accessToken, siteUrl, { startDate: window.startDate, endDate: window.endDate, dimensions: ['page'], rowLimit: 10 }),
+      ]);
+    } catch (error: any) {
+      searchError = safeErrorCode(error?.message);
+    }
+  }
+
+  if (propertyId) {
+    try {
+      [analyticsSummary, campaigns] = await Promise.all([
+        analyticsReport(accessToken, propertyId, {
+          dateRanges: [{ startDate: window.startDate, endDate: window.endDate }],
+          metrics: [{ name: 'totalUsers' }, { name: 'sessions' }, { name: 'screenPageViews' }, { name: 'engagementRate' }],
+        }),
+        analyticsReport(accessToken, propertyId, {
+          dateRanges: [{ startDate: window.startDate, endDate: window.endDate }],
+          dimensions: [{ name: 'sessionSourceMedium' }, { name: 'sessionCampaignName' }],
+          metrics: [{ name: 'sessions' }, { name: 'totalUsers' }],
+          orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+          limit: 15,
+        }),
+      ]);
+    } catch (error: any) {
+      analyticsError = safeErrorCode(error?.message);
+    }
+  }
+
+  if (!searchSummary && !analyticsSummary) {
+    throw new Error(searchError || analyticsError || 'GOOGLE_REPORT_UNAVAILABLE');
+  }
+  const summary = searchSummary?.rows?.[0] || {};
   const report: GoogleGrowthReport = {
     ...window,
-    search: { clicks: Number(summary.clicks || 0), impressions: Number(summary.impressions || 0), ctr: Number(summary.ctr || 0), position: Number(summary.position || 0) },
-    analytics: {
+    search: searchSummary ? {
+      clicks: Number(summary.clicks || 0), impressions: Number(summary.impressions || 0),
+      ctr: Number(summary.ctr || 0), position: Number(summary.position || 0),
+    } : null,
+    analytics: analyticsSummary ? {
       users: metric(analyticsSummary.rows?.[0], 0), sessions: metric(analyticsSummary.rows?.[0], 1),
       views: metric(analyticsSummary.rows?.[0], 2), engagementRate: metric(analyticsSummary.rows?.[0], 3),
-    },
+    } : null,
+    searchError,
+    analyticsError,
     topQueries: (queries.rows || []).map((row: any) => ({
       query: String(row.keys?.[0] || ''), clicks: Number(row.clicks || 0), impressions: Number(row.impressions || 0),
     })),
@@ -333,4 +399,105 @@ export async function disconnectGoogleGrowth(db: any, env: Env) {
   reportCache.clear();
   accessTokenCache = null;
   return { revocationSucceeded };
+}
+
+
+const analyticsResearchCache = new Map<string, { expiresAt: number; result: any }>();
+
+export async function getGoogleAnalyticsResearchSignals(db: any, env: Env) {
+  const connection = await getConnectionRow(db);
+  if (!connection?.ga4_property_id) throw new Error('GOOGLE_ANALYTICS_PROPERTY_NOT_CONFIGURED');
+
+  const end = new Date();
+  end.setUTCDate(end.getUTCDate() - 3);
+  const start = new Date(end);
+  start.setUTCDate(start.getUTCDate() - 89);
+  const toIso = (date: Date) => date.toISOString().slice(0, 10);
+  const range = { startDate: toIso(start), endDate: toIso(end) };
+  const cacheKey = connection.ga4_property_id + ':' + range.startDate + ':' + range.endDate;
+  const cached = analyticsResearchCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) return cached.result;
+
+  const accessToken = await getGoogleAccessToken(db, env);
+  const base = { dateRanges: [range] };
+  const calls = await Promise.allSettled([
+    analyticsReport(accessToken, connection.ga4_property_id, {
+      ...base,
+      metrics: [
+        { name: 'totalUsers' },
+        { name: 'sessions' },
+        { name: 'engagedSessions' },
+        { name: 'screenPageViews' },
+        { name: 'engagementRate' },
+      ],
+    }),
+    analyticsReport(accessToken, connection.ga4_property_id, {
+      ...base,
+      dimensions: [{ name: 'country' }],
+      metrics: [{ name: 'sessions' }, { name: 'totalUsers' }],
+      orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+      limit: 10,
+    }),
+    analyticsReport(accessToken, connection.ga4_property_id, {
+      ...base,
+      dimensions: [{ name: 'deviceCategory' }],
+      metrics: [{ name: 'sessions' }, { name: 'totalUsers' }],
+      orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+      limit: 10,
+    }),
+    analyticsReport(accessToken, connection.ga4_property_id, {
+      ...base,
+      dimensions: [{ name: 'sessionSourceMedium' }],
+      metrics: [{ name: 'sessions' }, { name: 'totalUsers' }],
+      orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+      limit: 10,
+    }),
+  ]);
+
+  const errors: Record<string, string> = {};
+  const resultAt = (index: number, key: string) => {
+    const outcome = calls[index];
+    if (outcome.status === 'fulfilled') return outcome.value;
+    errors[key] = safeErrorCode((outcome as PromiseRejectedResult).reason?.message);
+    return null;
+  };
+  const summaryReport = resultAt(0, 'summary');
+  const countryReport = resultAt(1, 'countries');
+  const deviceReport = resultAt(2, 'devices');
+  const sourceReport = resultAt(3, 'sources');
+
+  if (!summaryReport && !countryReport && !deviceReport && !sourceReport) {
+    throw new Error(errors.summary || errors.countries || errors.devices || errors.sources || 'GOOGLE_ANALYTICS_REPORT_UNAVAILABLE');
+  }
+  const rows = (report: any, keyIndex = 0) => (Array.isArray(report?.rows) ? report.rows : []).map((row: any) => ({
+    value: String(row.dimensionValues?.[keyIndex]?.value || ''),
+    sessions: metric(row, 0),
+    users: metric(row, 1),
+  })).filter((row: any) => row.value);
+
+  const summaryRow = summaryReport?.rows?.[0];
+  const result = {
+    source: 'google_analytics_4',
+    property: connection.ga4_property_id,
+    range,
+    fetchedAt: new Date().toISOString(),
+    aggregation: 'PROPERTY_LEVEL_TOTALS_AND_TOP_DIMENSIONS',
+    summary: summaryRow ? {
+      users: metric(summaryRow, 0),
+      sessions: metric(summaryRow, 1),
+      engagedSessions: metric(summaryRow, 2),
+      views: metric(summaryRow, 3),
+      engagementRate: metric(summaryRow, 4),
+    } : null,
+    countries: rows(countryReport),
+    devices: rows(deviceReport),
+    sourceMediums: rows(sourceReport),
+    errors,
+    limitations: [
+      'GA4 values are aggregate property-level reports for RancangLoka, not individual visitor records.',
+      'Country, device, and source/medium values describe the property reporting window and are not automatically attributed to this topic.',
+    ],
+  };
+  analyticsResearchCache.set(cacheKey, { expiresAt: Date.now() + CACHE_TTL_MS, result });
+  return result;
 }

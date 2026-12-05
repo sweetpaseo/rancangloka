@@ -21,13 +21,16 @@ export const POST: APIRoute = async (context) => {
   if (!db) return context.redirect('/admin/research?error=database_unavailable', 303);
   try {
     const stamp = new Date().toISOString();
+    let inserted = 0;
     for (let start = 0; start < rows.length; start += 100) {
       const statements = rows.slice(start, start + 100).map((row) =>
-        db.prepare('INSERT INTO growth_keyword_ideas (idea_id, keyword, avg_monthly_searches, region, source, imported_at, imported_by) VALUES (?, ?, ?, ?, ?, ?, ?)')
-          .bind('kw_' + crypto.randomUUID(), row.keyword, row.avgMonthlySearches, 'ID', row.source, stamp, 'admin'));
-      await db.batch(statements);
+        db.prepare('INSERT INTO growth_keyword_ideas (idea_id, keyword, avg_monthly_searches, region, source, imported_at, imported_by) SELECT ?, ?, ?, ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM growth_keyword_ideas WHERE lower(keyword) = lower(?) AND region = ?)')
+          .bind('kw_' + crypto.randomUUID(), row.keyword, row.avgMonthlySearches, 'ID', row.source, stamp, 'admin', row.keyword, 'ID'));
+      const results = await db.batch(statements);
+      inserted += (results || []).reduce((sum, item) => sum + Number(item?.meta?.changes || 0), 0);
     }
-    return context.redirect('/admin/research?keywords=' + rows.length, 303);
+    const duplicates = Math.max(0, rows.length - inserted);
+    return context.redirect('/admin/research?keywords=' + inserted + '&keyword_duplicates=' + duplicates, 303);
   } catch {
     return context.redirect('/admin/research?error=schema_missing', 303);
   }

@@ -1,3 +1,21 @@
+# CURRENT HANDOFF - GOOGLE GROWTH LIVE SEARCH CONSOLE (2026-12-04)
+
+## Verified production state
+- Worktree: E:\antigravity\rancangloka\scratch\google-growth-dashboard-20261203
+- Branch: feat/google-growth-dashboard-20261203; baseline ea74960.
+- Cloudflare Wrangler grant is restricted to the RancangLoka owner account only. The prior all-account grant was revoked. Optional scopes: Workers Scripts Write, Workers Routes Write, D1 Write, Account Zone Read; Wrangler's required background access is also present.
+- Remote D1 migration check succeeded: no migrations to apply.
+- Production Worker includes the OAuth callback state-cookie fix and independent Search Console / GA4 property handling. Latest deployed version: bc2d7d96-b34c-44c7-be1e-dcc90ac127c1.
+- Google OAuth is connected with read-only Search Console and Analytics scopes; refresh token remains encrypted.
+- Search Console property https://rancangloka.com/ is saved in D1. Live 28-day report loaded for 6 Nov–3 Dec 2026: 1 click, 144 impressions, CTR 0.7%, and query rows returned.
+- The connected Google account has no GA4 property: Google Analytics shows “Welcome to Google Analytics / Start measuring”; D1 ga4_property_id remains null. GA4 metrics are therefore not available yet.
+- Verification: Astro build passed; targeted OAuth / migration tests 4/4 passed; git diff --check passed. No paid service, billing change, or publication-system change.
+
+## Next step for GA4
+- Use an existing GA4 property by granting the connected account access or reconnecting the account that owns it.
+- If no property exists, the owner must decide whether to create one and install its measurement tag. Installing a site tag is a publication-system change and remains outside this repair's approved scope.
+- Once an accessible property exists, select it on Analitik & Google and verify live GA4 reports. Search Console is already working.
+
 # 🤖 Antigravity Master Milestone Handoff: CRITICAL_HISTORY_PRESERVATION_CORRECTION
 
 **Tanggal / Waktu:** 2026-11-27T19:05:00+07:00  
@@ -910,3 +928,30 @@ Implemented:
 - D1 migration `0043_google_growth_integrations.sql` applied. Wrangler config now explicitly includes `rancangloka.com` custom domain and `AUTO_PUBLISH=false`, preserving the existing production safety setting. Cron triggers and bindings retained.
 - Verified build, relevant tests 9/9, Wrangler dry-run, root 200, admin unauthenticated redirects 302, API unauthorized rejection 401. Existing analytics screen preserved; new Google panel at `/admin/google`.
 - Remaining owner-session step: authenticate to admin and complete read-only Google OAuth consent/property selection to validate live GSC and GA4 data. Hosted Hermes connection is not verified: no bearer token was provisioned; no token may be inferred or printed. Publishing was untouched; no paid resources or inference used.
+## 2026-12-05 - Google Growth MCP safe checkpoint
+
+Production state is verified on the existing Worker:
+- MCP endpoint: https://rancangloka.com/api/internal/v1/growth-research/mcp
+- Production Worker version: e69b06b8-2582-4736-a410-21bae1bf5a11
+- Dedicated encrypted production secret HERMES_GROWTH_RESEARCH_TOKEN is configured; never put its value in notes, files, or output.
+- Hermes default profile has active HTTP transport server rancangloka-growth-research with mandatory Bearer authentication. Hermes Test connection lists rancangloka_growth_research.
+- External MCP protocol probe passed initialize (200, protocol 2025-03-26), initialized notification (202), tools/list (200, one tool), and tools/call (200, status success). Missing Bearer auth was rejected with HTTP 401.
+- Live read-only topic probe confirmed Search Console ok (one matching query) and Google Analytics ok (aggregate data present). Google News was unavailable; Trends remains manual observations; Keyword Planner CSV import is ready.
+- Build passed, growth unit tests 15/15 passed, Wrangler dry-run passed. Existing D1/R2/AI bindings, AUTO_PUBLISH=false, and four cron schedules were retained. No publication or paid inference was performed.
+- Workspace branch is feat/google-growth-dashboard-20261203, HEAD ea74960, with 17 dirty paths. No commit or PR was created; do not reset or stage the pre-existing working changes.
+
+Remaining follow-up: investigate Google News feed availability, keep Trends labeled as manual until official access exists, and prepare a clean review commit/PR without including unrelated or pre-existing work. A Codex-specific MCP client configuration was not installed; protocol interoperability was checked using an external JSON-RPC MCP client and Hermes' own connection test.
+## 2026-12-05 - Hermes Gateway restart persistence
+
+- Restarted the SumoPod Hermes Gateway after confirming zero active sessions. The Gateway briefly reported stopped during the restart, then returned to Running.
+- The default-profile rancangloka-growth-research server remained enabled after restart. Re-running Test connection listed rancangloka_growth_research (one tool).
+- The Gateway restart event log surfaced its recurring install-out-of-sync warning (pnpm missing or outdated); the service nevertheless returned to Running and the MCP connection test passed. Investigate before any future Hermes package rebuild or upgrade.
+
+
+## 2026-12-05 - Google Growth research release handoff
+
+- Active production Worker version: `9adf8a4a-f92a-42c8-ac0f-6615c683d599`; deployed to the existing top-level `rancangloka.com` route/account. No migrations, environment changes, or publication behavior changes.
+- Current verified source statuses for `plafon gypsum`: GSC `ok`; GA4 `no_data` for the reporting range (tag is present in public HTML); Trends `csv_and_manual_ready`; Keyword Planner `csv_import_ready`; News `NEWS_TIMEOUT` with browser fallback URL.
+- CSV workflows: Google Trends CSV imports its actual score points and stores range/final score/derived direction; Keyword Planner CSV uses exact counts, treats ranges as unavailable volume, and deduplicates within and across imports.
+- QA: 20 focused tests pass; build, Wrangler dry-run, and diff check pass. Live UI smoke passed. Home 200, admin research unauthenticated 401, MCP no-Bearer 401. Hermes connection and authenticated protocol checks were verified on Dec 5 before this UI/data-status follow-up.
+- Next: prepare or update a focused PR from `feat/google-growth-dashboard-20261203`; exclude `*.bak-20261204-*`. If desired, diagnose Cloudflare Worker outbound access to Google News RSS separately; do not claim source availability until a live result is observed. GA4 will need real visits and processing before reports populate. No secret values are in this handoff.

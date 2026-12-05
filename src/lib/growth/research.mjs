@@ -13,6 +13,19 @@ export function buildGoogleNewsFeedUrl(topic, region = 'ID') {
   const params = new URLSearchParams({ q: query, hl: lang, gl: code, ceid: code + ':' + lang });
   return 'https://news.google.com/rss/search?' + params.toString();
 }
+export function buildGoogleNewsSearchUrl(topic, region = 'ID') {
+  const query = normalizeResearchTopic(topic);
+  if (query.length < 2) throw new Error('TOPIC_TOO_SHORT');
+  const code = String(region || 'ID').toUpperCase();
+  if (!/^[A-Z]{2}$/.test(code)) throw new Error('REGION_INVALID');
+  const lang = code === 'ID' ? 'id' : 'en';
+  const url = new URL('https://news.google.com/search');
+  url.searchParams.set('q', query);
+  url.searchParams.set('hl', lang);
+  url.searchParams.set('gl', code);
+  url.searchParams.set('ceid', code + ':' + lang);
+  return url.toString();
+}
 export function buildGoogleTrendsExploreUrl(topic, region = 'ID') {
   const query = normalizeResearchTopic(topic);
   if (query.length < 2) throw new Error('TOPIC_TOO_SHORT');
@@ -78,17 +91,32 @@ export function parseGoogleNewsRss(xml, limit = MAX_ITEMS) {
 }
 export async function fetchGoogleNews(topic, options = {}) {
   const fetchImpl = options.fetchImpl || globalThis.fetch;
-  const controller = new AbortController();
+  const url = buildGoogleNewsFeedUrl(topic, options.region);
   const timeoutMs = Math.min(15000, Math.max(1000, options.timeoutMs || 8000));
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await fetchImpl(buildGoogleNewsFeedUrl(topic, options.region), {
-      headers: { Accept: 'application/rss+xml, application/xml, text/xml;q=0.9' },
-      signal: controller.signal,
-    });
-    if (!response.ok) throw new Error('NEWS_SOURCE_HTTP_' + response.status);
-    return parseGoogleNewsRss(await response.text(), options.limit);
-  } finally { clearTimeout(timer); }
+  const retries = Math.min(1, Math.max(0, Number.isInteger(options.retries) ? options.retries : 1));
+  let lastError;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await fetchImpl(url, {
+        headers: { Accept: 'application/rss+xml, application/xml, text/xml;q=0.9' },
+        signal: controller.signal,
+      });
+      if (!response.ok) {
+        const error = new Error('NEWS_SOURCE_HTTP_' + response.status);
+        if (![429, 502, 503, 504].includes(response.status) || attempt === retries) throw error;
+        lastError = error;
+      } else return parseGoogleNewsRss(await response.text(), options.limit);
+    } catch (error) {
+      if (error?.name === 'AbortError') lastError = new Error('NEWS_TIMEOUT');
+      else lastError = error;
+      const transient = lastError?.message === 'NEWS_TIMEOUT' || /^NEWS_SOURCE_HTTP_(429|502|503|504)$/.test(lastError?.message || '');
+      if (!transient || attempt === retries) throw lastError;
+    } finally { clearTimeout(timer); }
+    await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+  }
+  throw lastError || new Error('NEWS_SOURCE_UNAVAILABLE');
 }
 export function extractQuestionQueries(rows, limit = 20) {
   const interrogative = /^(apa|apakah|bagaimana|kenapa|mengapa|kapan|di mana|dimana|berapa|bisakah|bolehkah|mana|siapa)\b/i;
@@ -103,28 +131,82 @@ export function extractQuestionQueries(rows, limit = 20) {
   }
   return [...unique.values()].sort((a, b) => b.impressions - a.impressions).slice(0, Math.max(1, Math.min(100, limit)));
 }
+function parseCsvRows(csv, maxRows = 5001) {
+  const text = String(csv || '').replace(/^\uFEFF/, '');
+  if (new TextEncoder().encode(text).byteLength > 2_000_000) throw new Error('CSV_TOO_LARGE');
+  const rows = []; let row = []; let cell = ''; let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (char === '"' && quoted && text[i + 1] === '"') { cell += '"'; i++; }
+    else if (char === '"') quoted = !quoted;
+    else if (char === ',' && !quoted) { row.push(cell.trim()); cell = ''; }
+    else if ((char === '\n' || char === '\r') && !quoted) {
+      if (char === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell.trim()); cell = '';
+      if (row.some((part) => part)) rows.push(row);
+      row = [];
+      if (rows.length > maxRows) throw new Error('CSV_TOO_MANY_ROWS');
+    } else cell += char;
+  }
+  if (quoted) throw new Error('CSV_UNCLOSED_QUOTE');
+  row.push(cell.trim()); if (row.some((part) => part)) rows.push(row);
+  if (rows.length > maxRows) throw new Error('CSV_TOO_MANY_ROWS');
+  return rows;
+}
+function parseSearchVolume(value) {
+  const text = String(value || '').trim();
+  if (!text) return null;
+  if (/^<\s*1$/.test(text)) return 0;
+  if (!/^[\d\s,.]+$/.test(text)) return null; // ranges such as 100-1K are not exact counts
+  const digits = text.replace(/\D/g, '');
+  return digits ? Number(digits) : null;
+}
 export function parseKeywordPlannerCsv(csv) {
-  const lines = String(csv || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter((line) => line.trim());
-  if (lines.length < 2 || lines.length > 5001) throw new Error('KEYWORD_CSV_INVALID');
-  const parseRow = (line) => {
-    const cells = []; let cell = ''; let quoted = false;
-    for (let i = 0; i < line.length; i++) {
-      const char = line[i];
-      if (char === '"' && line[i + 1] === '"' && quoted) { cell += '"'; i++; }
-      else if (char === '"') quoted = !quoted;
-      else if (char === ',' && !quoted) { cells.push(cell.trim()); cell = ''; }
-      else cell += char;
-    }
-    cells.push(cell.trim());
-    return cells;
-  };
-  const headers = parseRow(lines[0]).map((h) => h.toLowerCase().replace(/[\s_]+/g, ' ').trim());
+  const rows = parseCsvRows(csv, 5001);
+  if (rows.length < 2) throw new Error('KEYWORD_CSV_INVALID');
+  const headers = rows[0].map((h) => h.toLowerCase().replace(/[\s_]+/g, ' ').trim());
   const keywordIndex = headers.findIndex((h) => ['keyword', 'search term', 'kata kunci'].includes(h));
   const volumeIndex = headers.findIndex((h) => /avg\. monthly searches|average monthly searches|rata-rata penelusuran bulanan/.test(h));
   if (keywordIndex < 0) throw new Error('KEYWORD_CSV_MISSING_KEYWORD_COLUMN');
-  return lines.slice(1).map(parseRow).map((cells) => ({
-    keyword: String(cells[keywordIndex] || '').slice(0, 220),
-    avgMonthlySearches: volumeIndex >= 0 ? Number(String(cells[volumeIndex] || '').replace(/[^\d]/g, '')) || 0 : null,
-    source: 'google_ads_keyword_planner_csv',
-  })).filter((row) => row.keyword);
+  const unique = new Map();
+  for (const cells of rows.slice(1)) {
+    const keyword = String(cells[keywordIndex] || '').replace(/\s+/g, ' ').trim().slice(0, 220);
+    if (!keyword) continue;
+    const key = keyword.toLocaleLowerCase('id-ID');
+    const volume = volumeIndex >= 0 ? parseSearchVolume(cells[volumeIndex]) : null;
+    const previous = unique.get(key);
+    if (!previous || (volume !== null && (previous.avgMonthlySearches === null || volume > previous.avgMonthlySearches))) {
+      unique.set(key, { keyword, avgMonthlySearches: volume, source: 'google_ads_keyword_planner_csv' });
+    }
+  }
+  return [...unique.values()];
+}
+export function parseGoogleTrendsCsv(csv, topic) {
+  const label = normalizeResearchTopic(topic);
+  if (label.length < 2) throw new Error('TOPIC_TOO_SHORT');
+  const rows = parseCsvRows(csv, 5002);
+  const headerIndex = rows.findIndex((row) => /^(week|date|day|month|year)$/i.test(String(row[0] || '').trim()) && row.length >= 2);
+  if (headerIndex < 0) throw new Error('TRENDS_CSV_HEADER_INVALID');
+  const points = [];
+  for (const row of rows.slice(headerIndex + 1)) {
+    const date = String(row[0] || '').trim();
+    const raw = String(row[1] || '').trim();
+    if (!date || !raw || !/^\d{4}[-/]\d{1,2}([-/]\d{1,2})?$/.test(date)) continue;
+    const score = raw === '<1' ? 0 : (/^\d{1,3}$/.test(raw) ? Number(raw) : NaN);
+    if (!Number.isInteger(score) || score < 0 || score > 100) continue;
+    points.push({ date, score });
+  }
+  if (points.length < 2) throw new Error('TRENDS_CSV_DATA_INSUFFICIENT');
+  const first = points[0].score; const last = points[points.length - 1].score;
+  const direction = last - first >= 3 ? 'RISING' : first - last >= 3 ? 'FALLING' : 'STABLE';
+  return {
+    topic: label,
+    period: points[0].date + ' to ' + points[points.length - 1].date,
+    interestScore: last,
+    direction,
+    points: points.length,
+    firstScore: first,
+    lastScore: last,
+    evidenceUrl: buildGoogleTrendsExploreUrl(label, 'ID'),
+  };
 }

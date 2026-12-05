@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
 import { isValidAdminSession, getAdminSessionFromRequest } from '../../../../lib/auth.ts';
 import { getDb } from '../../../../lib/db.ts';
-import { getGoogleResearchSignals } from '../../../../lib/growth/google.ts';
-import { fetchGoogleNews } from '../../../../lib/growth/research.mjs';
+import { getGoogleAnalyticsResearchSignals, getGoogleResearchSignals } from '../../../../lib/growth/google.ts';
+import { buildGoogleNewsSearchUrl, fetchGoogleNews } from '../../../../lib/growth/research.mjs';
 
 export const prerender = false;
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), {
@@ -20,7 +20,7 @@ export const GET: APIRoute = async ({ request, cookies, locals, url }) => {
       result.news = await fetchGoogleNews(topic, { region: 'ID', limit: 20 });
       result.sources.googleNews = { status: 'ok', type: 'RSS_FEED', note: 'Feed penemuan berita; periksa artikel penerbit asal.' };
     } catch (error: any) {
-      result.sources.googleNews = { status: 'unavailable', code: String(error?.message || 'NEWS_SOURCE_UNAVAILABLE').slice(0, 80) };
+      result.sources.googleNews = { status: 'unavailable', code: String(error?.message || 'NEWS_SOURCE_UNAVAILABLE').slice(0, 80), fallbackUrl: buildGoogleNewsSearchUrl(topic, 'ID') };
     }
   } else result.sources.googleNews = { status: 'waiting_for_topic' };
   if (db) {
@@ -34,9 +34,22 @@ export const GET: APIRoute = async ({ request, cookies, locals, url }) => {
       result.sources.searchConsole = { status: 'unavailable', code: String(error?.message || 'GOOGLE_SEARCH_CONSOLE_UNAVAILABLE').slice(0, 80) };
     }
     try {
+      result.analytics = await getGoogleAnalyticsResearchSignals(db, env);
+      const partial = Object.values(result.analytics.errors || {}).some(Boolean);
+      result.sources.googleAnalytics = {
+        status: partial ? 'partial' : result.analytics.summary ? 'ok' : 'no_data',
+        range: result.analytics.range,
+        scope: 'aggregate_property_context',
+        limitations: result.analytics.limitations,
+        errors: result.analytics.errors,
+      };
+    } catch (error: any) {
+      result.sources.googleAnalytics = { status: 'unavailable', code: String(error?.message || 'GOOGLE_ANALYTICS_UNAVAILABLE').slice(0, 80) };
+    }
+    try {
       const rows = await db.prepare('SELECT observation_id, topic, region, interest_score, trend_direction, period_label, evidence_url, notes, captured_at FROM growth_trend_observations ORDER BY captured_at DESC LIMIT 50').all();
       result.trends = rows.results || [];
-      result.sources.trends = { status: 'manual_observations', apiAccess: 'GOOGLE_TRENDS_ALPHA_REQUIRED' };
+      result.sources.trends = { status: 'csv_and_manual_ready', apiAccess: 'GOOGLE_TRENDS_ALPHA_REQUIRED' };
     } catch {
       result.sources.trends = { status: 'schema_missing' };
     }
@@ -49,6 +62,7 @@ export const GET: APIRoute = async ({ request, cookies, locals, url }) => {
     }
   } else {
     result.sources.searchConsole = { status: 'database_unavailable' };
+    result.sources.googleAnalytics = { status: 'database_unavailable' };
     result.sources.trends = { status: 'database_unavailable' };
     result.sources.keywordPlanner = { status: 'database_unavailable' };
   }

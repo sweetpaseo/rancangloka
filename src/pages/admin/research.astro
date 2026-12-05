@@ -6,6 +6,8 @@ const topic = String(Astro.url.searchParams.get('topic') || '').trim().slice(0, 
 const error = Astro.url.searchParams.get('error') || '';
 const saved = Astro.url.searchParams.get('trend') === 'saved';
 const imported = Astro.url.searchParams.get('keywords') || '';
+const keywordDuplicates = Astro.url.searchParams.get('keyword_duplicates') || '0';
+const trendsImported = Astro.url.searchParams.get('trends_imported') === '1';
 let trendsUrl = 'https://trends.google.com/trends/';
 try { if (topic.length >= 2) trendsUrl = buildGoogleTrendsExploreUrl(topic, 'ID'); } catch {}
 ---
@@ -18,7 +20,8 @@ try { if (topic.length >= 2) trendsUrl = buildGoogleTrendsExploreUrl(topic, 'ID'
     </header>
     {error && <p role="status" class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Aksi belum tersimpan ({error}). Periksa skema database dan format masukan.</p>}
     {saved && <p role="status" class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">Catatan Trends tersimpan dengan label input manual.</p>}
-    {imported && <p role="status" class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">{imported} ide keyword diimpor.</p>}
+    {imported && <p role="status" class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">{imported} ide baru tersimpan; {keywordDuplicates} duplikat dalam file atau database dilewati.</p>}
+    {trendsImported && <p role="status" class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">Ringkasan rentang dan arah minat dari CSV Trends tersimpan. Skor yang disimpan adalah titik terakhir pada file.</p>}
 
     <section class="rounded-2xl border border-slate-200 bg-white p-5">
       <h2 class="font-bold text-slate-900">Temukan sinyal untuk satu topik</h2>
@@ -36,7 +39,13 @@ try { if (topic.length >= 2) trendsUrl = buildGoogleTrendsExploreUrl(topic, 'ID'
     <div class="grid gap-6 lg:grid-cols-2">
       <section class="rounded-2xl border border-slate-200 bg-white p-5">
         <h2 class="font-bold text-slate-900">Catat pengamatan Google Trends</h2>
-        <p class="mt-1 text-sm text-slate-600">API Trends resmi masih memerlukan akses alpha. Buka Trends, catat hasil yang kamu lihat, lalu tandai sebagai input manual. Sistem tidak mengarang skor otomatis.</p>
+        <p class="mt-1 text-sm text-slate-600">API Trends resmi masih memerlukan akses alpha. Untuk data tanpa API, ekspor CSV dari Google Trends lalu impor di bawah; kamu juga bisa mencatat pengamatan manual. Sistem tidak mengarang skor.</p>
+        <form method="post" enctype="multipart/form-data" action="/api/admin/growth/trends" class="mt-4 space-y-3 rounded-xl bg-slate-50 p-3">
+          <label class="block text-sm font-medium">Topik CSV<input name="topic" value={topic} required minlength="2" maxlength="120" placeholder="Harus sama dengan topik di Google Trends" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></label>
+          <input type="file" name="trendsCsv" accept=".csv,text/csv" required class="block w-full text-sm">
+          <p class="text-xs text-slate-500">Ekspor CSV dari Google Trends. Sistem menyimpan skor terakhir dan membandingkan titik pertama/terakhir (perubahan minimal 3 poin) untuk label arah.</p>
+          <button class="rounded-xl bg-slate-800 px-4 py-2 text-sm font-semibold text-white">Impor CSV Trends</button>
+        </form>
         <form method="post" action="/api/admin/growth/trends" class="mt-4 space-y-3">
           <label class="block text-sm font-medium">Topik<input name="topic" value={topic} required minlength="2" maxlength="120" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></label>
           <div class="grid gap-3 sm:grid-cols-2">
@@ -63,7 +72,7 @@ try { if (topic.length >= 2) trendsUrl = buildGoogleTrendsExploreUrl(topic, 'ID'
       </section>
     </div>
     <section class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-xs leading-5 text-blue-950">
-      Hermes mendapatkan akses hanya-baca melalui endpoint internal bertoken khusus. Aktifkan konektor MCP setelah endpoint dan token disiapkan; integrasi ini tidak menerbitkan artikel atau mengubah jadwal publikasi.
+      Hermes terhubung lewat endpoint MCP internal dengan Bearer wajib dan cakupan hanya-baca. Hasil riset tidak menerbitkan artikel, mengubah jadwal, atau membuat posting.
     </section>
   </main>
 </AdminLayout>
@@ -106,7 +115,18 @@ try { if (topic.length >= 2) trendsUrl = buildGoogleTrendsExploreUrl(topic, 'ID'
       if (!resultsNode) return;
       const statuses = Object.entries(data.sources || {}).map(([name, value]: [string, any]) => name + ': ' + value.status + (value.code ? ' (' + value.code + ')' : '')).join(' · ');
       resultsNode.append(mk('p', statuses, 'text-xs text-slate-500'));
+      if (data.sources?.googleNews?.fallbackUrl) {
+        const newsSearch = document.createElement('a'); newsSearch.href = data.sources.googleNews.fallbackUrl; newsSearch.target = '_blank'; newsSearch.rel = 'noopener noreferrer'; newsSearch.textContent = 'Buka hasil Google News di browser'; newsSearch.className = 'inline-block text-sm font-medium text-blue-700 hover:underline';
+        resultsNode.append(newsSearch);
+      }
       resultsNode.append(section('Pertanyaan dari kueri Search Console', data.questions, (row) => mk('span', row.query + ' · ' + row.impressions + ' tayangan', 'text-slate-800')));
+      if (data.sources?.googleAnalytics?.status === 'no_data') resultsNode.append(mk('p', 'GA4 belum memiliki baris data pada rentang ini. Tag pengukuran terlihat pada situs, tetapi laporan baru akan muncul setelah Google menerima kunjungan.', 'rounded-lg bg-amber-50 p-3 text-xs text-amber-900'));
+      if (data.analytics) {
+        const summary = data.analytics.summary;
+        if (summary) resultsNode.append(mk('p', 'GA4 agregat (' + (data.analytics.range?.startDate || '') + '–' + (data.analytics.range?.endDate || '') + '): ' + summary.users + ' pengguna, ' + summary.sessions + ' sesi, ' + summary.views + ' tampilan. Konteks seluruh properti; tidak diatribusikan ke topik ini.', 'rounded-lg bg-blue-50 p-3 text-xs text-blue-950'));
+        resultsNode.append(section('Negara teratas di GA4 (agregat properti)', data.analytics.countries, (row) => mk('span', row.value + ' · ' + row.sessions + ' sesi · ' + row.users + ' pengguna', 'text-slate-800')));
+        resultsNode.append(section('Perangkat di GA4 (agregat properti)', data.analytics.devices, (row) => mk('span', row.value + ' · ' + row.sessions + ' sesi · ' + row.users + ' pengguna', 'text-slate-800')));
+      }
       resultsNode.append(section('Berita Google News untuk ditinjau', data.news, (row) => {
         const a = document.createElement('a'); a.href = row.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = row.title; a.className = 'font-medium text-blue-800 hover:underline';
         const wrap = mk('div', row.publisher + (row.publishedAt ? ' · ' + new Date(row.publishedAt).toLocaleDateString('id-ID') : ''), 'mt-1 text-xs text-slate-500'); wrap.prepend(a); return wrap;

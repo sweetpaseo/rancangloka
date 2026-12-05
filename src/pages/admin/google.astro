@@ -25,7 +25,7 @@ const messageMap: Record<string, string> = {
   google_required_scope_missing: 'Google belum memberikan seluruh akses baca yang diperlukan.',
   google_refresh_token_missing: 'Google tidak memberikan token offline. Hubungkan ulang dengan persetujuan.',
   google_reauth_required: 'Akses Google perlu diperbarui. Hubungkan ulang.',
-  google_properties_not_configured: 'Pilih properti Search Console dan GA4 untuk mulai membaca laporan.',
+  google_properties_not_configured: 'Pilih setidaknya satu properti Google untuk mulai membaca laporan.',
   google_search_console_property_not_accessible: 'Properti Search Console itu tidak tersedia pada akun Google yang terhubung.',
   google_analytics_property_not_accessible: 'Properti GA4 itu tidak tersedia pada akun Google yang terhubung.',
   google_property_selection_invalid: 'Pilihan properti tidak valid.',
@@ -33,7 +33,7 @@ const messageMap: Record<string, string> = {
   connect_failed: 'Koneksi Google gagal. Periksa API dan izin akun.',
   disconnect_failed: 'Koneksi Google gagal dilepas.',
 };
-let properties: { gscSites: Array<{siteUrl:string;permissionLevel:string}>; ga4Properties: Array<{propertyId:string;displayName:string;accountName:string}> } = { gscSites: [], ga4Properties: [] };
+let properties: { gscSites: Array<{siteUrl:string;permissionLevel:string}>; ga4Properties: Array<{propertyId:string;displayName:string;accountName:string}>; gscError: string; ga4Error: string } = { gscSites: [], ga4Properties: [], gscError: '', ga4Error: '' };
 let integrationError = '';
 let report: any = null;
 if (connection.connected && !oauthReady) integrationError = 'GOOGLE_OAUTH_NOT_CONFIGURED';
@@ -45,7 +45,7 @@ if (connection.connected && oauthReady) {
       ? error.message
       : 'GOOGLE_API_UNAVAILABLE';
   }
-  if (connection.siteUrl && connection.ga4PropertyId) {
+  if (connection.siteUrl || connection.ga4PropertyId) {
     try {
       report = await getGoogleGrowthReport(db, env);
     } catch (error: any) {
@@ -116,23 +116,36 @@ const friendlyError = integrationError === 'GOOGLE_REAUTH_REQUIRED'
             </form>
           </div>
           {integrationError && <p role="status" class="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">{friendlyError}</p>}
-          {properties.gscSites.length > 0 && properties.ga4Properties.length > 0 && (
+          {(properties.gscSites.length > 0 || properties.ga4Properties.length > 0) && (
             <form method="post" action="/admin/google/configure" class="grid gap-3 rounded-xl border border-slate-200 p-4 md:grid-cols-[1fr_1fr_auto] md:items-end">
-              <label class="block text-xs font-semibold text-slate-700">Properti Search Console
-                <select name="gscSiteUrl" required class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
-                  {properties.gscSites.map((site) => <option value={site.siteUrl} selected={connection.siteUrl === site.siteUrl}>{site.siteUrl}</option>)}
-                </select>
-              </label>
-              <label class="block text-xs font-semibold text-slate-700">Properti Google Analytics 4
-                <select name="ga4PropertyId" required class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
-                  {properties.ga4Properties.map((property) => <option value={property.propertyId} selected={connection.ga4PropertyId === property.propertyId}>{property.displayName} · {property.propertyId}</option>)}
-                </select>
-              </label>
+              {properties.gscSites.length > 0 ? (
+                <label class="block text-xs font-semibold text-slate-700">Properti Search Console
+                  <select name="gscSiteUrl" required class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+                    {properties.gscSites.map((site) => <option value={site.siteUrl} selected={connection.siteUrl === site.siteUrl}>{site.siteUrl}</option>)}
+                  </select>
+                </label>
+              ) : <input type="hidden" name="gscSiteUrl" value={connection.siteUrl} />}
+              {properties.ga4Properties.length > 0 ? (
+                <label class="block text-xs font-semibold text-slate-700">Properti Google Analytics 4
+                  <select name="ga4PropertyId" required class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+                    {properties.ga4Properties.map((property) => <option value={property.propertyId} selected={connection.ga4PropertyId === property.propertyId}>{property.displayName} · {property.propertyId}</option>)}
+                  </select>
+                </label>
+              ) : <input type="hidden" name="ga4PropertyId" value={connection.ga4PropertyId} />}
               <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">Simpan properti</button>
             </form>
           )}
-          {properties.gscSites.length === 0 && properties.ga4Properties.length === 0 && !integrationError && (
-            <p class="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Akun Google ini belum menampilkan properti RancangLoka yang dapat dibaca.</p>
+          {properties.gscError && (
+            <p role="status" class="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Daftar Search Console belum dapat dimuat. Periksa API Google Search Console dan akses akun ini.</p>
+          )}
+          {properties.gscSites.length === 0 && !properties.gscError && (
+            <p class="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Belum ada properti Search Console untuk rancangloka.com yang dapat diakses akun ini.</p>
+          )}
+          {properties.ga4Error && (
+            <p role="status" class="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Daftar Google Analytics 4 belum dapat dimuat. Periksa Analytics Admin API dan akses akun ini.</p>
+          )}
+          {properties.ga4Properties.length === 0 && !properties.ga4Error && (
+            <p class="rounded-lg bg-blue-50 px-3 py-2 text-sm text-blue-900">Akun ini belum memiliki properti GA4 yang dapat diakses. Data Search Console tetap bisa ditampilkan sendiri.</p>
           )}
         </div>
       )}
@@ -142,43 +155,49 @@ const friendlyError = integrationError === 'GOOGLE_REAUTH_REQUIRED'
       <>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-lg font-bold text-slate-900">Ringkasan 28 hari</h2>
-          <p class="text-xs text-slate-500">Data {dateLabel(report.startDate)}–{dateLabel(report.endDate)} · sumber Google Search Console dan GA4</p>
+          <p class="text-xs text-slate-500">Data {dateLabel(report.startDate)}–{dateLabel(report.endDate)} · sumber {report.search && report.analytics ? 'Search Console + GA4' : report.search ? 'Search Console' : 'GA4'}</p>
         </div>
+        {report.searchError && <p role="status" class="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Data Search Console belum dapat dimuat. Periksa izin properti dan status API.</p>}
+        {report.analyticsError && <p role="status" class="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Data Analytics belum dapat dimuat. Periksa izin properti dan Analytics Data API.</p>}
         <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <article class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold text-slate-500">Klik dari Google Search</p><p class="mt-2 text-2xl font-bold text-slate-900">{number(report.search.clicks)}</p></article>
-          <article class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold text-slate-500">Impresi Google Search</p><p class="mt-2 text-2xl font-bold text-slate-900">{number(report.search.impressions)}</p><p class="mt-1 text-xs text-slate-500">CTR {percent(report.search.ctr)}</p></article>
-          <article class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold text-slate-500">Pengguna GA4</p><p class="mt-2 text-2xl font-bold text-slate-900">{number(report.analytics.users)}</p></article>
-          <article class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold text-slate-500">Sesi GA4</p><p class="mt-2 text-2xl font-bold text-slate-900">{number(report.analytics.sessions)}</p><p class="mt-1 text-xs text-slate-500">Tayangan {number(report.analytics.views)}</p></article>
+          {report.search && <article class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold text-slate-500">Klik dari Google Search</p><p class="mt-2 text-2xl font-bold text-slate-900">{number(report.search.clicks)}</p></article>}
+          {report.search && <article class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold text-slate-500">Impresi Google Search</p><p class="mt-2 text-2xl font-bold text-slate-900">{number(report.search.impressions)}</p><p class="mt-1 text-xs text-slate-500">CTR {percent(report.search.ctr)}</p></article>}
+          {report.analytics && <article class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold text-slate-500">Pengguna GA4</p><p class="mt-2 text-2xl font-bold text-slate-900">{number(report.analytics.users)}</p></article>}
+          {report.analytics && <article class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold text-slate-500">Sesi GA4</p><p class="mt-2 text-2xl font-bold text-slate-900">{number(report.analytics.sessions)}</p><p class="mt-1 text-xs text-slate-500">Tayangan {number(report.analytics.views)}</p></article>}
         </div>
 
         <div class="grid gap-4 xl:grid-cols-2">
-          <section class="rounded-2xl border border-slate-200 bg-white p-5">
-            <h3 class="font-bold text-slate-900">Kueri pencarian teratas</h3>
-            <div class="mt-3 overflow-x-auto">
-              <table class="w-full text-left text-sm"><thead class="text-xs text-slate-500"><tr><th class="py-2 pr-3">Kueri</th><th class="py-2 pr-3">Klik</th><th class="py-2">Impresi</th></tr></thead><tbody>
-                {report.topQueries.map((row: any) => <tr class="border-t border-slate-100"><td class="max-w-[24rem] py-2 pr-3">{row.query || '(disembunyikan Google)'}</td><td class="py-2 pr-3">{number(row.clicks)}</td><td class="py-2">{number(row.impressions)}</td></tr>)}
-                {report.topQueries.length === 0 && <tr><td colspan="3" class="py-4 text-slate-500">Belum ada baris kueri pada rentang ini.</td></tr>}
-              </tbody></table>
-            </div>
-          </section>
-          <section class="rounded-2xl border border-slate-200 bg-white p-5">
-            <h3 class="font-bold text-slate-900">Kampanye & sumber kunjungan GA4</h3>
-            <div class="mt-3 overflow-x-auto">
-              <table class="w-full text-left text-sm"><thead class="text-xs text-slate-500"><tr><th class="py-2 pr-3">Sumber / medium</th><th class="py-2 pr-3">Kampanye</th><th class="py-2">Sesi</th></tr></thead><tbody>
-                {report.campaigns.map((row: any) => <tr class="border-t border-slate-100"><td class="py-2 pr-3">{row.sourceMedium || '(tidak diketahui)'}</td><td class="py-2 pr-3">{row.campaign || '(tanpa nama kampanye)'}</td><td class="py-2">{number(row.sessions)}</td></tr>)}
-                {report.campaigns.length === 0 && <tr><td colspan="3" class="py-4 text-slate-500">Belum ada sesi kampanye pada rentang ini.</td></tr>}
-              </tbody></table>
-            </div>
-          </section>
+          {report.search && (
+            <section class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="font-bold text-slate-900">Kueri pencarian teratas</h3>
+              <div class="mt-3 overflow-x-auto">
+                <table class="w-full text-left text-sm"><thead class="text-xs text-slate-500"><tr><th class="py-2 pr-3">Kueri</th><th class="py-2 pr-3">Klik</th><th class="py-2">Impresi</th></tr></thead><tbody>
+                  {report.topQueries.map((row: any) => <tr class="border-t border-slate-100"><td class="max-w-[24rem] py-2 pr-3">{row.query || '(disembunyikan Google)'}</td><td class="py-2 pr-3">{number(row.clicks)}</td><td class="py-2">{number(row.impressions)}</td></tr>)}
+                  {report.topQueries.length === 0 && <tr><td colspan="3" class="py-4 text-slate-500">Belum ada baris kueri pada rentang ini.</td></tr>}
+                </tbody></table>
+              </div>
+            </section>
+          )}
+          {report.analytics && (
+            <section class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="font-bold text-slate-900">Kampanye & sumber kunjungan GA4</h3>
+              <div class="mt-3 overflow-x-auto">
+                <table class="w-full text-left text-sm"><thead class="text-xs text-slate-500"><tr><th class="py-2 pr-3">Sumber / medium</th><th class="py-2 pr-3">Kampanye</th><th class="py-2">Sesi</th></tr></thead><tbody>
+                  {report.campaigns.map((row: any) => <tr class="border-t border-slate-100"><td class="py-2 pr-3">{row.sourceMedium || '(tidak diketahui)'}</td><td class="py-2 pr-3">{row.campaign || '(tanpa nama kampanye)'}</td><td class="py-2">{number(row.sessions)}</td></tr>)}
+                  {report.campaigns.length === 0 && <tr><td colspan="3" class="py-4 text-slate-500">Belum ada sesi kampanye pada rentang ini.</td></tr>}
+                </tbody></table>
+              </div>
+            </section>
+          )}
         </div>
       </>
     )}
 
-    {!report && connection.connected && connection.siteUrl && connection.ga4PropertyId && showReportError && (
+    {!report && connection.connected && (connection.siteUrl || connection.ga4PropertyId) && showReportError && (
       <div role="status" class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{friendlyError}</div>
     )}
-    {!report && connection.connected && !integrationError && (!connection.siteUrl || !connection.ga4PropertyId) && (
-      <div class="rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-900">Pilih properti Google di atas untuk menampilkan metrik. Angka tidak ditampilkan sampai data nyata berhasil dibaca.</div>
+    {!report && connection.connected && !integrationError && (!connection.siteUrl && !connection.ga4PropertyId) && (
+      <div class="rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-900">Pilih setidaknya satu properti Google di atas untuk menampilkan metrik. Angka tidak ditampilkan sampai data nyata berhasil dibaca.</div>
     )}
 
     <section class="rounded-2xl border border-slate-200 bg-white p-5">

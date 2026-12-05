@@ -1,31 +1,34 @@
 import type { APIRoute } from 'astro';
-import { isValidAdminSession, getAdminSessionFromRequest } from '../../../lib/auth.ts';
 import { getDb } from '../../../lib/db.ts';
 import {
   finishGoogleAuthorization,
   getGoogleStateCookieName,
   googleOAuthConfigured,
 } from '../../../lib/growth/google.ts';
+import {
+  isGoogleOAuthStateValid,
+  isGoogleOAuthAuthorizationCodeValid,
+} from '../../../lib/growth/google-oauth-state.mjs';
 
 export const prerender = false;
 
 export const GET: APIRoute = async (context) => {
-  const { request, cookies, locals, url } = context;
+  const { cookies, locals, url } = context;
   const env = (locals as any)?.runtime?.env || (globalThis as any).process?.env || {};
-  const token = cookies.get('admin_session')?.value || getAdminSessionFromRequest(request);
-  if (!(await isValidAdminSession(token, env))) {
-    cookies.delete(getGoogleStateCookieName(), { path: '/admin/google/callback' });
-    return context.redirect('/admin/login?redirect=' + encodeURIComponent(url.pathname), 302);
-  }
-
   const stateCookie = cookies.get(getGoogleStateCookieName())?.value || '';
   const state = url.searchParams.get('state') || '';
   const code = url.searchParams.get('code') || '';
   const providerError = url.searchParams.get('error');
-  cookies.delete(getGoogleStateCookieName(), { path: '/admin/google/callback' });
 
+  // Admin sessions stay SameSite=Strict. This exact GET is admitted by middleware
+  // only so the browser's short-lived SameSite=Lax OAuth state cookie can complete
+  // the cross-site return. Matching state proves this browser initiated the flow.
+  cookies.delete(getGoogleStateCookieName(), { path: '/admin/google/callback' });
+  if (!isGoogleOAuthStateValid(stateCookie, state)) {
+    return context.redirect('/admin/google?google=state_invalid', 302);
+  }
   if (providerError) return context.redirect('/admin/google?google=consent_denied', 302);
-  if (!stateCookie || !state || stateCookie !== state || !code || code.length > 4096) {
+  if (!isGoogleOAuthAuthorizationCodeValid(code)) {
     return context.redirect('/admin/google?google=state_invalid', 302);
   }
   if (!googleOAuthConfigured(env)) return context.redirect('/admin/google?google=setup_required', 302);

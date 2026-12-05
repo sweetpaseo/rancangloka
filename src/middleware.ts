@@ -6,6 +6,7 @@ import {
   verifySameOrigin,
   isCronServiceAuthenticated
 } from './lib/auth.ts';
+import { isGoogleOAuthCallbackRequest } from './lib/growth/google-oauth-state.mjs';
 
 export const onRequest: MiddlewareHandler = async (context, next) => {
   const { url, request, cookies, locals } = context;
@@ -13,7 +14,7 @@ export const onRequest: MiddlewareHandler = async (context, next) => {
   const env = (locals as any)?.runtime?.env || (globalThis as any).process?.env;
 
   // 1. Admin UI Protection & Stealth Route Guard
-  if (pathname.startsWith('/admin') && pathname !== '/admin/login' && pathname !== '/admin/logout') {
+  if (pathname.startsWith('/admin') && pathname !== '/admin/login' && pathname !== '/admin/logout' && !isGoogleOAuthCallbackRequest(pathname, request.method)) {
     const sessionCookie = cookies.get('admin_session');
     const isAuthed = await isValidAdminSession(sessionCookie, env);
     if (!isAuthed) {
