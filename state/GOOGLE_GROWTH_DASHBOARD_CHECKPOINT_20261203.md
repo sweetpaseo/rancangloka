@@ -131,3 +131,11 @@ No publication systems were modified.
 ### 2026-12-05 — First post-migration build result
 
 Fresh Cloudflare PR build `ac72a8c2-9694-4201-9ce0-f4d715209c68` captured the corrected commands (`npm run build`, `npx wrangler preview`). Astro build completed successfully and emitted `dist`. Wrangler then stopped because the checked-in `wrangler.toml` lacked its required `[previews]` block. Added a top-level Preview-only section mirroring the already verified dashboard staging settings: `AUTO_PUBLISH=false`, `MEDIA_WORKER_ENABLED=false`, D1 staging, and R2 staging. Production settings are unchanged. Commit/push this config repair and verify a fresh build; Preview URLs remain disabled.
+
+
+### 2026-12-05 — Worker Previews 504 verification
+
+- Commit `a2151d0` added the checked-in `[previews]` configuration matching the already configured Preview Base: fail-closed vars plus staging D1/R2 only. It does not change Production.
+- Cloudflare PR build `bb38ee2d-eab1-4fd1-b645-fbf7201fd758` captured `npm run build` and `npx wrangler preview`. Astro build passed; Wrangler read the static assets, then failed while requesting Cloudflare's Worker Preview API with HTTP 504 Gateway Timeout. One explicit retry failed at the same Cloudflare API request, after the build/upload step. This is an infrastructure/API timeout after successful compilation, not the earlier missing-config error.
+- Preview URLs remain disabled. No Preview Worker version was created in either attempt. The Production deployment was not invoked by these Preview builds; the last verified Production version remains `9adf8a4a-f92a-42c8-ac0f-6615c683d599` at 100% traffic. Production bindings and `AUTO_PUBLISH=false` remain unchanged.
+- Result: Preview configuration and Astro compilation are verified; full Worker Preview execution is still blocked by Cloudflare's 504. Stop retrying until the Cloudflare API recovers or support confirms the outage. No publication system, credentials, billing resource, or paid inference was changed.
