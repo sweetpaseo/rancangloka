@@ -12,6 +12,8 @@
 # 2. Truly immutable, SHA-256 content-addressed media image variants
 /media/images/*
   Cache-Control: public, max-age=31536000, immutable
+/media/articles/*
+  Cache-Control: public, max-age=31536000, immutable
 
 # 3. Named static room images (changeable in place, 1-week revalidation)
 /media/rooms/*

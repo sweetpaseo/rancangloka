@@ -67,6 +67,14 @@ function resolveServerImage(url?: string | null): string | null {
 }
 
 // LCP Candidate Image Preload (Hero #1 Lead Image with Responsive Sizes)
+function toAvifSrcset(src?: string, srcset?: string): string | undefined {
+  if (srcset) return srcset.replace(/\.webp(\b)/g, '.avif$1');
+  if (src && src.includes('/media/articles/') && src.endsWith('.webp')) {
+    return src.replace(/\.webp$/, '.avif');
+  }
+  return undefined;
+}
+
 const heroLeadImage = heroArticles.length > 0 ? resolveServerImage(heroArticles[0].featured_image) : null;
 const heroLeadAttrs = heroLeadImage
   ? getResponsiveImageAttrs(heroLeadImage, heroArticles[0].image_alt || heroArticles[0].title, { slotType: 'hero-large', isPriority: true })
@@ -118,43 +126,53 @@ const websiteSchema = {
           <!-- Lead Story (60% width) -->
           <a class={`mosaic-large group ${!attrs0 ? 'has-no-image' : ''}`} href={`/${heroArticles[0].slug}`} aria-label={heroArticles[0].title}>
             {attrs0 && (
-              <img
-                src={attrs0.src}
-                srcset={attrs0.srcset}
-                sizes={attrs0.sizes}
-                alt={attrs0.alt}
-                width={attrs0.width}
-                height={attrs0.height}
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                style={attrs0.style}
-              />
+              <picture>
+                {toAvifSrcset(attrs0.src, attrs0.srcset) && (
+                  <source type="image/avif" srcset={toAvifSrcset(attrs0.src, attrs0.srcset)} sizes={attrs0.sizes} />
+                )}
+                <img
+                  src={attrs0.src}
+                  srcset={attrs0.srcset}
+                  sizes={attrs0.sizes}
+                  alt={attrs0.alt}
+                  width={attrs0.width}
+                  height={attrs0.height}
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="sync"
+                  style={attrs0.style}
+                />
+              </picture>
             )}
             <div>
               <span>✦ PILIHAN REDAKSI · {heroArticles[0].category_name?.toUpperCase() || 'EDITORIAL'}</span>
-              <h3>{heroArticles[0].title}</h3>
+              <h2>{heroArticles[0].title}</h2>
             </div>
           </a>
 
           <!-- Stacked Story 2 (Top 40%) -->
           <a class={`group ${!attrs1 ? 'has-no-image' : ''}`} href={`/${heroArticles[1].slug}`} aria-label={heroArticles[1].title}>
             {attrs1 && (
-              <img
-                src={attrs1.src}
-                srcset={attrs1.srcset}
-                sizes={attrs1.sizes}
-                alt={attrs1.alt}
-                width={attrs1.width}
-                height={attrs1.height}
-                loading="lazy"
-                decoding="async"
-                style={attrs1.style}
-              />
+              <picture>
+                {toAvifSrcset(attrs1.src, attrs1.srcset) && (
+                  <source type="image/avif" srcset={toAvifSrcset(attrs1.src, attrs1.srcset)} sizes={attrs1.sizes} />
+                )}
+                <img
+                  src={attrs1.src}
+                  srcset={attrs1.srcset}
+                  sizes={attrs1.sizes}
+                  alt={attrs1.alt}
+                  width={attrs1.width}
+                  height={attrs1.height}
+                  loading="lazy"
+                  decoding="async"
+                  style={attrs1.style}
+                />
+              </picture>
             )}
             <div>
               <span>{heroArticles[1].category_name?.toUpperCase() || 'PANDUAN'}</span>
-              <h3>{heroArticles[1].title}</h3>
+              <h2>{heroArticles[1].title}</h2>
             </div>
           </a>
 
@@ -175,7 +193,7 @@ const websiteSchema = {
             )}
             <div>
               <span>{heroArticles[2].category_name?.toUpperCase() || 'RENOVASI'}</span>
-              <h3>{heroArticles[2].title}</h3>
+              <h2>{heroArticles[2].title}</h2>
             </div>
           </a>
         </section>
@@ -196,7 +214,7 @@ const websiteSchema = {
               )}
               <div>
                 <span>{idx === 0 ? '✦ PILIHAN REDAKSI' : (story.category_name?.toUpperCase() || 'PANDUAN')}</span>
-                <h3>{story.title}</h3>
+                <h2>{story.title}</h2>
               </div>
             </a>
           );
@@ -217,7 +235,7 @@ const websiteSchema = {
             )}
             <div>
               <span>✦ PILIHAN REDAKSI · {heroArticles[0].category_name?.toUpperCase() || 'EDITORIAL'}</span>
-              <h3>{heroArticles[0].title}</h3>
+              <h2>{heroArticles[0].title}</h2>
             </div>
           </a>
         </section>

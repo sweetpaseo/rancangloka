@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" style="background:#090d16; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <!-- Card Gradient -->
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9"/>
+    </linearGradient>
+    <!-- Wear layer gradient -->
+    <linearGradient id="wearGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.95"/>
+    </linearGradient>
+    <!-- Decor film wood gradient -->
+    <linearGradient id="woodGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="50%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <!-- SPC Core Stone composite gradient (solid, dense, rigid) -->
+    <linearGradient id="spcCoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="25%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="75%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <!-- LVP Core flexible PVC gradient (resilient polymer) -->
+    <linearGradient id="lvpCoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <!-- Acoustic underlayment gradient -->
+    <linearGradient id="underlayGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <!-- Pattern for solid composite stone flecks -->
+    <pattern id="stoneTexture" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="6" r="1" fill="#94a3b8" opacity="0.35"/>
+      <circle cx="17" cy="14" r="1.2" fill="#cbd5e1" opacity="0.4"/>
+      <circle cx="10" cy="19" r="0.8" fill="#e2e8f0" opacity="0.25"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1160" height="635" x="20" y="20" rx="12" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Main Header -->
+  <g transform="translate(50, 45)">
+    <rect width="165" height="22" rx="11" fill="#0284c7" fill-opacity="0.2"/>
+    <text x="82" y="15" fill="#38bdf8" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle">SKEMA ILUSTRATIF STRUKTUR</text>
+    
+    <text x="0" y="52" fill="#f8fafc" font-size="22" font-weight="800">Perbandingan Struktur Lapisan: Lantai SPC vs Vinyl LVP</text>
+    <text x="0" y="74" fill="#94a3b8" font-size="13">Skema Prinsip Desain Anatomi: Komposit Kaku Sistem Klik vs Lembaran Polimer Fleksibel Sistem Lem</text>
+  </g>
+
+  <!-- Left Card: SPC (RIGID CORE) -->
+  <g transform="translate(50, 140)">
+    <rect width="525" height="475" rx="10" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.2"/>
+    
+    <!-- Title & Typology -->
+    <text x="25" y="38" fill="#f8fafc" font-size="17" font-weight="800">Lantai SPC (Stone Plastic Composite)</text>
+    <text x="25" y="58" fill="#94a3b8" font-size="12">Varian Rigid-Core Vinyl Berinti Padat (Sistem Terapung)</text>
+    
+    <rect x="365" y="22" width="135" height="24" rx="12" fill="#0369a1" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1"/>
+    <text x="432" y="38" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">PROFIL: LEBIH KAKU &amp; TEBAL</text>
+
+    <!-- Structural layers visual container -->
+    <g transform="translate(25, 80)">
+      <!-- Layer 1: UV Coating & Wear Layer -->
+      <rect x="0" y="0" width="475" height="18" rx="3" fill="url(#wearGrad)"/>
+      <text x="12" y="13" fill="#f8fafc" font-size="10.5" font-weight="700">1. Lapisan Aus Transparan (Wear Layer) &amp; Lapisan UV Protektif</text>
+
+      <!-- Layer 2: Decorative Print Film -->
+      <rect x="0" y="22" width="475" height="12" fill="url(#woodGrad)"/>
+      <text x="12" y="31" fill="#fef3c7" font-size="9" font-weight="700">2. Lapisan Film Dekoratif Motif Kayu</text>
+
+      <!-- Layer 3: Solid Rigid Composite Core -->
+      <rect x="0" y="38" width="475" height="115" fill="url(#spcCoreGrad)"/>
+      <rect x="0" y="38" width="475" height="115" fill="url(#stoneTexture)"/>
+      
+      <!-- Click-lock profile illustrative symbol on right -->
+      <path d="M 475 75 L 495 75 L 495 105 L 475 95 Z" fill="#475569" stroke="#64748b" stroke-width="1"/>
+      
+      <text x="12" y="62" fill="#ffffff" font-size="13" font-weight="800">3. INTI KOMPOSIT KAKU (RIGID COMPOSITE CORE)</text>
+      <text x="12" y="82" fill="#cbd5e1" font-size="10.5">• Material: Paduan bubuk mineral batu kapur dan resin polimer padat</text>
+      <text x="12" y="100" fill="#cbd5e1" font-size="10.5">• Struktur Fisik: Padat tanpa rongga, berbobot lebih berat dan stabil</text>
+      <text x="12" y="118" fill="#cbd5e1" font-size="10.5">• Tepi Bilah: Mekanisme lidah-alur presisi (sistem klik tanpa lem)</text>
+      <text x="12" y="136" fill="#cbd5e1" font-size="10.5">• Sifat: Sangat kaku, tidak mudah melengkung akibat panas siang hari</text>
+
+      <!-- Layer 4: Attached Acoustic Underlayment -->
+      <rect x="0" y="157" width="475" height="38" rx="2" fill="url(#underlayGrad)"/>
+      <text x="12" y="177" fill="#ffffff" font-size="11" font-weight="700">4. Lapisan Bantalan Akustik Bawaan (Underlayment Busa)</text>
+      <text x="12" y="191" fill="#a7f3d0" font-size="9.5">Meredam bunyi gesekan &amp; membantu mereduksi suara tapak langkah</text>
+    </g>
+
+    <!-- Key Properties Box -->
+    <g transform="translate(25, 305)">
+      <rect width="475" height="145" rx="6" fill="#0b1329" stroke="#1e293b" stroke-width="1"/>
+      
+      <text x="15" y="24" fill="#38bdf8" font-size="11" font-weight="700" letter-spacing="0.5">KARAKTERISTIK STRUKTURAL SPC:</text>
+      
+      <text x="15" y="48" fill="#e2e8f0" font-size="11">• Pemasangan:</text>
+      <text x="125" y="48" fill="#f8fafc" font-size="11" font-weight="600">Sistem Terapung (Floating Floor), sambungan klik tanpa lem</text>
+
+      <text x="15" y="70" fill="#e2e8f0" font-size="11">• Syarat Lantai Dasar:</text>
+      <text x="125" y="70" fill="#f8fafc" font-size="11" font-weight="600">Wajib rata; gelombang subfloor berisiko mematahkan lidah klik</text>
+
+      <text x="15" y="92" fill="#e2e8f0" font-size="11">• Celah Muai:</text>
+      <text x="125" y="92" fill="#f8fafc" font-size="11" font-weight="600">Perlu celah perimeter di sekeliling dinding tertutup plint</text>
+
+      <text x="15" y="114" fill="#e2e8f0" font-size="11">• Sensasi Pijakan:</text>
+      <text x="125" y="114" fill="#f8fafc" font-size="11" font-weight="600">Kokoh, padat, dan kaku menyerupai lantai ubin atau kayu solid</text>
+
+      <text x="15" y="134" fill="#e2e8f0" font-size="11">• Klasifikasi:</text>
+      <text x="125" y="134" fill="#38bdf8" font-size="11" font-weight="700">Rigid-Core Polymeric Composite Flooring</text>
+    </g>
+  </g>
+
+  <!-- Right Card: LVP (FLEXIBLE VINYL) -->
+  <g transform="translate(625, 140)">
+    <rect width="525" height="475" rx="10" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.2"/>
+    
+    <!-- Title & Typology -->
+    <text x="25" y="38" fill="#f8fafc" font-size="17" font-weight="800">Vinyl LVP (Luxury Vinyl Plank)</text>
+    <text x="25" y="58" fill="#94a3b8" font-size="12">Lembaran Vinyl Konvensional Fleksibel (Sistem Rekat Lem)</text>
+    
+    <rect x="365" y="22" width="135" height="24" rx="12" fill="#1e3a8a" fill-opacity="0.3" stroke="#60a5fa" stroke-width="1"/>
+    <text x="432" y="38" fill="#60a5fa" font-size="11" font-weight="700" text-anchor="middle">PROFIL: LEBIH TIPIS &amp; LENTUR</text>
+
+    <!-- Structural layers visual container -->
+    <g transform="translate(25, 80)">
+      <!-- Layer 1: UV Coating & Wear Layer -->
+      <rect x="0" y="0" width="475" height="18" rx="3" fill="url(#wearGrad)"/>
+      <text x="12" y="13" fill="#f8fafc" font-size="10.5" font-weight="700">1. Lapisan Aus Transparan (Wear Layer) &amp; Lapisan UV Protektif</text>
+
+      <!-- Layer 2: Decorative Print Film -->
+      <rect x="0" y="22" width="475" height="12" fill="url(#woodGrad)"/>
+      <text x="12" y="31" fill="#fef3c7" font-size="9" font-weight="700">2. Lapisan Film Dekoratif Motif Kayu</text>
+
+      <!-- Layer 3: Flexible Resilient PVC Core -->
+      <rect x="0" y="38" width="475" height="60" fill="url(#lvpCoreGrad)"/>
+      
+      <text x="12" y="60" fill="#ffffff" font-size="13" font-weight="800">3. INTI POLIMER VINIL FLEKSIBEL (FLEXIBLE PVC CORE)</text>
+      <text x="12" y="78" fill="#dbeafe" font-size="10.5">• Material: Polimer vinil elastis (tanpa kandungan bubuk batu berat)</text>
+      <text x="12" y="94" fill="#dbeafe" font-size="10.5">• Karakteristik: Lembaran tipis lentur, dapat ditekuk dengan tangan</text>
+
+      <!-- Layer 4: Textured backing for adhesive keying -->
+      <line x1="0" y1="102" x2="475" y2="102" stroke="#93c5fd" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="12" y="120" fill="#93c5fd" font-size="10.5" font-weight="600">4. Lapisan Dasar Bertekstur untuk Resapan Lem Khusus Vinyl</text>
+      
+      <!-- Informative comparative note box -->
+      <rect x="0" y="132" width="475" height="63" rx="6" fill="#1e293b" fill-opacity="0.6" stroke="#475569" stroke-width="1"/>
+      <text x="12" y="153" fill="#f59e0b" font-size="11" font-weight="700">SIFAT MEKANIS LEMBARAN FLEKSIBEL:</text>
+      <text x="12" y="171" fill="#cbd5e1" font-size="10.5">Meredam suara langkah kaki secara alami dan empuk dipijak,</text>
+      <text x="12" y="186" fill="#cbd5e1" font-size="10.5">namun pemasangan menuntut lem perekat dan permukaan bebas lembap.</text>
+    </g>
+
+    <!-- Key Properties Box -->
+    <g transform="translate(25, 305)">
+      <rect width="475" height="145" rx="6" fill="#0b1329" stroke="#1e293b" stroke-width="1"/>
+      
+      <text x="15" y="24" fill="#60a5fa" font-size="11" font-weight="700" letter-spacing="0.5">KARAKTERISTIK STRUKTURAL VINYL LVP:</text>
+      
+      <text x="15" y="48" fill="#e2e8f0" font-size="11">• Pemasangan:</text>
+      <text x="125" y="48" fill="#f8fafc" font-size="11" font-weight="600">Sistem Lem Penuh (Glue-Down Adhesive / Dry-Back)</text>
+
+      <text x="15" y="70" fill="#e2e8f0" font-size="11">• Syarat Lantai Dasar:</text>
+      <text x="125" y="70" fill="#f8fafc" font-size="11" font-weight="600">Wajib rata, padat, dan bebas dari kelembapan semen tinggi</text>
+
+      <text x="15" y="92" fill="#e2e8f0" font-size="11">• Perilaku Termal:</text>
+      <text x="125" y="92" fill="#f8fafc" font-size="11" font-weight="600">Kestabilan posisi ditopang daya rekat lem; rentan melunak jika panas</text>
+
+      <text x="15" y="114" fill="#e2e8f0" font-size="11">• Sensasi Pijakan:</text>
+      <text x="125" y="114" fill="#f8fafc" font-size="11" font-weight="600">Lebih empuk, senyap, dan nyaman diinjak tanpa alas kaki</text>
+
+      <text x="15" y="134" fill="#e2e8f0" font-size="11">• Klasifikasi:</text>
+      <text x="125" y="134" fill="#60a5fa" font-size="11" font-weight="700">Flexible Resilient Solid Vinyl Tile / Plank</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <g transform="translate(50, 638)">
+    <text x="0" y="10" fill="#64748b" font-size="10">RancangLoka Visual Production Engine • Skema Desain Vektor Teknis In-House RancangLoka • Diagram Skematik Ilustratif</text>
+    <text x="1100" y="10" fill="#64748b" font-size="10" text-anchor="end">Diagram Edukasi Teknis (Bukan Kuota Foto Gate B)</text>
+  </g>
+</svg>

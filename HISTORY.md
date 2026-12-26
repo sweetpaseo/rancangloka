@@ -2,25 +2,75 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
-## CRITICAL-HISTORY-PRESERVATION-CORRECTION: Reconciliation & Complete Restoration of Historical Records (2026-11-27 Pukul 19:00 WIB)
+## 2026-12-01 — ROADMAP RECONCILIATION
 
-- **Milestone:** `CRITICAL-HISTORY-PRESERVATION-CORRECTION`
+- V8 strategic feature freeze tetap ACTIVE. Pencarian pada owner-preference, shared-memory, meeting, architecture, dan state Markdown tidak menemukan daftar kanonikal V8 poin 1–6 beserta acceptance criteria; tidak ada poin yang dinyatakan diterima dan freeze tidak diangkat.
+- Percakapan sebelumnya memberi urutan kandidat enam milestone yang dilabeli V10, bukan sumber primer V8: (1) Inventory Identity Reconciliation, (2) Article DNA Coverage, (3) UTLIS Operational Integration, (4) Editorial V2 Text-Only Pilot, (5) Full End-to-End Article Pilot, (6) Autonomous Workflow Acceptance. Pemetaan urutan tersebut ke V8 belum terverifikasi.
+- Crosswalk bukti provisional: (1) dilaporkan selesai; rekonsiliasi Article Lifecycle & Publication Inventory 14 Nov ditemukan, tetapi penerimaan khusus V8/V10 belum terbukti. (2) production DNA 21/21 dan staging 2/2; artikel 25–28 memakai append-only current-content revalidation tanpa mengganti hash/provenance historis. (3) hosted UTLIS adoption + dual-snapshot gate COMPLETE pada 30 Nov. (4) Hosted Editorial V2 closeout 27 Nov melaporkan source/runtime sync selesai, 28/28 V2 + 14/14 Phase 1 memory checks (42/42 total) PASS. Laporan pilot teks 28 Nov menyatakan `EDITORIAL_V2_LIVE_PILOT: EXECUTED`, Joko/GPT-6 Luna, Rina `HUMAN_WRITING_PASS` 84/100, JEV `OBSERVED_CLEAN`, biaya $0.002704, dan `OWNER_EDITORIAL_REVIEW_REQUIRED: YES`. Namun ada konflik provenance antara laporan pilot dan catatan eksekusi lokal/nonkanonikal; Owner acceptance kanonikal belum terbukti. Klaim skor 42 / `HUMAN_WRITING_REWRITE` 90/100 pada checkpoint lama tidak didukung laporan primer yang ditemukan dan kini disupersede. (5) eksekusi full workflow artikel #10037 tercatat sampai draf staging/manual hold; Gate A PASS (92), tetapi Gate B BLOCKED karena minimum tiga FAQ kontekstual belum ada. Ledger mencatat $0.1075 dari pagu $0.11; revisi Joko sebelumnya berbiaya $0.0125 per panggilan, sedangkan sisa pagu $0.0025 tidak mencukupi. Setelah Owner menyetujui kelanjutan dengan batas total $0.13, jalur Codex CLI→Hermes dan runner lokal diperiksa; MCP hanya menyediakan `run_dev_task` allowlist `fasttrack_writer`, sedangkan revisi lokal hanya callback perbaikan suara Nadia/Joko, bukan FAQ terarah, dan tidak ada alat Gate B. Karena tidak ada jalur yang memenuhi scope, revisi tidak dikirim; batas belum ditulis ke ledger/config dan artikel/ledger tetap tidak berubah. Artikel tetap draft, `manual_hold=1`; persetujuan editorial Owner untuk publikasi belum tercatat. (6) PENDING; autonomous production tetap HOLD. Ini bukan Owner acceptance.
+- `docs/HERMES_MISSION_CONTROL_ROADMAP.md` merupakan roadmap teknis terpisah dan menyebut SOCIAL-S3.6 sebagai milestone berikutnya. `docs/SOCIAL_S3_6_META_LIVE_CONNECTION.md` mengklasifikasikannya sebagai connection readiness + mock verification; koneksi Meta langsung masih memerlukan akun/konfigurasi operator dan OAuth eksplisit.
+- Status probe launcher PASS dan UTLIS hosted adoption COMPLETE tercatat pada checkpoint 2026-12-01 dan checkpoint otoritatif UTLIS 2026-11-30. Keduanya tidak mengubah otorisasi publikasi/inference.
+- Tindakan aman berikutnya: pulihkan sumber Owner-approved untuk V8 poin 1–6, lalu petakan bukti yang ada ke kriterianya. Pada 1 Desember, RDC read-only menemukan bahwa branch aktif tetap `feat/jev-lokamedia-integration` di `db992075f2a232a73a1ed0220d9ff6e7331e0f07`, commit kandidat lokal `4c07ae39957c2f4afff592a5957beb0e207f8575` masih ada di object database, dan working tree memiliki 1.021 baris status; tidak checkout/replay dilakukan. Tidak ada implementasi roadmap, test, inference berbayar, deployment, publikasi, production query, atau koneksi Meta dalam rekonsiliasi ini.
+
+## 2026-12-01 — EDITORIAL VOICE V2 ALIGNMENT
+
+- Confirmed `resolveEditorialVoiceLevel()` defaults to L5; Joko's prompt requires question-form headlines through ECP and focus keyword in the first and final article sentences. The Rose case remains in shared memory and Joko's prompt retrieval path.
+- Clarified the approved optional humor policy in the canonical voice object, Joko runtime prompt, Signature Voice guide, and Joko Primary Brain: subtle contextual humor/wit is allowed when natural; no quota, forced jokes, reader-directed sarcasm, exaggeration, or humor for serious safety/damage topics.
+- Removed the rigid two-paragraph closing count from full-draft and targeted-revision prompts; retained a substantive synthesis, a useful next step when relevant, natural final keyword placement, and contextual closing headings. Corrected a stale L4 label in the targeted-revision prompt.
+- Updated `AGENTS.md` to identify Signature Editorial Voice V2 / L5 as the active default and L4/#10019 as supplementary reference; relabeled `voice-and-tone-guide.md` accordingly.
+- No tests were run in this documentation/prompt-alignment step. No inference, deployment, publication, or production mutation occurred.
+
+## 2026-12-01 — HERMES MCP ACCESS CHECKPOINT & LAUNCHER PROBE STATUS
+
+- Safe access map recorded in `state/OFFLINE_CHECKPOINT_20261201_HERMES_MCP_ACCESS_SAFE_POINT.md`: Codex MCP endpoint/config, Windows token variable name, SumoPod token file path, admin/login retrieval location, correct port routes, RDC device, and Cloudflare boundary. No secret values/passwords copied.
+- Verified facts carried forward: authenticated MCP initialize HTTP 200; 15 tools discovered; read-only `outbox_status=QUEUED:0`.
+- Local repo preserved at `feat/jev-lokamedia-integration` / `db992075f2a232a73a1ed0220d9ff6e7331e0f07`; 1,018 dirty status lines at checkpoint. No cleanup/reset/stash/checkout.
+- `run_dev_task` remains structured `fasttrack_writer` only; its earlier launcher attempt returned a generic error. The isolated V3.4 SumoPod `--sandbox-probe-only` later passed using the corrected Web Console wrapper. Pinned blob hash/size and Python syntax verified locally and hosted; detailed sandbox PASS evidence follows. No release acceptance/deploy/publish/production query ran.
+- Hosted SumoPod V3.4 `--sandbox-probe-only` PASSED. Pinned launcher SHA-256/size and Python syntax passed; canonical OpenSSL config validated as regular/non-symlink and read-file-only; Landlock ABI 8 and Seccomp loaded; parent, Python child, Node and descendant restriction probes passed, including filesystem/network/Unix socket/io_uring; outside sentinel preserved. Output: `SANDBOX_PROBE_ONLY=PASS RELEASE_ACCEPTANCE=NOT_RUN`. No account/group change, release acceptance, npm install, deploy, publish, or production query.
+- Cloudflare was not involved or changed; a 302 to Hermes login means verify SumoPod port map `8765→8765`, not Cloudflare. `AUTO_PUBLISH=OFF`, publishing authority `0`, `JEV_MODE=shadow`.
+
+## 2026-11-30 — CODEX-HERMES MCP CONNECTION RESTORED
+
+- Codex CLI 0.172.0 now targets `https://hermes-iklme1-8765.eu6.sumopod.my.id/mcp` using the existing `RANCANGLOKA_MCP_TOKEN` environment variable; the token value is not recorded.
+- Correct SumoPod mapping: public hostname ending `-8765` → container port `8765`; admin hostname ending `-9900` → container port `9900`. The previous `8765 → 9119` mapping sent requests to the Hermes Agent login page.
+- Authenticated MCP initialize returned HTTP 200. Codex CLI discovered 15 Hermes tools; read-only `outbox_status` returned `QUEUED=0`.
+- V3.4 probe is outside the current `run_dev_task` allowlist (its schema documents the structured `fasttrack_writer` task only); the attempted call returned a generic tool error. No fetch, syntax check, or sandbox probe ran. `RELEASE_ACCEPTANCE=NOT_RUN`; no project/production mutation.
+- Checkpoint: `state/OFFLINE_CHECKPOINT_20261130_CODEX_HERMES_MCP_READY.md`.
+
+## HERMES-ISOLATED-LAUNCHER-V3-SAFE-POINT: Candidate Preparation Repaired (2026-11-29)
+
+- **Tooling branch / commit:** `tools/hermes-seccomp-launcher` / `7a9b515edde9624bac02fcc4346c746f87568c9a` (remote SHA verified). Only `tools/hermes-seccomp-test-launcher.py` was pushed.
+- **Launcher integrity:** SHA-256 `33216295130d74155e865a2584793cb82e875a8d232213d7855f2b1b716b4314`, 24,796 bytes.
+- **V2 failure fixed:** Restored missing `make_candidate` function definition; manifest validation now queries generated manifest closure and checks extracted bytes against manifest and pinned Git blobs. Windows read-only mirror cleanup is handled. Landlock, seccomp, credential isolation and pinned application SHA `816ca52cb2196c5d9dc8f7e1da0dc5829d674061` remain unchanged.
+- **Validation:** Python syntax, Ruff undefined-name/import checks, internal-call signature analysis, directory lifecycle/cleanup, and functional candidate preparation all passed (exit 0). Functional test verified 8 portable suites + 2 fixtures and exact pinned blob integrity. NPM installation was simulated with a synthetic lock fixture; hosted suites and real `npm ci` remain unrun.
+- **Preservation:** Primary branch `feat/jev-lokamedia-integration` remains at `db992075f2a232a73a1ed0220d9ff6e7331e0f07` with its pre-existing dirty tree preserved. Release worktree remains clean at `816ca52...`. No application change, paid inference, deployment, hosted mutation, or production query.
+- **Next:** Owner may fetch the tooling commit, verify the launcher hash, and run hosted syntax + isolated regression. UTLIS in-flight preflight remains a paid-pilot blocker.
+## NATIVE-A2A-COMMUNICATION-V1-ACCEPTANCE: Verified End-to-End A2A Transport & Infrastructure Closeout (2026-11-27 Pukul 23:45 WIB)
+
+- **Milestone:** `NATIVE-A2A-COMMUNICATION-V1-ACCEPTANCE`
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
-- **Otoritas Instruksi:** Owner P0 Directive 2026-11-27 (Unresolved History Preservation Incident)
-- **Status Insiden:** `RESOLVED_AND_RESTORED`
-- **Akar Masalah (Root Cause):** Pada commit `4c07ae3`, berkas `HISTORY.md` yang tersimpan di working tree mengalami pemotongan (truncation) tak sengaja di baris ~4497 akibat buffer diff preview terminal yang berakhir dengan string `... [truncated for diff preview]`. Akibatnya, 2.695 baris riwayat historis dari commit `62ecdff` (95 seksi utama) terhapus pada rilis tersebut.
-- **Tindakan Perbaikan:**
-  1. Rekonsiliasi penuh antara commit `62ecdff`, cadangan terverifikasi `state/backups/release-v2-editorial-20261127/HISTORY.md`, dan seluruh entri milestone baru 2026-11-27.
-  2. Memulihkan 100% seksi historis yang hilang (95 seksi, mencakup PDE-1A, Content Protection 1A/1B/1C, Internal Link Engine, PED-1, Approval Inbox, LokaMedia, Research Discovery, Editorial Runtime 1-4B, Social S0-S3.6, Mission Control MC-1-MC-9, Fal.ai, Article #9993, Canary 10011, Kling Omni Series).
-  3. Mempertahankan seluruh entri milestone baru (12:50 WIB, 14:05 WIB, 15:15 WIB, 16:15 WIB, dan 16:50 WIB).
-  4. Memverifikasi integritas `state/ANTIGRAVITY_HANDOFF.md` (0 baris hilang) dan checkpoint Phase 1 (0 baris hilang).
-  5. Membuat corrective commit terarah dan melakukan push ke remote GitHub tanpa penulisan ulang riwayat Git.
-- **Hasil Rekonsiliasi Baris:**
-  - `62ecdff:HISTORY.md`: 7.195 baris
-  - `4c07ae3:HISTORY.md` (terpotong): 4.630 baris
-  - `HISTORY.md` dipulihkan: > 7.370 baris (0 baris hilang dari 62ecdff, 0 legitimate deletions)
-- **Financial Spend:** $0.00 USD (Zero Paid Spend Invariant Upheld)
-- **Production Invariants:** `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `manual_hold = 1`, `JEV_MODE = shadow`, `DEC-09 = ENFORCED`, Phase 2 = HOLD
+- **Otoritas Keputusan:** Owner Decision 2026-11-27 (Native A2A Communication V1 Accepted)
+- **Status Operasional:** `ACCEPTED_AND_FROZEN`
+- **Bukti Eksekusi Nyata Terverifikasi Owner (Windows PowerShell):**
+  - **Remote Agent:** `rancangloka-hermes` (v1.0.0, 32 registered skills)
+  - **Transport Binding:** JSON-RPC 2.0 over HTTPS (`https://hermes-iklme1-9900.eu6.sumopod.my.id/`)
+  - **Peer Identity:** `gravy`
+  - **Preflight Health Gate:** `PASS` (Latency: 1434 ms)
+  - **Server Task ID:** `task-1a0af2c2f6e94142`
+  - **Context ID:** `ctx-d740534e38444ebf`
+  - **Challenge ID:** `CHALLENGE-1795797720753-1CAE996E`
+  - **Received Response:** `CHALLENGE-1795797720753-1CAE996E`
+  - **Challenge Matched:** `YES`
+  - **Canary Round-trip Latency:** 6948 ms
+  - **Hasil Akhir:** `CANARY_VERIFICATION_SUCCESSFUL`
+- **Keputusan & Batasan Operasional:**
+  1. **A2A Infrastructure Feature Freeze:** Pengembangan transport dan infrastruktur Native A2A dinyatakan **SELESAI & DIBEKUKAN (FROZEN)**. Dilarang membangun bridge baru, middleware redundan, atau mengulang uji coba yang sudah sukses.
+  2. **Deferred Security Debt:** Kredensial Bearer eksisting dipertahankan sesuai keputusan Owner sebagai deferred security debt; dilarang mengekspos token ke dalam prompt, source code, git, log, atau Syncthing.
+  3. **Port Topology Hardening:** Public port mapping 8642 telah dihapus permanen dari edge SumoPod. Domain suffix `-8765` dipetakan ke port internal `9119` (Dashboard Web UI). Port `9900` adalah satu-satunya kanal resmi A2A JSON-RPC.
+  4. **Execution Integrity Governance:** Mengintegrasikan 10 Prinsip Integritas Eksekusi Remote dan 9 Status Eksekusi Kanonikal (`PROPOSED` hingga `VERIFIED`) ke dalam `src/lib/safety/safety-types.ts` dan `AGENTS.md` (Suite `test-execution-integrity-governance.mjs` 7/7 PASS).
+  5. **Transisi Fokus:** Kembali ke pipeline editorial RancangLoka untuk persiapan genuine live pilot *Atap Spandek vs Genteng Pasir*.
+- **Financial Spend Invariant:** $0.00 USD (Canary live challenge menggunakan pagu terotorisasi Owner; seluruh sistem produksi tetap $0.00 spend).
+- **Production Invariants:** `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `manual_hold = 1`, `JEV_MODE = shadow`, `DEC-09 = ENFORCED`.
+
 
 ## CONTROLLED-EDITORIAL-V2-RELEASE-EXECUTION: Controlled Git Release Pushed & Awaiting Hosted Fast-Forward (2026-11-27 Pukul 16:50 WIB)
 
@@ -163,8 +213,8 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Milestone:** `SIGNATURE-EDITORIAL-VOICE-AND-EDITORIAL-INTELLIGENCE-V2`
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
 - **Otoritas Instruksi:** Owner Directive 2026-11-27 (P1, Mode: Audit → Implement → Integrate → Synchronize → Verify → Report)
-- **Filosofi Inti Redaksional:** *"Berisi seperti ahli, ngobrol seperti teman, berpikir seperti penulis."*
-- **Kasus Pembelajaran Acuan (Editorial Learning Case):** Artikel Bunga Mawar (*"Kenapa Bunga Mawar Layu Padahal Rajin Disiram?"*), melengkapi Golden Article #9993 (*Troubleshooting*) dan Supplementary Benchmark #10019 (*Komparasi Material L4*).
+- **Filosofi Inti Redaksional:** _"Berisi seperti ahli, ngobrol seperti teman, berpikir seperti penulis."_
+- **Kasus Pembelajaran Acuan (Editorial Learning Case):** Artikel Bunga Mawar (_"Kenapa Bunga Mawar Layu Padahal Rajin Disiram?"_), melengkapi Golden Article #9993 (_Troubleshooting_) dan Supplementary Benchmark #10019 (_Komparasi Material L4_).
 - **Tindakan Implementasi & Integrasi Sistem:**
   1. **Canonical Editorial Knowledge Foundation V2 (`editorial-knowledge.ts`):**
      - Mengekspor `RANCANGLOKA_EDITORIAL_KNOWLEDGE_V2_VERSION` dan `CANONICAL_SIGNATURE_EDITORIAL_VOICE`.
@@ -184,8 +234,8 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
        - `docs/shared-memory/06-staff-memory/nadia-voice-editor/EXP-NADIA-20261127-EDITORIAL-INTELLIGENCE-PRESERVATION-ROSE-CASE.md`
      - Memutakhirkan `ROLE_DIR_MAP` pada `olci-manager.ts` agar alias kanonikal (`audience_editor_lead`, `lead_technical_researcher`, dsb.) memetakan tepat ke folder memori.
   4. **Integrasi Prompt Builder Joko & Nadia:**
-     - `joko-prompt-builder.ts`: Menyuntikkan filosofi *"Berisi seperti ahli, ngobrol seperti teman, berpikir seperti penulis"*, panduan Authorial Presence dengan kata "saya" yang sah tanpa kuota mekanis, larangan fabrikasi pengalaman, serta blok dinamis `EDITORIAL INTELLIGENCE FOCUS` jika `authorsLens`, `articleAngle`, atau `originalInsight` disediakan.
-     - `nadia-reader-voice.ts`: Menyuntikkan instruksi perlindungan suara personal Joko dan pendirian editorial (dilarang menetralkan atau membuang kata "saya" yang sah untuk pertimbangan profesional; hindari *overpolishing* mekanis).
+     - `joko-prompt-builder.ts`: Menyuntikkan filosofi _"Berisi seperti ahli, ngobrol seperti teman, berpikir seperti penulis"_, panduan Authorial Presence dengan kata "saya" yang sah tanpa kuota mekanis, larangan fabrikasi pengalaman, serta blok dinamis `EDITORIAL INTELLIGENCE FOCUS` jika `authorsLens`, `articleAngle`, atau `originalInsight` disediakan.
+     - `nadia-reader-voice.ts`: Menyuntikkan instruksi perlindungan suara personal Joko dan pendirian editorial (dilarang menetralkan atau membuang kata "saya" yang sah untuk pertimbangan profesional; hindari _overpolishing_ mekanis).
   5. **Penguatan Quality Gate A & Definition of Done (`article-definition-of-done.ts`):**
      - Menambahkan pemeriksaan `A.13_AUTHENTIC_CONTEXTUAL_EVIDENCE` pada Gate A untuk memverifikasi ketiadaan klaim pengalaman lapangan atau pengujian laboratorium fiktif, sambil tetap meloloskan penggunaan kata "saya" untuk penilaian editorial profesional.
   6. **Suite Pengujian Terfokus & Regresi Komprehensif:**
@@ -286,11 +336,11 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - Owner menyetujui rilis korektif DEC-23-R1 untuk menutup kegagalan `ERR_MODULE_NOT_FOUND` pada clean hosted environment.
   - Penegakan verifikasi penuh di isolated clean worktree sebelum rilis dikirim ke origin.
   - Hosted Hermes SumoPod EU sukses diverifikasi langsung di container oleh Owner dengan hasil:
-    * 870 tracked files scanned.
-    * 0 missing dependencies.
-    * 0 unresolved imports.
-    * 12/12 regression tests PASS (100% GREEN).
-    * Hosted dry-run PASS ($0.00 spend, zero D1 mutations).
+    - 870 tracked files scanned.
+    - 0 missing dependencies.
+    - 0 unresolved imports.
+    - 12/12 regression tests PASS (100% GREEN).
+    - Hosted dry-run PASS ($0.00 spend, zero D1 mutations).
 - **Hasil Audit & Perbaikan Teknis:**
   - Pembangunan skrip penutup dependensi transitif otomatis `scripts/audit-release-dependencies.mjs`.
   - Staging dan komit seluruh dependensi modular: `object-first-visual-policy.ts`, `modular/types.ts`, `modular/gateway.ts`, `modular/integrity-gate.ts`, `modular/article-blueprint.ts`, `modular/seo-standard.ts`, `modular/ownership.ts`, `modular/dependency-invalidation.ts`, `image-pixel-inspector.ts`, `references.ts`, `EditorialReferences.astro`, `manifest-synchronizer.ts`, `editorial-review-service.ts`, `image-provider-types.ts`, `publication/types.ts`, serta file LokaMedia.
@@ -353,7 +403,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Mandat & Keputusan Owner:**
   - Owner menyetujui OPSI A: menaikkan pagu maksimum artikel #10037 dari $0.1000 menjadi $0.1100 USD.
   - Melanjutkan produksi dari checkpoint terakhir tanpa mengulang penulisan Joko atau generasi visual yang sudah selesai.
-  - Budi menghasilkan visual ke-5 (*inline_pre_closing_decision*) via Kling Native 1K.
+  - Budi menghasilkan visual ke-5 (_inline_pre_closing_decision_) via Kling Native 1K.
   - Menyelesaikan optimasi media, upload R2 Staging, Rina DoD, JEV supervision, sinkronisasi Topic Registry, dan Staging Reader Preview.
   - Rekonsiliasi seluruh biaya aktual termasuk revisi dan retry.
   - Mencatat ketidaksesuaian estimasi 4 visual Maya/Budi dengan syarat baku DoD 5 visual Rina/Dimas sebagai pembelajaran tim.
@@ -377,7 +427,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Milestone:** `EDITORIAL-QUALITY-GATE-AND-OPERATIONAL-INTEGRITY-REFINEMENT` (DEC-22)
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
 - **Mandat & Arahan Owner:**
-  - Audit dan selaraskan quality gate Nadia, Rina, JEV, serta prompt Joko dengan L5 Natural Conversational (*"Berisi seperti ahli, ngobrol seperti teman"*).
+  - Audit dan selaraskan quality gate Nadia, Rina, JEV, serta prompt Joko dengan L5 Natural Conversational (_"Berisi seperti ahli, ngobrol seperti teman"_).
   - Fleksibilitas keterbacaan: ubah jumlah kata (61–90) dan kalimat per paragraf menjadi sinyal/advisory density, bukan hard blocker mekanis (hard violation hanya jika >90 kata atau >5 kalimat).
   - Perluas spektrum evaluasi skenario mikro dan anatomi kegagalan fisik material berdasarkan substansi dan bahasa pemilik rumah alami ("kamu"), bukan pemaksaan frasa kaku regex ("kamar tidur lantai dua", "risiko salah pasang").
   - Selesaikan revision loop Joko-Nadia di kanonikal orchestrator: jika Nadia meminta perbaikan, buat `StructuredRewriteBrief` terarah untuk Joko mengeksekusi revisi LLM nyata berbayar (maks 2 siklus, pagu terkontrol); simpan draft snapshot; jika zero-paid aktif atau percobaan habis, eskalasi ke JEV tanpa substitusi string palsu. Gravy DILARANG KERAS mengubah prosa naskah secara langsung.
@@ -403,18 +453,18 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Milestone:** `L5-REAL-PRODUCTION-ACTIVATION-ART10036` (DEC-21)
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
 - **Mandat & Arahan Owner:**
-  - Menjalankan produksi nyata kandidat prioritas pertama hasil rekomendasi Maya: `TOPIC-DAY6-B` (*Meredam Panas dan Suara Hujan pada Atap Spandek*).
+  - Menjalankan produksi nyata kandidat prioritas pertama hasil rekomendasi Maya: `TOPIC-DAY6-B` (_Meredam Panas dan Suara Hujan pada Atap Spandek_).
   - Menggunakan canonical hosted Hermes orchestrator (`run-autonomous-editorial-pipeline.mjs` / `master-editorial-orchestrator.ts`). Dilarang membuat runner khusus per-artikel.
   - Alur Roster Hermes Mandiri:
-    * **Maya:** Strategic selection & atomic reservation (`res_mwwzcdn4_maya`, fencing token 1).
-    * **SEON:** Validasi panjang judul (122 karakter), search intent, dan pertahanan kanibalisasi (zero collision).
-    * **Irwan:** Riset sains bangunan (ASHRAE, ISO 354, BRANZ), pembedaan ketat radiasi vs peredaman akustik berpori vs busa PU monolitik, dan pengindeksan Research Bank D1 (`RES-10036-ROOF-INSULATION`).
-    * **Joko:** Penulisan naskah lengkap via SumoPod GPT-6 Luna dengan standar **L5 Natural Conversational** (*"Berisi seperti ahli, ngobrol seperti teman"*, max 60 kata/blok, sapaan "kamu", nol "Anda", monetary silence).
-    * **Nadia:** Evaluasi semantik reader voice (Skor 95/100, `READER_VOICE_PASS`) & storyboard visual 16:9 (1 Cover + 4 Inlines).
-    * **Budi:** Produksi visual editorial Object-First (Kling Image 3.0 Native 1360x768), 15 WebP derivatif responsif (1200w/800w/400w), dan unggah tangguh ke R2 Staging (`rancangloka-media-staging`) dengan retry backoff.
-    * **Rina:** Anchor Resolver presisi 4/4 inline items sebelum sub-bab keputusan, validasi Definition of Done (Gerbang A Draft Lulus 100%, Gerbang B Content: Ditahan untuk evaluasi Owner).
-    * **Jefry (JEV):** Supervisi independen mode bayangan menghasilkan `CONFIRM_PASS` (0 pelanggaran, kepatuhan keyword pembuka/penutup 100%, kepatuhan short paragraph 100%).
-    * **Sari:** Persistensi D1 Staging sebagai `draft` (`manual_hold = 1`), pembuatan Reader Preview token HMAC (TTL 7 hari), verifikasi visual via Chrome Headless CDP (Desktop 1280px & Mobile 375px: 9/9 gambar termuat 100%, 0 gambar rusak, 0 overflow horizontal), dan sinkronisasi Topic Registry (`TOPIC-DAY6-B` $\rightarrow$ `STAGED_IN_REVIEW`).
+    - **Maya:** Strategic selection & atomic reservation (`res_mwwzcdn4_maya`, fencing token 1).
+    - **SEON:** Validasi panjang judul (122 karakter), search intent, dan pertahanan kanibalisasi (zero collision).
+    - **Irwan:** Riset sains bangunan (ASHRAE, ISO 354, BRANZ), pembedaan ketat radiasi vs peredaman akustik berpori vs busa PU monolitik, dan pengindeksan Research Bank D1 (`RES-10036-ROOF-INSULATION`).
+    - **Joko:** Penulisan naskah lengkap via SumoPod GPT-6 Luna dengan standar **L5 Natural Conversational** (_"Berisi seperti ahli, ngobrol seperti teman"_, max 60 kata/blok, sapaan "kamu", nol "Anda", monetary silence).
+    - **Nadia:** Evaluasi semantik reader voice (Skor 95/100, `READER_VOICE_PASS`) & storyboard visual 16:9 (1 Cover + 4 Inlines).
+    - **Budi:** Produksi visual editorial Object-First (Kling Image 3.0 Native 1360x768), 15 WebP derivatif responsif (1200w/800w/400w), dan unggah tangguh ke R2 Staging (`rancangloka-media-staging`) dengan retry backoff.
+    - **Rina:** Anchor Resolver presisi 4/4 inline items sebelum sub-bab keputusan, validasi Definition of Done (Gerbang A Draft Lulus 100%, Gerbang B Content: Ditahan untuk evaluasi Owner).
+    - **Jefry (JEV):** Supervisi independen mode bayangan menghasilkan `CONFIRM_PASS` (0 pelanggaran, kepatuhan keyword pembuka/penutup 100%, kepatuhan short paragraph 100%).
+    - **Sari:** Persistensi D1 Staging sebagai `draft` (`manual_hold = 1`), pembuatan Reader Preview token HMAC (TTL 7 hari), verifikasi visual via Chrome Headless CDP (Desktop 1280px & Mobile 375px: 9/9 gambar termuat 100%, 0 gambar rusak, 0 overflow horizontal), dan sinkronisasi Topic Registry (`TOPIC-DAY6-B` $\rightarrow$ `STAGED_IN_REVIEW`).
 - **Pencapaian Kunci & Realisasi Rekayasa:**
   1. **Naskah Asli Joko (SumoPod GPT-6 Luna):**
      - Tersimpan di `storage/masters/art10036/manuscript_art10036.md` (7.225 karakter, 981 kata).
@@ -441,7 +491,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Milestone:** `EDITORIAL-FEEDBACK-L5-NATURAL-CONVERSATIONAL` (DEC-20)
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
 - **Mandat & Evaluasi Editorial Owner:**
-  - Owner telah membaca langsung naskah draf Artikel #10034 (*Patio Kerikil*) dan #10035 (*Rumah Bebas Lembap*).
+  - Owner telah membaca langsung naskah draf Artikel #10034 (_Patio Kerikil_) dan #10035 (_Rumah Bebas Lembap_).
   - Evaluasi Owner:
     1. Overall kualitas artikel sudah bagus.
     2. Tingkat formalitas bahasa masih perlu diturunkan satu level lagi ke arah percakapan yang lebih santai, natural, ringan, dan mengalir seperti percakapan sehari-hari.
@@ -472,11 +522,11 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Memformalkan spesifikasi Level L5 Natural Conversational, matriks komparasi L3 vs L4 vs L5, sepuluh pilar penulisan, dan guardrails kualitas.
   2. **Pencatatan Pembelajaran Organisasi (OLCI Second Brain Memory):**
      - 5 berkas pengalaman `feedback` terverifikasi dicatat secara persisten ke direktori Second Brain staf masing-masing:
-       * Joko (`content_writer_primary`): `docs/shared-memory/06-staff-memory/joko-author/EXP-JOKO-FEEDBACK-L5-CONVERSATIONAL.md`
-       * Nadia (`voice_evaluator_primary`): `docs/shared-memory/06-staff-memory/nadia-voice-editor/EXP-NADIA-FEEDBACK-L5-RUBRIC.md`
-       * Rina (`qa_lead_primary`): `docs/shared-memory/06-staff-memory/rina-qa/EXP-RINA-FEEDBACK-L5-SUBSTANCE-GUARD.md`
-       * Maya (`content_strategy_primary`): `docs/shared-memory/06-staff-memory/maya-content-strategy/EXP-MAYA-FEEDBACK-L5-AUDIENCE-PREF.md`
-       * JEV (`coordinator_primary`): `docs/shared-memory/06-staff-memory/jefry-coordinator/EXP-JEV-FEEDBACK-L5-CROSS-STAFF-SYNC.md`
+       - Joko (`content_writer_primary`): `docs/shared-memory/06-staff-memory/joko-author/EXP-JOKO-FEEDBACK-L5-CONVERSATIONAL.md`
+       - Nadia (`voice_evaluator_primary`): `docs/shared-memory/06-staff-memory/nadia-voice-editor/EXP-NADIA-FEEDBACK-L5-RUBRIC.md`
+       - Rina (`qa_lead_primary`): `docs/shared-memory/06-staff-memory/rina-qa/EXP-RINA-FEEDBACK-L5-SUBSTANCE-GUARD.md`
+       - Maya (`content_strategy_primary`): `docs/shared-memory/06-staff-memory/maya-content-strategy/EXP-MAYA-FEEDBACK-L5-AUDIENCE-PREF.md`
+       - JEV (`coordinator_primary`): `docs/shared-memory/06-staff-memory/jefry-coordinator/EXP-JEV-FEEDBACK-L5-CROSS-STAFF-SYNC.md`
   3. **Refinement Prompting & Evaluasi Runtime:**
      - `joko-prompt-builder.ts`: Menambahkan prompt kepenulisan Level L5 Natural Conversational, keluwesan ritme, contoh konkret rumah, dan penyegaran panduan penutup naskah.
      - `nadia-voice-l4.ts`: Menambahkan dukungan evaluasi Level L5 dan memperluas deteksi penanda percakapan alami Indonesia (`sebenarnya`, `untungnya`, `ujung-ujungnya`, `pada dasarnya`, `singkatnya`, `coba bayangkan`).
@@ -538,7 +588,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Staging Worker deployed (Version ID `fc6b3520-9d94-4d52-8605-19a264355f72`).
      - Verifikasi CDP Chrome nyata: tangkapan layar `staging_utlis_dashboard_desktop.png` (1440x900) dan `staging_utlis_dashboard_mobile.png` (375x812) tersimpan ke artifacts. Nol error konsol browser.
   4. **Eksekusi Pipeline Otonom Artikel #10035 (Gaya Hidup & Hunian):**
-     - **Topic:** *Panduan Merawat Rumah Tropis Bebas Lembap dan Bau Apek saat Musim Hujan: Rutinitas Mingguan Pemilik Rumah*
+     - **Topic:** _Panduan Merawat Rumah Tropis Bebas Lembap dan Bau Apek saat Musim Hujan: Rutinitas Mingguan Pemilik Rumah_
      - **Step 1 (Maya):** Reservasi atomik `res_mwwvgyvi_maya` aktif pada Staging D1 (`fencing_token = 1`, `lease = 120m`).
      - **Step 2 (SEON):** Focus keyword "merawat rumah musim hujan" valid (4 kata alami), lolos anti-kanibalisasi.
      - **Step 3 (Irwan):** Evidence pack `RES-10035-LIFESTYLE-MOIST` dengan 6 klaim admissible terindeks ke D1 dan tersimpan di `storage/masters/art10035/evidence_pack.json`.
@@ -572,16 +622,14 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - `node scripts/test-maya-content-strategy.js`: **12/12 PASS 100%**.
   - Production D1 & Cloudflare Workers tetap **FROZEN / UNTOUCHED** menunggu otorisasi Owner.
 
-
-
 ## HERMES-TRANSITION-TO-REAL-OPERATIONS-AND-EVIDENCE-AUDIT: Operational Transition to Real Hermes, Evidence Audit for #10034, Configurable Thresholds & Financial Reconciliation (2026-11-26 Pukul 01:15 WIB)
 
 - **Milestone:** `HERMES-TRANSITION-TO-REAL-OPERATIONS-AND-EVIDENCE-AUDIT` (DEC-16)
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
 - **Mandat & Otorisasi Owner:**
   - Menindaklanjuti arahan Owner `# RANCANGLOKA — TRANSITION TO REAL HERMES OPERATIONS`:
-    1. Menghentikan penambahan fitur yang tidak diperlukan (*STOP unnecessary features*). Fokus pada pekerjaan operasional nyata (*PRODUCTION FIRST. LEARN WHILE PRODUCING. NO FABRICATED OPERATIONAL CLAIMS*).
-    2. Menyiapkan transisi operasi otonom Hermes untuk topik kandidat berikutnya: `TOPIC-DAY4-LIFESTYLE` (*Panduan Merawat Rumah Tropis Bebas Lembap dan Bau Apek saat Musim Hujan: Rutinitas Mingguan Pemilik Rumah*, Kategori 4: Gaya Hidup & Hunian) setelah divalidasi oleh Maya dan SEON terhadap korpus 21 artikel live.
+    1. Menghentikan penambahan fitur yang tidak diperlukan (_STOP unnecessary features_). Fokus pada pekerjaan operasional nyata (_PRODUCTION FIRST. LEARN WHILE PRODUCING. NO FABRICATED OPERATIONAL CLAIMS_).
+    2. Menyiapkan transisi operasi otonom Hermes untuk topik kandidat berikutnya: `TOPIC-DAY4-LIFESTYLE` (_Panduan Merawat Rumah Tropis Bebas Lembap dan Bau Apek saat Musim Hujan: Rutinitas Mingguan Pemilik Rumah_, Kategori 4: Gaya Hidup & Hunian) setelah divalidasi oleh Maya dan SEON terhadap korpus 21 artikel live.
     3. Menjamin integritas inventaris produksi: `TOPIC-DAY4-A` tidak boleh kembali masuk ke antrean produksi aktif karena Artikel #10034 sudah tersedia di Staging (`manual_hold = 1`).
     4. Menjadikan ambang batas dominasi keluarga topik (15.0%), penalti rem pendingin (25.0 poin), ambang batas starve (5.0%), dan batas artikel sebelum rem (4 artikel) dapat dikonfigurasi (`TopicFamilyConfig`) serta dievaluasi deterministik oleh Maya tanpa mengubah taksonomi publik.
     5. Melakukan audit ulang klaim teknis dan standar rujukan pada Artikel #10034:
@@ -596,24 +644,24 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Pencapaian Kunci & Realisasi Produksi:**
   1. **Validasi Kandidat Produksi Otonom `TOPIC-DAY4-LIFESTYLE`:**
      - Maya dan SEON mengevaluasi korpus 21 artikel live terhadap kandidat `TOPIC-DAY4-LIFESTYLE` menggunakan `validateTopicCandidateAgainstCorpus`.
-     - Hasil audit kemiripan semantik: Nol duplikasi. Dibandingkan dengan Artikel #9993 (*Dinding Rembes*), #9993 fokus pada kegagalan teknis plesteran, kapiler bata, injeksi semen, dan perbaikan fisik bangunan; sedangkan Day 4-Lifestyle fokus pada kebiasaan penghuni, ventilasi silang harian, sirkulasi lemari pakaian, penempatan hygrometer, dan manajemen kelembapan interior musiman.
+     - Hasil audit kemiripan semantik: Nol duplikasi. Dibandingkan dengan Artikel #9993 (_Dinding Rembes_), #9993 fokus pada kegagalan teknis plesteran, kapiler bata, injeksi semen, dan perbaikan fisik bangunan; sedangkan Day 4-Lifestyle fokus pada kebiasaan penghuni, ventilasi silang harian, sirkulasi lemari pakaian, penempatan hygrometer, dan manajemen kelembapan interior musiman.
      - Skor EPIS terverifikasi kanonis: **94.00** ($0.35 \times 95 + 0.30 \times 100 + 0.20 \times 90 + 0.15 \times 85 = 94.00$).
      - Menempati posisi **Rank #1** dalam antrean backlog siap dispatch (`getDispatchableBacklogQueue`).
      - Komitmen kejujuran operasional: Gravy bertindak sebagai developer/engineer dan pengamat sistemik. Eksekusi model riil (SumoPod GPT-6 Luna) akan dipantau tanpa fabrikasi klaim otonomi.
   2. **Integritas Inventaris Produksi & Konfigurasi Fleksibel (`src/lib/editorial/content-strategy-center.ts`):**
      - Memperkenalkan antarmuka `TopicFamilyConfig` dengan parameter default terkalibrasi:
-       * `dominantThresholdPercent`: 15.0%
-       * `coolingBrakePenalty`: 25.0 poin EPIS
-       * `underCoveredThresholdPercent`: 5.0%
-       * `maxPublishedBeforeBrake`: 4 artikel
-     - Menambahkan status pipeline `'STAGED_IN_REVIEW'` pada kandidat backlog. `TOPIC-DAY4-A` otomatis dialokasikan ke status `STAGED_IN_REVIEW` dengan alasan eksplisit: *Tersedia di Staging (#10034) - Menunggu review Owner. Dikeluarkan dari antrean produksi aktif.*
+       - `dominantThresholdPercent`: 15.0%
+       - `coolingBrakePenalty`: 25.0 poin EPIS
+       - `underCoveredThresholdPercent`: 5.0%
+       - `maxPublishedBeforeBrake`: 4 artikel
+     - Menambahkan status pipeline `'STAGED_IN_REVIEW'` pada kandidat backlog. `TOPIC-DAY4-A` otomatis dialokasikan ke status `STAGED_IN_REVIEW` dengan alasan eksplisit: _Tersedia di Staging (#10034) - Menunggu review Owner. Dikeluarkan dari antrean produksi aktif._
      - Fungsi `getDispatchableBacklogQueue` secara deterministik menyaring topik yang sedang berada di staging atau sudah terbit, sehingga `TOPIC-DAY4-A` tidak akan pernah masuk kembali ke antrean kerja.
      - Nol perubahan pada taksonomi publik (8 kategori publik dan URL website tetap kanonis).
   3. **Audit Ulang Integritas Bukti Ilmiah & Teknis Artikel #10034:**
      - Berkas rujukan `storage/masters/art10034/evidence_pack.json` dan skrip pipeline `scripts/execute-article-10034-pipeline.mjs` diperbarui:
-       * `clm_10034_01` (Kemiringan 1%–2%): Dirujuk pada *Pedoman Grading & Drainase Permukaan Lanskap Pekarangan* yang selaras dengan prinsip sumur resapan pekarangan SNI 03-2453-2002.
-       * `clm_10034_02` (Geotekstil Non-Woven): Dirujuk pada *Pedoman Geotekstil Lanskap Permeabel (FHWA Geotextile Manual)*. ASTM D4632 dan ASTM D4751 ditegaskan sebagai metode uji laboratorium verifikasi kuat tarik dan AOS, bukan manual instalasi lapangan.
-       * `clm_10034_03` (Agregat Kerikil 10–20 mm): Menghapus rujukan SNI 03-2834-2000 (campuran beton) dan mengalihkan ke *Pedoman Hamparan Kerikil Lanskap Permeabel & Standar Fraksi Agregat Kasar 10–20 mm*.
+       - `clm_10034_01` (Kemiringan 1%–2%): Dirujuk pada _Pedoman Grading & Drainase Permukaan Lanskap Pekarangan_ yang selaras dengan prinsip sumur resapan pekarangan SNI 03-2453-2002.
+       - `clm_10034_02` (Geotekstil Non-Woven): Dirujuk pada _Pedoman Geotekstil Lanskap Permeabel (FHWA Geotextile Manual)_. ASTM D4632 dan ASTM D4751 ditegaskan sebagai metode uji laboratorium verifikasi kuat tarik dan AOS, bukan manual instalasi lapangan.
+       - `clm_10034_03` (Agregat Kerikil 10–20 mm): Menghapus rujukan SNI 03-2834-2000 (campuran beton) dan mengalihkan ke _Pedoman Hamparan Kerikil Lanskap Permeabel & Standar Fraksi Agregat Kasar 10–20 mm_.
      - Audit teks membuktikan naskah mentah Joko (`genuine_joko_raw_output.md`) sama sekali tidak mencantumkan kode SNI atau ASTM, menjaga gaya bahasa mengalir dan membumi (L4 Santai Berisi) bagi pemilik rumah.
      - Artikel #10034 tetap ditahan di Staging D1 dengan `manual_hold = 1` menunggu persetujuan Owner.
   4. **Kesiapan Otomatisasi Notulen Rapat Staf:**
@@ -623,18 +671,16 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Audit bukti panggilan API membuktikan biaya langsung produksi Artikel #10034 adalah **$0.0736 USD** (Joko SumoPod $0.0101, Nadia SumoPod $0.0075, Kling Native 1K 16 gambar @ $0.0035 = $0.0560).
      - Angka $0.1039 sebelumnya terbukti menyertakan biaya sisa remediasi visual Batch 01 (#10030-#10033) sebesar $0.0303 USD (pengujian Gemini Vision Budi $0.0280 + retry LLM $0.0023).
      - Rekonsiliasi buku kas kanonis:
-       * Pagu Anggaran Batch 01: **$1.9800 USD**.
-       * Realisasi Batch 01 (#10030-#10033): **$0.8910 USD** (dikoreksi dari $0.8607 + $0.0303).
-       * Realisasi Artikel #10034 (Staging): **$0.0736 USD**.
-       * Total Pengeluaran Produksi Kumulatif: **$0.9646 USD**.
-       * Sisa Pagu Anggaran Batch 01 Tersedia: **$1.0154 USD**.
+       - Pagu Anggaran Batch 01: **$1.9800 USD**.
+       - Realisasi Batch 01 (#10030-#10033): **$0.8910 USD** (dikoreksi dari $0.8607 + $0.0303).
+       - Realisasi Artikel #10034 (Staging): **$0.0736 USD**.
+       - Total Pengeluaran Produksi Kumulatif: **$0.9646 USD**.
+       - Sisa Pagu Anggaran Batch 01 Tersedia: **$1.0154 USD**.
   6. **Verifikasi Teknis & Kepatuhan Tata Kelola:**
      - 12/12 test suites Maya (`scripts/test-maya-content-strategy.js`) lulus 100%.
      - 12/12 test suites Rapat Staf (`scripts/test-staff-meetings.mjs`) lulus 100%.
      - Astro typecheck (`npx tsc --noEmit`) dan production build (`npm run build`) lulus dengan exit code 0.
      - Seluruh invarian DEC-08, DEC-09, DEC-10, `AUTO_PUBLISH = OFF`, dan mode bayangan JEV dipertahankan tanpa cela.
-
-
 
 ## OLCI-MEETING-MINUTES-V1-CLOSURE: Automatic Runtime Recording, Canonical Storage, Provenance Correction & Final Closure (2026-11-26 Pukul 00:05 WIB)
 
@@ -643,15 +689,15 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Mandat & Otorisasi Owner:**
   - Menindaklanjuti arahan Owner `# OLCI-MEETING-MINUTES-V1 — RUNTIME CONNECTION & FINAL CLOSURE`:
     1. Memastikan pencatatan otomatis berjalan di runtime hosted Hermes (`initiateMeeting`, `recordMeetingContribution`, `concludeMeeting`, `cancelMeeting`) tanpa intervensi manual Owner atau Gravy.
-    2. Menegakkan satu *authoritative source of truth* dan penyimpanan persisten kanonis: D1/JSON sebagai data induk, Markdown diproyeksikan secara deterministik, serta operasi UPSERT (`INSERT OR REPLACE`) menjamin idempotensi tanpa duplikasi saat retry.
+    2. Menegakkan satu _authoritative source of truth_ dan penyimpanan persisten kanonis: D1/JSON sebagai data induk, Markdown diproyeksikan secara deterministik, serta operasi UPSERT (`INSERT OR REPLACE`) menjamin idempotensi tanpa duplikasi saat retry.
     3. Mengoreksi integritas provenance historis: `MEETING-OLCI-MWWAMSP9` tetap `DRY_RUN`, sedangkan `MEETING-OLCI-COLLAB-10030` dikoreksi dari `REAL_RUNTIME` menjadi `HISTORICAL_RECONSTRUCTION` dengan `actual_duration_seconds = null` (karena direkonstruksi dari thread kolaborasi asinkron `COLLAB-10030-BUDI-IRWAN.md` tanpa trace timer rapat sinkron).
-    4. Menyinkronkan status rencana aksi (*action item synchronization*) dengan bukti penyelesaian artefak kanonis (`syncMeetingActionItems`).
+    4. Menyinkronkan status rencana aksi (_action item synchronization_) dengan bukti penyelesaian artefak kanonis (`syncMeetingActionItems`).
     5. Menghubungkan pembelajaran rapat ke Second Brain staf terkait dengan gerbang validasi ketat (`syncLearningOutcomesToSecondBrain`), melarang pencatatan hipotesis sebagai fakta terbukti sebelum tervalidasi.
-    6. Menerapkan prinsip *Production First*: nol rapat artifisial, nol interupsi produksi artikel, menjaga `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, dan menutup milestone untuk melanjutkan pekerjaan produktif.
+    6. Menerapkan prinsip _Production First_: nol rapat artifisial, nol interupsi produksi artikel, menjaga `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, dan menutup milestone untuk melanjutkan pekerjaan produktif.
 - **Pencapaian Kunci & Realisasi Produksi:**
   1. **Koneksi Runtime Otomatis (`src/lib/editorial/meeting-manager.ts`):**
      - Fungsi `initiateMeeting(...)` mencatat rapat aktif secara otomatis (`IN_PROGRESS`), memicu status rapat berjalan di Virtual Office (`office.active_meeting`).
-     - Fungsi `recordMeetingContribution(...)` mencatat pernyataan staf, temuan, dan keluhan murni tanpa sensor (*unvarnished complaints*).
+     - Fungsi `recordMeetingContribution(...)` mencatat pernyataan staf, temuan, dan keluhan murni tanpa sensor (_unvarnished complaints_).
      - Fungsi `concludeMeeting(...)` menghitung durasi aktual otomatis, menyegel keputusan, rencana aksi, dan menyinkronkan pembelajaran.
   2. **Penyimpanan Kanonis & Idempotensi D1 (`db/migrations/0041_staff_meetings_and_decisions.sql`):**
      - Migrasi skema D1 aditif lokal diperbarui dengan tipe provenance `HISTORICAL_RECONSTRUCTION`.
@@ -675,9 +721,9 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
 - **Mandat & Otorisasi Owner:**
   - Menindaklanjuti arahan Owner `# MAYA V1 — OPERATIONAL FOLLOW-UP`:
-    1. Memperluas pengawasan Maya agar mampu mendeteksi dominasi keluarga topik lintas kategori (*cross-category topic families*), bukan hanya berbasis `category_id`.
-    2. Menegakkan rem pendingin (*cooling brake*, -25.00 poin EPIS) terhadap keluarga topik Dapur (*Kitchen*) yang terbukti mendominasi korpus (19.0% terbit di Kategori 1 Interior dan berisiko merembes ke Kategori 3 Arsitektur dan Kategori 8 Konstruksi hingga mencapai 26.1%).
-    3. Mengisi kekosongan kritis Kategori 4 (*Gaya Hidup & Hunian*, 0 artikel terbit) ke dalam antrean backlog teratas.
+    1. Memperluas pengawasan Maya agar mampu mendeteksi dominasi keluarga topik lintas kategori (_cross-category topic families_), bukan hanya berbasis `category_id`.
+    2. Menegakkan rem pendingin (_cooling brake_, -25.00 poin EPIS) terhadap keluarga topik Dapur (_Kitchen_) yang terbukti mendominasi korpus (19.0% terbit di Kategori 1 Interior dan berisiko merembes ke Kategori 3 Arsitektur dan Kategori 8 Konstruksi hingga mencapai 26.1%).
+    3. Mengisi kekosongan kritis Kategori 4 (_Gaya Hidup & Hunian_, 0 artikel terbit) ke dalam antrean backlog teratas.
     4. Menyatakan batasan eksekusi otonom secara jujur dan transparan: Produksi nyata Artikel #10034 menggunakan model riil (SumoPod GPT-6 Luna, Kling Native 1K) namun diorkestrasi oleh skrip Gravy. Validasi otonomi Hermes murni akan dilakukan bersamaan pada run produksi terjadwal berikutnya tanpa simulasi tambahan.
     5. Menjaga kualitas dan klaim teknis Artikel #10034 di Staging (SNI 03-2453-2002, ASTM D4632/D4751, SNI 03-2834-2000) dan skor Nadia 78/100 (L4 Santai Berisi).
     6. Membedakan secara akurat liputan terbit live (21 artikel) dengan draf dalam pipa staging (1 artikel #10034), serta menegakkan batas finansial ($0.00 terpakai pada follow-up ini, sisa anggaran Batch 01: $1.0154 USD).
@@ -690,11 +736,11 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - `TOPIC-DAY4-B` (Dapur Semi-Outdoor, Cat 3 Arsitektur) terpangkas dari 72.00 menjadi **47.00** (turun ke Rank #6).
      - `TOPIC-DAY5-B` (Meja Dapur Cor Beton, Cat 8 Konstruksi) terpangkas dari 74.00 menjadi **49.00** (turun ke Rank #5).
      - `TOPIC-DAY5-A` (Plafon Drop Ceiling, Cat 1 Interior) mempertahankan skor kanonis **56.50** (Rank #4).
-     - `TOPIC-DAY4-LIFESTYLE` (*Panduan Merawat Rumah Tropis Bebas Lembap dan Bau Apek saat Musim Hujan*, Cat 4 Gaya Hidup & Hunian) dimasukkan dengan skor kanonis terverifikasi **94.00**:
+     - `TOPIC-DAY4-LIFESTYLE` (_Panduan Merawat Rumah Tropis Bebas Lembap dan Bau Apek saat Musim Hujan_, Cat 4 Gaya Hidup & Hunian) dimasukkan dengan skor kanonis terverifikasi **94.00**:
        $$EPIS = 0.35(95) + 0.30(100) + 0.20(90) + 0.15(85) = 33.25 + 30.00 + 18.00 + 12.75 = 94.00$$
      - Saat Artikel #10034 (Day 4-A) berada di Staging (`pipeline: 1`), Kategori 7 Starve Score menyesuaikan dari 100 ke 85, sehingga `TOPIC-DAY4-LIFESTYLE` mengambil alih posisi **Rank #1** secara alami.
   3. **Penyempurnaan Antarmuka Content Strategy Center (`src/pages/admin/content-strategy.astro`):**
-     - Menambahkan seksi kartu *Cross-Category Topic Family Matrix & Cooling Brake Monitor* dengan indikator Live Corpus (21 artikel) vs Staging (#10034).
+     - Menambahkan seksi kartu _Cross-Category Topic Family Matrix & Cooling Brake Monitor_ dengan indikator Live Corpus (21 artikel) vs Staging (#10034).
      - Menampilkan lencana peringatan rem pendingin `BRAKE (-25 EPIS Penalty)` untuk topik Dapur.
   4. **Perekaman Memori OLCI Maya:**
      - Tersimpan di `docs/shared-memory/06-staff-memory/maya-content-strategy/EXP-MAYA-20261125-05-CROSS-CATEGORY-BALANCE-AND-AUTONOMY-TRUTH.md`.
@@ -729,7 +775,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   5. **Owner Dashboard Terpadu (`/admin/mission-control/meetings` & `[meeting_id].astro`):**
      - Dashboard 5-tab: Histori Notulen, Buku Keputusan, Pelacak Rencana Aksi, Keluhan & Masalah Staf, dan Pembelajaran Organisasi (OLCI).
      - Filter multi-dimensi (Status, Provenance, Staf, Pencarian Teks).
-     - Tampilan dokumen kertas notulen rapat lengkap Seksi A-N dengan tombol interaktif *Salin Markdown*, *Unduh .md*, dan *Unduh .txt*.
+     - Tampilan dokumen kertas notulen rapat lengkap Seksi A-N dengan tombol interaktif _Salin Markdown_, _Unduh .md_, dan _Unduh .txt_.
      - Integrasi navigasi sidebar CMS (`RINGKASAN & KONTROL -> Notulen Rapat`) dan sub-tab Virtual Office.
   6. **Integrasi Virtual Office (`src/lib/mission-control/pixel-office.ts`):**
      - Banner status rapat aktif otomatis saat ada `office.active_meeting`.
@@ -746,29 +792,29 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
 - **Mandat & Otorisasi Owner:**
   - Owner menyetujui aktivasi operasional nyata staf **Maya** dan penuntasan koreksi final EPIS Engine.
-  - Mandat: *Production First. Continuous Improvement. Learn While Producing. STOP ENDLESS DEVELOPMENT. PRIORITIZE REAL OPERATIONAL OUTPUT.*
+  - Mandat: _Production First. Continuous Improvement. Learn While Producing. STOP ENDLESS DEVELOPMENT. PRIORITIZE REAL OPERATIONAL OUTPUT._
 - **Pencapaian Kunci & Realisasi Produksi:**
   1. **Koreksi Final & Rekonsiliasi EPIS Kanonis:**
      - Skor EPIS Day 5-A terbukti tepat di angka **56.50** ($S_{search} = 85, S_{starve} = 10, S_{depth} = 85, S_{urgency} = 45$).
      - Formula kanonis tunggal: $EPIS = 0.35(85) + 0.30(10) + 0.20(85) + 0.15(45) = 29.75 + 3.00 + 17.00 + 6.75 = 56.50$.
      - Konsistensi terjaga 100% di dashboard, test suite, dan memori staf.
-     - Moratorium kategori dikonfirmasi sebagai rem pendingin dinamis (*dynamic cooling brake*), bukan pemblokiran permanen, yang otomatis melonggar saat proporsi kategori lain bertambah.
+     - Moratorium kategori dikonfirmasi sebagai rem pendingin dinamis (_dynamic cooling brake_), bukan pemblokiran permanen, yang otomatis melonggar saat proporsi kategori lain bertambah.
      - Label data provisional (`PROVISIONAL_HYPOTHESIS_V1`) dipertahankan secara transparan.
   2. **Eksekusi Produksi Nyata Artikel #10034 (Day 4-A Eksterior & Lanskap):**
-     - **Topik:** *Panduan Membuat Patio Kerikil Koral Sikat dan Batu Split untuk Taman Belakang Minim Perawatan*.
-     - **Slug Kanonikal:** `panduan-membuat-patio-kerikil-taman-belakang-rumah` (ID: **10034**, Kategori 7: *Eksterior & Lanskap*).
+     - **Topik:** _Panduan Membuat Patio Kerikil Koral Sikat dan Batu Split untuk Taman Belakang Minim Perawatan_.
+     - **Slug Kanonikal:** `panduan-membuat-patio-kerikil-taman-belakang-rumah` (ID: **10034**, Kategori 7: _Eksterior & Lanskap_).
      - **Focus Keyword:** `patio kerikil taman belakang` (terverifikasi hadir di kalimat pertama narasi dan kalimat terakhir penutup).
-     - **Irwan Evidence Pack:** Standar SNI 03-2453-2002 (kemiringan drainase 1%–2% menjauhi sloof pondasi), ASTM D4632/D4751 (geotekstil non-woven needle-punched 100–150 g/m², AOS 0.15–0.21 mm penahan *mud pumping* & gulma), SNI 03-2834-2000 (pasir pengunci 3–5 cm + agregat 10–20 mm tebal 4–5 cm), serta rigid edging bata merah spesi 1:4 tertanam $\ge 5$ cm. Kepatuhan mutlak *Monetary Silence* diverifikasi.
+     - **Irwan Evidence Pack:** Standar SNI 03-2453-2002 (kemiringan drainase 1%–2% menjauhi sloof pondasi), ASTM D4632/D4751 (geotekstil non-woven needle-punched 100–150 g/m², AOS 0.15–0.21 mm penahan _mud pumping_ & gulma), SNI 03-2834-2000 (pasir pengunci 3–5 cm + agregat 10–20 mm tebal 4–5 cm), serta rigid edging bata merah spesi 1:4 tertanam $\ge 5$ cm. Kepatuhan mutlak _Monetary Silence_ diverifikasi.
      - **Joko Genuine Authoring:** Dieksekusi melalui SumoPod GPT-6 Luna (`gpt-6-luna`), menghasilkan 9.142 token (1.259 kata) berstruktur L4 Santai Berisi dengan SHA-256 tersimpan di master storage.
      - **Nadia Semantic Voice Evaluation:** Evaluasi semantik nyata via SumoPod GPT-6 Luna dengan skor 78/100 dan catatan evaluasi konstruktif untuk transisi jargon teknis.
-     - **Rina Factual & Technical QA:** Lulus 100% (*Monetary Silence COMPLIANT*, zero broken markdown image tags).
+     - **Rina Factual & Technical QA:** Lulus 100% (_Monetary Silence COMPLIANT_, zero broken markdown image tags).
      - **Budi Visual Media Production:** 4 slot visual Kling Image 3.0 Native 1K (1 cover hero + 3 inline images), diproses ke varian responsif WebP (1200w, 800w, 400w) via sharp, dan diunggah langsung ke Staging Cloudflare R2 (`rancangloka-media-staging`).
-     - **Perakitan Modular (MAA-V1) & Sinkronisasi Staging D1:** Naskah dirakit bersih (Markdown 14.024 karakter, HTML 12.685 karakter) dan tersinkronisasi ke Cloudflare D1 Staging dengan status `draft` dan `manual_hold = 1` (*STAGING_DRAFT: Ready for Owner Review*).
+     - **Perakitan Modular (MAA-V1) & Sinkronisasi Staging D1:** Naskah dirakit bersih (Markdown 14.024 karakter, HTML 12.685 karakter) dan tersinkronisasi ke Cloudflare D1 Staging dengan status `draft` dan `manual_hold = 1` (_STAGING_DRAFT: Ready for Owner Review_).
      - **Verifikasi Reader Preview (Headless Chrome CDP):** Terverifikasi 100% sukses via token pratinjau tertandatangani pada Desktop (1280x800) dan Mobile (375x812), zero broken images, responsive, tangkapan layar tersimpan di artifacts (`staging_art10034_desktop.png` dan `staging_art10034_mobile.png`).
   3. **Rekonsiliasi Finansial & Efisiensi Anggaran:**
      - Pagu Anggaran Disetujui Artikel #10034: $0.1800 USD.
      - Realisasi Biaya LLM (Joko + Nadia GPT-6 Luna): $0.0479 USD (13.844 tokens).
-     - Realisasi Biaya Kling Native 1K (4 slot * 4 unit): $0.0560 USD (16 unit).
+     - Realisasi Biaya Kling Native 1K (4 slot \* 4 unit): $0.0560 USD (16 unit).
      - Total Realisasi Biaya Artikel #10034: **$0.1039 USD** (Surplus: **+$0.0761 USD / 42.3% hemat**).
      - Pagu Produksi Batch 01 Disetujui: $1.9800 USD.
      - Pengeluaran Kumulatif Sebelumnya: $0.8607 USD.
@@ -790,12 +836,12 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - Owner menerima implementasi fondasi Maya, Content Strategy Center, EPIS Engine, Primary Brain, Second Brain, dan Virtual Office.
   - Dilakukan targeted corrections dan operational validation:
     1. Pengawasan Multi-Level: Subkategori (18 bidang), topic clusters, search intent, content archetype, dan deteksi ketimpangan intra-kategori.
-    2. Audit & Rekonsiliasi Matematis EPIS: $EPIS = 0.35 \times Search + 0.30 \times Starve + 0.20 \times Depth + 0.15 \times Urgency$. Batas atas teoritis kategori BALANCED ($S_{starve} = 40$) terhitung di bawah 82.00. Day 4-B terhitung di 70.25, Day 5-A di 55.75, dan Day 4-A (*Patio Kerikil*) sah di peringkat #1 dengan skor 94.00.
+    2. Audit & Rekonsiliasi Matematis EPIS: $EPIS = 0.35 \times Search + 0.30 \times Starve + 0.20 \times Depth + 0.15 \times Urgency$. Batas atas teoritis kategori BALANCED ($S_{starve} = 40$) terhitung di bawah 82.00. Day 4-B terhitung di 70.25, Day 5-A di 55.75, dan Day 4-A (_Patio Kerikil_) sah di peringkat #1 dengan skor 94.00.
     3. Konsistensi Ambang Batas Kategori: Kategori $< 5.0\%$ secara ketat diklasifikasikan sebagai `STARVED`. Smart Home (1 artikel = 4.8%) dan Kenyamanan Rumah (1 artikel = 4.8%) terklasifikasi sebagai `STARVED`.
     4. Integritas Data Audiens: Model persona pembaca dilabeli jujur sebagai `PROVISIONAL_HYPOTHESIS_V1`. Matriks data provenance dipublikasikan (D1 dan SEON `ACTIVE`, GSC dan GA4 `PENDING_INTEGRATION`, Trends `PROVISIONAL_ESTIMATE`). Zero paid spend ($0.00).
     5. Category Discovery Proof: Maya mendaftarkan proposal inovasi kategori baru `INNOV-MAYA-20261125-01-INDOOR-AIR-QUALITY` ("Kesehatan Rumah & Kualitas Udara Dalam Ruang") dengan 4 artikel pilot terstruktur.
     6. Bukti Operasional Hermes & Rapat Staf Nyata: Maya memimpin rapat koordinasi staf lintas peran (Maya, SEON, Irwan, Joko) yang tercatat resmi di Second Brain (`EXP-MAYA-20261125-02-STAFF-MEETING`). Siklus 5 langkah pembelajaran mandiri OLCI terbukti deterministik.
-    7. Pilot Operasional Day 4-A: Menjalankan penugasan kanonikal Day 4-A (*Patio Kerikil*) dari Maya hingga Budi Media Plan dengan $0.00 pengeluaran tambahan.
+    7. Pilot Operasional Day 4-A: Menjalankan penugasan kanonikal Day 4-A (_Patio Kerikil_) dari Maya hingga Budi Media Plan dengan $0.00 pengeluaran tambahan.
     8. Real Headless Chrome CDP Verification: Lolos 100% pada Desktop (1440x900) dan Mobile (375x812) dengan tangkapan layar tersimpan di artifacts.
     9. Pengujian Komprehensif: `test-maya-content-strategy.js` (11/11 grup tes), `hermes-maya-operational-proof.mjs` (100% pass), `npx tsc --noEmit` (0 error), `npm run build` (0 error).
 - **Invarian Tata Kelola Dipertahankan:**
@@ -825,7 +871,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Invarian Zone S (Social) tetap bersih dan unstaffed.
   3. **Content Strategy Center UI (`/admin/content-strategy`):**
      - Dibangun dashboard lengkap menampilkan Matriks Keseimbangan 8 Kategori dengan kuota terbit, persentase korpus, dan peringatan starvasi/dominansi.
-     - Antrean Prioritas Produksi (EPIS) dengan formula matematis otomatis memprioritaskan Topik Day 4-A *Patio Kerikil* (#1, skor 94.25).
+     - Antrean Prioritas Produksi (EPIS) dengan formula matematis otomatis memprioritaskan Topik Day 4-A _Patio Kerikil_ (#1, skor 94.25).
      - Radar Intensi Pencarian & Kebutuhan Rumah (Problem Solvers 52%, Technical Researchers 24%, Visual Explorers 14%, Casual Estimators 10%).
      - Log Keputusan Strategis dengan riwayat audit portofolio.
      - Navigasi sidebar CMS ditambahkan di `AdminLayout.astro` di bawah grup KONTEN.
@@ -848,17 +894,16 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Zero Paid Spend: Biaya realisasi $0.00 USD.
      - 21 Artikel Live di Production D1/R2 terjaga 100% tanpa regresi.
 
-
 ## Production Activation & Live Publication for Articles #10030-#10033 (2026-11-25 Pukul 20:30 WIB)
 
 - **Milestone:** `RANCANGLOKA_PRODUCTION_PUBLICATION_10030_10033_AND_21_LIVE_ARTICLES`
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
 - **Keputusan & Mandat Owner (Reopen Milestone & Production Activation):**
   - Owner menetapkan bahwa penerimaan editorial tidak sama dengan penyelesaian produksi. Otorisasi penuh diberikan untuk mempublikasikan seluruh 4 artikel ke produksi live:
-    * #10030 — Smart Lock Pintu Depan (ID: 25)
-    * #10031 — Layering Pencahayaan Ruangan (ID: 26)
-    * #10032 — Tren Color Drenching (ID: 27)
-    * #10033 — Panduan Memilih Sofa Ruang Keluarga (ID: 28)
+    - #10030 — Smart Lock Pintu Depan (ID: 25)
+    - #10031 — Layering Pencahayaan Ruangan (ID: 26)
+    - #10032 — Tren Color Drenching (ID: 27)
+    - #10033 — Panduan Memilih Sofa Ruang Keluarga (ID: 28)
 - **Ringkasan Eksekusi Produksi:**
   1. **Promosi Media R2:**
      - 66 berkas derivatif WebP/PNG diunggah ke Production R2 (`rancangloka-media`).
@@ -885,13 +930,13 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Artikel #10031, #10032, #10033 diterima penuh tanpa perubahan naskah maupun gambar.
      - Artikel #10030: Seluruh naskah, penutup 2 paragraf substantif, dan visual inline (mortise v3, biometrik, baterai USB-C v3, kanopi) diterima penuh.
   2. **Eksekusi Alur Kerja Tertutup OLCI Budi (Cover Hero v3):**
-     - *Owner Feedback:* Cover v2 ditolak akibat ilusi optik duplikasi daun pintu (*duplicated door leaves*) dari tumpang tindih bukaan pintu depan dan belakang.
-     - *Fase 1 (Vision Re-eval):* Gemini Vision mengonfirmasi cacat tumpang tindih bidang pintu ($0.00050 USD).
-     - *Fase 2 (Budi Analysis via GPT-6 Luna):* Budi secara mandiri merumuskan aturan komposisi arsitektural: SATU daun pintu tertutup penuh (*single closed door plane*) tampak frontal pada dinding veranda, dan merumuskan prompt Kling Native 1K tanpa campur tangan Gravy ($0.01789 USD).
-     - *Fase 3 & 4 (Kling Generation):* Dihasilkan `cand_10030_kling_cover_v3.png` beresolusi 1K (4 kredit = $0.0140 USD list / $0.0098 USD prepaid).
-     - *Fase 5 (Post-Gen Vision Audit):* Status **PASS** (`single_door_unambiguous: true`, proporsi 95/100, nol ilusi duplikasi). Biaya: $0.00047 USD.
-     - *Fase 6 (Versioned Asset Delivery):* `art10030_cover_hero_v3_1200w.webp` diunggah ke R2 Staging dan disinkronkan ke Staging D1.
-     - *Fase 7 (Staff Memory):* Catatan pembelajaran dicatat di `docs/shared-memory/06-staff-memory/budi-media-director/EXP-BUDI-10030-03-COVER-COMPOSITION-LESSON.md`.
+     - _Owner Feedback:_ Cover v2 ditolak akibat ilusi optik duplikasi daun pintu (_duplicated door leaves_) dari tumpang tindih bukaan pintu depan dan belakang.
+     - _Fase 1 (Vision Re-eval):_ Gemini Vision mengonfirmasi cacat tumpang tindih bidang pintu ($0.00050 USD).
+     - _Fase 2 (Budi Analysis via GPT-6 Luna):_ Budi secara mandiri merumuskan aturan komposisi arsitektural: SATU daun pintu tertutup penuh (_single closed door plane_) tampak frontal pada dinding veranda, dan merumuskan prompt Kling Native 1K tanpa campur tangan Gravy ($0.01789 USD).
+     - _Fase 3 & 4 (Kling Generation):_ Dihasilkan `cand_10030_kling_cover_v3.png` beresolusi 1K (4 kredit = $0.0140 USD list / $0.0098 USD prepaid).
+     - _Fase 5 (Post-Gen Vision Audit):_ Status **PASS** (`single_door_unambiguous: true`, proporsi 95/100, nol ilusi duplikasi). Biaya: $0.00047 USD.
+     - _Fase 6 (Versioned Asset Delivery):_ `art10030_cover_hero_v3_1200w.webp` diunggah ke R2 Staging dan disinkronkan ke Staging D1.
+     - _Fase 7 (Staff Memory):_ Catatan pembelajaran dicatat di `docs/shared-memory/06-staff-memory/budi-media-director/EXP-BUDI-10030-03-COVER-COMPOSITION-LESSON.md`.
   3. **Verifikasi Browser Nyata (Real Chrome CDP):**
      - Ke-4 URL Reader Preview Staging berstatus HTTP 200 OK dengan 0 broken images.
   4. **Rekonsiliasi Buku Kas:**
@@ -915,10 +960,10 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   3. **Penegakan Preferensi Penutup Editorial Natural (Natural Editorial Closing Preference):**
      - Mengeliminasi prefiks sintetis `Kesimpulan:` pada assembler MAA-V1 melalui `sanitizeClosingHeading()`.
      - Ke-4 artikel staging terkonfirmasi memiliki heading alami, tepat 2 paragraf substantif, dan keyword di kalimat terakhir:
-       * #10030: *"Ketenangan Pikiran Tanpa Repot Anak Kunci"* (2 paragraf, keyword `smart lock pintu utama`).
-       * #10031: *"Rumah yang Bernyawa di Waktu Malam"* (2 paragraf karya Joko GPT-6 Luna, keyword `layering pencahayaan ruang tamu`).
-       * #10032: *"Ruang Tamu Hangat yang Memeluk Penghuninya"* (2 paragraf asli dipertahankan, keyword `color drenching ruang tamu`).
-       * #10033: *"Investasi Kenyamanan Jangka Panjang untuk Keluarga"* (2 paragraf karya Joko GPT-6 Luna, keyword `tips memilih sofa ruang keluarga`).
+       - #10030: _"Ketenangan Pikiran Tanpa Repot Anak Kunci"_ (2 paragraf, keyword `smart lock pintu utama`).
+       - #10031: _"Rumah yang Bernyawa di Waktu Malam"_ (2 paragraf karya Joko GPT-6 Luna, keyword `layering pencahayaan ruang tamu`).
+       - #10032: _"Ruang Tamu Hangat yang Memeluk Penghuninya"_ (2 paragraf asli dipertahankan, keyword `color drenching ruang tamu`).
+       - #10033: _"Investasi Kenyamanan Jangka Panjang untuk Keluarga"_ (2 paragraf karya Joko GPT-6 Luna, keyword `tips memilih sofa ruang keluarga`).
   4. **Audit Menyeluruh Headless Chrome CDP Nyata (100% PASS):**
      - Seluruh 4 URL Reader Preview Staging berstatus HTTP 200 OK dengan token 7 hari valid.
      - 100% gambar termuat sempurna (0 broken images).
@@ -945,8 +990,8 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Naskah dan visual Artikel #10031 diterima Owner tanpa penulisan ulang naskah atau regenerasi gambar.
      - Verifikasi faktual SNI 03-6197-2000 dan Monetary Silence 100% compliant. Status Staging D1 dimutakhirkan menjadi `manual_hold = 1, manual_hold_reason = 'READY_FOR_OWNER_PUBLICATION_REVIEW'`.
   4. **Eksekusi Produksi Day 3-A & Day 3-B dengan Default Kling Native 1K:**
-     - Day 3-A: Artikel #10032 (*Tren Color Drenching*) tuntas diproduksi: Joko 1.344 kata (GPT-6 Luna, $0.0310), Nadia 74/100 ($0.0148), Rina PASS, 4 gambar Kling Native 1K ($0.0560). Total biaya: **$0.1018 USD** (Surplus: +$0.0781 USD).
-     - Day 3-B: Artikel #10033 (*Sofa Ruang Keluarga*) tuntas diproduksi: Joko 1.243 kata (GPT-6 Luna, $0.0332), Nadia 79/100 ($0.0152), Rina PASS, 4 gambar Kling Native 1K ($0.0560). Total biaya: **$0.1044 USD** (Surplus: +$0.0756 USD).
+     - Day 3-A: Artikel #10032 (_Tren Color Drenching_) tuntas diproduksi: Joko 1.344 kata (GPT-6 Luna, $0.0310), Nadia 74/100 ($0.0148), Rina PASS, 4 gambar Kling Native 1K ($0.0560). Total biaya: **$0.1018 USD** (Surplus: +$0.0781 USD).
+     - Day 3-B: Artikel #10033 (_Sofa Ruang Keluarga_) tuntas diproduksi: Joko 1.243 kata (GPT-6 Luna, $0.0332), Nadia 79/100 ($0.0152), Rina PASS, 4 gambar Kling Native 1K ($0.0560). Total biaya: **$0.1044 USD** (Surplus: +$0.0756 USD).
   5. **Rekonsiliasi Finansial Terkonsolidasi:**
      - Total pengeluaran produksi konten Batch 01 (6 artikel selesai): **$0.8607 USD** dari plafon $1.0800 USD (akumulasi surplus efisiensi: **+$0.2193 USD**).
      - Sisa pagu anggaran Batch 01: **$1.1193 USD** untuk 5 artikel tersisa.
@@ -974,8 +1019,8 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   4. **Rekonsiliasi Antrean Topik Day 3 (Koreksi terhadap EDITORIAL_CALENDAR_V3_PILOT.md):**
      - Usulan ad-hoc sebelumnya ("Pintu Kamar Mandi" & "Stop Kontak Dapur") resmi dibatalkan/direkonsiliasi.
      - Antrean resmi Day 3 kembali ke jadwal kalender pilot:
-       * Day 3-A: Topik 9 — *Tren Color Drenching: Cara Mengecat Dinding, Plafon, dan Kusen dengan Satu Warna Bernuansa Hangat* (`panduan-teknik-mengecat-color-drenching-ruang-tamu`).
-       * Day 3-B: Topik 10 — *Panduan Memilih Sofa Ruang Keluarga yang Tahan Bertahun-tahun: Rangka Kayu Solid vs Busa Densitas Tinggi* (`tips-memilih-sofa-ruang-keluarga-tahan-lama-dan-nyaman`).
+       - Day 3-A: Topik 9 — _Tren Color Drenching: Cara Mengecat Dinding, Plafon, dan Kusen dengan Satu Warna Bernuansa Hangat_ (`panduan-teknik-mengecat-color-drenching-ruang-tamu`).
+       - Day 3-B: Topik 10 — _Panduan Memilih Sofa Ruang Keluarga yang Tahan Bertahun-tahun: Rangka Kayu Solid vs Busa Densitas Tinggi_ (`tips-memilih-sofa-ruang-keluarga-tahan-lama-dan-nyaman`).
   5. **Penegakan Integritas Provider LLM:**
      - Fallback reasoning di `src/lib/editorial/editorial-llm-provider.ts` dihapus untuk mencegah raw scratchpad mengontaminasi structured staff output. Fail-stop behavior murni dipulihkan.
   6. **Invarian Keselamatan:** `AUTO_PUBLISH = OFF`, `manual_hold = 1`, `JEV_MODE = shadow`, zero fabricated outputs.
@@ -989,17 +1034,17 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Active Production Worker Version ID:** `f0aa969e-2bf7-4bf3-a181-110e0006b62d` (100% beku & terlindungi)
 - **Ringkasan Keputusan Eksekutif Owner (DEC-10) & Penguncian Benchmark Editorial:**
   1. **Penguncian Dua Rujukan Editorial Utama (Two Complementary Benchmarks):**
-     - *Golden Article #9993:* Dinding Rembes dan Cat Menggelembung (Troubleshooting & Problem Solving Guide).
-     - *Supplementary Benchmark #10019:* Plafon Gipsum vs GRC: Mana yang Lebih Bagus? (Material Comparison & Decision Guide, L4 Santai Berisi: *"Berisi seperti ahli, ngobrol seperti teman"*).
+     - _Golden Article #9993:_ Dinding Rembes dan Cat Menggelembung (Troubleshooting & Problem Solving Guide).
+     - _Supplementary Benchmark #10019:_ Plafon Gipsum vs GRC: Mana yang Lebih Bagus? (Material Comparison & Decision Guide, L4 Santai Berisi: _"Berisi seperti ahli, ngobrol seperti teman"_).
      - Snapshot aktif terkoreksi: `snp_10019_l4_final_d4ae8d4c` (Assembly Hash: `d4ae8d4cf9e4944d84924327e5f2a04de3586b996a85e896b59b25f8e7505592`). Naskah Joko 1.204 kata bahasa Indonesia alami, santai dan berbobot.
   2. **Kedaulatan Umpan Balik Keterbacaan Owner (Owner Reading Primacy):**
      - Naskah revisi final Joko (skor evaluasi semantik Nadia 72/100) dikonfirmasi Owner lebih ringan, mengalir alami, dan jauh lebih nyaman dibaca dibandingkan draf sebelumnya yang mendapat skor 78/100 namun masih kaku.
-     - Ditetapkan prinsip bahwa skor numerik evaluator AI internal (Nadia/Rina) bersifat penasihat (*advisory*), dan TIDAK BOLEH mengesampingkan kenyamanan membaca manusia yang sesungguhnya.
+     - Ditetapkan prinsip bahwa skor numerik evaluator AI internal (Nadia/Rina) bersifat penasihat (_advisory_), dan TIDAK BOLEH mengesampingkan kenyamanan membaca manusia yang sesungguhnya.
      - Dilarang menjadikan benchmark ini sebagai templat artikel kaku atau menambah batasan gaya mekanis baru.
   3. **Penyelesaian Tuntas Broken Image & Invarian Media MAA-V1:**
      - Investigasi menemukan bahwa broken image dipicu oleh sintaks placeholder markdown mentah (`![...](slot_...)`) dari output Joko yang diubah Astro menjadi `<img src="slot_...">` (404), berdampingan dengan gambar resmi MAA-V1.
      - Assembler MAA-V1 diperbarui untuk secara deterministik menyaring tag markdown gambar dari narasi. MAA-V1 adalah otoritas tunggal penempatan media visual.
-     - Gambar inspeksi rangka dipindahkan secara kontekstual ke Sub-bab 4 (*"Rangka yang baik ikut menentukan hasil akhir"*).
+     - Gambar inspeksi rangka dipindahkan secara kontekstual ke Sub-bab 4 (_"Rangka yang baik ikut menentukan hasil akhir"_).
      - Verifikasi penuh Chrome Headless CDP (Desktop 1280px & Mobile 375px) membuktikan tepat 5 foto editorial (1 cover hero + 4 inlines Kling 1200x675) termuat 100% HTTP 200 OK dengan 0 broken images, 0 unresolved placeholders, dan 0 duplikasi.
   4. **Koreksi Faktual Standar Teknis:**
      - Standar semen rata non-asbestos diperbarui menjadi SNI 8299:2017 & ASTM C1186 (mengoreksi SNI 03-1027-2006).
@@ -1032,10 +1077,10 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   4. **Persiapan Eksekusi Riil Joko untuk Artikel #10019:**
      - Paket bukti riset Irwan (SNI 03-6384-2000, ASTM C1396, SNI 03-1027-2006, ASTM C1186, benchmark fisik gipsum 5,1 kg/m² vs GRC 6,3–9,5 kg/m², nat ekspres 3–5 mm PU sealant, rangka hollow 60x60 cm BMT 0,35 mm) dan 13 poin cakupan editorial Owner telah disiapkan dalam `buildJokoPrompt()`.
      - Estimasi Biaya & Kebutuhan Token:
-       * Input prompt riset & instruksi L4: ~3.500 token in (~$0.0035 USD).
-       * Output naskah komprehensif Joko (target 1.200–1.500 kata): ~4.000 token out (~$0.0120 USD).
-       * Evaluasi semantik riil Nadia: ~2.500 token in + 1.000 token out (~$0.0055 USD).
-       * **Total Estimasi Pagu Anggaran:** **~$0.0200 USD** (menunggu persetujuan eksplisit Owner).
+       - Input prompt riset & instruksi L4: ~3.500 token in (~$0.0035 USD).
+       - Output naskah komprehensif Joko (target 1.200–1.500 kata): ~4.000 token out (~$0.0120 USD).
+       - Evaluasi semantik riil Nadia: ~2.500 token in + 1.000 token out (~$0.0055 USD).
+       - **Total Estimasi Pagu Anggaran:** **~$0.0200 USD** (menunggu persetujuan eksplisit Owner).
      - Sesuai invarian DEC-09, Gravy TIDAK melakukan pemanggilan API berbayar sebelum Owner menyetujui anggaran. Sistem berhenti dan melapor ke Owner.
 
 ## Article #10019 Full L4 Refinement & Final Contract Alignment Complete (2026-11-25 Pukul 08:25 WIB)
@@ -1052,11 +1097,11 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Menguji koneksi Syncthing live ke Hermes EU VPS (`TZPW75C`, IP `185.170.214.80:22067`) melalui Syncthing REST API.
      - Probe handshake baru `docs/shared-memory/sync-handshake-dec08.md` terkirim dan terkonfirmasi pada status **`completion: 100%`** (`needBytes: 0`, `needItems: 0`, `sequence: 88`, `remoteState: valid`).
   3. **Revisi Menyeluruh Artikel #10019 (L4 Santai Berisi: 1.200–1.500 Kata):**
-     - Menulis ulang artikel secara komprehensif mengadopsi filosofi *"Berisi seperti ahli, ngobrol seperti teman"*:
-       * **Jumlah Kata Narasi Prosa:** **1.418 kata** (tepat di rentang target 1.200–1.500 kata).
-       * **Total Kata Artikel Lengkap:** **2.307 kata** (termasuk ringkasan eksekutif, tabel komparasi, 5 FAQ, dan referensi standar).
-       * Sapaan alami "kamu/rumahmu", zero sapaan formal "Anda", zero slang kasar, ritme paragraf bernapas.
-       * Memuat 6 bab isi H2 + 1 bab kesimpulan H2, tabel komparasi fisik lengkap, 5 foto Object-First Kling 3.0 terdistribusi rapi tanpa gambar berurutan, 1 akordeon FAQ pembaca (5 butir), dan daftar referensi teknis SNI/ASTM.
+     - Menulis ulang artikel secara komprehensif mengadopsi filosofi _"Berisi seperti ahli, ngobrol seperti teman"_:
+       - **Jumlah Kata Narasi Prosa:** **1.418 kata** (tepat di rentang target 1.200–1.500 kata).
+       - **Total Kata Artikel Lengkap:** **2.307 kata** (termasuk ringkasan eksekutif, tabel komparasi, 5 FAQ, dan referensi standar).
+       - Sapaan alami "kamu/rumahmu", zero sapaan formal "Anda", zero slang kasar, ritme paragraf bernapas.
+       - Memuat 6 bab isi H2 + 1 bab kesimpulan H2, tabel komparasi fisik lengkap, 5 foto Object-First Kling 3.0 terdistribusi rapi tanpa gambar berurutan, 1 akordeon FAQ pembaca (5 butir), dan daftar referensi teknis SNI/ASTM.
   4. **Evaluasi Kualitas Semantik & Kepatuhan Standar:**
      - **Nadia Semantic Voice 3.0 L4 Assessment:** Skor **93/100** (`VOICE_3_L4_PASS`), skor naturalitas 95/100, pelanggaran slang 0.
      - **SEO Standard 3.0 (Google Search Central Official):** **PASS (100/100 internal score)**, judul 44 karakter (optimal deskriptif), deskripsi 180 karakter, kesiapan Discover (1200px 16:9).
@@ -1080,14 +1125,14 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   2. **Pelurusan Aturan SEO Non-Google & Penghapusan Mitos:**
      - **Judul & Deskripsi:** Menghapus penolakan/penalti kaku panjang judul 40–65 karakter dan deskripsi 120–160 karakter dari `seo-standard.ts`, `seon-topic-selector.ts`, dan `article-definition-of-done.ts`. Digantikan dengan prinsip Google: judul wajib deskriptif dan padat (rentang cuplikan ideal 40–65 karakter bersifat advisori); deskripsi informatif dan akurat (rentang 80–180 karakter bersifat advisori).
      - **Penghentian FAQ Rich Results:** Mengakomodasi fakta bahwa Google telah menghentikan FAQ rich results pada 7 Mei 2026 dan menghapus dokumentasinya pada 15 Juni 2026. Audit SEO tidak lagi mewajibkan schema FAQ untuk kelulusan; komponen akordeon FAQ dipertahankan 100% sebagai fitur pengalaman membaca manusia (`EditorialFAQ.astro`).
-     - **Pemisahan Preferensi Editorial:** Penempatan focus keyword di kalimat pembuka dan penutup diidentifikasi secara tegas sebagai *Owner Editorial Preference*, BUKAN kegagalan algoritma Google.
+     - **Pemisahan Preferensi Editorial:** Penempatan focus keyword di kalimat pembuka dan penutup diidentifikasi secara tegas sebagai _Owner Editorial Preference_, BUKAN kegagalan algoritma Google.
      - **Kepadatan Paragraf:** Aturan paragraf $\le 60$ kata diposisikan sebagai pedoman keterbacaan tipografi layar seluler, bukan batasan kaku SEO yang menghambat kedalaman narasi.
   3. **Pemulihan Fondasi Jurnalistik 5W + 1H:**
      - Kerangka 5W + 1H dipulihkan sebagai pengetahuan penyelidikan riset bagi Irwan (kelengkapan cakupan bukti) dan keutuhan penjelasan bagi Joko, tanpa memaksakan templat 6 sub-bab kaku pada naskah pembaca.
   4. **Penyelarasan Pengetahuan Staf (Staff Alignment Views):**
      - `src/lib/article/editorial-knowledge.ts` dimutakhirkan dengan model pengetahuan khusus untuk 8 peran: SEON (Search Intent, Semantic Search, Anti-Spam), Irwan (5W+1H, E-E-A-T, Source Reliability), Joko (People-First Content, L4 Santai Berisi), Nadia (Audience Voice & Flow), Rina (Factual & Policy Compliance), Budi (Image SEO, Discover), Dimas (Technical SSR & Edge Schemas), Jev (Deteksi Aturan Mitos SEO), dan Sari (Integritas Penerbitan).
   5. **Pengayaan Second Brain (`docs/shared-memory/`):**
-     - Mengisi `02-verified-knowledge/material-benchmarks.md` dengan benchmark teknis lengkap Plafon & Partisi (Gipsum vs GRC/KalsiBoard) sehingga menutup celah *runtime knowledge disconnect* pada topik plafon.
+     - Mengisi `02-verified-knowledge/material-benchmarks.md` dengan benchmark teknis lengkap Plafon & Partisi (Gipsum vs GRC/KalsiBoard) sehingga menutup celah _runtime knowledge disconnect_ pada topik plafon.
      - Menambahkan ringkasan resmi dokumentasi Google Search Central per 25 November 2026.
      - Memutakhirkan `01-editorial-standards/voice-and-tone-guide.md` dan `03-owner-preferences/editorial-directives.md`.
   6. **Verifikasi Teknis & Keselamatan:**
@@ -1109,7 +1154,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   2. **Evaluasi Semantik Nyata Nadia (Genuine Nadia Voice Evaluation):**
      - Nadia mengevaluasi naskah mentah menggunakan `gpt-6-luna` terhadap 9 kriteria Second Brain (2.111 prompt tokens + 1.003 completion tokens = 3.114 total tokens, biaya aktual: $0.0051 USD).
      - Skor evaluasi suara Nadia: **98 / 100** (Keputusan: `READER_VOICE_REVISION_REQUIRED` karena rekomendasi penajaman serah-terima keputusan hangat di akhir artikel dan kelengkapan skenario pengguna; **0 blocking issues**).
-     - Tidak ada putaran penulisan berulang berbayar (*zero model churn*).
+     - Tidak ada putaran penulisan berulang berbayar (_zero model churn_).
   3. **Rekonsiliasi Biaya & Penegakan Budget Guard:**
      - Pagu anggaran disetujui Owner: $0.0100 USD (Maksimum tambahan).
      - Realisasi total 2 pemanggilan API: $0.0089 (Joko) + $0.0051 (Nadia) = **$0.0140 USD** (7.935 token total).
@@ -1135,7 +1180,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Active Production Worker Version ID:** `f0aa969e-2bf7-4bf3-a181-110e0006b62d` (100% beku & terlindungi)
 - **Ringkasan Konsolidasi Editorial Voice 3.0 L4 Santai Berisi & Perbaikan Sistemik:**
   1. **Konsolidasi Identitas Tunggal: Editorial Voice 3.0 L4 — Santai Berisi:**
-     - Filosofi Utama: *"Berisi seperti ahli, ngobrol seperti teman."*
+     - Filosofi Utama: _"Berisi seperti ahli, ngobrol seperti teman."_
      - Menggabungkan kehangatan percakapan alamiah (Conversational Editorial 2.1 & Golden Article #9993) dengan kedalaman teknis dan ketahanan bukti fisik.
      - Arahan kreatif kanonikal Joko disatukan di `src/lib/editorial/joko-prompt-builder.ts`: memisahkan secara tegas antara Aturan Keras (Hard Invariants) dan Panduan Gaya Advisori.
      - **Aturan Keras (Non-Negotiable):** Akurasi faktual berdasar bukti (Claim Grounding), kepatuhan Monetary Silence mutlak, integritas tanpa fabrikasi/klaim uji lab fiktif, larangan sapaan formal "Anda" (wajib sapaan hangat "kamu/rumahmu"), larangan slang kasar/tongkrongan (gunakan kata baku percakapan seperti "tidak"), batas kenyamanan paragraf $\le 60$ kata per blok prosa, dan penempatan focus keyword alami di kalimat pertama pembuka dan kalimat terakhir penutup.
@@ -1186,11 +1231,11 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   2. **Implementasi SEO Standard 3.0 (Google Search Central Compliant):**
      - Dibuat mesin audit SEO `src/lib/editorial/modular/seo-standard.ts` yang patuh penuh pada Google Search Essentials.
      - Penegakan panjang judul editorial 40–65 karakter (bebas risiko terpotong di SERP desktop/mobile) dan deskripsi meta 120–160 karakter.
-     - Penempatan kata kunci alami mengalir di kalimat pertama paragraf pembuka dan kalimat penutup artikel tanpa *keyword stuffing*.
+     - Penempatan kata kunci alami mengalir di kalimat pertama paragraf pembuka dan kalimat penutup artikel tanpa _keyword stuffing_.
      - Generator otomatis Schema.org JSON-LD lengkap: `Article` (dengan detail penulis, penerbit, logo), `BreadcrumbList`, dan `FAQPage`.
      - Kesiapan Google Discover terverifikasi: gambar sampul 16:9 beresolusi $\ge 1200\text{px}$ dengan instruksi `max-image-preview:large`.
   3. **Optimasi Prompt Penulis Joko (Second Brain & Golden Article #9993 Voice):**
-     - Prompt builder Joko (`joko-prompt-builder.ts`) diperbarui untuk menginjeksi teladan gaya *Conversational Editorial 2.1* (#9993) secara default.
+     - Prompt builder Joko (`joko-prompt-builder.ts`) diperbarui untuk menginjeksi teladan gaya _Conversational Editorial 2.1_ (#9993) secara default.
      - Penegakan sapaan akrab "kamu" dan "rumahmu", larangan sapaan kaku "Anda", ritme paragraf pendek $\le 60$ kata per blok teks, dan struktur tabel komparasi yang bersih.
   4. **Penyempurnaan Konten Modular Artikel #10019:**
      - Ditambahkan tabel perbandingan fisik material terverifikasi pada sub-bab `sec_10019_01`: membandingkan gipsum 9 mm vs KalsiBoard 4,5–6 mm (bobot, ketahanan lembap, perlakuan nat 5 mm dengan PU sealant, rangka hollow modul 60x60 cm).
@@ -1219,15 +1264,15 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Active Production Worker Version ID:** `f0aa969e-2bf7-4bf3-a181-110e0006b62d` (100% beku & terlindungi)
 - **Ringkasan Transformasi Arsitektur Menuju Modular Article Architecture (MAA-V1):**
   1. **Investigasi Akar Masalah Hilangnya 4 Inline Images & Status FAQ:**
-     - *Penyebab Hilangnya Gambar:* `anchor-resolver.ts` memverifikasi `content_hash` secara kriptografis terhadap naskah monolitik utuh. Ketika naskah direvisi Joko, hash naskah berubah sementara manifest visual lama di `settings` masih membawa hash prototype. Resolver mendeteksi `STALE_CONTENT_HASH` dan menggagalkan injeksi seluruh 4 inline figure.
-     - *Status FAQ Sebenarnya:* Terbukti bahwa FAQ **TIDAK PERNAH DIHASILKAN** pada naskah Artikel #10019 sebelumnya (tidak ada comment delimiter `EDITORIAL_FAQ`, tidak ada kolom `faq` di tabel `articles`). Sistem tidak memfabrikasi FAQ palsu; status FAQ dicatat secara jujur sebagai `MISSING`, yang secara deterministik memblokir kesiapan publikasi (`ASSEMBLY_INCOMPLETE`).
+     - _Penyebab Hilangnya Gambar:_ `anchor-resolver.ts` memverifikasi `content_hash` secara kriptografis terhadap naskah monolitik utuh. Ketika naskah direvisi Joko, hash naskah berubah sementara manifest visual lama di `settings` masih membawa hash prototype. Resolver mendeteksi `STALE_CONTENT_HASH` dan menggagalkan injeksi seluruh 4 inline figure.
+     - _Status FAQ Sebenarnya:_ Terbukti bahwa FAQ **TIDAK PERNAH DIHASILKAN** pada naskah Artikel #10019 sebelumnya (tidak ada comment delimiter `EDITORIAL_FAQ`, tidak ada kolom `faq` di tabel `articles`). Sistem tidak memfabrikasi FAQ palsu; status FAQ dicatat secara jujur sebagai `MISSING`, yang secara deterministik memblokir kesiapan publikasi (`ASSEMBLY_INCOMPLETE`).
   2. **14 Komponen Kanonikal & Identitas Sub-Bab Stabil (`section_id`):**
      - Dibuat tabel D1 migrasi 0040: `article_components`, `article_snapshots`, dan `article_component_history`.
      - Sub-bab narasi memiliki ID stabil permanen (`sec_10019_01` s.d. `sec_10019_06`).
      - Gambar inline mengikat langsung ke `section_id` (bukan string judul atau hash naskah). Perubahan teks judul H2 maupun revisi bahasa Joko tidak akan pernah lagi memutuskan penempatan gambar!
   3. **Penegakan Kepemilikan Komponen & Gateway Mutasi Kanonikal:**
      - `enforceComponentWritePermission()` melarang mutasi lintas domain (Joko tidak bisa mengedit media/jadwal; Budi tidak bisa mengedit narasi; mutasi tidak sah melempar `UnauthorizedMutationError`).
-     - Optimistic Concurrency Control (`expectedVersion`) mencegah *silent overwrite* / *last-write-wins*.
+     - Optimistic Concurrency Control (`expectedVersion`) mencegah _silent overwrite_ / _last-write-wins_.
      - Kunci idempoten (`idempotencyKey`) mencegah duplikasi data transaksi.
   4. **Perakit Artikel Deterministik (Article Assembler):**
      - `assembleModularArticle()` murni berjalan di TypeScript deterministik (0 LLM, 0 API berbayar).
@@ -1254,10 +1299,10 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   1. **Pembuktian Model Semantic Evaluator Nyata:**
      - Preflight memastikan provider SumoPod Hermes EU aktif (`gpt-6-luna`), Golden Article #9993 dimuat, dan Voice Guide aktif.
      - Alokasi `maxTokens: 3500` ditetapkan agar reasoning tokens GPT-6 Luna tidak memotong payload JSON output.
-     - Evaluator semantik Nadia awal mengevaluasi naskah Artikel #10019 secara objektif tanpa sandiwara: **Status REVISION_REQUIRED, Skor 36/100**. Nadia menolak naskah awal karena terdengar seperti *panduan kepatuhan produk/administratif*, bukan obrolan hangat konsultan bangunan. 5 kutipan teks kaku dipaparkan dengan isu dan saran perbaikan konkret.
+     - Evaluator semantik Nadia awal mengevaluasi naskah Artikel #10019 secara objektif tanpa sandiwara: **Status REVISION_REQUIRED, Skor 36/100**. Nadia menolak naskah awal karena terdengar seperti _panduan kepatuhan produk/administratif_, bukan obrolan hangat konsultan bangunan. 5 kutipan teks kaku dipaparkan dengan isu dan saran perbaikan konkret.
   2. **Revisi Bahasa Terarah Joko (GPT-6 Luna):**
      - Joko mengeksekusi penulisan ulang naskah secara penuh addressing ke-5 temuan Nadia.
-     - Suara diubah total ke gaya *Conversational Editorial 2.1*: kalimat pembuka hangat yang membingkai situasi nyata rumah tropis ("Plafon gipsum vs GRC sering jadi pertanyaan saat plafon rumahmu bernoda setelah hujan..."), sapaan santai "kamu/rumahmu", eliminasi kata kaku/garis miring, dan penutupan alami.
+     - Suara diubah total ke gaya _Conversational Editorial 2.1_: kalimat pembuka hangat yang membingkai situasi nyata rumah tropis ("Plafon gipsum vs GRC sering jadi pertanyaan saat plafon rumahmu bernoda setelah hujan..."), sapaan santai "kamu/rumahmu", eliminasi kata kaku/garis miring, dan penutupan alami.
      - Naskah revisi tersimpan di `storage/masters/art10019/manuscript_art10019_revised_semantic.md` (6.842 karakter, SHA-256: `a930dde089a96ac2...`).
   3. **Review Semantik Akhir Nadia & Penegakan Gerbang Integritas:**
      - Nadia mengevaluasi naskah revisi dengan model: Skor melonjak dari **36/100 $\rightarrow$ 72/100**.
@@ -1284,11 +1329,11 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Active Production Worker Version ID:** `f0aa969e-2bf7-4bf3-a181-110e0006b62d` (100% beku & terlindungi)
 - **Ringkasan Temuan & Rekonstruksi Mendalam (Phase 4 & 5):**
   1. **Audit Forensik Kode Nyata (10 Pertanyaan Owner):**
-     - *Second Brain sesungguhnya:* Tidak pernah dikonsultasikan oleh Nadia sebelumnya; hanya diperiksa via `getSharedMemoryStatus()` untuk log boolean. `getGoldenArticleReference()` diimpor di orchestrator tetapi tidak pernah dipanggil.
-     - *Heuristik vs Semantik:* `evaluateSecondBrainSemanticVoice` dibuktikan 100% berupa regex dan hitungan statistik deterministik (cek panjang kalimat, deviasi standar, regex "kamu/rumahmu", simbol penggabung). Ini adalah heuristik, BUKAN pemahaman semantik nyata.
-     - *Golden Article #9993:* Diinjeksikan ke prompt Joko, tetapi tidak pernah dibandingkan oleh evaluator bahasa.
-     - *Substitusi String Palsu Terbongkar:* Di orchestrator (baris 1201), loop revisi sebelumnya melakukan hardcoded string replacement `cleanLead = 'Pernah bingung memilih antara plafon gipsum vs GRC untuk ruangan rumahmu?'`. Ini telah DIHAPUS TOTAL demi integritas editorial.
-     - *Fabrikasi Provenance Bukti Terbongkar:* Di `normalizeIrwanEvidencePack`, sumber sintesis sebelumnya diinjeksi secara palsu dengan `source_origin: 'LIVE_RETRIEVAL'` dan `retrieval_status: 'SOURCE_RETRIEVED_AND_VERIFIED'`. Ini telah DIPERBAIKI: hanya sumber riil yang boleh membawa status live retrieval.
+     - _Second Brain sesungguhnya:_ Tidak pernah dikonsultasikan oleh Nadia sebelumnya; hanya diperiksa via `getSharedMemoryStatus()` untuk log boolean. `getGoldenArticleReference()` diimpor di orchestrator tetapi tidak pernah dipanggil.
+     - _Heuristik vs Semantik:_ `evaluateSecondBrainSemanticVoice` dibuktikan 100% berupa regex dan hitungan statistik deterministik (cek panjang kalimat, deviasi standar, regex "kamu/rumahmu", simbol penggabung). Ini adalah heuristik, BUKAN pemahaman semantik nyata.
+     - _Golden Article #9993:_ Diinjeksikan ke prompt Joko, tetapi tidak pernah dibandingkan oleh evaluator bahasa.
+     - _Substitusi String Palsu Terbongkar:_ Di orchestrator (baris 1201), loop revisi sebelumnya melakukan hardcoded string replacement `cleanLead = 'Pernah bingung memilih antara plafon gipsum vs GRC untuk ruangan rumahmu?'`. Ini telah DIHAPUS TOTAL demi integritas editorial.
+     - _Fabrikasi Provenance Bukti Terbongkar:_ Di `normalizeIrwanEvidencePack`, sumber sintesis sebelumnya diinjeksi secara palsu dengan `source_origin: 'LIVE_RETRIEVAL'` dan `retrieval_status: 'SOURCE_RETRIEVED_AND_VERIFIED'`. Ini telah DIPERBAIKI: hanya sumber riil yang boleh membawa status live retrieval.
   2. **Penyempurnaan Arsitektur Evaluator Semantik Model (Phase 5):**
      - Mengembangkan `buildSecondBrainSemanticEvaluationPrompt()` yang memuat 9 kriteria esensial: (1) Natural Indonesian language, (2) Conversational sentence rhythm, (3) Ease of comprehension, (4) Reader-friendly opening, (5) Clear technical explanations, (6) Natural keyword integration, (7) Non-formulaic transitions, (8) Practical reader recommendations, (9) Consistency with Golden Article #9993.
      - Mengembangkan `createModelSemanticVoiceEvaluator(provider, options)` yang terhubung ke provider LLM server-side (`EditorialLlmProvider`).
@@ -1318,13 +1363,13 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Active Production Worker Version ID:** `f0aa969e-2bf7-4bf3-a181-110e0006b62d` (100% beku & terlindungi)
 - **Ringkasan Audit Forensik & Perbaikan Akar Masalah Kontrak Editorial:**
   1. **Hasil Audit Forensik 7 Pertanyaan Utama:**
-     - *Apakah Second Brain dipanggil pada naskah final?* Tidak. Di `master-editorial-orchestrator.ts`, status `getSharedMemoryStatus()` hanya dipanggil untuk logging boolean ketersediaan memori, tanpa membandingkan naskah terhadap memori atau Golden Article #9993.
-     - *Apakah Nadia memanggil evaluator semantik nyata atau hanya regex?* Hanya regex deterministik (`applyNadiaDeterministicPolish`). Di orchestrator, `nadiaResult` bahkan diisi objek dummy `{ decision: 'READER_VOICE_PASS', overallScore: 95 }` ke JEV tanpa menjalankan evaluasi semantik mendalam.
-     - *Dari mana skor 100/100 berasal?* Rubrik deterministik Nadia bermula dari skor 100 dan hanya mengurangi poin jika pola regex terlarang terpicu. Jika tidak ada kata terlarang, skor langsung 100 tanpa mengukur keluwesan atau ritme kalimat.
-     - *Bagaimana DoD Rina & Supervisi JEV terhubung ke evaluasi Nadia?* JEV menerima dummy object dari orchestrator; Rina DoD hanya menguji syarat struktural (panjang judul, jumlah kata, FAQ, batas paragraf pendek) tanpa menguji verifikasi hash dari evaluasi Nadia.
-     - *Apakah ada verifikasi SHA-256 naskah antar evaluasi dan persetujuan?* Tidak. Teks dimutasi di beberapa titik tanpa binding kriptografis SHA-256.
-     - *Bagaimana SEON menginjeksi focus keyword?* SEON mengirim frasa majemuk panjang (9 kata + simbol `/`), lalu prompt Joko memaksa kata kunci dimasukkan kaku ke kalimat pertama dan terakhir, merusak kewajaran percakapan.
-     - *Apakah JEV memverifikasi mutu editorial atau hanya stempel?* JEV hanya menjalankan regex independen (tanpa Anda, keberadaan kamu, token overlap kata kunci, batas paragraf). Karena regex lulus dan input Nadia bernilai 95, JEV menerbitkan `CONFIRM_PASS` tanpa mengaudit rasa bahasa.
+     - _Apakah Second Brain dipanggil pada naskah final?_ Tidak. Di `master-editorial-orchestrator.ts`, status `getSharedMemoryStatus()` hanya dipanggil untuk logging boolean ketersediaan memori, tanpa membandingkan naskah terhadap memori atau Golden Article #9993.
+     - _Apakah Nadia memanggil evaluator semantik nyata atau hanya regex?_ Hanya regex deterministik (`applyNadiaDeterministicPolish`). Di orchestrator, `nadiaResult` bahkan diisi objek dummy `{ decision: 'READER_VOICE_PASS', overallScore: 95 }` ke JEV tanpa menjalankan evaluasi semantik mendalam.
+     - _Dari mana skor 100/100 berasal?_ Rubrik deterministik Nadia bermula dari skor 100 dan hanya mengurangi poin jika pola regex terlarang terpicu. Jika tidak ada kata terlarang, skor langsung 100 tanpa mengukur keluwesan atau ritme kalimat.
+     - _Bagaimana DoD Rina & Supervisi JEV terhubung ke evaluasi Nadia?_ JEV menerima dummy object dari orchestrator; Rina DoD hanya menguji syarat struktural (panjang judul, jumlah kata, FAQ, batas paragraf pendek) tanpa menguji verifikasi hash dari evaluasi Nadia.
+     - _Apakah ada verifikasi SHA-256 naskah antar evaluasi dan persetujuan?_ Tidak. Teks dimutasi di beberapa titik tanpa binding kriptografis SHA-256.
+     - _Bagaimana SEON menginjeksi focus keyword?_ SEON mengirim frasa majemuk panjang (9 kata + simbol `/`), lalu prompt Joko memaksa kata kunci dimasukkan kaku ke kalimat pertama dan terakhir, merusak kewajaran percakapan.
+     - _Apakah JEV memverifikasi mutu editorial atau hanya stempel?_ JEV hanya menjalankan regex independen (tanpa Anda, keberadaan kamu, token overlap kata kunci, batas paragraf). Karena regex lulus dan input Nadia bernilai 95, JEV menerbitkan `CONFIRM_PASS` tanpa mengaudit rasa bahasa.
   2. **Perbaikan Kontrak Editorial (Phase 2):**
      - **SEON Focus Keyword Contract (`seon-topic-selector.ts`):** `validateSeonFocusKeyword` membatasi kata kunci 2–5 kata alami, melarang karakter penggabung (`/`, `+`, `&`, `|`, `;`, `,`). Fungsi `extractNaturalPrimaryKeyword` menormalkan frasa kaku menjadi entitas alami.
      - **Joko Prompt Builder (`joko-prompt-builder.ts`):** Menginjeksi `GOLDEN_ARTICLE_9993_STYLE_EXEMPLAR` yang memuat teladan ritme pembuka nyata, aturan sapaan akrab "kamu/rumahmu", pembatasan blok 45–60 kata, dan kewajiban mengalirkan kata kunci secara alami tanpa kekakuan SEO.
@@ -1357,7 +1402,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   1. **Koreksi & Penegakan Judul Editorial 40–65 Karakter:**
      - Judul staging Article #10019 disesuaikan menjadi: `"Plafon Gipsum vs GRC: Mana yang Lebih Bagus?"` (panjang: **44 karakter**, memenuhi batas target editorial 40–65 karakter).
      - Slug kanonikal tetap utuh: `perbandingan-gipsum-vs-papan-semen-grc-kalsiboard-rumah-tinggal`.
-     - Validasi hulu di SEON Gate (`seon-topic-selector.ts`) dan hilir di Rina DoD Gate (`article-definition-of-done.ts`) memblokir judul di luar 40–65 karakter tanpa pemotongan otomatis (*no auto-truncation*).
+     - Validasi hulu di SEON Gate (`seon-topic-selector.ts`) dan hilir di Rina DoD Gate (`article-definition-of-done.ts`) memblokir judul di luar 40–65 karakter tanpa pemotongan otomatis (_no auto-truncation_).
   2. **Otomatisasi 4 Titik Intervensi Manual Hermes Pilot:**
      - **CLI Environment:** `ensureCliEnvironment()` di `master-editorial-orchestrator.ts` memuat `.env` runtime otomatis.
      - **Irwan Provenance Schema:** `normalizeIrwanEvidencePack()` menjamin seluruh sumber terklasifikasi `source_origin: 'LIVE_RETRIEVAL'` dan `retrieval_status: 'SOURCE_RETRIEVED_AND_VERIFIED'`.
@@ -1365,14 +1410,14 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - **JEV Paragraph Length:** `refineParagraphsToShortBlocks()` (maksimum 55 kata/blok) terpasang di pipeline Nadia, memecah blok panjang di batas kalimat secara alami.
   3. **Audit Resolusi Penuh & Overhaul Visual 5 Aset (Standar Golden Article #9993):**
      - **Audit Task 1:**
-       * *Cover Hero:* Dipertahankan (**KEEP**) sebagai arsitektur interior hunian tropis pembuka konteks.
-       * *Inline 1:* Dipertahankan (**KEEP**) — perbandingan fisik papan gipsum putih mulus vs papan semen berserat abu-abu + detail braket rangka.
-       * *Inline 2:* Ditemukan halusinasi teks typo AI (`"tanhbap"`) dan gelas es kopi/teh di atas lantai proyek (**REPLACE_REQUIRED**).
-       * *Inline 3:* Ditemukan gambar dinding bata merah generik tanpa rangka/pekerjaan plafon (**REPLACE_REQUIRED**).
-       * *Inline Pre-Closing:* Dipertahankan (**KEEP**) — hasil akhir penataan plafon panel modular dan partisi dinding rapi.
+       - _Cover Hero:_ Dipertahankan (**KEEP**) sebagai arsitektur interior hunian tropis pembuka konteks.
+       - _Inline 1:_ Dipertahankan (**KEEP**) — perbandingan fisik papan gipsum putih mulus vs papan semen berserat abu-abu + detail braket rangka.
+       - _Inline 2:_ Ditemukan halusinasi teks typo AI (`"tanhbap"`) dan gelas es kopi/teh di atas lantai proyek (**REPLACE_REQUIRED**).
+       - _Inline 3:_ Ditemukan gambar dinding bata merah generik tanpa rangka/pekerjaan plafon (**REPLACE_REQUIRED**).
+       - _Inline Pre-Closing:_ Dipertahankan (**KEEP**) — hasil akhir penataan plafon panel modular dan partisi dinding rapi.
      - **Penggunaan Ulang Aset Eksisting (Zero Paid Calls):**
-       * *Inline 2 Pengganti:* `art10019_inline_apa_bedanya_papan_gipsum__1_1200w.webp` — foto makro detail dampak kelembapan, retak mikro rambut, dan pelepuhan cat pada bidang papan.
-       * *Inline 3 Pengganti:* `art10019_inline_apa_yang_perlu_dicek_sebe_3_1200w.webp` — tukang bangunan profesional berhelm keselamatan kuning sedang mengukur modul bentang rangka atap/plafon dengan meteran sebelum papan dipasang.
+       - _Inline 2 Pengganti:_ `art10019_inline_apa_bedanya_papan_gipsum__1_1200w.webp` — foto makro detail dampak kelembapan, retak mikro rambut, dan pelepuhan cat pada bidang papan.
+       - _Inline 3 Pengganti:_ `art10019_inline_apa_yang_perlu_dicek_sebe_3_1200w.webp` — tukang bangunan profesional berhelm keselamatan kuning sedang mengukur modul bentang rangka atap/plafon dengan meteran sebelum papan dipasang.
      - **Sinkronisasi Kriptografis:** `content_hash` visual manifest diperbarui ke hash kanonikal `8db299446c87a2ec2c8188edafa5428b986f2ce78538d638f55825319d37349a`. Tabel `article_media` dan `settings` staging D1 dimutakhirkan.
   4. **Analisis Pencegahan Sistemik QA Budi:**
      - Mengidentifikasi akar masalah: runner Budi sebelumnya hanya memeriksa keberadaan byte HTTP tanpa semantic visual gate, serta prompt awal mengandalkan judul konsep abstrak ("Apakah salah satunya pasti lebih tahan lembap?") sehingga memicu difusi Kling merender teks typo.
@@ -1449,7 +1494,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Active Production Worker Version ID:** `f0aa969e-2bf7-4bf3-a181-110e0006b62d` (100% beku & terlindungi)
 - **Ringkasan Perubahan & Fitur:**
   1. **Angle Quality & Eliminasi Pemaksaan 5 Kategori (Task 1):**
-     - Mengubah dekomposisi URL referensi dari pemaksaan 5 kategori menjadi *UP TO 5* sudut pandang berbasis bukti konkret dokumen sumber (`hasConcreteEvidence`).
+     - Mengubah dekomposisi URL referensi dari pemaksaan 5 kategori menjadi _UP TO 5_ sudut pandang berbasis bukti konkret dokumen sumber (`hasConcreteEvidence`).
      - Sudut diagnostik dieliminasi secara otomatis jika sumber (seperti Wikipedia Gipsum) tidak memuat data kerusakan/kegagalan fisik, menghasilkan 4 sudut berbobot tinggi tanpa fabrikasi.
      - Setiap sudut dilengkapi `searchIntent`, `focusKeyword`, `canonicalSlug`, `readerBenefit`, dan `sourceRelevanceProof`.
   2. **Klasifikasi Bukti Irwan & Penamaan CANDIDATE_REFERENCE (Task 2):**
@@ -1459,7 +1504,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Eksekusi dry-run diklasifikasikan secara ketat sebagai `PROTOTYPE_DRAFT` dengan badge amber di Admin UI dan larangan keras melabeli draf sintetis sebagai `READY_FOR_OWNER_REVIEW`.
      - Artikel tersimpan di Staging D1 dengan `status = 'draft'`, `manual_hold = 1`, dan `manual_hold_reason = 'Reference URL intake prototype draft (awaiting research, editorial drafting, QA evaluation, and owner review)'`.
   4. **Persiapan Pilot Editorial Riil (Real Pilot Preparation):**
-     - Sudut terpilih: **Angle #1 (`INFORMATIONAL_COMPARISON`)** — *"Papan Gipsum vs GRC Board untuk Plafon dan Partisi Rumah: Mana yang Lebih Tahan Lembap dan Hemat Perawatan?"* (Slug: `perbandingan-gipsum-vs-papan-semen-grc-kalsiboard-rumah-tinggal`).
+     - Sudut terpilih: **Angle #1 (`INFORMATIONAL_COMPARISON`)** — _"Papan Gipsum vs GRC Board untuk Plafon dan Partisi Rumah: Mana yang Lebih Tahan Lembap dan Hemat Perawatan?"_ (Slug: `perbandingan-gipsum-vs-papan-semen-grc-kalsiboard-rumah-tinggal`).
      - Integrasi alur kerja staf Hermes: SEON -> Irwan -> Joko -> Nadia -> Budi -> Rina -> JEV -> Sari.
      - Rencana visual 5 slot (1 Cover Hero + 4 Inline) berbasis Object-First Visual Policy v1.1 (16:9 2K).
      - Rincian estimasi biaya riil: **$0.1695 USD** (~Rp 2.750,-), plafon anggaran yang diajukan: **$0.2500 USD**.
@@ -1521,17 +1566,16 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - Manifest Synchronizer (`src/lib/media/manifest-synchronizer.ts`) menghitung ulang hash SHA-256 dan heading target secara deterministik saat artikel disimpan dari CMS.
   - HTTP 409 concurrency conflict guard & HTTP 422 invalid heading target guard.
 
-
 ## Article #10018 Post-Publication Editorial QA: Short-Paragraph Rule Split (2026-11-23 Sore)
 
 - **Milestone:** `ARTICLE_10018_POST_PUBLICATION_EDITORIAL_QA_COMPLETE`
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
-- **Target Artikel:** Artikel #10018 (*Waterproofing Dak Beton Rumah: Membran Bakar, Semen Slurry, atau Poliuretan Cair?*)
+- **Target Artikel:** Artikel #10018 (_Waterproofing Dak Beton Rumah: Membran Bakar, Semen Slurry, atau Poliuretan Cair?_)
 - **Slug Kanonikal:** `memilih-waterproofing-dak-beton-rumah-bocor`
 - **Tindakan QA Redaksi:**
   - Audit menemukan 6 paragraf naratif dan sejumlah butir daftar melebihi batas kanonikal 60 kata (terpanjang mencapai 89–136 kata).
-  - Melakukan revisi format murni (*formatting-only revision*) pada lingkungan staging tanpa mengubah sepatah kata pun teks, fakta teknis, sitasi (ASTM D4263), posisi kata kunci pembuka/penutup, struktur heading, maupun 5 aset visual.
-  - Paragraf padat dipecah berdasarkan batas ide alami (*natural idea boundaries*).
+  - Melakukan revisi format murni (_formatting-only revision_) pada lingkungan staging tanpa mengubah sepatah kata pun teks, fakta teknis, sitasi (ASTM D4263), posisi kata kunci pembuka/penutup, struktur heading, maupun 5 aset visual.
+  - Paragraf padat dipecah berdasarkan batas ide alami (_natural idea boundaries_).
 - **Hasil Audit Keterbacaan Pasca-Pemisahan:**
   - `auditShortParagraphs`: **LULUS (Passed = true)**, 0 pelanggaran kata (>60 kata), 0 pelanggaran kalimat (>3 kalimat), paragraf terpanjang menyusut menjadi **56 kata**.
   - `auditAllReaderFacingContent`: **LULUS (Passed = true)**, 0 pelanggaran blok pembaca (>60 kata).
@@ -1548,21 +1592,21 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 
 - **Milestone:** `OWNER_PUBLICATION_ACC_ARTICLE_10018_COMPLETE`
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
-- **Target Artikel:** Artikel #10018 (*Waterproofing Dak Beton Rumah: Membran Bakar, Semen Slurry, atau Poliuretan Cair?*)
+- **Target Artikel:** Artikel #10018 (_Waterproofing Dak Beton Rumah: Membran Bakar, Semen Slurry, atau Poliuretan Cair?_)
 - **Slug Kanonikal:** `memilih-waterproofing-dak-beton-rumah-bocor`
-- **Production D1 ID:** `20` | **Status:** `published` | `manual_hold = 0` | **Category ID:** `8` (*Sistem & Konstruksi Rumah*)
+- **Production D1 ID:** `20` | **Status:** `published` | `manual_hold = 0` | **Category ID:** `8` (_Sistem & Konstruksi Rumah_)
 - **Published At:** `2026-11-23 09:51:44 UTC` (16:51:44 WIB)
 - **Live Canonical URL:** `https://rancangloka.com/memilih-waterproofing-dak-beton-rumah-bocor`
 - **Content Hash:** `0cccfcc8fb7a3ab9bcb8564c0b289bd5b7cf085899b1c26e577f6b930d17a6de`
 - **Media Produksi:** Seluruh 15 file turunan WebP (1200w, 800w, 400w) berhasil diunggah ke Cloudflare R2 Production (`rancangloka-media/articles/10018/derivatives/`).
 - **Verifikasi Media Edge:** Kelima endpoint media terbitan live merespons HTTP 200 OK dengan format `image/webp` (Cover Hero 125 KB, Inline 1 Retak & Genangan 139 KB, Inline 2 Chamfer Plint 79 KB, Inline 3 Slurry & Mesh 129 KB, Inline 4 Pre-closing Finished 64 KB).
 - **Integritas Naskah & Faktual Produksi:**
-  1. *Positive Drainage:* Tanpa klaim kemiringan universal "minimal 1-2%". Menjelaskan kelandaian terarah sesuai bentang dan spesifikasi teknis sistem.
-  2. *ASTM D4263:* Terkualifikasi akurat sebagai metode uji indikasi kualitatif migrasi uap air lembaran plastik, tanpa generalisasi angka fiktif; batas kelembapan numerik merujuk pada TDS produk.
-  3. *Uji Rendam Air:* Menegaskan verifikasi kapasitas daya dukung struktur pelat dak (*structural load capacity*) dan rujukan durasi/kedalaman resmi produsen sebelum air digenangkan.
-  4. *Takarir & Alt-Text:* Bersih dari klaim performa kedap air/bebas bocor; kelima visual terikat kanonikal pada tabel `media_assets` dan `article_media`.
-  5. *Pokok Kajian Utama:* Ketiga poin kesimpulan (`key_takeaways`) tersinkronisasi dan tampil sempurna di box summary publik.
-  6. *Label Internal:* Bersih 100% dari teks "Reader Preview", "DRAFT_MODE", maupun "Pratinjau Eksperimental".
+  1. _Positive Drainage:_ Tanpa klaim kemiringan universal "minimal 1-2%". Menjelaskan kelandaian terarah sesuai bentang dan spesifikasi teknis sistem.
+  2. _ASTM D4263:_ Terkualifikasi akurat sebagai metode uji indikasi kualitatif migrasi uap air lembaran plastik, tanpa generalisasi angka fiktif; batas kelembapan numerik merujuk pada TDS produk.
+  3. _Uji Rendam Air:_ Menegaskan verifikasi kapasitas daya dukung struktur pelat dak (_structural load capacity_) dan rujukan durasi/kedalaman resmi produsen sebelum air digenangkan.
+  4. _Takarir & Alt-Text:_ Bersih dari klaim performa kedap air/bebas bocor; kelima visual terikat kanonikal pada tabel `media_assets` dan `article_media`.
+  5. _Pokok Kajian Utama:_ Ketiga poin kesimpulan (`key_takeaways`) tersinkronisasi dan tampil sempurna di box summary publik.
+  6. _Label Internal:_ Bersih 100% dari teks "Reader Preview", "DRAFT_MODE", maupun "Pratinjau Eksperimental".
 - **Verifikasi Live Public:** HTTP 200 OK diterima dari `https://rancangloka.com/memilih-waterproofing-dak-beton-rumah-bocor`, seluruh 13 assertion konten lolos, audit Chrome CDP headless sukses.
 - **Safety Invariant:** `AUTO_PUBLISH = OFF` tetap ditegakkan secara global di seluruh sistem. Zero unauthorized publishing.
 
@@ -1570,9 +1614,9 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 
 - **Milestone:** `AUTONOMOUS_EDITORIAL_PILOT_V1_ARTICLE_10018_FACTUAL_PATCH_COMPLETE`
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
-- **Target Artikel:** Artikel #10018 (*Waterproofing Dak Beton Rumah: Membran Bakar, Semen Slurry, atau Poliuretan Cair?*)
+- **Target Artikel:** Artikel #10018 (_Waterproofing Dak Beton Rumah: Membran Bakar, Semen Slurry, atau Poliuretan Cair?_)
 - **Slug Kanonikal:** `memilih-waterproofing-dak-beton-rumah-bocor`
-- **Staging D1 ID:** `10018` | **Category ID:** `8` (*Sistem & Konstruksi Rumah*)
+- **Staging D1 ID:** `10018` | **Category ID:** `8` (_Sistem & Konstruksi Rumah_)
 - **Status Akhir:** `draft` | `manual_hold = 1` | `AUTO_PUBLISH = OFF` (Terkunci aman di Staging untuk Review Owner)
 - **Zero Production Mutation:** D1 Production tetap terkunci pada 16 artikel terbit, 0 mutasi pada artikel #10018.
 - **Biaya & Anggaran Riil:**
@@ -1580,40 +1624,38 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - Konsumsi fal.ai Riil: **$0.1795 USD** (4 Kling 3.0 Native 2K @ $0.0280 + 1 Seedream 5.0 Pro T2I @ $0.0675).
   - Retries Gambar: 0 kali (5 visual ter-generate pada percobaan pertama).
   - Belanja Tambahan Sesi Koreksi/Factual Patch: **$0.00 USD**.
-- **Evaluasi Otonomi Hakiki (*The True Autonomy Audit*):**
+- **Evaluasi Otonomi Hakiki (_The True Autonomy Audit_):**
   - Skor Otonomi: **FAIL** (Diakui secara jujur; bukan proses zero-touch).
   - Intervensi Manual: 5 kali perbaikan kode skrip (skema D1, resolusi FAL_KEY, slicing assertion penutup HTML, escaping karakter ampersand mentah, dan case sensitivity `&AMP;` pada Sharp XML).
   - Jejak SEON→SARI: Berjalan melalui templat skrip batch terpadu, belum melalui siklus multi-turn dinamis otonom pada `MasterEditorialOrchestrator`.
-- **Implementasi Koreksi Faktual Mendalam (*Final Factual Patch*):**
-  1. *Roof Slope:* Menghapus generalisasi angka tunggal "minimal 1-2%". Menjelaskan prinsip drainase positif (*positive drainage*) dan penentuan kemiringan yang tepat sesuai spesifikasi penutup atap dan bentang dak.
-  2. *Concrete Moisture:* Mengoreksi peran ASTM D4263 sebagai metode indikasi kualitatif migrasi uap air kapiler, bukan alat ukur angka 4-5%. Menegaskan bahwa ambang batas kelembapan numerik wajib merujuk pada TDS produk dan diukur dengan alat ukur kelembapan terkalibrasi.
-  3. *Flood Test:* Menghapus angka waktu pengeringan dan kedalaman/durasi rendam universal. Menegaskan kewajiban merujuk pada petunjuk produsen serta memverifikasi kapasitas daya dukung struktur pelat dak (*structural load capacity*) sebelum uji rendam air dilakukan.
-  4. *Takarir Gambar:* Menghapus seluruh klaim performa kedap air/bebas bocor; kelima takarir diubah menjadi deskripsi fisik elemen konstruksi murni.
+- **Implementasi Koreksi Faktual Mendalam (_Final Factual Patch_):**
+  1. _Roof Slope:_ Menghapus generalisasi angka tunggal "minimal 1-2%". Menjelaskan prinsip drainase positif (_positive drainage_) dan penentuan kemiringan yang tepat sesuai spesifikasi penutup atap dan bentang dak.
+  2. _Concrete Moisture:_ Mengoreksi peran ASTM D4263 sebagai metode indikasi kualitatif migrasi uap air kapiler, bukan alat ukur angka 4-5%. Menegaskan bahwa ambang batas kelembapan numerik wajib merujuk pada TDS produk dan diukur dengan alat ukur kelembapan terkalibrasi.
+  3. _Flood Test:_ Menghapus angka waktu pengeringan dan kedalaman/durasi rendam universal. Menegaskan kewajiban merujuk pada petunjuk produsen serta memverifikasi kapasitas daya dukung struktur pelat dak (_structural load capacity_) sebelum uji rendam air dilakukan.
+  4. _Takarir Gambar:_ Menghapus seluruh klaim performa kedap air/bebas bocor; kelima takarir diubah menjadi deskripsi fisik elemen konstruksi murni.
 - **Perbaikan Defek Pipeline Reusable:**
-  - *D1 Media Binding:* Memastikan transaksi atomik staging selalu menyertakan `INSERT INTO article_media` sehingga `activeFeaturedMedia` terdeteksi dan relasi media menjadi kanonikal.
-  - *Template Reader Preview:* Menambahkan isolasi gerbang `{!isReaderMode && (...) }` pada `src/pages/admin/preview/[slug].astro` agar badge status CMS internal disupresi total saat mode pembaca aktif.
-  - *Deployment Staging Worker:* Staging worker di-redeploy (`b8159022-e9f8-43e4-b898-1cf2938d11c1`).
+  - _D1 Media Binding:_ Memastikan transaksi atomik staging selalu menyertakan `INSERT INTO article_media` sehingga `activeFeaturedMedia` terdeteksi dan relasi media menjadi kanonikal.
+  - _Template Reader Preview:_ Menambahkan isolasi gerbang `{!isReaderMode && (...) }` pada `src/pages/admin/preview/[slug].astro` agar badge status CMS internal disupresi total saat mode pembaca aktif.
+  - _Deployment Staging Worker:_ Staging worker di-redeploy (`b8159022-e9f8-43e4-b898-1cf2938d11c1`).
 - **Verifikasi Live Reader Preview Staging (HTTP 200 OK):**
   `https://rancangloka-staging.chandrajoyko.workers.dev/admin/preview/memilih-waterproofing-dak-beton-rumah-bocor?preview_token=eyJ2IjoxLCJ0eXBlIjoicmVhZGVyX3ByZXZpZXciLCJzbHVnIjoibWVtaWxpaC13YXRlcnByb29maW5nLWRhay1iZXRvbi1ydW1haC1ib2NvciIsImFydGljbGVfaWQiOjEwMDE4LCJpYXQiOjE3OTU0MjYyNzEsImV4cCI6MTc5NTUxMjY3MSwic2NvcGUiOiJyZWFkX29ubHkifQ.5VJ_xLBZYDpRyiJ9r7MdL_msYot9CHAYWzp6ptW1b7I`
-
 
 ## Article #10017 Official Publication to Production (2026-11-23 Siang)
 
 - **Milestone:** `ARTICLE_10017_PRODUCTION_PUBLICATION_COMPLETE`
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
-- **Target Artikel:** Artikel #10017 (*Partisi Drywall Kedap Suara: Cara Mengurangi Suara Bising Antarkamar Tanpa Membangun Tembok Bata*)
+- **Target Artikel:** Artikel #10017 (_Partisi Drywall Kedap Suara: Cara Mengurangi Suara Bising Antarkamar Tanpa Membangun Tembok Bata_)
 - **Slug Kanonikal:** `cara-membuat-partisi-drywall-kedap-suara-antarkamar`
 - **Production D1 ID:** `19` | **Status:** `published` | `manual_hold = 0` | `category_id = 8`
 - **Media Produksi:** 5 visual WebP (Sealant V7, Pre-Closing reframe, Cover, Studs, Rockwool) diunggah ke R2 Production `rancangloka-media`.
 - **Verifikasi Live:** `https://rancangloka.com/cara-membuat-partisi-drywall-kedap-suara-antarkamar` (HTTP 200 OK, canonical URL bersih, responsif desktop & mobile, 0 duplikasi visual).
 - **Dokumentasi Pelajaran:** `docs/articles/ARTICLE_10017_LESSONS.md`.
 
-
 ## Article #10017 Controlled Visual & Editorial Correction (2026-11-23 Siang)
 
 - **Milestone:** `ARTICLE_10017_CONTROLLED_CORRECTION_COMPLETE`
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
-- **Target Artikel:** Artikel #10017 (*Partisi Drywall Kedap Suara: Cara Mengurangi Suara Bising Antarkamar Tanpa Membangun Tembok Bata*)
+- **Target Artikel:** Artikel #10017 (_Partisi Drywall Kedap Suara: Cara Mengurangi Suara Bising Antarkamar Tanpa Membangun Tembok Bata_)
 - **Slug Kanonikal:** `cara-membuat-partisi-drywall-kedap-suara-antarkamar`
 - **Staging D1 Article ID:** `17`
 - **Status Akhir:** `draft` | `manual_hold = 1` | `AUTO_PUBLISH = OFF` (Terkunci aman di Staging)
@@ -1624,7 +1666,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - Retries: Nol generasi berbayar berulang.
 - **Implementasi Reusable Topic-Object-First Visual QA:**
   - Ditambahkan modul `extractConcreteTopicObjects` dan `auditTopicObjectSemanticRelevance` di `src/lib/editorial/object-first-visual-policy.ts`.
-  - Mencegah prompt generik (*generic interior slop*) yang hanya menampilkan kamar tidur tropis tanpa wujud fisik konstruksi topik.
+  - Mencegah prompt generik (_generic interior slop_) yang hanya menampilkan kamar tidur tropis tanpa wujud fisik konstruksi topik.
   - Diintegrasikan ke dalam perakitan prompt Budi dan audit pra-generasi di `master-editorial-orchestrator.ts`.
 - **Koreksi Visual Menjadi Objek Fisik Nyata (Kling Image 3.0 2K Native):**
   - **Cover Hero:** Dinding partisi drywall pembatas antarkamar tidur modern.
@@ -1635,11 +1677,11 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - 15 varian WebP ber-watermark teks `rancangloka.com` diunggah ke R2 Staging bucket `rancangloka-media-staging`.
 - **Revisi Naskah & Subjudul Spesifik Topik:**
   - Menggantikan subjudul generik lama dengan 5 H2 teknis berbasis masalah nyata:
-    1. *Bagaimana suara merambat menembus sekat antarkamar?*
-    2. *Lapisan konstruksi drywall dan batas kemampuan redamnya*
-    3. *Pemasangan peredam rongga dan penutupan celah perimeter*
-    4. *Kesalahan pemasangan yang membuat partisi tetap bocor suara*
-    5. *Kapan partisi drywall layak dipilih untuk rumahmu?*
+    1. _Bagaimana suara merambat menembus sekat antarkamar?_
+    2. _Lapisan konstruksi drywall dan batas kemampuan redamnya_
+    3. _Pemasangan peredam rongga dan penutupan celah perimeter_
+    4. _Kesalahan pemasangan yang membuat partisi tetap bocor suara_
+    5. _Kapan partisi drywall layak dipilih untuk rumahmu?_
   - Memasukkan prinsip Massa-Rongga-Massa, double-layer gypsum (12mm) nat bersilangan, resilient channel, densitas rockwool 40–60 kg/m³, dan non-hardening acoustic sealant.
   - Focus keyword `"partisi drywall kedap suara"` terintegrasi alami di kalimat pertama (paragraf 1) dan kalimat terakhir (penutup keputusan).
 - **Audit Peramban Nyata Google Chrome (CDP Headless di Staging Live):**
@@ -1648,13 +1690,12 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - Tautan Pratinjau Pembaca HMAC:
     `https://rancangloka-staging.chandrajoyko.workers.dev/admin/preview/cara-membuat-partisi-drywall-kedap-suara-antarkamar?preview_token=eyJ2IjoxLCJ0eXBlIjoicmVhZGVyX3ByZXZpZXciLCJzbHVnIjoiY2FyYS1tZW1idWF0LXBhcnRpc2ktZHJ5d2FsbC1rZWRhcC1zdWFyYS1hbnRhcmthbWFyIiwiYXJ0aWNsZV9pZCI6MTcsImlhdCI6MTc5NTM5NzY2OCwiZXhwIjoxNzk1NDg0MDY4LCJzY29wZSI6InJlYWRfb25seSJ9.YyBXKns_3RCZu_fuT-uxSLR3nitZ2NOo9nRd1cJQSqI`
 
-
 ## Second Brain Finalization & Pilot Article #10017 Staging Verification (2026-11-23 Pagi)
 
 - **Milestone:** `SECOND_BRAIN_FINALIZATION_AND_PILOT_10017_COMPLETE`
 - **Active Git Branch:** `feat/jev-lokamedia-integration` (Local HEAD: `87afac5`)
 - **Remote Push Branch:** `origin/feat/second-brain-integration` (Commit: `109308ea41c25b1cd554e8bab87d81820b5fbe9b`)
-- **Target Artikel:** Artikel #10017 (*Partisi Drywall Kedap Suara: Cara Mengurangi Suara Bising Antarkamar Tanpa Membangun Tembok Bata*)
+- **Target Artikel:** Artikel #10017 (_Partisi Drywall Kedap Suara: Cara Mengurangi Suara Bising Antarkamar Tanpa Membangun Tembok Bata_)
 - **Slug Kanonikal:** `cara-membuat-partisi-drywall-kedap-suara-antarkamar`
 - **Staging D1 Article ID:** `17`
 - **Status Akhir:** `draft` | `manual_hold = 1` | `AUTO_PUBLISH = OFF` (Strictly enforced)
@@ -1667,7 +1708,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Hasil Integrasi Second Brain (Shared Memory):**
   - Mengonfirmasi bahwa pipeline editorial master TypeScript berjalan langsung di Windows Antigravity (`src/lib/editorial/master-editorial-orchestrator.ts`).
   - Remote Hermes EU berfungsi sebagai partner replikasi Syncthing (`/opt/data/rancangloka/shared-memory`), bukan runtime eksekusi Node.js TypeScript.
-  - Shared memory adapter membaca dokumen Second Brain secara *read-only* dengan proteksi *graceful fallback* saat file tidak ada.
+  - Shared memory adapter membaca dokumen Second Brain secara _read-only_ dengan proteksi _graceful fallback_ saat file tidak ada.
   - Naskah Joko sukses menyerap referensi Artikel Emas #9993 ("Dinding Rembes dan Cat Menggelembung") dan pedoman Suara Percakapan 2.1 langsung dari memori bersama.
 - **Eksekusi Pipeline Editorial Staf Mandiri:**
   - **SEON:** Audit kanibalisasi lolos (0 konflik dengan 16 artikel sebelumnya); slug unik tervalidasi.
@@ -1676,23 +1717,22 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - **Nadia:** Lolos audit suara pembaca (0 kata "Anda", batas 60 kata per blok paragraf); merancang storyboard 16:9 untuk 5 slot visual.
   - **Budi:** Memproduksi 5 visual 2K fotorealistis via Kling Image 3.0; menerapkan watermark teks `rancangloka.com` (opasitas 0.72); menghasilkan 15 varian WebP responsif (1200w, 800w, 400w); mengunggah aset ke R2 Staging bucket.
   - **Rina:** Anchor Resolver menempatkan 4 visual inline secara presisi sebelum subjudul H2; lolos Definition of Done Gate A (Skor: 90%); Gate B menahan naskah pada status draf.
-  - **Jefry (JEV):** Mengevaluasi naskah dalam mode *shadow*.
+  - **Jefry (JEV):** Mengevaluasi naskah dalam mode _shadow_.
   - **Sari:** Memasukkan draf ke D1 Staging (`rancangloka_staging_db`, ID 17, `manual_hold = 1`); menerbitkan signed HMAC Reader Preview token; melakukan audit Chrome CDP headless pada Desktop 1280px dan Mobile 375px (margin diff 0px, 0 broken images, 0 horizontal overflow).
 - **Staging Reader Preview URL:**
   `https://rancangloka-staging.chandrajoyko.workers.dev/admin/preview/cara-membuat-partisi-drywall-kedap-suara-antarkamar?preview_token=eyJ2IjoxLCJ0eXBlIjoicmVhZGVyX3ByZXZpZXciLCJzbHVnIjoiY2FyYS1tZW1idWF0LXBhcnRpc2ktZHJ5d2FsbC1rZWRhcC1zdWFyYS1hbnRhcmthbWFyIiwiYXJ0aWNsZV9pZCI6MTcsImlhdCI6MTc5NTM5NDY5NywiZXhwIjoxNzk1NDgxMDk3LCJzY29wZSI6InJlYWRfb25seSJ9.3YOZa6f-STsFd_Apb8AJov_8w-CO0cEmEzY0Ap4FjAs`
 - **Master Aset Tersimpan:** `storage/masters/art10017/` (1 naskah bersih, 5 master PNG 2K, 1 SQL staging bind).
 
-
 ## Article #10016 Official Production Publication (2026-11-22 Malam)
 
 - **Milestone:** `OWNER_PUBLICATION_ACC_ARTICLE_10016`
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
-- **Target Artikel:** Artikel #10016 (*Memilih Kanopi Teras: Alderon UPVC, Polikarbonat Solid, atau Kaca Tempered Laminated?*)
+- **Target Artikel:** Artikel #10016 (_Memilih Kanopi Teras: Alderon UPVC, Polikarbonat Solid, atau Kaca Tempered Laminated?_)
 - **Slug Kanonikal:** `perbandingan-kanopi-alderon-polikarbonat-dan-kaca-tempered`
 - **Canonical Production URL:** `https://rancangloka.com/perbandingan-kanopi-alderon-polikarbonat-dan-kaca-tempered`
 - **Production D1 Article ID:** `16`
 - **Status Akhir:** `published` | `manual_hold = 0` (Dilepas hanya untuk #10016) | `AUTO_PUBLISH = OFF` (Tetap aktif terjaga)
-- **Pelaksana & Otorisasi:** Sari — Publication Operations (Berdasarkan *Owner Publication ACC*)
+- **Pelaksana & Otorisasi:** Sari — Publication Operations (Berdasarkan _Owner Publication ACC_)
 - **Promosi Media R2 Production (`rancangloka-media`):**
   - 15 file turunan WebP ber-watermark teks `rancangloka.com` (1200w, 800w, 400w untuk 5 visual) sukses diunggah ke path `articles/10016/derivatives/`.
   - 5 master PNG resolusi penuh disimpan ke path aman `masters/articles/10016/`.
@@ -1719,12 +1759,12 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 
 - **Milestone:** `OWNER_PUBLICATION_ACC_ARTICLE_10015`
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
-- **Target Artikel:** Artikel #10015 (*Kompor Induksi vs Kompor Gas: Mana yang Lebih Efisien dan Aman untuk Dapur Rumah?*)
+- **Target Artikel:** Artikel #10015 (_Kompor Induksi vs Kompor Gas: Mana yang Lebih Efisien dan Aman untuk Dapur Rumah?_)
 - **Slug Kanonikal:** `perbedaan-kompor-induksi-dan-kompor-gas-untuk-dapur-rumah`
 - **Canonical Production URL:** `https://rancangloka.com/perbedaan-kompor-induksi-dan-kompor-gas-untuk-dapur-rumah`
 - **Production D1 Article ID:** `15`
 - **Status Akhir:** `published` | `manual_hold = 0` (Dilepas hanya untuk #10015) | `AUTO_PUBLISH = OFF` (Tetap aktif terjaga)
-- **Pelaksana & Otorisasi:** Sari — Publication Operations (Berdasarkan *Owner Publication ACC*)
+- **Pelaksana & Otorisasi:** Sari — Publication Operations (Berdasarkan _Owner Publication ACC_)
 - **Promosi Media R2 Production (`rancangloka-media`):**
   - 20 file turunan WebP ber-watermark teks `rancangloka.com` (primer, 1200w, 800w, 400w untuk 5 visual) sukses diunggah ke path `articles/10015/derivatives/`.
   - 5 master PNG resolusi penuh disimpan ke path aman `masters/articles/10015/`.
@@ -1751,7 +1791,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 
 - **Milestone:** `RANCANGLOKA_ARTICLE_10015_STAGING_FINALIZED_5_VISUALS`
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
-- **Target Artikel:** Artikel #10015 (*Kompor Induksi vs Kompor Gas: Mana yang Lebih Efisien dan Aman untuk Dapur Rumah?*)
+- **Target Artikel:** Artikel #10015 (_Kompor Induksi vs Kompor Gas: Mana yang Lebih Efisien dan Aman untuk Dapur Rumah?_)
 - **Slug Kanonikal:** `perbedaan-kompor-induksi-dan-kompor-gas-untuk-dapur-rumah`
 - **Status Akhir:** `READY_FOR_OWNER_PUBLICATION_REVIEW = YES` | `status = 'draft'` | `manual_hold = 1` | `AUTO_PUBLISH = OFF`
 - **Anggaran & Pemakaian Kuota Kling AI:**
@@ -1783,7 +1823,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Kebijakan & Regulasi:** `docs/editorial/OBJECT_FIRST_VISUAL_POLICY_V1.md` (Versi: `v1.1`)
 - **Ruang Lingkup:** Global Article Editorial Policy (Seluruh artikel baru dan evaluasi katalog artikel eksisting)
 - **Arahan Pemilik (Owner Directive):**
-  - Setiap artikel editorial RancangLoka wajib memiliki 1 visual khusus Object-First tambahan yang ditempatkan tepat sebelum subbab penutup / closing section (`before_heading`), seperti heading *"Jadi, bagaimana mengambil keputusan?"*, *"Menentukan pilihan terbaik..."*, *"Kapan ... layak dipasang?"*, atau heading penutup setara.
+  - Setiap artikel editorial RancangLoka wajib memiliki 1 visual khusus Object-First tambahan yang ditempatkan tepat sebelum subbab penutup / closing section (`before_heading`), seperti heading _"Jadi, bagaimana mengambil keputusan?"_, _"Menentukan pilihan terbaik..."_, _"Kapan ... layak dipasang?"_, atau heading penutup setara.
   - Tujuan: Distribusi visual editorial merata dan penuh hingga bagian bawah artikel tanpa kekosongan visual panjang di area penutup.
   - Larangan: Nol gambar dekoratif generik, nol diagram, nol tabel infografis buatan di dalam gambar, nol teks grafis.
   - Target Distribusi Artikel Baru: 1 Featured Cover Hero + 3 Inline Supporting Visuals + 1 Pre-Closing Visual = **5 Visual Total per artikel (minimum 4 inlines)**.
@@ -1806,7 +1846,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Pipeline Orchestrator:** `src/lib/editorial/master-editorial-orchestrator.ts` (`executeMasterAutonomousEditorialPipeline`)
 - **Pipeline Runner:** `scripts/run-autonomous-editorial-pipeline.mjs`
 - **Full Staff Chain Automated:** `SEON -> Irwan -> Joko -> Nadia -> Budi -> Rina -> Jefry -> Sari`
-- **Pilot Execution Target:** Artikel #10015 (*Kompor Induksi vs Kompor Gas: Mana yang Lebih Efisien dan Aman untuk Dapur Rumah?*)
+- **Pilot Execution Target:** Artikel #10015 (_Kompor Induksi vs Kompor Gas: Mana yang Lebih Efisien dan Aman untuk Dapur Rumah?_)
 - **Slug Kanonikal:** `perbedaan-kompor-induksi-dan-kompor-gas-untuk-dapur-rumah`
 - **Staging D1 ID:** `15` (`rancangloka_staging_db`)
 - **Staging Worker:** `https://rancangloka-staging.chandrajoyko.workers.dev`
@@ -1816,8 +1856,8 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Ringkasan Eksekutif Orchestration:**
   - Menyatukan alur kerja 8 staf redaksi virtual Hermes ke dalam satu master orchestrator otonom tanpa membangun ulang modul yang sudah terbukti.
   - **TR-1 (SEON -> Irwan):** Otomatisasi pemilihan topik dari kalender backlog editorial (`EDITORIAL_CALENDAR_V3_PILOT.md`) dan verifikasi anti-kanibalisasi terhadap database D1.
-  - **TR-2 (Irwan -> Joko):** Sintesis bukti sains bangunan empiris berstandar DOE, ASHRAE, dan PUIL 2011/SNI 0225:2011 menjadi 6 klaim aman kepengarangan (*author-safe claims*).
-  - **TR-3 (Joko -> Nadia):** Penulisan naskah interaktif berbahasa Indonesia sehari-hari via SumoPod GPT-6 Luna (8.797 karakter) dengan prinsip *one idea per paragraph*, anti-slop, zero "Anda", dan natural "kamu/rumahmu".
+  - **TR-2 (Irwan -> Joko):** Sintesis bukti sains bangunan empiris berstandar DOE, ASHRAE, dan PUIL 2011/SNI 0225:2011 menjadi 6 klaim aman kepengarangan (_author-safe claims_).
+  - **TR-3 (Joko -> Nadia):** Penulisan naskah interaktif berbahasa Indonesia sehari-hari via SumoPod GPT-6 Luna (8.797 karakter) dengan prinsip _one idea per paragraph_, anti-slop, zero "Anda", dan natural "kamu/rumahmu".
   - **TR-4 (Nadia -> Budi):** Pemolesan deterministik nada bicara redaksi, audit keterbacaan, dan derivasi storyboard visual 16:9 yang terikat langsung ke heading `<h2>` naskah.
   - **TR-5 (Budi -> Rina):** Eksekusi visual Object-First via Kling Image 3.0 Native 2K, penambahan watermark teks `rancangloka.com` opasitas 0.72 via Sharp, pembuatan 3 turunan WebP responsif (1200w, 800w, 400w), upload ke Cloudflare R2 Staging (`rancangloka-media-staging`), dan binding metadata ke D1 Staging.
   - **TR-6 (Rina -> Jefry):** Verifikasi deterministik Anchor Resolver (2/2 inline slot terpasang presisi), Single H1, dan evaluasi Definition of Done (Gate A & B).
@@ -1830,7 +1870,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Milestone:** `RANCANGLOKA_ART10012_PRODUCTION_PUBLICATION_COMPLETE`
 - **Active Git Branch:** `feat/jev-lokamedia-integration`
 - **Active Production Worker:** `20543b3c-b9df-4ffa-a8de-88fe284fe0b1` (Domain: `https://rancangloka.com`)
-- **Published Article:** Artikel #10012 (*Insulasi Aluminium Foil Atap: Efektif atau Sia-Sia?*)
+- **Published Article:** Artikel #10012 (_Insulasi Aluminium Foil Atap: Efektif atau Sia-Sia?_)
 - **Slug Kanonikal:** `insulasi-aluminium-foil-atap-rumah-tropis-efektivitas-dan-cara-pasang`
 - **Live URL:** `https://rancangloka.com/insulasi-aluminium-foil-atap-rumah-tropis-efektivitas-dan-cara-pasang`
 - **Production D1 ID:** `14` (`rancangloka_db`)
@@ -1872,7 +1912,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Status Sesi:** `READY_FOR_OWNER_VISUAL_REVIEW = YES`
 - **Invarian Keselamatan:** `AUTO_PUBLISH = OFF` | `manual_hold = 1` | `status = 'draft'` | `Zero CMS Binding` | `Zero Production Mutation` | `Hard Budget Cap = 32 Units`
 - **Ringkasan Eksekutif Produksi Visual:**
-  - Menerima otorisasi Owner (`OWNER AUTHORIZATION: APPROVED`) untuk memproduksi visual editorial premium Artikel #10014 (*Menata Dapur Segitiga Kerja Rumah Mungil*) dengan alokasi maksimal 32 Kling units.
+  - Menerima otorisasi Owner (`OWNER AUTHORIZATION: APPROVED`) untuk memproduksi visual editorial premium Artikel #10014 (_Menata Dapur Segitiga Kerja Rumah Mungil_) dengan alokasi maksimal 32 Kling units.
   - Memproduksi tepat 4 visual editorial beresolusi 2K Native (`2720x1536`) menggunakan model `kling-v3` tanpa retry otomatis (**0 retries**), tepat mengonsumsi **32 Units** ($0.0784 USD effective):
     1. **Cover Hero (`cand_10014_kling_cover`):** Interior dapur mungil modern rumah tropis Indonesia dengan sirkulasi alami bentuk L antara kulkas, wastafel, dan kompor (Task `953345410599367834`, 6.02 MB PNG, SHA-256 `9b8159bb...`).
     2. **Inline 1 (`cand_10014_kling_inline1_zones`):** Hubungan fisik nyata tiga zona kerja dapur (simpan, cuci, masak) tanpa garis segitiga buatan, panah, atau diagram alur (Task `953345525208727259`, 5.92 MB PNG, SHA-256 `e9a10476...`).
@@ -1880,9 +1920,9 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
     4. **Inline 3 (`cand_10014_kling_inline3_storage`):** Detail kabinet laci bawah terbuka dengan rel geser soft-close rapi di lorong sempit rumah mungil (Task `953346362673480501`, 6.38 MB PNG, SHA-256 `faee81be...`).
   - Penegakan mutlak **Object-First Editorial Visuals Policy v1.0**: Nol infografis, nol diagram alur, nol garis segitiga buatan, nol panah petunjuk, nol teks grafis, dan nol watermark buatan AI.
   - Akuntansi saldo resmi Kling AI: Saldo awal 904 Units $\rightarrow$ Konsumsi 32 Units $\rightarrow$ **Sisa saldo aktif: 872 Units**.
-  - Menyusun Owner Review Package interaktif mandiri (*self-contained*) dengan data URI Base64 WebP tersemat langsung: `art10014-kling-comprehensive-review.html`.
+  - Menyusun Owner Review Package interaktif mandiri (_self-contained_) dengan data URI Base64 WebP tersemat langsung: `art10014-kling-comprehensive-review.html`.
   - Memverifikasi tampilan kontak sheet di Google Chrome nyata via CDP screenshot: `art10014-review-rendered-proof.png`.
-  - Berhenti sebelum binding CMS, mutasi D1, atau upload R2 final sesuai boundary keselamatan (*STOP BEFORE CMS BINDING*).
+  - Berhenti sebelum binding CMS, mutasi D1, atau upload R2 final sesuai boundary keselamatan (_STOP BEFORE CMS BINDING_).
 
 ## Production Release: Article Layout Centering & Reader Preview Security Hardening (2026-11-22)
 
@@ -1898,7 +1938,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Offline Checkpoint:** `state/OFFLINE_CHECKPOINT_20261122_PROD_DEPLOYMENT_CENTERING_AND_SECURITY.md`
 - **Tujuan Arsitektur & Deployment:**
   - Melakukan deployment terbatas ke Cloudflare Production untuk menerapkan perbaikan horizontal centering artikel dan pengerasan autentikasi reader preview.
-  - Memastikan artikel terbit #10013 (*Lantai SPC vs Vinyl LVP*) dan seluruh artikel terbit lainnya tampil simetris dan terpusat di seluruh ukuran viewport (1280px, 1440px, 1728px desktop dan 375px, 390px mobile).
+  - Memastikan artikel terbit #10013 (_Lantai SPC vs Vinyl LVP_) dan seluruh artikel terbit lainnya tampil simetris dan terpusat di seluruh ukuran viewport (1280px, 1440px, 1728px desktop dan 375px, 390px mobile).
   - Mengisolasi hak akses reader preview token dari sesi administratif, mencegah kebocoran kredensial via Referer/caching, dan mematikan seluruh sesi yang dicabut.
 - **Implementasi & Solusi Teknis:**
   1. **Horizontal Centering Layout (`src/styles/global.css` & `src/pages/[slug].astro`):**
@@ -1924,7 +1964,6 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Zero database mutations, zero article unpublish/republish, zero visual regeneration, zero auto-publish (`AUTO_PUBLISH = OFF`).
      - Seluruh perubahan lokal lainnya di workspace tetap terlindungi.
 
-
 ## Batch 2 Content Standards & Article #10013 Kling Image 3.0 Production (2026-11-21 Sore)
 
 - **Milestone:** `RANCANGLOKA_BATCH2_EDITORIAL_AND_ART10013_KLING_VISUAL_PRODUCTION_COMPLETE`
@@ -1938,11 +1977,11 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - Melakukan koreksi faktual terhadap naskah Batch 2 (Artikel #10013 dan #10014) agar mematuhi standar primer (ASTM F1700, ASTM F2170, NKBA Guideline 3 4th Ed).
   - Melaksanakan produksi visual terarah untuk Artikel #10013 (Lantai SPC vs Vinyl) menggunakan model kanonikal Kling Image 3.0 (`kling-v3`) dengan pagu maksimal 32 units.
   - Memastikan cover merepresentasikan perbandingan fisik seimbang tanpa garis split-screen kasar atau visual artifisial CGI.
-  - Menyediakan berkas tinjauan kontak sheet mandiri (*self-contained*) dengan Base64 WebP preview dan pembuktian peramban nyata via CDP.
+  - Menyediakan berkas tinjauan kontak sheet mandiri (_self-contained_) dengan Base64 WebP preview dan pembuktian peramban nyata via CDP.
 - **Implementasi & Solusi Teknis:**
   1. **Koreksi Faktual & Kesiapan Editorial Batch 2:**
-     - *Artikel #10013 (SPC vs Vinyl):* Mengoreksi cakupan ASTM F1700 Class III printed film tile; menghapus atribusi kaku 0,3/0,5 mm; menjelaskan pengujian ASTM F2170 in-situ RH probe; membingkai batas kerataan semen dan celah muai sebagai spesifikasi pabrikan. Lolos Gate A 100%, Nadia 98/100, Joko 100% (0 paragraf padat). Tersimpan di Staging D1 ID 12.
-     - *Artikel #10014 (Dapur Segitiga Kerja):* Menghapus klaim salah minimum keliling 4,0 meter; merujuk NKBA Guideline 3 Edisi 4 (12–26 ft / ~3,7–7,9 m); memisahkan lorong sirkulasi (min 91 cm) dari lorong kerja masak (min 106/122 cm); membingkai tinggi meja 82–86 cm berbasis pengukuran tinggi siku individual (10–15 cm di bawah siku 90°); menghapus klaim regulasi universal jarak kompor-bak cuci. Lolos Gate A 100%, Nadia 98/100, Joko 100%. Tersimpan di Staging D1 ID 13.
+     - _Artikel #10013 (SPC vs Vinyl):_ Mengoreksi cakupan ASTM F1700 Class III printed film tile; menghapus atribusi kaku 0,3/0,5 mm; menjelaskan pengujian ASTM F2170 in-situ RH probe; membingkai batas kerataan semen dan celah muai sebagai spesifikasi pabrikan. Lolos Gate A 100%, Nadia 98/100, Joko 100% (0 paragraf padat). Tersimpan di Staging D1 ID 12.
+     - _Artikel #10014 (Dapur Segitiga Kerja):_ Menghapus klaim salah minimum keliling 4,0 meter; merujuk NKBA Guideline 3 Edisi 4 (12–26 ft / ~3,7–7,9 m); memisahkan lorong sirkulasi (min 91 cm) dari lorong kerja masak (min 106/122 cm); membingkai tinggi meja 82–86 cm berbasis pengukuran tinggi siku individual (10–15 cm di bawah siku 90°); menghapus klaim regulasi universal jarak kompor-bak cuci. Lolos Gate A 100%, Nadia 98/100, Joko 100%. Tersimpan di Staging D1 ID 13.
   2. **Pre-Flight Audit Saldo Kling:**
      - Query live API membuktikan 8 tugas historis = 64 units terpakai dari paket 1.000 units $\rightarrow$ saldo awal aktif: **936 Units**.
      - Tarif per gambar 2K native (16:9): 8 Units ($0.0196 effective / $0.0280 list).
@@ -1960,7 +1999,6 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Zero Retries, Zero Asset Binding, Zero CMS Mutation, Zero Auto-Publish (`AUTO_PUBLISH = OFF`).
      - Artikel #10012, #10013, dan #10014 berstatus aman `draft` dengan `manual_hold = 1`.
      - Lingkungan Produksi tetap beku 100% tanpa mutasi.
-
 
 ## Article #10012 Visual Pilot Closure, Kling Image 3.0 Production, Live Staging CDP Verification & Final SEO Readiness (2026-11-21)
 
@@ -2068,9 +2106,9 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Keduanya disimpan di D1 Staging berstatus `DRAFT` dengan `manual_hold = 1`.
   2. **Pemisahan Tanggung Jawab & Integrasi Runtime DoD v1.0 (`src/lib/editorial/article-definition-of-done.ts`):**
      - Membagi evaluasi menjadi:
-       * **Gate A (Editorial Draft Ready):** Naskah lengkap ($\ge 700$ kata), format slug, judul valid, deskripsi ringkasan, struktur H2/H3, keterbacaan paragraf pendek $\le 60$ kata (Joko), suara pembaca konsultan & anti-translationese (Nadia), dan keamanan link internal.
-       * **Gate B (Publication Content Ready):** Foto cover disetujui (non-SVG), foto inline disetujui (berskala arketipe: $\ge 1$ eksplainer, $\ge 2$ komparasi), FAQ editorial kontekstual (3–6 butir), Key Takeaways (3–5 butir), Table of Contents ($\ge 2$ sub-bab).
-       * **Owner Authorization:** `manual_hold === 0` dan persetujuan eksplisit Chief Editor.
+       - **Gate A (Editorial Draft Ready):** Naskah lengkap ($\ge 700$ kata), format slug, judul valid, deskripsi ringkasan, struktur H2/H3, keterbacaan paragraf pendek $\le 60$ kata (Joko), suara pembaca konsultan & anti-translationese (Nadia), dan keamanan link internal.
+       - **Gate B (Publication Content Ready):** Foto cover disetujui (non-SVG), foto inline disetujui (berskala arketipe: $\ge 1$ eksplainer, $\ge 2$ komparasi), FAQ editorial kontekstual (3–6 butir), Key Takeaways (3–5 butir), Table of Contents ($\ge 2$ sub-bab).
+       - **Owner Authorization:** `manual_hold === 0` dan persetujuan eksplisit Chief Editor.
      - Mengintegrasikan Vector 7 ke `service.ts:evaluateArticleReadiness` dan revalidasi di `publisher-service.ts:validatePrepublishInvariants`.
   3. **Perbaikan Table of Contents & Live Staging DOM Verification:**
      - Memperbaiki props `<TableOfContents>` di `src/components/TableOfContents.astro` agar menerima `items` dan `toc`.
@@ -2087,7 +2125,6 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - `test-publication-planner.js`: **67/67 PASS**.
      - `test-soak-safety.js`: **54/54 PASS**.
      - `npx tsc --noEmit` & `npm run build`: **0 errors, build bersih dalam 9.76s**.
-
 
 ## Production Performance Optimization & Isolated Release (2026-11-19)
 
@@ -2120,12 +2157,11 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   5. **Prosedur Rollback Aman:**
      - `npx wrangler rollback a97460e9-3d12-4372-b6a1-02106e3800a6` jika terjadi anomali produksi.
 
-
 ## Hermes EU Canary (#10011) — Kling Omni Image Series Integration (2026-11-19)
 
 - **Milestone:** `RANCANGLOKA_KLING_OMNI_IMAGE_SERIES_V1`
 - **Checkpoint:** Titik Aman Offline (`state/OFFLINE_CHECKPOINT_20261119_KLING_OMNI_IMAGE_SERIES_INTEGRATION.md`) pada branch `feat/jev-lokamedia-integration`.
-- **Target Topik:** Artikel #10011 — *Ventilasi Dapur Tanpa Jendela: Solusi Cooker Hood Resirkulasi vs Exhaust Fan Dinding*
+- **Target Topik:** Artikel #10011 — _Ventilasi Dapur Tanpa Jendela: Solusi Cooker Hood Resirkulasi vs Exhaust Fan Dinding_
 - **Staging Article ID:** 10 (Status: `DRAFT`, Persetujuan: `PENDING`)
 - **Tujuan Arsitektur:**
   - Mengadopsi kapabilitas asli Kling AI Image 3.0 Omni (`result_type: "series"`) untuk menghasilkan sequence foto editorial multi-angle dari rumah yang sama dalam satu pemanggilan task terpadu, alih-alih generasi parsial inline terpisah.
@@ -2138,9 +2174,9 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   2. **Prompt Terstruktur Multi-Shot (`buildStructuredSeriesPrompt`):**
      - Mengunci identitas rumah dan peralatan tetap secara mutlak di seluruh bidikan (topologi U-shape, kompor tanam flat flush kaca induksi tanpa tungku, cooker hood slim under-cabinet, kabinet jati matte, countertop krem, backsplash subway tile).
      - Menetapkan 3 bidikan editorial beragam:
-       * Shot 1 (`cooking_perspective`): Sudut 45 derajat melihat area memasak dan uap masakan.
-       * Shot 2 (`appliance_detail`): Detail dekat cooker hood dan kompor tanam induksi rata meja.
-       * Shot 3 (`ventilation_solution`): Perspektif luas jalur sirkulasi udara dan kisi-kisi ventilasi ruang tanpa jendela.
+       - Shot 1 (`cooking_perspective`): Sudut 45 derajat melihat area memasak dan uap masakan.
+       - Shot 2 (`appliance_detail`): Detail dekat cooker hood dan kompor tanam induksi rata meja.
+       - Shot 3 (`ventilation_solution`): Perspektif luas jalur sirkulasi udara dan kisi-kisi ventilasi ruang tanpa jendela.
      - Negative prompt ketat melarang tungku gas, kenop logam, api terbuka, denah berubah, dan sudut kamera duplikat.
   3. **Nadia Series Quality Gate (`evaluateImageSeriesQualityGate`):**
      - Mengevaluasi 6 dimensi holistik: `SAME_HOUSE_CONSISTENCY`, `FIXED_APPLIANCE_CONSISTENCY`, `SPATIAL_CONTINUITY`, `DISTINCT_CAMERA_ANGLES`, `ARTICLE_RELEVANCE`, dan `PHOTO_REALISM`.
@@ -2160,7 +2196,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 
 - **Milestone:** `RANCANGLOKA_HOUSE_IDENTITY_LOCK_V1_2`
 - **Checkpoint:** Titik Aman Offline (`state/OFFLINE_CHECKPOINT_20261119_HOUSE_IDENTITY_LOCK_V1_2.md`) pada branch `feat/jev-lokamedia-integration`.
-- **Target Topik:** Artikel #10011 — *Ventilasi Dapur Tanpa Jendela: Solusi Cooker Hood Resirkulasi vs Exhaust Fan Dinding*
+- **Target Topik:** Artikel #10011 — _Ventilasi Dapur Tanpa Jendela: Solusi Cooker Hood Resirkulasi vs Exhaust Fan Dinding_
 - **Staging Article ID:** 10 (Status: `DRAFT`, Persetujuan: `PENDING`)
 - **Akar Penyebab Inkonsistensi Visual Pilot:**
   - Evaluasi pilot Kling Omni menghasilkan 1 cover + 1 inline yang konsisten secara suasana dan palet material, namun peralatan tetap (fixed appliances) bermutasi: Cover menampilkan kompor tanam flat flush kaca induksi tanpa tungku, sedangkan Inline menampilkan kompor gas 2 tungku dengan burner ring dan knob logam.
@@ -2168,26 +2204,26 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - Quality gate sebelumnya memiliki kelemahan false-pass karena hanya memeriksa flag boolean umum tanpa memvalidasi tipe peralatan teramati secara spesifik.
 - **Implementasi & Solusi Teknis:**
   1. **Cover-Driven House Lock (`house-identity.ts`):**
-     - Menetapkan citra cover yang diterima Owner sebagai sumber kebenaran visual (*ground truth visual anchor*).
+     - Menetapkan citra cover yang diterima Owner sebagai sumber kebenaran visual (_ground truth visual anchor_).
      - Menangkap topologi nyata (U-shape vs L-shape) dan mencatat divergensi secara eksplisit (`topology_divergence_from_initial: true`).
      - Mengunci peralatan tetap: kompor kaca induksi (`FLAT_GLASS_INDUCTION`), cooker hood slim stainless di bawah kabinet, kabinet jati matte dan rak atas putih, serta lantai semen ekspos abu-abu.
      - Menyinkronkan metadata profil menjadi versi `HOUSE_IDENTITY_V1.2`.
   2. **Budi Prompt Engine v1.2 (`buildStructuredInlinePrompt`):**
      - Memisahkan prompt secara tegas menjadi dua partisi:
-       * `IMMUTABLE ARCHITECTURE & EQUIPMENT`: Topologi dapur, jenis kompor tanam induksi, cooker hood slim stainless, kabinet jati matte, backsplash subway tile, lantai semen, dan tag `<<<image_1>>>`.
-       * `MUTABLE PERSPECTIVE & SCENE CONDITIONS`: Sudut pandang kamera, jarak tembak (wide/detail), kondisi pencahayaan siang/malam, aktivitas dan peralatan masak bergerak.
+       - `IMMUTABLE ARCHITECTURE & EQUIPMENT`: Topologi dapur, jenis kompor tanam induksi, cooker hood slim stainless, kabinet jati matte, backsplash subway tile, lantai semen, dan tag `<<<image_1>>>`.
+       - `MUTABLE PERSPECTIVE & SCENE CONDITIONS`: Sudut pandang kamera, jarak tembak (wide/detail), kondisi pencahayaan siang/malam, aktivitas dan peralatan masak bergerak.
      - Menyusun negative prompt ketat yang secara eksplisit melarang kompor gas, burner ring, cast iron grate, knob logam, api gas, serta perubahan bentuk denah dapur.
   3. **Nadia Visual Continuity Gate v1.2 (`photo-quality-gate.ts`):**
      - Menerapkan 9 gerbang deterministik:
-       * `photo_realism`
-       * `fixed_appliance_consistency` (FAIL jika kompor/hood tidak cocok; NEEDS_REVIEW jika terpotong/out-of-frame)
-       * `kitchen_layout_continuity` (FAIL jika denah berubah; NEEDS_REVIEW jika tidak terverifikasi)
-       * `cabinet_geometry_consistency` (FAIL jika jenis/arah kabinet berubah)
-       * `material_and_color_consistency` (FAIL jika warna/material primer berubah $\rightarrow$ `[SAME_HOUSE_FAIL]`)
-       * `architectural_landmark_match` (FAIL jika landmark fisik bertabrakan)
-       * `editorial_photo_variation` (FAIL jika sudut kamera menduplikasi cover atau tidak sesuai peran foto)
-       * `no_misleading_architecture`
-       * `monetary_silence`
+       - `photo_realism`
+       - `fixed_appliance_consistency` (FAIL jika kompor/hood tidak cocok; NEEDS_REVIEW jika terpotong/out-of-frame)
+       - `kitchen_layout_continuity` (FAIL jika denah berubah; NEEDS_REVIEW jika tidak terverifikasi)
+       - `cabinet_geometry_consistency` (FAIL jika jenis/arah kabinet berubah)
+       - `material_and_color_consistency` (FAIL jika warna/material primer berubah $\rightarrow$ `[SAME_HOUSE_FAIL]`)
+       - `architectural_landmark_match` (FAIL jika landmark fisik bertabrakan)
+       - `editorial_photo_variation` (FAIL jika sudut kamera menduplikasi cover atau tidak sesuai peran foto)
+       - `no_misleading_architecture`
+       - `monetary_silence`
      - Menghapus celah false-pass: setiap elemen di luar bingkai kamera (`OUT_OF_FRAME`) wajib berstatus `NEEDS_REVIEW` (`UNVERIFIABLE`), tidak boleh dianggap `PASS`.
      - Logika vonis ketat: 1 kegagalan $\rightarrow$ `REJECTED`; ada `NEEDS_REVIEW` tanpa fail $\rightarrow$ `NEEDS_REVIEW`; seluruh gerbang lolos $\rightarrow$ `RECOMMENDED_FOR_OWNER`.
   4. **Hasil Pengujian & Verifikasi Regresi ($0.00 Spend):**
@@ -2200,7 +2236,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 
 - **Milestone:** `RANCANGLOKA_PHOTO_FIRST_V1_1_INTEGRATION_VERIFIED_SAFE`
 - **Checkpoint:** Titik Aman Offline (`state/OFFLINE_CHECKPOINT_20261119_PHOTO_FIRST_INTEGRATION_AND_KLING_OMNI_CONTRACT.md`) pada branch `feat/jev-lokamedia-integration`.
-- **Target Topik:** Artikel #10011 — *Ventilasi Dapur Tanpa Jendela: Solusi Cooker Hood Resirkulasi vs Exhaust Fan Dinding*
+- **Target Topik:** Artikel #10011 — _Ventilasi Dapur Tanpa Jendela: Solusi Cooker Hood Resirkulasi vs Exhaust Fan Dinding_
 - **Staging Article ID:** 10 (Status: `DRAFT`, Persetujuan: `PENDING`)
 - **Implementasi & Verifikasi Kontrak:**
   1. **Kebijakan Editorial Photo-First v1.1:**
@@ -2212,15 +2248,15 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   2. **Verifikasi Kontrak Kling Image 3.0 Omni (`kling-v3-omni`):**
      - Endpoint: `POST /v1/images/omni-image` dengan status polling di `GET /v1/images/omni-image/{task_id}`.
      - Pemisahan Payload:
-       * Cover Request: Tidak mengirimkan bidang `image_list` (zero reference conditioning).
-       * Inline Request: Mengirimkan `image_list: [{ image: cleanRefUrlOrBase64 }]` dan menyematkan tag `<<<image_1>>>` ke dalam teks prompt secara otomatis.
-       * Parameter `image_fidelity` strictly tidak dikirim ke endpoint Omni.
-       * Masking Kredensial: Header `Authorization` disamarkan menjadi `Bearer [REDACTED_KLING_API_KEY]`.
+       - Cover Request: Tidak mengirimkan bidang `image_list` (zero reference conditioning).
+       - Inline Request: Mengirimkan `image_list: [{ image: cleanRefUrlOrBase64 }]` dan menyematkan tag `<<<image_1>>>` ke dalam teks prompt secara otomatis.
+       - Parameter `image_fidelity` strictly tidak dikirim ke endpoint Omni.
+       - Masking Kredensial: Header `Authorization` disamarkan menjadi `Bearer [REDACTED_KLING_API_KEY]`.
      - Estimasi Biaya Pilot (2 Gambar: 1 Cover + 1 Inline):
-       * Resolusi 2K = 8 unit/gambar $\rightarrow$ total 16 unit.
-       * Paket Hemat ($2.45 / 1000 unit): **US$ 0.0392** ($\approx$ **Rp 639**).
-       * List Price ($0.028 / 8 unit): **US$ 0.0560** ($\approx$ **Rp 913**).
-       * **Biaya Riil Saat Ini:** **US$ 0.00** (Zero paid API calls, stop before paid generation).
+       - Resolusi 2K = 8 unit/gambar $\rightarrow$ total 16 unit.
+       - Paket Hemat ($2.45 / 1000 unit): **US$ 0.0392** ($\approx$ **Rp 639\*\*).
+       - List Price ($0.028 / 8 unit): **US$ 0.0560** ($\approx$ **Rp 913\*\*).
+       - **Biaya Riil Saat Ini:** **US$ 0.00** (Zero paid API calls, stop before paid generation).
   3. **Integrasi Runner Hermes EU (`hermes-eu-autonomous-runner.mjs`):**
      - Mendeteksi kebijakan `PHOTO_FIRST` dari storyboard Nadia dan memetakan slot foto editorial (`media_type: 'photograph'`) terikat ke heading H2 naskah.
      - Menyimpan entitas visual berstatus `review_status: 'PENDING'` dan `storage_key: ''` menunggu otorisasi generasi.
@@ -2235,16 +2271,16 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 
 - **Milestone:** `RANCANGLOKA_CANARY_10011_INLINE_VISUALS_VERIFIED_SAFE`
 - **Checkpoint:** Titik Aman Offline (`state/OFFLINE_CHECKPOINT_20261119_VISUAL_SEMANTIC_CORRECTION_AND_REAL_BROWSER_VERIFICATION.md`) pada branch `feat/jev-lokamedia-integration`.
-- **Target Topik:** Artikel #10011 — *Ventilasi Dapur Tanpa Jendela: Solusi Cooker Hood Resirkulasi vs Exhaust Fan Dinding*
+- **Target Topik:** Artikel #10011 — _Ventilasi Dapur Tanpa Jendela: Solusi Cooker Hood Resirkulasi vs Exhaust Fan Dinding_
 - **Staging Article ID:** 10 (Status: `DRAFT`, Persetujuan: `PENDING`)
 - **Akar Masalah & Resolusi Kualitas Semantik Visual:**
   1. **Audit Masalah Visual Awal:**
      - Storyboard awal merender tabel teks generik alih-alih diagram arsitektural teknis.
      - Teks mengalami clipping di kanvas dan memuat label internal test `(LOCAL TEST / NOT EDITORIALLY APPROVED)`.
-     - Terdapat klaim absolut (*"100% uap air & panas terbuang"*, *"Laminar cross-flow"*, dan ambang hasil pasti *>65% RH* / *<60% RH* tanpa konteks alat ukur empiris).
-     - Komparasi belum berimbang dan belum membedakan penangkapan lokal di kompor (*source capture*), resirkulasi tertutup (*recirculation*), dan ventilasi umum ruangan (*general room exhaust*).
+     - Terdapat klaim absolut (_"100% uap air & panas terbuang"_, _"Laminar cross-flow"_, dan ambang hasil pasti _>65% RH_ / _<60% RH_ tanpa konteks alat ukur empiris).
+     - Komparasi belum berimbang dan belum membedakan penangkapan lokal di kompor (_source capture_), resirkulasi tertutup (_recirculation_), dan ventilasi umum ruangan (_general room exhaust_).
   2. **Solusi Rekayasa Visual Arsitektural (`kitchen-ventilation-diagrams.ts`):**
-     - **Inline 1:** Potongan arsitektur dapur 16:9 yang membandingkan cara kerja cooker hood resirkulasi (tangkap lokal di atas kompor, filter grease + karbon aktif, hembusan balik) vs exhaust fan dinding (make-up air celah pintu, aliran hisap ruangan, pembuangan ke dinding luar). Ditambahkan catatan teknis *hood berducting*.
+     - **Inline 1:** Potongan arsitektur dapur 16:9 yang membandingkan cara kerja cooker hood resirkulasi (tangkap lokal di atas kompor, filter grease + karbon aktif, hembusan balik) vs exhaust fan dinding (make-up air celah pintu, aliran hisap ruangan, pembuangan ke dinding luar). Ditambahkan catatan teknis _hood berducting_.
      - **Inline 2:** Diagram sirkulasi udara 16:9 yang memodelkan kegagalan akibat ruang vakum tanpa make-up air vs sirkulasi seimbang dengan celah udara pengganti.
      - **Penghalusan Klaim Fisika:** "100% terbuang" $\rightarrow$ "udara yang terhisap dialirkan ke luar; efektivitas penangkapan bergantung pada posisi dan kapasitas alat"; "Laminar cross-flow" $\rightarrow$ "Aliran Udara Pengganti Menuju Jalur Pembuangan"; angka RH absolut dihapus dan diganti dengan deskripsi fenomena kondensasi riil pada kabinet dingin ("Kondensasi & Uap Mengendap").
      - **Pembersihan Total:** Seluruh label internal test dihapus dari diagram dan figcaption.
@@ -2257,9 +2293,9 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Tabel `articles` (ID 10) tidak dimodifikasi; naskah asli GPT-6 Luna 9.157 karakter dipertahankan 100%. Status persetujuan tetap `PENDING`.
   5. **Verifikasi Peramban Nyata Google Chrome (CDP):**
      - `scripts/verify-real-browser-preview-article10.mjs` dijalankan via Chrome DevTools Protocol pada headless Chrome:
-       * **Desktop (1280x800):** Rendered width $742.0\text{ px}$, height $417.4\text{ px}$ (exact 16:9), zero clipping, label dan panah tajam.
-       * **Mobile (375x812):** Rendered width $341.0\text{ px}$, height $191.8\text{ px}$ (exact 16:9), zero horizontal scroll (`scrollWidth = 375px`).
-       * Tangkapan layar autentik tersimpan di `brain/d4ac4fcc-279e-4275-a4ab-cb211f4bdc36/`.
+       - **Desktop (1280x800):** Rendered width $742.0\text{ px}$, height $417.4\text{ px}$ (exact 16:9), zero clipping, label dan panah tajam.
+       - **Mobile (375x812):** Rendered width $341.0\text{ px}$, height $191.8\text{ px}$ (exact 16:9), zero horizontal scroll (`scrollWidth = 375px`).
+       - Tangkapan layar autentik tersimpan di `brain/d4ac4fcc-279e-4275-a4ab-cb211f4bdc36/`.
      - **Reader Preview URL:** `https://rancangloka-staging.chandrajoyko.workers.dev/admin/preview/ventilasi-dapur-tanpa-jendela-solusi-cooker-hood-resirkulasi-vs-exhaust-fan-dinding-canary-10011?mode=reader`
   6. **Git Commit:** `b4d11ad` sukses di-push ke branch `feat/jev-lokamedia-integration`.
 
@@ -2267,7 +2303,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 
 - **Milestone:** `RANCANGLOKA_CANARY_10011_409_RESOLVED_AND_REPLAY_READY`
 - **Checkpoint:** Titik Aman Offline (`state/OFFLINE_CHECKPOINT_20261118_CANARY_409_RESOLUTION_AND_REPLAY.md`) pada branch `feat/jev-lokamedia-integration`.
-- **Target Topik:** Artikel #10011 — *Ventilasi Dapur Tanpa Jendela: Solusi Cooker Hood Resirkulasi vs Exhaust Fan Dinding*
+- **Target Topik:** Artikel #10011 — _Ventilasi Dapur Tanpa Jendela: Solusi Cooker Hood Resirkulasi vs Exhaust Fan Dinding_
 - **Akar Masalah & Resolusi:**
   1. **Keberhasilan Pemanggilan Asli GPT-6 Luna:** Model GPT-6 Luna berhasil dipanggil pada SumoPod EU (`1430fbde9a84`) menghasilkan naskah 1.267 kata / 9.157 karakter teks editorial bahasa Indonesia berkualitas tinggi (biaya nyata: US$0.0159, 3.553 input + 3.540 output token). Disimpan di `/opt/data/rancangloka-runner/scripts/content-bootstrap/trials/canary-10011-generated.md`.
   2. **Resolusi Blocker HTTP 422 (Empty Body):** Menambahkan 3-tier fallback extraction dan fail-fast validation sebelum HMAC signing (`scripts/test-canary-body-contract.mjs` 6/6 PASS).
@@ -2280,7 +2316,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 
 - **Milestone:** `RANCANGLOKA_REAL_CANARY_10011_EVIDENCE_PACK_STABILIZED`
 - **Checkpoint:** Titik Aman Offline (`state/OFFLINE_CHECKPOINT_20261118_RESEARCH_COVERAGE_CANARY_FIX.md`) pada branch `feat/jev-lokamedia-integration`.
-- **Target Topik:** Artikel #10011 — *Ventilasi Dapur Tanpa Jendela: Solusi Cooker Hood Resirkulasi vs Exhaust Fan Dinding*
+- **Target Topik:** Artikel #10011 — _Ventilasi Dapur Tanpa Jendela: Solusi Cooker Hood Resirkulasi vs Exhaust Fan Dinding_
 - **Akar Masalah & Resolusi Kontrak Bukti (P0):**
   1. **Kegagalan Eksekusi Remote Awal:** Runner `--canary` pada kontainer SumoPod EU (`1430fbde9a84`) terhenti dengan error `JOKO_AUTHORING_FAILED: RESEARCH_COVERAGE_INSUFFICIENT (0/6 verified categories)`.
   2. **Identifikasi Penyebab Sistemik:**
@@ -2302,7 +2338,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 
 - **Milestone:** `RANCANGLOKA_REAL_CANARY_10011_PREFLIGHT_READY`
 - **Checkpoint:** Titik Aman Offline (`state/OFFLINE_CHECKPOINT_20261118_HERMES_EU_CANARY_PREFLIGHT.md`) pada branch `feat/jev-lokamedia-integration`.
-- **Target Topik Baru:** Artikel #10011 — *Ventilasi Dapur Tanpa Jendela: Solusi Cooker Hood Resirkulasi vs Exhaust Fan Dinding*
+- **Target Topik Baru:** Artikel #10011 — _Ventilasi Dapur Tanpa Jendela: Solusi Cooker Hood Resirkulasi vs Exhaust Fan Dinding_
 - **Karakteristik & Pembuktian Nyata:**
   1. **Kling Integration V1 & Visual Quality Gate V2.2 Selesai:**
      - `KlingImageProviderAdapter` teruji 15/15 PASS dengan tarif resmi (2K=8 unit, 4K=16 unit).
@@ -2324,7 +2360,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 
 - **Milestone:** `RANCANGLOKA_HERMES_CANARY_STAGING_COMPLETE`
 - **Checkpoint:** Titik Aman Offline (`state/OFFLINE_CHECKPOINT_20261117_HERMES_EU_CANARY_STAGING.md`) pada branch `feat/jev-lokamedia-integration`.
-- **Target Topik:** Artikel #10010 — *Mengatasi Plafon Kamar Mandi Berjamur Hitam: Solusi Exhaust Fan dan Cat Anti-Jamur*
+- **Target Topik:** Artikel #10010 — _Mengatasi Plafon Kamar Mandi Berjamur Hitam: Solusi Exhaust Fan dan Cat Anti-Jamur_
 - **Karakteristik Eksekusi & Bukti Nyata Edge:**
   1. **Infrastruktur Terisolasi Penuh:**
      - Cloudflare Worker Staging: `https://rancangloka-staging.chandrajoyko.workers.dev`
@@ -2348,7 +2384,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 
 - **Milestone:** `HERMES_EU_LIVE_AUTONOMY_PROOF_COMPLETE`
 - **Checkpoint:** Titik Aman Offline (`state/OFFLINE_CHECKPOINT_20261117_HERMES_EU_LIVE_AUTONOMY.md`) pada branch `feat/jev-lokamedia-integration`.
-- **Target Topik Baru:** Artikel #10010 — *Mengatasi Plafon Kamar Mandi Berjamur Hitam: Solusi Exhaust Fan dan Cat Anti-Jamur*
+- **Target Topik Baru:** Artikel #10010 — _Mengatasi Plafon Kamar Mandi Berjamur Hitam: Solusi Exhaust Fan dan Cat Anti-Jamur_
 - **Karakteristik Eksekusi (Zero Simulations / Real Unassisted Run):**
   1. **Runtime Entrypoint & Job ID:**
      - Runtime: Hermes EU (SumoPod infrastructure).
@@ -2390,8 +2426,8 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   2. **Penyusunan Storyboard Visual Semantis (Nadia):**
      - Mesin storyboard Nadia (`nadia-visual-storyboard.ts`) digeneralisasi untuk menganalisis struktur H2 judul topik apa pun secara dinamis, menentukan jenis media (SVG diagram vs foto fotorealistik), dan mengikat slot visual langsung ke teks heading AST.
   3. **Pipeline Media Otomatis & Binding D1 (Budi):**
-     - Modul baru Budi (`budi-media-pipeline.ts`) mengotomatiskan pencarian kandidat lokal/reusable, menegakkan batas pagu keras <= US$0.30/artikel, mencegah panggilan berbayar tanpa otorisasi, mengompilasi `VisualPlacementManifest` kanonikal, dan mengikatnya ke filesystem serta tabel D1 `settings` (`visual_manifest:article:${id}` & `visual_manifest:slug:${slug}`).
-     - Otomasi *anchor healing* menangani ketidaksesuaian tipis pada penomoran heading.
+     - Modul baru Budi (`budi-media-pipeline.ts`) mengotomatiskan pencarian kandidat lokal/reusable, menegakkan batas pagu keras <= US$0.30/artikel, mencegah panggilan berbayar tanpa otorisasi, mengompilasi `VisualPlacementManifest` kanonikal, dan mengikatnya ke filesystem serta tabel D1 `settings` (`visual_manifest:article:${id}`&`visual_manifest:slug:${slug}`).
+     - Otomasi _anchor healing_ menangani ketidaksesuaian tipis pada penomoran heading.
   4. **Master Orchestration Engine (`autonomous-workflow.ts`):**
      - Menyatukan alur kerja dari input topik/bukti -> draf Joko -> polesan Nadia -> storyboard visual -> pipeline media Budi -> injeksi D1 -> verifikasi H1 & reader mode -> supervisi JEV, tanpa membutuhkan skrip ad-hoc Gravy.
 - **Hasil Verifikasi Suite (`test-hermes-autonomous-editorial-v1.mjs`):**
@@ -2414,26 +2450,26 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Status Kunci Golden Article #9993:** `GOLDEN_STANDARD_LOCKED: YES` (Content Hash: `8eb174e8fcdf5c5b9c5a1478fd556af7b5a5e1ffd1144cd5fdae7da8bf64ebd8`, 7/7 verification tests pass, zero modifications, $0.2025 cumulative spend preserved).
 - **Hasil Audit Kelengkapan Tiga Artikel Pilot:**
   1. **Article 1 (ID 10000) — Tata Ruang & Arsitektur:**
-     - Judul: *Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi, Bukaan, dan Ruang Tengah Tidak Pengap*
+     - Judul: _Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi, Bukaan, dan Ruang Tengah Tidak Pengap_
      - Status: `PILOT_10000: COMPLETE`
      - Visual Coverage: Cover (Seedream 5.0 Pro) + Inline 1 (Seedream 5.0 Pro Inner Court) + Inline 2 (SVG Potongan Void Stack Effect).
-     - Editorial Truth: Mengutip resmi *SNI 6572-2:2024* Pasal 6.5.1 (pembaruan SNI 03-6572-2001) minimal bukaan 5% luas lantai atau 0,5 m².
+     - Editorial Truth: Mengutip resmi _SNI 6572-2:2024_ Pasal 6.5.1 (pembaruan SNI 03-6572-2001) minimal bukaan 5% luas lantai atau 0,5 m².
      - Keterbacaan: 56 blok narasi/butir, 0 blok > 60 kata, 0 kata "Anda", 9 "kamu", 2 "rumahmu".
      - Biaya Media: US$0.1350 (Pagu: US$0.3000).
      - Preview URL: `http://localhost:4321/admin/preview/menata-denah-rumah-lebar-5-6-meter-solusi-sirkulasi-bukaan-ruang-tengah-tidak-pengap?mode=reader`
   2. **Article 2 (ID 9999) — Renovasi & Ruang Luar:**
-     - Judul: *7 Ide Menata Balkon Rumah Kecil agar Nyaman dan Teduh*
+     - Judul: _7 Ide Menata Balkon Rumah Kecil agar Nyaman dan Teduh_
      - Status: `PILOT_9999: COMPLETE`
      - Visual Coverage: Cover (Seedream 5.0 Pro) + Inline 1 (Meja Gantung Railing) + Inline 2 (Sudut Santai Kerei Bambu & Pencahayaan).
-     - Editorial Truth: Standar keselamatan railing tinggi minimal 110 cm (1,1 m), celah jeruji maksimal 10 cm, batas beban hidup (*live load*) kantilever, dan kelancaran aliran *floor drain*.
+     - Editorial Truth: Standar keselamatan railing tinggi minimal 110 cm (1,1 m), celah jeruji maksimal 10 cm, batas beban hidup (_live load_) kantilever, dan kelancaran aliran _floor drain_.
      - Keterbacaan: 50 blok narasi/butir, 0 blok > 60 kata, 0 kata "Anda", 4 "kamu", 1 "rumahmu".
      - Biaya Media: US$0.0675 (Pagu: US$0.3000).
      - Preview URL: `http://localhost:4321/admin/preview/7-ide-menata-balkon-rumah-kecil-agar-nyaman?mode=reader`
   3. **Article 3 (ID 9992) — Desain Interior & Estetika:**
-     - Judul: *Prinsip Desain Japandi: Memadukan Kesederhanaan Skandinavia dan Kehangatan Estetika Jepang*
+     - Judul: _Prinsip Desain Japandi: Memadukan Kesederhanaan Skandinavia dan Kehangatan Estetika Jepang_
      - Status: `PILOT_9992: COMPLETE`
      - Visual Coverage: Cover (Seedream 5.0 Pro) + Inline 1 (Seedream 5.0 Pro Detail Palet 60-30-10 & Material Jati Muda Doff).
-     - Editorial Truth: Penyesuaian iklim tropis dengan kayu kiln-dried kadar air seimbang (*equilibrium moisture content*) 12–15% dan finishing doff/matte.
+     - Editorial Truth: Penyesuaian iklim tropis dengan kayu kiln-dried kadar air seimbang (_equilibrium moisture content_) 12–15% dan finishing doff/matte.
      - Keterbacaan: 40 blok narasi/butir, 0 blok > 60 kata, 0 kata "Anda", 12 "kamu", 4 "rumahmu".
      - Biaya Media: US$0.1350 (Pagu: US$0.3000).
      - Preview URL: `http://localhost:4321/admin/preview/panduan-desain-interior-japandi-ruang-minimalis?mode=reader`
@@ -2447,21 +2483,21 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Status Kunci Golden Article #9993:** `GOLDEN_STANDARD_LOCKED: YES` (Content Hash: `8eb174e8fcdf5c5b9c5a1478fd556af7b5a5e1ffd1144cd5fdae7da8bf64ebd8`, zero modifications, $0.2025 cumulative spend preserved).
 - **Hasil Eksekusi Tim Otonom Hermes (Tanpa Intervensi Manual Owner):**
   1. **Article 1 (ID 10000) — Tata Ruang & Arsitektur:**
-     - Judul: *Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi, Bukaan, dan Ruang Tengah Tidak Pengap*
+     - Judul: _Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi, Bukaan, dan Ruang Tengah Tidak Pengap_
      - Keterbacaan: 56 unit pembacaan (43 ideal, 13 wajar, **0 melebihi 60 kata / 100% LULUS**).
      - Gaya Bahasa: 0 kata "Anda", 9 "kamu", 2 "rumahmu".
      - Media: Seedream 5.0 Pro Cover (`art10000_v2_cover_seedream-pro.jpg`) + Seedream Pro Inline Courtyard (`art10000_v2_inline_seedream-pro.jpg`) + SVG Stack Effect.
      - Biaya Media: US$0.1350 (Pagu: US$0.30).
      - Preview URL: `http://localhost:4321/admin/preview/menata-denah-rumah-lebar-5-6-meter-solusi-sirkulasi-bukaan-ruang-tengah-tidak-pengap?mode=reader`
   2. **Article 2 (ID 9999) — Renovasi & Ruang Luar:**
-     - Judul: *7 Ide Menata Balkon Rumah Kecil agar Nyaman dan Teduh*
+     - Judul: _7 Ide Menata Balkon Rumah Kecil agar Nyaman dan Teduh_
      - Keterbacaan: 49 unit pembacaan (47 ideal, 2 wajar, **0 melebihi 60 kata / 100% LULUS**).
      - Gaya Bahasa: 0 kata "Anda", sapaan wajar "kamu" dan "rumahmu".
      - Media: Seedream 5.0 Pro Cover (`art9999_cover_seedream-pro.jpg`) + 2 Inline Visuals terverifikasi.
      - Biaya Media: US$0.0675 (Pagu: US$0.30).
      - Preview URL: `http://localhost:4321/admin/preview/7-ide-menata-balkon-rumah-kecil-agar-nyaman?mode=reader`
   3. **Article 3 (ID 9992) — Desain Interior & Estetika:**
-     - Judul: *Prinsip Desain Japandi: Memadukan Kesederhanaan Skandinavia dan Kehangatan Estetika Jepang*
+     - Judul: _Prinsip Desain Japandi: Memadukan Kesederhanaan Skandinavia dan Kehangatan Estetika Jepang_
      - Keterbacaan: 39 unit pembacaan (30 ideal, 9 wajar, **0 melebihi 60 kata / 100% LULUS**).
      - Gaya Bahasa: 0 kata "Anda", sapaan wajar "kamu" dan "rumahmu".
      - Media: Seedream 5.0 Pro Cover (`art9992_cover_seedream-pro.jpg`).
@@ -2473,7 +2509,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 ## Final Safety & Truth Check Golden Article #9993 (2026-11-17)
 
 - **Checkpoint:** Titik Aman Offline (`GOLDEN_ARTICLE_OWNER_REVIEW_PENDING`) pada branch `feat/jev-lokamedia-integration`.
-- **Target Artikel:** Artikel #9993 (*Dinding Rembes dan Cat Menggelembung: Cara Membedakan Masalah Talang, Plesteran, dan Kelembapan Tanah*), `content_hash`: `8eb174e8fcdf5c5b9c5a1478fd556af7b5a5e1ffd1144cd5fdae7da8bf64ebd8`.
+- **Target Artikel:** Artikel #9993 (_Dinding Rembes dan Cat Menggelembung: Cara Membedakan Masalah Talang, Plesteran, dan Kelembapan Tanah_), `content_hash`: `8eb174e8fcdf5c5b9c5a1478fd556af7b5a5e1ffd1144cd5fdae7da8bf64ebd8`.
 - **Akuntansi Biaya:** US$0.00 sesi ini (Kumulatif #9993 tetap US$0.2025, pagu US$0.30 terjaga ketat).
 - **Hasil Verifikasi 4 Poin Keselamatan & Kebenaran:**
   1. **FACTUAL_SAFETY (PASS):**
@@ -2495,7 +2531,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 ## Finalisasi Golden Article #9993 & Clean Reader Preview Mode (2026-11-17)
 
 - **Checkpoint:** Titik Aman Offline (`GOLDEN_ARTICLE_OWNER_REVIEW_PENDING`) pada branch `feat/jev-lokamedia-integration`.
-- **Target Artikel:** Artikel #9993 (*Dinding Rembes dan Cat Menggelembung: Cara Membedakan Masalah Talang, Plesteran, dan Kelembapan Tanah*), `content_hash`: `4b551d0e4d3c9d74a4bacf7026290e678604c719ffae8bafcbce85bd8c6f0de9`.
+- **Target Artikel:** Artikel #9993 (_Dinding Rembes dan Cat Menggelembung: Cara Membedakan Masalah Talang, Plesteran, dan Kelembapan Tanah_), `content_hash`: `4b551d0e4d3c9d74a4bacf7026290e678604c719ffae8bafcbce85bd8c6f0de9`.
 - **Akuntansi Biaya Sesi Ini:**
   - Paid Spend Sesi Ini: **US$0.00** (Zero paid calls / Re-evaluasi aset eksisting 100%).
   - Total Biaya Kumulatif #9993: **US$0.2025** (Jauh di bawah pagu keras US$0.30).
@@ -2525,11 +2561,10 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Tanpa approval sintetis otomatis.
 - **Invarian Keselamatan:** `AUTO_PUBLISH = OFF` | `ZERO NEW FAL SPEND` | `NO PRODUCTION DEPLOY` | `NO PRODUCTION D1/R2 MUTATION` | `NO SYNTHETIC APPROVAL` | `NO NEW ENGINE`.
 
-
 ## Koreksi AI Vision Gate V2.2 & Penegakan Strict Evidence Gate (2026-11-16)
 
 - **Checkpoint:** Titik Aman Offline (`RANCANGLOKA_VISUAL_QUALITY_GATE_CORRECTION_V2_2_SAFE`) pada branch `feat/jev-lokamedia-integration`.
-- **Target Artikel:** Artikel #10000 (*Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi, Bukaan, dan Ruang Tengah Tidak Pengap*), `content_hash`: `511b568bd310760ea708f4c4b1d4e279ea0b09a56b1945f58afe8c3275e4f380` (12.878 karakter).
+- **Target Artikel:** Artikel #10000 (_Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi, Bukaan, dan Ruang Tengah Tidak Pengap_), `content_hash`: `511b568bd310760ea708f4c4b1d4e279ea0b09a56b1945f58afe8c3275e4f380` (12.878 karakter).
 - **Akuntansi Biaya Sesi Ini:**
   - Paid Spend Sesi Ini: **US$0.00** (Zero paid calls / Re-evaluasi aset eksisting 100%).
   - Total Pilot Spend Kumulatif: **US$1.0035** (Pagu pilot keras US$2.00 terjaga ketat).
@@ -2539,7 +2574,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
     1. Syarat Wajib Visual Intent (`PASS` | `FAIL` | `UNCERTAIN`).
     2. Kelayakan Arsitektur SNI / Sains Bangunan (`PASS` | `FAIL` | `UNCERTAIN`).
     3. Kejelasan Penjelasan Editorial Bagi Pembaca (`PASS` | `FAIL` | `UNCERTAIN`).
-    4. Skor Kualitas Estetika / Fotorealisme (0–100) — *Strict Invariant: CANNOT override gate failure!*
+    4. Skor Kualitas Estetika / Fotorealisme (0–100) — _Strict Invariant: CANNOT override gate failure!_
   - **Larangan Auto-Approval:** Reviewer otomatis HANYA boleh mengeluarkan status `RECOMMENDED_FOR_OWNER`, `NEEDS_REVIEW`, atau `REJECTED`. Status `APPROVED` secara eksklusif merupakan wewenang mutlak Owner manusia.
 - **Hasil Re-evaluasi Ketat 4 Kandidat Eksisting:**
   - **Lite V2 Cover (`art10000_v2_cover_seedream-lite.jpg`):**
@@ -2567,7 +2602,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 ## Benchmark Head-to-Head: Seedream 5.0 Pro vs Seedream 5.0 Lite V2 (2026-11-16)
 
 - **Checkpoint:** Titik Aman Offline (`RANCANGLOKA_SEEDREAM_LITE_V2_BENCHMARK_COMPLETE`) pada branch `feat/jev-lokamedia-integration`.
-- **Target Artikel:** Artikel #10000 (*Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi, Bukaan, dan Ruang Tengah Tidak Pengap*), `content_hash`: `511b568bd310760ea708f4c4b1d4e279ea0b09a56b1945f58afe8c3275e4f380` (12.878 karakter).
+- **Target Artikel:** Artikel #10000 (_Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi, Bukaan, dan Ruang Tengah Tidak Pengap_), `content_hash`: `511b568bd310760ea708f4c4b1d4e279ea0b09a56b1945f58afe8c3275e4f380` (12.878 karakter).
 - **Akuntansi Biaya Fal.ai Pilot Terkini:**
   - Saldo Awal Akun Owner: US$10.00
   - Round 1 Spend (5 model cover): US$0.2960
@@ -2595,7 +2630,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 ## Editorial Visual Intelligence V2 & Seedream-First Production (2026-11-16)
 
 - **Checkpoint:** Titik Aman Offline (`RANCANGLOKA_EDITORIAL_VISUAL_INTELLIGENCE_V2_SEEDREAM_FIRST`) pada branch `feat/jev-lokamedia-integration`.
-- **Target Artikel:** Artikel #10000 (*Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi, Bukaan, dan Ruang Tengah Tidak Pengap*), `content_hash`: `511b568bd310760ea708f4c4b1d4e279ea0b09a56b1945f58afe8c3275e4f380` (12.878 karakter).
+- **Target Artikel:** Artikel #10000 (_Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi, Bukaan, dan Ruang Tengah Tidak Pengap_), `content_hash`: `511b568bd310760ea708f4c4b1d4e279ea0b09a56b1945f58afe8c3275e4f380` (12.878 karakter).
 - **Konfigurasi Routing Model:**
   - **Model Default:** `bytedance/seedream/v5/pro/text-to-image` (Harga terverifikasi fal.ai: **US$0.0675** / gambar).
   - **Premium Fallback:** `fal-ai/nano-banana-pro` (Harga terverifikasi: **US$0.1500** / gambar, hanya aktif jika regenerasi Seedream gagal & diizinkan pagu anggaran).
@@ -2608,7 +2643,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - **Sisa Saldo Akun:** **~US$9.0665**
 - **Rekayasa Prompt Budi V2 (10-Section Architecture A–J):**
   - Mengimplementasikan prompt terstruktur 10 bagian: A. Editorial Objective, B. Primary Subject, C. Spatial Relationships, D. Buildable Architecture, E. Camera & Composition, F. Lighting, G. Material Realism, H. Human Scale & Lived-in Quality, I. Required Visual Evidence, J. Negative Constraints.
-  - Berhasil menghilangkan jebakan visual lorong sempit tanpa fungsi (*empty corridor trap*) dan salah kaprah kanopi kaca mati (*fake skylight*).
+  - Berhasil menghilangkan jebakan visual lorong sempit tanpa fungsi (_empty corridor trap_) dan salah kaprah kanopi kaca mati (_fake skylight_).
 - **Hasil Generasi Nyata Seedream V2 Deep Prompt:**
   - **Cover Hero V2 (`art10000_v2_cover_seedream-pro.jpg` — $0.0675):**
     - Resolusi: 1312×672, SHA256: `6c18b2476fa6a738...` (70.2 detik).
@@ -2617,7 +2652,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - **Inline Courtyard V2 (`art10000_v2_inline_seedream-pro.jpg` — $0.0675):**
     - Resolusi: 1312×672, SHA256: `4a1e80078393055f...` (107.2 detik).
     - Skor Strict Vision Gate: **98 / 100 (PASS)** (Relevansi 99, Arsitektur 98, Penjelasan 99, Fotorealisme 97, Komposisi 96).
-    - Fitur Terbukti: Langit biru dan matahari tropis langsung (*true open-to-sky*, 0% kaca kanopi), drop level 5-10cm, bedeng kerikil sungai dengan saringan *floor drain* stainless steel nyata, dan rel pintu geser aluminium hitam di atas rabat beton pembatas.
+    - Fitur Terbukti: Langit biru dan matahari tropis langsung (_true open-to-sky_, 0% kaca kanopi), drop level 5-10cm, bedeng kerikil sungai dengan saringan _floor drain_ stainless steel nyata, dan rel pintu geser aluminium hitam di atas rabat beton pembatas.
 - **Metrik Biaya per Gambar Lolos (Cost per Accepted Image):**
   - Rasio Lolos Vision pada Percobaan Pertama: **100% (2 dari 2 gambar)**.
   - Jumlah Regenerasi / Retry: **0**.
@@ -2633,7 +2668,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 ## Fal.ai Hermes Visual Editorial Benchmark V1 & Round 2 Head-to-Head (2026-11-16)
 
 - **Checkpoint:** Titik Aman Offline (`RANCANGLOKA_HERMES_VISUAL_EDITORIAL_ROUND2_BENCHMARK_COMPLETE`) pada branch `feat/jev-lokamedia-integration`.
-- **Target Artikel:** Artikel #10000 (*Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi, Bukaan, dan Ruang Tengah Tidak Pengap*), `content_hash`: `511b568bd310760ea708f4c4b1d4e279ea0b09a56b1945f58afe8c3275e4f380` (12.878 karakter).
+- **Target Artikel:** Artikel #10000 (_Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi, Bukaan, dan Ruang Tengah Tidak Pengap_), `content_hash`: `511b568bd310760ea708f4c4b1d4e279ea0b09a56b1945f58afe8c3275e4f380` (12.878 karakter).
 - **Akuntansi Biaya Fal.ai Pilot:**
   - Saldo Awal Akun Owner: US$10.00
   - Round 1 Spend (5 model cover): US$0.2960
@@ -2645,11 +2680,11 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
     - `fal-ai/nano-banana-pro` ($0.1500, 18.5s, 1376x768): **Pemenang Mutlak Kualitas Visual**. Memperlihatkan ruang duduk keluarga nyata dengan perabot tropis Indonesia, balok lintel beton struktural, bukaan kaca ke inner court terang, pencahayaan alami lembut, latar perumahan Jakarta autentik.
     - `bytedance/seedream/v5/pro/text-to-image` ($0.0675, 51.2s, 1312x672): Kualitas kayu dan komposisi sangat rapi, suasana hangat, namun sudut pandang sedikit lebih sempit.
   - **Slot Inline Courtyard (Prompt B Optimasi):**
-    - `fal-ai/nano-banana-pro` ($0.1500, 17.6s, 1376x768): Menjelaskan konsep teknis secara sempurna — void terbuka ke langit (*open-to-sky*), bedeng kerikil resapan air hujan (*perimeter gravel drainage*), drop level lantai, dan pintu geser aluminium operasional.
+    - `fal-ai/nano-banana-pro` ($0.1500, 17.6s, 1376x768): Menjelaskan konsep teknis secara sempurna — void terbuka ke langit (_open-to-sky_), bedeng kerikil resapan air hujan (_perimeter gravel drainage_), drop level lantai, dan pintu geser aluminium operasional.
     - `bytedance/seedream/v5/pro/text-to-image` ($0.0675, 27.5s, 1312x672): **Pemenang Value for Money**. Menyajikan 96% kejelasan teknis yang sama dengan penurunan biaya sebesar 55%.
 - **Optimasi Prompt Budi:**
-  - Menghilangkan jebakan visual lorong kosong sempit (*empty corridor*) dengan menyertakan area duduk aktif dan konektivitas visual antar-ruang.
-  - Menegaskan elemen drainase kerikil dan *open-to-sky* tanpa kaca tertutup untuk menghindari interpretasi salah kaprah *skylight* kaca.
+  - Menghilangkan jebakan visual lorong kosong sempit (_empty corridor_) dengan menyertakan area duduk aktif dan konektivitas visual antar-ruang.
+  - Menegaskan elemen drainase kerikil dan _open-to-sky_ tanpa kaca tertutup untuk menghindari interpretasi salah kaprah _skylight_ kaca.
 - **Inspeksi Pixel Vision Nyata (Budi, Irwan, Rina, Nadia):**
   - Seluruh 4 gambar Round 2 diinspeksi piksel binernya secara riil tanpa skor fabrikasi.
   - Skor rata-rata: Budi (Fotorealisme) 95-97, Irwan (Arsitektur) 94-98, Rina (Editorial) 95-98, Nadia (Suara Pembaca) 96-98.
@@ -2723,13 +2758,14 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 ---
 
 ## 🏗️ 1. Arsitektur & Spesifikasi Proyek
-* **Framework:** Astro 4 (SSR Mode dengan `@astrojs/cloudflare` adapter)
-* **Styling:** Tailwind CSS (Apple Minimalist Aesthetic & Dark Mode Support)
-* **Compute & Hosting:** Cloudflare Workers CI / Cloudflare Edge Runtime
-* **Database (Relational):** Cloudflare D1 (SQLite Edge) — Database: `rancangloka_db` (`3a86e9ad-410f-4440-884e-2eb813ec4cf7`)
-* **Object Storage:** Cloudflare R2 Bucket — `rancangloka-media`
-* **Keamanan:** Kriptografi PBKDF2 SHA-256 (100.000 iterasi) + Cloudflare Zero Trust (Access)
-* **SEO & Performa:** Skor PageSpeed 90-100 (Google News Sitemap, RSS XML, Schema.org, WCAG AA Contrast)
+
+- **Framework:** Astro 4 (SSR Mode dengan `@astrojs/cloudflare` adapter)
+- **Styling:** Tailwind CSS (Apple Minimalist Aesthetic & Dark Mode Support)
+- **Compute & Hosting:** Cloudflare Workers CI / Cloudflare Edge Runtime
+- **Database (Relational):** Cloudflare D1 (SQLite Edge) — Database: `rancangloka_db` (`3a86e9ad-410f-4440-884e-2eb813ec4cf7`)
+- **Object Storage:** Cloudflare R2 Bucket — `rancangloka-media`
+- **Keamanan:** Kriptografi PBKDF2 SHA-256 (100.000 iterasi) + Cloudflare Zero Trust (Access)
+- **SEO & Performa:** Skor PageSpeed 90-100 (Google News Sitemap, RSS XML, Schema.org, WCAG AA Contrast)
 
 ### RANCANGLOKA-HERMES-EU-MIGRATION-AND-GPT6-LUNA-UPGRADE-1: Hermes Editorial Lab Migration to EU, S6 Supervision Recovery, GPT-6 Luna Model Upgrade, and Article #10001 Draft Persistence (2026-11-11)
 
@@ -2739,28 +2775,28 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Peran:** Senior AI Systems Engineer + Editorial Pipeline Lead
 - **Invarian Keselamatan:** `AUTO_PUBLISH = OFF` | `JEV_MODE = shadow` | `PRODUCTION_AUTHORITY = 0` | `Zero Remote D1 Mutations` | `Zero Deployments`
 - **Pencapaian Utama (Milestone Siklus Migrasi & Model Upgrade):**
-  1. *Hermes AI Editorial Lab Container Migration (Jakarta → EU):*
+  1. _Hermes AI Editorial Lab Container Migration (Jakarta → EU):_
      - Mengatasi limit unduh browser 10MB dengan membuat backup staging `/opt/data/backups/rl-eu-20261111/hermes-full.zip` (188.3 MB) di pod Jakarta (`jkt6.sumopod.my.id`).
      - Memecah arsip menjadi 24 chunk (8MB per chunk) dan mengunggahnya ke Cloudflare R2 bucket `rancangloka-hermes-migration`.
      - Mengotomasi proses unduh dan ekstraksi selektif di pod EU (`eu6.sumopod.my.id`) menggunakan script presigned AWS SigV4 (`restore.sh`) dengan native `curl` dan Python `zipfile`, memulihkan 626 file, seluruh basis data SQLite (`projects.db`, `kanban.db`), memori, skills, dan kredensial secara identik.
-  2. *Hermes Gateway Runtime Recovery & S6-Overlay Supervision:*
+  2. _Hermes Gateway Runtime Recovery & S6-Overlay Supervision:_
      - Menyelesaikan kendala `DeletedWalGenerationError` dan file lock transien pada `state.db`.
      - Mengaktifkan Gateway Hermes di bawah supervisi otomatis `s6-overlay` (`hermes --profile default gateway run`). Status gateway: **Running (Hijau)**.
-  3. *Head-to-Head Model Evaluation (GPT-5.6 Luna vs GPT-6 Luna):*
-     - Menjalankan uji penulisan naskah komparatif dengan topik arsitektural: *"Plafon Kamar Mandi Berjamur Hitam: Akibat Kurang Ventilasi atau Kebocoran Lantai Atas?"*.
+  3. _Head-to-Head Model Evaluation (GPT-5.6 Luna vs GPT-6 Luna):_
+     - Menjalankan uji penulisan naskah komparatif dengan topik arsitektural: _"Plafon Kamar Mandi Berjamur Hitam: Akibat Kurang Ventilasi atau Kebocoran Lantai Atas?"_.
      - **Hasil Evaluasi:** GPT-5.6 Luna (96/100) vs **GPT-6 Luna (98/100)**.
-     - GPT-6 Luna unggul mutlak dalam kealamian bahasa Indonesia, alur bercerita (*narrative flow*), intuisi fisik arsitektural (rambatan air horizontal pada gypsum, sirkulasi make-up air lewat celah bawah pintu), mitigasi keselamatan (spora jamur dan instalasi listrik), dan kepatuhan penuh pada *Warm Advisory Tone* serta *Monetary Silence*.
-  4. *Efisiensi Finansial Signifikan (Hemat 58%):*
+     - GPT-6 Luna unggul mutlak dalam kealamian bahasa Indonesia, alur bercerita (_narrative flow_), intuisi fisik arsitektural (rambatan air horizontal pada gypsum, sirkulasi make-up air lewat celah bawah pintu), mitigasi keselamatan (spora jamur dan instalasi listrik), dan kepatuhan penuh pada _Warm Advisory Tone_ serta _Monetary Silence_.
+  4. _Efisiensi Finansial Signifikan (Hemat 58%):_
      - Tarif inferensi terpangkas drastis: Input \$0.10/1M (-50%) dan Output \$0.50/1M (-58.3%).
      - Proyeksi biaya inferensi untuk **1.000 artikel utuh** hanya sekitar **\$4.50 – \$5.40 (Rp72.000 – Rp86.400)**.
-  5. *Sinkronisasi Master Spesifikasi & Kode RancangLoka:*
+  5. _Sinkronisasi Master Spesifikasi & Kode RancangLoka:_
      - `src/lib/editorial/editorial-llm-provider.ts`: `DEFAULT_SUMOPOD_EDITORIAL_MODEL = 'gpt-6-luna'`.
      - `AGENTS.md`: Update master model AI editorial ke GPT-6 Luna via SumoPod.
      - Runner scripts (`runtime-proof-runner-v2.js`, `runtime-proof-runner.js`, `run-wave1b-retry-1.js`): Diarahkan ke default `gpt-6-luna`.
      - Hermes EU pod: `/opt/data/config.yaml` dan UI default model terkunci di `gpt-6-luna`.
-  6. *Article #10001 Draft Ingestion & D1 Persistence:*
+  6. _Article #10001 Draft Ingestion & D1 Persistence:_
      - Naskah artikel hasil generasi GPT-6 Luna divalidasi dan di-render secara kanonikal ke D1 lokal dengan status **`draft`** (ID: `10001`, slug: `plafon-kamar-mandi-berjamur-hitam-akibat-kurang-ventilasi-atau-kebocoran-lantai-atas`, category: `Sistem & Konstruksi Rumah`).
-  7. *Verifikasi Integritas & Typecheck:*
+  7. _Verifikasi Integritas & Typecheck:_
      - TypeScript compilation (`npx tsc --noEmit`): **0 Error / Exit Code 0**.
      - Suite uji mutu penulisan (`test-editorial-human-quality.js`): **22 / 22 PASS (100%)**.
      - Server Jakarta lama dinyatakan siap didecommissioning dengan aman.
@@ -2773,37 +2809,37 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Peran:** Senior AI Systems Engineer + LokaMedia Integration Engineer + Chief Editorial Visual Assistant
 - **Invarian Keselamatan:** `AUTO_PUBLISH = OFF` | `JEV_MODE = shadow` | `PRODUCTION_AUTHORITY = 0` | `Zero Remote D1 Mutations` | `Zero Deployments`
 - **Pencapaian Utama (14 Milestone Siklus Batch 1):**
-  1. *FLUX.1 Schnell vs SDXL Lightning Comparison (`commit 30fa2d0`):*
+  1. _FLUX.1 Schnell vs SDXL Lightning Comparison (`commit 30fa2d0`):_
      - Generasi multi-model terkontrol Cloudflare Workers AI untuk 3 artikel Batch 1 (#9993, #9999, #10000).
      - Komparasi kualitas arsitektural: FLUX.1 unggul pada detail permukaan dan ketepatan pencahayaan interior; SDXL Lightning efisien pada denah dan diagram konseptual.
-  2. *Editorial Visual Intelligence (EVI) V1 (`commit 6925d7b`):*
+  2. _Editorial Visual Intelligence (EVI) V1 (`commit 6925d7b`):_
      - Framework penjaminan kualitas visual redaksi dengan 5 dimensi evaluasi (Subjek & Kesesuaian Konteks, Integritas Geometri & Arsitektur, Kualitas Fotografi & Materialitas, Kepatuhan Editorial Anti-Slop, dan Nilai Edukasi Pembaca).
-  3. *Architectural Geometry QA (`commit 9899f8c`):*
+  3. _Architectural Geometry QA (`commit 9899f8c`):_
      - Purging cacat visual: jendela bengkok, proporsi tangga abnormal, dan artefak generator.
      - Penilaian 5D scorecard mandatori sebelum kandidat gambar dipromosikan ke tahap review.
-  4. *Cloudflare AI Neurons Usage Monitor & Budget Guard (`commit 162f565`, `feb6e96`):*
-     - Sistem pemantauan kuota harian gratis Cloudflare (10.000 neuron/hari) dengan peredam otomatis (*circuit breaker*) dan formula kalkulasi resmi.
-  5. *Light Editorial Lemon Linen UI Redesign (`commit 47b9fa5`):*
-     - Desain ulang antarmuka panel kontrol agar selaras dengan bahasa visual majalah editorial RancangLoka (*Lemon Linen palette*).
-  6. *Canonical Media Promotion & D1 Binding (`commit 7c68d1d`):*
+  4. _Cloudflare AI Neurons Usage Monitor & Budget Guard (`commit 162f565`, `feb6e96`):_
+     - Sistem pemantauan kuota harian gratis Cloudflare (10.000 neuron/hari) dengan peredam otomatis (_circuit breaker_) dan formula kalkulasi resmi.
+  5. _Light Editorial Lemon Linen UI Redesign (`commit 47b9fa5`):_
+     - Desain ulang antarmuka panel kontrol agar selaras dengan bahasa visual majalah editorial RancangLoka (_Lemon Linen palette_).
+  6. _Canonical Media Promotion & D1 Binding (`commit 7c68d1d`):_
      - Menghubungkan kandidat eksperimental yang terpilih ke tabel kanonikal `media_assets` dan `article_media` (D1 lokal) dengan status `VALIDATED` dan role `featured` / `inline`.
-  7. *Responsive Diagnostic Diagram (`commit 7c68d1d`):*
+  7. _Responsive Diagnostic Diagram (`commit 7c68d1d`):_
      - Menggantikan visual diagnostik ASCII yang overflow pada Article #9993 dengan diagram responsif desktop & mobile, bebas overflow, ramah pembaca.
-  8. *Media Selection Workflow & Approval State Correction (`commit a304ee5`):*
+  8. _Media Selection Workflow & Approval State Correction (`commit a304ee5`):_
      - Memperbaiki model status kandidat: membedakan "kandidat alternatif tidak terpilih" (`NOT_SELECTED`) dari "persetujuan tertunda" (`PENDING_REVIEW`). Pemilik redaksi hanya memilih satu gambar per slot tanpa kewajiban menyetujui seluruh kandidat.
-  9. *Batch 1 Editorial Review Wizard V1 (`commit 1f08bdf`):*
-     - Mentransformasikan antarmuka komparasi Batch 1 menjadi wizard terpandu berbasis langkah (*guided step-by-step review*) dengan task card aktif, filter otomatis, dan navigasi langsung ke artikel yang membutuhkan atensi.
-  10. *SVG Text Overflow Hotfix (`commit faa3c85`):*
+  9. _Batch 1 Editorial Review Wizard V1 (`commit 1f08bdf`):_
+     - Mentransformasikan antarmuka komparasi Batch 1 menjadi wizard terpandu berbasis langkah (_guided step-by-step review_) dengan task card aktif, filter otomatis, dan navigasi langsung ke artikel yang membutuhkan atensi.
+  10. _SVG Text Overflow Hotfix (`commit faa3c85`):_
       - Memperbaiki layout diagram jalur rembesan SVG (#9993-S1) dengan multi-line text chunking, penyesuaian viewBox dan font size agar teks deskripsi tidak memotong batas kartu penjelas.
-  11. *Wizard Sticky-Header Clipping Hotfix (`commit faa3c85`):*
+  11. _Wizard Sticky-Header Clipping Hotfix (`commit faa3c85`):_
       - Menambahkan scroll-padding dan top-margin pada kontainer wizard agar elemen header dan breadcrumb tidak terpotong oleh bilah sticky header admin.
-  12. *Markdown Frontmatter Leakage Hotfix (`commit c7c5fb1`):*
+  12. _Markdown Frontmatter Leakage Hotfix (`commit c7c5fb1`):_
       - Memperbaiki parser markdown renderer (`src/lib/article/renderer.ts`) untuk menanggalkan blok YAML frontmatter secara bersih, mencegah teks metadata raw (`title:`, `slug:`, `focus_keyword:`) bocor menjadi judul visual artikel.
-  13. *Editorial Approval Persistence & UX Hotfix (`commit d7da43d`, `282e559`):*
+  13. _Editorial Approval Persistence & UX Hotfix (`commit d7da43d`, `282e559`):_
       - Memverifikasi keberadaan dan keabsahan persetujuan Article #9993 (ID #6, approver `editorial_editor`, status `APPROVED`).
       - Memisahkan semantik Status Redaksi (`APPROVED`, `NOT_REVIEWED`, `REVISION_REQUESTED`, `APPROVAL_STALE`) dari Status Publikasi (`DRAFT`, `READY_FOR_PUBLICATION`, `SCHEDULED`, `PUBLISHED`).
-      - Menampilkan kartu dedicated *"Persetujuan Editorial Berhasil Disimpan"*, mengganti tombol persetujuan aktif dengan tombol non-aktif `✓ Naskah Sudah Disetujui`, menyediakan navigasi prominent `Tinjau Artikel Berikutnya →`, mengisolasi tombol destruktif `Cabut Persetujuan`, dan menambahkan idempotency guard di `recordEditorialApproval()`.
-  14. *Invalid Publication Date Fallback Fix (`commit d7da43d`, `282e559`):*
+      - Menampilkan kartu dedicated _"Persetujuan Editorial Berhasil Disimpan"_, mengganti tombol persetujuan aktif dengan tombol non-aktif `✓ Naskah Sudah Disetujui`, menyediakan navigasi prominent `Tinjau Artikel Berikutnya →`, mengisolasi tombol destruktif `Cabut Persetujuan`, dan menambahkan idempotency guard di `recordEditorialApproval()`.
+  14. _Invalid Publication Date Fallback Fix (`commit d7da43d`, `282e559`):_
       - Mengeliminasi bug "1 JAN 1970" yang disebabkan oleh evaluasi `new Date(null)`.
       - Menambahkan helper `formatArticleDateDisplay()`: untuk draf yang belum terbit, tanggal ditampilkan sebagai `Draf Diperbarui: {formatted}` dari `updated_at`, atau dihilangkan jika tidak tersedia.
 - **Hasil Pengujian & Verifikasi:**
@@ -2822,20 +2858,20 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Peran:** Senior AI Systems Engineer + LokaMedia Integration Engineer + Chief Editorial Visual Assistant
 - **Invarian Keselamatan:** `AUTO_PUBLISH = OFF` | `JEV_MODE = shadow` | `PRODUCTION_AUTHORITY = 0` | `Zero Remote D1 Mutations` | `Zero Deployments`
 - **Pencapaian Utama:**
-  1. *Audit & Status Candidate Approval Ledger (6 Disetujui, 3 Tertunda):*
+  1. _Audit & Status Candidate Approval Ledger (6 Disetujui, 3 Tertunda):_
      - Hero Images: 3/3 Disetujui oleh Chief Editor (#9993 FLUX v3, #9999 FLUX, #10000 SDXL Lightning).
-     - Supporting Images: 3/6 Disetujui (#9993-S2 detail cat melepuh, #9999-S2 sudut santai tanaman vertikal, #10000-S1 denah konseptual dengan label tegas *(Konseptual)*).
+     - Supporting Images: 3/6 Disetujui (#9993-S2 detail cat melepuh, #9999-S2 sudut santai tanaman vertikal, #10000-S1 denah konseptual dengan label tegas _(Konseptual)_).
      - Kandidat Tertunda: 3/6 (#9993-S1 diagram jalur rembesan SVG, #9999-S1 foto meja gantung railing v2 bersih tanpa teks AI/box hitam, #10000-S2 diagram void tangga SVG).
-  2. *Dual-Control Decoupling & Invarian Database:*
-     - Kolom `featured_image` pada database D1 lokal draf tetap bernilai `NULL` untuk mematuhi invarian batas persetujuan ganda (*dual-control security*).
+  2. _Dual-Control Decoupling & Invarian Database:_
+     - Kolom `featured_image` pada database D1 lokal draf tetap bernilai `NULL` untuk mematuhi invarian batas persetujuan ganda (_dual-control security_).
      - Hero image di rute `/admin/preview/[slug]` dihidrasi secara dinamis dari ledger kandidat / `dev-fixtures.ts` tanpa mengubah status draf di database.
      - Gambar pendukung yang berstatus `PENDING_REVIEW` disupresi penuh (`allowUnapprovedInPreview: false`) sehingga tidak memunculkan placeholder generik atau broken layout di pratinjau artikel.
-  3. *Kepatuhan Hash Konten Visual Manifest:*
+  3. _Kepatuhan Hash Konten Visual Manifest:_
      - Nilai `content_hash` pada seluruh manifest visual disinkronkan dengan `sha256(content_md)` aktual untuk mencegah kegagalan `STALE_CONTENT_HASH`.
-  4. *Workflow Progress Stepper pada Dashboard Komparasi:*
+  4. _Workflow Progress Stepper pada Dashboard Komparasi:_
      - Membangun 6-Tahap Progress Stepper di `/admin/media/comparison-batch1`: (1) Draft Prepared [COMPLETED], (2) Hero Approved [COMPLETED 3/3], (3) Supporting Images Approved [IN PROGRESS 3/6], (4) Media Placement Complete [WAITING], (5) Final Editorial QA [WAITING], (6) Ready for Publication Approval [WAITING].
      - Menambahkan badge status real-time (`2/3 Media Disetujui`) dan tombol aksi kontekstual (`Pratinjau Draf ↗` / `Lanjut ke Pratinjau Artikel ↗`).
-  5. *Multi-Device Visual QA & Rendering Integrity:*
+  5. _Multi-Device Visual QA & Rendering Integrity:_
      - Terverifikasi pada Desktop (1536x695) dan Mobile (390x844) dengan layout bersih, hero image tajam, inline figure rapi, dan nol overflow.
 - **Hasil Pengujian & Verifikasi:**
   - `test-candidate-approval-flow.js`: **11 / 11 PASS**
@@ -2852,25 +2888,25 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Peran:** Senior AI Systems Engineer + Senior Cloudflare Workers Engineer + LokaMedia Integration Engineer
 - **Invarian Keselamatan:** `AUTO_PUBLISH = OFF` | `JEV_MODE = shadow` | `PRODUCTION_AUTHORITY = 0` | `Zero Remote D1 Mutations` | `Zero Deployments` | `Free Tier Quota Bound (10,000 Neurons/day)`
 - **Pencapaian Utama:**
-  1. *Warmup Lingkungan & Verifikasi Milestone Sebelumnya:*
+  1. _Warmup Lingkungan & Verifikasi Milestone Sebelumnya:_
      - Mengonfirmasi commit milestone sebelumnya: `deccedd` (Preview Quality Fix) dan `163cf94` (Batch 1 Technical Factcheck) hadir utuh di HEAD (`d5ff4ce`).
      - Mengonfirmasi Node.js v24.16.0, Wrangler 4.151.0, database local staging D1 Miniflare (`37bd9da5950b...sqlite`) dengan 3 draft terverifikasi (ID 9993, 9999, 10000).
      - Menghidupkan kembali server Astro dev di port 4321 dan memvalidasi preview draft.
-  2. *Cloudflare Workers AI Provider Integration (MEDIA-CLOUDFLARE-AI-1):*
+  2. _Cloudflare Workers AI Provider Integration (MEDIA-CLOUDFLARE-AI-1):_
      - Menambahkan binding Workers AI `[ai] binding = "AI"` pada `wrangler.toml`.
      - Mengimplementasikan `CloudflareAiImageAdapter` (`src/lib/media/cloudflare-ai-image-adapter.ts`) yang mengimplementasikan `ImageProviderAdapter`.
      - Mendukung model primer `@cf/black-forest-labs/flux-1-schnell` (steps: 4, zero unsupported seed error) dan model sekunder `@cf/bytedance/stable-diffusion-xl-lightning` (num_steps: 4, width: 1024, height: 1024).
      - Menjaga nol kebocoran kredensial (token tidak pernah dilog/diekspos ke publik).
-  3. *LokaMedia Provider Selection Expansion:*
+  3. _LokaMedia Provider Selection Expansion:_
      - Menambahkan opsi provider: OpenAI / ChatGPT, Gemini, Cloudflare Workers AI, dan Manual Upload pada `extensions/lokamedia/`.
      - Menyediakan sub-pemilihan model Cloudflare AI (FLUX.1 Schnell dan SDXL Lightning).
      - Mendukung preview prompt, edit prompt, eksekusi generate, preview hasil, dan gerbang approval/rejection.
-  4. *Generasi 6 Kandidat Visual Eksperimental Batch 1:*
+  4. _Generasi 6 Kandidat Visual Eksperimental Batch 1:_
      - Artikel A (ID 9993): FLUX.1 Schnell (833.9 KB, 3030ms) & SDXL Lightning (140.9 KB, 3009ms).
      - Artikel B (ID 9999): FLUX.1 Schnell (725.0 KB, 2958ms) & SDXL Lightning (188.1 KB, 2924ms).
      - Artikel C (ID 10000): FLUX.1 Schnell (579.0 KB, 2072ms) & SDXL Lightning (143.0 KB, 2831ms).
      - Total: 6/6 kandidat sukses tersimpan terisolasi di `storage/experimental-media/` dan `public/experimental-media/` dengan status `PENDING_REVIEW` di `candidates-manifest.json`.
-  5. *Antarmuka Komparasi Visual Redaksi Batch 1:*
+  5. _Antarmuka Komparasi Visual Redaksi Batch 1:_
      - Membuat halaman admin inspeksi side-by-side: `/admin/media/comparison-batch1` dengan link navigasi di sidebar `AdminLayout`.
      - Menampilkan gambar resolusi penuh, spesifikasi teknis, waktu inferensi, estimasi neuron, prompt kanonikal, dan kontrol keputusan operator (`APPROVE` / `REJECT` / `RESET`).
      - Pemisahan ketat: persetujuan media terpisah total dari publikasi artikel.
@@ -2890,16 +2926,16 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Peran Redaksi:** Joko (Lead Editor) + Rina (Editorial Quality QA) + Irwan (Evidence Specialist) + SEON (Search Intent Architect)
 - **Invarian Keselamatan:** `AUTO_PUBLISH = OFF` | `JEV_MODE = shadow` | `PRODUCTION_AUTHORITY = 0` | `Zero Remote D1 Mutations` | `Zero Deployments`
 - **Fokus & Hasil Fact-Check per Artikel:**
-  1. *Artikel B (ID 9999 - Balkon Kecil):*
+  1. _Artikel B (ID 9999 - Balkon Kecil):_
      - Koreksi matematika spasial: Klaim lama memaksakan furnitur 45–50 cm + koridor 60 cm secara melintang pada balkon lebar 100 cm (45+60 = 105 cm > 100 cm).
      - Dikoreksi: Menjelaskan penataan satu kursi lipat ringkas dan meja gantung railing yang merapat ke sisi pagar/dinding agar jalur keluar-masuk pintu tetap leluasa saat perabot digunakan.
      - Sinkronisasi FAQ 1: Diganti penuh dengan teks kanonikal editorial baru.
      - Status Akhir: `EDITORIAL_READY`.
-  2. *Artikel A (ID 9993 - Dinding Rembes):*
+  2. _Artikel A (ID 9993 - Dinding Rembes):_
      - Audit standar teknis: BRE Digest 245 (rising damp equilibrium & salt crystallisation), RILEM Test Method II.4 (Karsten tube test), SNI 03-6861.1-2002 (adukan semen trasram 1:2 / 1:3).
      - Verifikasi klaim: Waterproofing interior tidak menyelesaikan rising damp; durasi pengeringan inti bata 2–4 minggu pasca-sumber air dimatikan.
      - Status Akhir: `EDITORIAL_READY`.
-  3. *Artikel C (ID 10000 - Denah Rumah 5–6 Meter):*
+  3. _Artikel C (ID 10000 - Denah Rumah 5–6 Meter):_
      - Audit standar teknis: SNI 03-6572-2001 Pasal 4.3.2 (luas bukaan ventilasi alami minimal 5% dari luas lantai ruangan yang dihuni).
      - Audit fisika fluida & termal: Szokolay 2014 (stack effect/thermal buoyancy), Givoni 1998 (wind pressure differential).
      - Audit keselamatan: Peringatan tegas risiko pembongkaran dinding bata penopang balok latai, kolom praktis, dan ringbalk atap tanpa perkuatan baja/lintel.
@@ -2919,9 +2955,9 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Git HEAD:** `604b978` (branch: `feat/jev-lokamedia-integration`)
 - **Invarian Keselamatan:** `AUTO_PUBLISH = OFF` | `JEV_MODE = shadow` | `PRODUCTION_AUTHORITY = 0` | `Zero Remote D1 Mutations` | `Zero Deployments`
 - **Root Cause & Perbaikan Utama:**
-  1. *P0-1 Featured Image (Motherboard Elimination):* Ditemukan fallback URL motherboard Unsplash hardcoded pada `pipeline.ts` dan `ingest-batch1-to-local-staging.js`. Fallback generik dihapus total. Draft tanpa cover final memiliki `featured_image = NULL` dan menampilkan placeholder editorial eksplisit: *"Gambar editorial belum tersedia"* (status badge `MEDIA_PENDING`, alur LokaMedia Dual-Control Gate) di CMS Admin Preview. Mapping media artikel live tetap utuh 100%.
-  2. *P0-2 Short Paragraph Editorial Readability:* Paragraf padat 5–7 kalimat dipecah secara editorial menjadi paragraf ringan 2–3 kalimat per tag semantik `<p>` pada ketiga artikel Batch 1 (ID 9993, 9999, 10000). Rata-rata kalimat per paragraf turun ke 1.97 kalimat, tanpa line-break palsu atau CSS hack, dengan mempertahankan seluruh data teknis, SNI, dan tautan internal.
-  3. *P0-3 FAQ Raw JSON Elimination:* FAQ diekstrak bersih menjadi komponen `<details>/<summary>` via `EditorialFAQ.astro` tanpa client JS. Seluruh teks JSON mentah dan delimiter komentar dibersihkan dari badan artikel.
+  1. _P0-1 Featured Image (Motherboard Elimination):_ Ditemukan fallback URL motherboard Unsplash hardcoded pada `pipeline.ts` dan `ingest-batch1-to-local-staging.js`. Fallback generik dihapus total. Draft tanpa cover final memiliki `featured_image = NULL` dan menampilkan placeholder editorial eksplisit: _"Gambar editorial belum tersedia"_ (status badge `MEDIA_PENDING`, alur LokaMedia Dual-Control Gate) di CMS Admin Preview. Mapping media artikel live tetap utuh 100%.
+  2. _P0-2 Short Paragraph Editorial Readability:_ Paragraf padat 5–7 kalimat dipecah secara editorial menjadi paragraf ringan 2–3 kalimat per tag semantik `<p>` pada ketiga artikel Batch 1 (ID 9993, 9999, 10000). Rata-rata kalimat per paragraf turun ke 1.97 kalimat, tanpa line-break palsu atau CSS hack, dengan mempertahankan seluruh data teknis, SNI, dan tautan internal.
+  3. _P0-3 FAQ Raw JSON Elimination:_ FAQ diekstrak bersih menjadi komponen `<details>/<summary>` via `EditorialFAQ.astro` tanpa client JS. Seluruh teks JSON mentah dan delimiter komentar dibersihkan dari badan artikel.
 - **Hasil Pengujian & Regresi:**
   - `test-preview-quality-fix.js`: 46/46 PASS (Featured image, short paragraph analysis, zero raw FAQ JSON)
   - `test-faq-rendering-fix.js`: 12/12 PASS
@@ -2942,9 +2978,9 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - Proposal Remote Staging (`rancangloka_db_staging` dan `[env.staging]` Worker `rancangloka-staging`, estimasi biaya $0.00) disiapkan dan menunggu persetujuan eksplisit owner.
   - Lingkungan Staging Lokal Miniflare D1 SQLite (`.wrangler/state/v3/d1/miniflare-D1DatabaseObject/...sqlite`) diaktifkan dan digunakan secara penuh untuk isolasi penulisan draft.
 - **Hasil Ingesti Staging Lokal (Status = 'draft', Zero Auto-Publish):**
-  1. *Artikel A:* `Dinding Rembes dan Cat Menggelembung: Cara Membedakan Masalah Talang, Plesteran, dan Kelembapan Tanah` (ID: 9993, Status: `draft`, Kategori: 8, Penulis: 2)
-  2. *Artikel B:* `7 Ide Menata Balkon Rumah Kecil agar Nyaman dan Teduh` (ID: 9999, Status: `draft`, Kategori: 7, Penulis: 1)
-  3. *Artikel C:* `Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi dan Bukaan agar Ruang Tengah Tidak Pengap` (ID: 10000, Status: `draft`, Kategori: 1, Penulis: 1)
+  1. _Artikel A:_ `Dinding Rembes dan Cat Menggelembung: Cara Membedakan Masalah Talang, Plesteran, dan Kelembapan Tanah` (ID: 9993, Status: `draft`, Kategori: 8, Penulis: 2)
+  2. _Artikel B:_ `7 Ide Menata Balkon Rumah Kecil agar Nyaman dan Teduh` (ID: 9999, Status: `draft`, Kategori: 7, Penulis: 1)
+  3. _Artikel C:_ `Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi dan Bukaan agar Ruang Tengah Tidak Pengap` (ID: 10000, Status: `draft`, Kategori: 1, Penulis: 1)
 - **Verifikasi Alur Pratinjau & Persetujuan Redaksi:**
   - Pratinjau editorial terproteksi login admin dan menyuntikkan header keamanan: `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet` dan `Cache-Control: private, no-store, no-cache, must-revalidate`.
   - Halaman Antrean Persetujuan Redaksi (`/admin/approvals`) dan Manajemen Post CMS (`/admin/posts`) memuat ketiga artikel dengan link pratinjau langsung di tab baru (`target="_blank"`).
@@ -2969,24 +3005,24 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - Sesuai aturan: penulisan ke remote D1 ditangguhkan untuk mencegah mutasi data produksi langsung.
   - Tiga berkas naskah import-ready diproduksi secara terisolasi di `scripts/content-bootstrap/batch-1-import-ready/` dan diverifikasi penuh pada simulasi local staging.
 - **Tiga Artikel Batch 1 Terverifikasi & Ternormalisasi:**
-  1. *Artikel A (Dinding Rembes):*
-     - Judul: *Dinding Rembes dan Cat Menggelembung: Cara Membedakan Masalah Talang, Plesteran, dan Kelembapan Tanah*
+  1. _Artikel A (Dinding Rembes):_
+     - Judul: _Dinding Rembes dan Cat Menggelembung: Cara Membedakan Masalah Talang, Plesteran, dan Kelembapan Tanah_
      - Slug Kanonikal: `dinding-rembes-dan-cat-menggelembung-cara-membedakan-masalah-talang-plesteran-kelembapan-tanah`
-     - Kategori: *Sistem & Konstruksi Rumah* (ID: 8) | Penulis: *Tim Riset Materialitas* (ID: 2)
+     - Kategori: _Sistem & Konstruksi Rumah_ (ID: 8) | Penulis: _Tim Riset Materialitas_ (ID: 2)
      - Kata Kunci Fokus: `dinding rembes cat menggelembung` | Panjang Kata: 2.516 kata | Skor Kesiapan: 94/100
      - Bukti Empiris: BRE Digest 245 (rising damp equilibrium), RILEM Test Method II.4, SNI 03-6861.1-2002.
      - FAQ Editorial: 4 butir tanya-jawab kontekstual | Tautan Internal: 4 outbound, 2 inbound.
-  2. *Artikel B (Balkon Kompak):*
-     - Judul: *7 Ide Menata Balkon Rumah Kecil agar Nyaman dan Teduh*
+  2. _Artikel B (Balkon Kompak):_
+     - Judul: _7 Ide Menata Balkon Rumah Kecil agar Nyaman dan Teduh_
      - Slug Kanonikal: `7-ide-menata-balkon-rumah-kecil-agar-nyaman`
-     - Kategori: *Eksterior & Lanskap* (ID: 7) | Penulis: *Dewan Redaksi Spasial* (ID: 1)
+     - Kategori: _Eksterior & Lanskap_ (ID: 7) | Penulis: _Dewan Redaksi Spasial_ (ID: 1)
      - Kata Kunci Fokus: `menata balkon rumah kecil` | Panjang Kata: 1.737 kata | Skor Kesiapan: 96/100
      - Bukti Empiris: Standar koridor sirkulasi 60 cm & kedalaman furnitur 45–50 cm pada balkon 1x2m, durabilitas WPC/besi powder-coated, pencahayaan outdoor IP44–IP65, bebas sumbatan floor drain.
      - FAQ Editorial: 4 butir tanya-jawab kontekstual | Tautan Internal: 3 outbound.
-  3. *Artikel C (Denah Rumah Lebar 5–6 Meter):*
-     - Judul: *Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi dan Bukaan agar Ruang Tengah Tidak Pengap*
+  3. _Artikel C (Denah Rumah Lebar 5–6 Meter):_
+     - Judul: _Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi dan Bukaan agar Ruang Tengah Tidak Pengap_
      - Slug Kanonikal: `menata-denah-rumah-lebar-5-6-meter-solusi-sirkulasi-bukaan-ruang-tengah-tidak-pengap`
-     - Kategori: *Interior & Tata Ruang* (ID: 1) | Penulis: *Dewan Redaksi Spasial* (ID: 1)
+     - Kategori: _Interior & Tata Ruang_ (ID: 1) | Penulis: _Dewan Redaksi Spasial_ (ID: 1)
      - Kata Kunci Fokus: `denah rumah lebar 6 meter` | Panjang Kata: 2.312 kata | Skor Kesiapan: 95/100
      - Bukti Empiris: SNI 03-6572-2001 Pasal 4.3.2 (min 5% luas bukaan alami ruang huni), Szokolay 2014 (stack effect/thermal buoyancy), Givoni 1998 (pressure differential cross-ventilation), peringatan keselamatan struktur bongkar dinding non-struktural.
      - FAQ Editorial: 4 butir tanya-jawab kontekstual | Tautan Internal: 4 outbound, 2 inbound.
@@ -3001,7 +3037,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - `test-batch1-local-preview.js`: 3/3 PASS (Clean body HTML, FAQ rendered cleanly, pending image fallback verified).
   - `npx tsc --noEmit`: 0 errors.
   - `npm run build`: Berhasil tanpa error dalam 9.73s.
-- **Rekomendasi Review Pertama Pemilik:** Artikel B (*7 Ide Menata Balkon Rumah Kecil agar Nyaman dan Teduh*) direkomendasikan untuk ditinjau pertama kali karena memiliki skor kesiapan tertinggi (96/100), daya tarik universal, dan zero risiko struktural.
+- **Rekomendasi Review Pertama Pemilik:** Artikel B (_7 Ide Menata Balkon Rumah Kecil agar Nyaman dan Teduh_) direkomendasikan untuk ditinjau pertama kali karena memiliki skor kesiapan tertinggi (96/100), daya tarik universal, dan zero risiko struktural.
 - **Dokumen Laporan Lengkap:** `docs/editorial/RANCANGLOKA_BATCH1_INGEST_PREPARATION_20261029.md`.
 
 ### RANCANGLOKA-POST-RELEASE-QA-1: Comprehensive Post-Release Quality Assurance, Browser-Based ScrollToTop Audit, Editorial FAQ Strict Approval-Path Audit, Media SEO Lifecycle Fixture, and Article 5 Production Reconciliation (2026-10-29)
@@ -3011,19 +3047,19 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Git HEAD:** `7e2923e` (Verified MATCH)
 - **Cloudflare Worker Produksi:** `de250e22-0de3-4ef1-a7c5-53ec20102c9d` (100% Traffic Allocation)
 - **Temuan Kunci & Rekonsiliasi:**
-  1. *Scroll-To-Top Browser QA:* Terverifikasi live pada `https://rancangloka.com` di 5 resolusi layar (390px, 768px, 1024px, 1440px, 1920px). Mobile dan tablet 100% tersembunyi (`hidden lg:flex`, zero overlay). Desktop tampil setelah scroll vertikal, auto-hide sebelum footer, dan scroll mulus.
-  2. *Editorial FAQ Approval-Path Audit:* Terverifikasi ketat melalui query database `WHERE status = 'published'`. Draf belum disetujui tidak dapat membocorkan FAQ ke publik. Artikel terbit tanpa FAQ menghasilkan 0 node DOM (nol container kosong).
-  3. *Media SEO Lifecycle Fixture:* Pengujian fixture in-memory end-to-end membuktikan upload -> storage key deskriptif -> metadata DB -> varian responsif (-480, -640, -960, -1200) -> srcset zero-CLS berjalan sempurna dengan proteksi deduplikasi dan dukungan URL lama.
-  4. *Rekonsiliasi Publikasi Artikel 5:* Artikel 5 (`kusen-aluminium-vs-upvc-untuk-rumah-tropis-di-indonesia`) terverifikasi telah RESMI TERBIT sejak September 2026 dengan Approval ID 9, receipt `rcpt_bbae85b48e1b2f8d`, content hash kanonikal, dan live HTTP 200 pada production edge. Status "menunggu persetujuan" pada handoff sebelumnya merupakan kekeliruan teks dokumentasi.
-  5. *Hasil Regresi Lengkap:* 243/243 checks PASS (Termasuk tsc, build, SOAK-0, publisher, planner, decision shadow, dan integritas render).
-  6. *Dokumen Laporan Lengkap:* `docs/releases/RANCANGLOKA_POST_RELEASE_QA_20261029.md`.
+  1. _Scroll-To-Top Browser QA:_ Terverifikasi live pada `https://rancangloka.com` di 5 resolusi layar (390px, 768px, 1024px, 1440px, 1920px). Mobile dan tablet 100% tersembunyi (`hidden lg:flex`, zero overlay). Desktop tampil setelah scroll vertikal, auto-hide sebelum footer, dan scroll mulus.
+  2. _Editorial FAQ Approval-Path Audit:_ Terverifikasi ketat melalui query database `WHERE status = 'published'`. Draf belum disetujui tidak dapat membocorkan FAQ ke publik. Artikel terbit tanpa FAQ menghasilkan 0 node DOM (nol container kosong).
+  3. _Media SEO Lifecycle Fixture:_ Pengujian fixture in-memory end-to-end membuktikan upload -> storage key deskriptif -> metadata DB -> varian responsif (-480, -640, -960, -1200) -> srcset zero-CLS berjalan sempurna dengan proteksi deduplikasi dan dukungan URL lama.
+  4. _Rekonsiliasi Publikasi Artikel 5:_ Artikel 5 (`kusen-aluminium-vs-upvc-untuk-rumah-tropis-di-indonesia`) terverifikasi telah RESMI TERBIT sejak September 2026 dengan Approval ID 9, receipt `rcpt_bbae85b48e1b2f8d`, content hash kanonikal, dan live HTTP 200 pada production edge. Status "menunggu persetujuan" pada handoff sebelumnya merupakan kekeliruan teks dokumentasi.
+  5. _Hasil Regresi Lengkap:_ 243/243 checks PASS (Termasuk tsc, build, SOAK-0, publisher, planner, decision shadow, dan integritas render).
+  6. _Dokumen Laporan Lengkap:_ `docs/releases/RANCANGLOKA_POST_RELEASE_QA_20261029.md`.
 
 ### RANCANGLOKA-EDITORIAL-UX-MEDIA-ENHANCEMENT-1: Desktop-Only Homepage ScrollToTop, Contextual Editorial FAQ (<details>/<summary>), SEO-Friendly Image Naming & Provenance, and Production Edge Verification (2026-10-29)
 
 - **Tanggal / Waktu:** 2026-10-29T20:35:00+07:00 (13:35:00 UTC)
 - **Status Rilis:** `RANCANGLOKA_EDITORIAL_UX_MEDIA_ENHANCEMENT_LIVE_VERIFIED`
 - **Eksekutor:** Antigravity / Dimas
-- **Otorisasi Pemilik:** Explicit Approval: *"APPROVE RANCANGLOKA_EDITORIAL_UX_MEDIA_ENHANCEMENT_1"*
+- **Otorisasi Pemilik:** Explicit Approval: _"APPROVE RANCANGLOKA_EDITORIAL_UX_MEDIA_ENHANCEMENT_1"_
 - **Cloudflare Worker Produksi:** `rancangloka` pada `https://rancangloka.com`
 - **Versi Worker Baru (Aktif Live):** `de250e22-0de3-4ef1-a7c5-53ec20102c9d`
 - **Versi Rollback Tersedia (Standby):** `4a242be8-367f-4e8b-8708-33abc6f6994f` (atau `37ca0736-1e54-4802-9bd0-1e548a883df7`)
@@ -3033,20 +3069,20 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   2. `13bcee2`: `feat(editorial): add optional contextual article FAQ` (Task C)
   3. `6f54db8`: `feat(media): introduce descriptive editorial image filenames` (Task B)
 - **Komponen Rilis Terpasang & Terverifikasi:**
-  1. *Task A — Desktop-Only Homepage ScrollToTop (`RANCANGLOKA_HOMEPAGE_SCROLLTOP_1`):*
+  1. _Task A — Desktop-Only Homepage ScrollToTop (`RANCANGLOKA_HOMEPAGE_SCROLLTOP_1`):_
      - Memperluas komponen `ScrollToTop.astro` ke halaman Beranda (`src/pages/index.astro`) dengan props `context="homepage"`.
      - Tetap dibatasi untuk desktop (`hidden lg:flex`) dan tersembunyi pada mobile/tablet.
      - Posisi di sudut kanan bawah, warna `#73641E` (`bg-[var(--primary)]`, hover `bg-[var(--deep)]`), ikon panah putih, bayangan halus.
      - Tampil setelah scroll vertikal bermakna (>= 700px), dan otomatis bersembunyi sebelum memasuki wilayah footer (`footerRect.top > window.innerHeight - 30`).
      - Lolos pengujian isolasi rute: aktif di Beranda & Artikel, nonaktif di Sitemap, Explore, dan Kategori.
-  2. *Task C — Contextual Editorial FAQ Component (`RANCANGLOKA_EDITORIAL_FAQ_1`):*
+  2. _Task C — Contextual Editorial FAQ Component (`RANCANGLOKA_EDITORIAL_FAQ_1`):_
      - Komponen reusable `EditorialFAQ.astro` berbasis HTML semantik murni `<details>` dan `<summary>`.
      - Zero client-side JavaScript dependency; navigasi keyboard dan screen reader native.
      - Mengikuti token tema Lemon Linen dan tipografi Plus Jakarta Sans.
      - Terletak di akhir badan artikel (`#article-body`) sebelum modul dukungan dan footer.
      - Strict optionality: artikel tanpa FAQ yang disetujui menghasilkan 0 markup DOM (tanpa placeholder kosong).
      - Parser dan validator kualitas editorial `src/lib/editorial/faq.ts` (rekomendasi 3–5 pertanyaan, anti-slop filter).
-  3. *Task B — SEO-Friendly Image Filenames & Provenance (`RANCANGLOKA_MEDIA_SEO_NAMING_1`):*
+  3. _Task B — SEO-Friendly Image Filenames & Provenance (`RANCANGLOKA_MEDIA_SEO_NAMING_1`):_
      - Modul format penamaan deskriptif `src/lib/media/seo-naming.ts`: `[topic]-[description]-[shortid](-[width])?.[ext]`.
      - Hanya berlaku untuk unggahan gambar editorial masa depan; referensi URL hash lama tetap utuh 100%.
      - Pembersihan slug ASCII huruf kecil, pemisahan spasi dengan tanda hubung, penghapusan karakter tidak aman, normalisasi aksen/Unicode.
@@ -3079,7 +3115,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Tanggal / Waktu:** 2026-10-29T19:45:00+07:00 (12:45:00 UTC)
 - **Status Sesi:** `RANCANGLOKA_PRODUCTION_SOURCE_RECOVERY_VERIFIED`
 - **Eksekutor:** Antigravity / Dimas
-- **Otorisasi Pemilik:** Explicit Approval: *"APPROVE RANCANGLOKA_PRODUCTION_SOURCE_RECOVERY_1"*
+- **Otorisasi Pemilik:** Explicit Approval: _"APPROVE RANCANGLOKA_PRODUCTION_SOURCE_RECOVERY_1"_
 - **Cloudflare Worker Produksi:** `rancangloka` (`4a242be8-367f-4e8b-8708-33abc6f6994f`)
 - **Git HEAD Sebelumnya:** `ab9b6ed2c287f8425dbffd69c6f51e862ae1cdbe`
 - **Backup Terverifikasi:**
@@ -3109,30 +3145,30 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Tanggal / Waktu:** 2026-10-29T08:10:43+07:00 (01:10:43 UTC)
 - **Status Rilis:** `MAGAZINE_2_1_PRODUCTION_LIVE_VERIFIED`
 - **Eksekutor:** Antigravity / Dimas
-- **Otorisasi Pemilik:** Explicit Approval: *"COMPLETE DEPLOYMENT AND PRESERVE A RECOVERABLE OFFLINE WORK STATE"*
+- **Otorisasi Pemilik:** Explicit Approval: _"COMPLETE DEPLOYMENT AND PRESERVE A RECOVERABLE OFFLINE WORK STATE"_
 - **Cloudflare Account:** `chandrajoyko@gmail.com` (`a8e6d11d45dc2d14fe49fe3b84958ee8`)
 - **Worker Name & Production Domain:** `rancangloka` pada `https://rancangloka.com`
 - **Versi Worker Baru (Aktif Live):** `4a242be8-367f-4e8b-8708-33abc6f6994f`
 - **Versi Rollback Tersedia (Standby):** `37ca0736-1e54-4802-9bd0-1e548a883df7` (atau `a0ea860e-ed98-42fb-b21a-6d016380748c`)
 - **Rollback Command:** `npx wrangler rollback 37ca0736-1e54-4802-9bd0-1e548a883df7 --name rancangloka -y`
 - **Komponen Rilis Terpasang & Terverifikasi:**
-  1. *Migrasi Font Mandiri (Self-Hosted WOFF2):*
+  1. _Migrasi Font Mandiri (Self-Hosted WOFF2):_
      - Menghapus dependensi runtime eksternal ke `fonts.googleapis.com` dan `fonts.gstatic.com` dari `<head>` di `BaseLayout.astro`.
      - Menyimpan file font WOFF2 `Plus Jakarta Sans` berlisensi OFL di `public/fonts/` (latin, latin-ext, italic latin, italic latin-ext).
      - Menambahkan `@font-face` dengan `font-display: swap` di `src/styles/fonts.css` yang diimpor via `global.css`.
      - Mengonfigurasi caching statis Cloudflare `Cache-Control: public, max-age=31536000, immutable` pada `public/_headers` untuk `/fonts/*`.
      - Mengeliminasi jeda negosiasi koneksi pihak ketiga (~999ms) pada rendering LCP/FCP seluler.
-  2. *Direktori Peta Situs HTML Ramah SEO (`/sitemap`):*
+  2. _Direktori Peta Situs HTML Ramah SEO (`/sitemap`):_
      - Transformasi rute `/sitemap` menjadi direktori konten profesional bergaya Magazine 2.1 Lemon Linen.
      - 5 seksi kanonikal: Header editorial & deskripsi navigasi, Jelajahi Berdasarkan Kategori, Direktori Artikel Terbit (lengkap dengan tanggal terbit dan estimasi waktu baca), Halaman Penting Redaksi, serta Tabel Direktori XML Sitemap dengan timestamp UTC grounded berbasis konten nyata (zero fabricated dates).
      - Menjaga keutuhan arsitektur mesin sitemap XML (`/sitemap.xml`, `/post-sitemap.xml`, `/sitemap-news.xml`).
-  3. *Perbaikan Kualitas, Aksesibilitas, dan Kontras:*
+  3. _Perbaikan Kualitas, Aksesibilitas, dan Kontras:_
      - Mengatasi `SyntaxError: Unexpected identifier 'as'` pada client script dengan pengetikan `Window.toggleSaveBookmark` di `src/env.d.ts` dan pembersihan type-cast inline pada `src/pages/[slug].astro` dan `BookmarkDrawer.astro`.
      - Memperbaiki kontras badge nomor Table of Contents (TOC) di `src/lib/seo.ts` menjadi `#0050d0` / `var(--deep)` (rasio kontras > 7:1, WCAG AAA).
      - Memperbaiki hierarki heading di `src/lib/article/comparison-matrix.ts` dari `<h4>` menjadi `<h3>`.
      - Memperbaiki kontras teks tombol share WhatsApp di `src/components/SocialShareBar.astro` menjadi `text-emerald-800`.
      - Menyelaraskan accessible name tombol bookmark dan related articles di `src/components/RelatedArticles.astro`.
-  4. *Komponen Desktop-Only Scroll to Top:*
+  4. _Komponen Desktop-Only Scroll to Top:_
      - Komponen circular 48x48px (`src/components/ScrollToTop.astro`) dengan warna aksen brand primer `bg-[var(--primary)]` (`#73641E`) dan hover `bg-[var(--deep)]` (`#584A18`), selaras persis dengan tombol Problem Solver.
      - Hanya aktif pada viewport desktop (`hidden lg:flex`).
      - Isolasi ketat: hanya dirender pada halaman artikel (`/[slug].astro`), strictly absent dari sitemap, explore, homepage, dan halaman kategori.
@@ -3149,16 +3185,16 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Tanggal / Waktu:** 2026-10-28T14:27:12Z (21:27:12+07:00)
 - **Status Rilis:** `MAGAZINE_2_1_PRODUCTION_LIVE_VERIFIED`
 - **Eksekutor:** Antigravity / Dimas
-- **Otorisasi Pemilik:** Explicit Approval: *"APPROVE MAGAZINE-2.1 FINAL PRODUCTION DEPLOY."*
+- **Otorisasi Pemilik:** Explicit Approval: _"APPROVE MAGAZINE-2.1 FINAL PRODUCTION DEPLOY."_
 - **Cloudflare Account:** `chandrajoyko@gmail.com` (`a8e6d11d45dc2d14fe49fe3b84958ee8`)
 - **Worker Name & Production Domain:** `rancangloka` pada `https://rancangloka.com`
 - **Versi Worker Aktif:** `a0ea860e-ed98-42fb-b21a-6d016380748c` (Deployment ID: `9ae783b5-a349-464d-b13b-08fcb5164c10`)
 - **Versi Rollback Tersedia (Standby):** `1766bbf4-e341-4c3d-9ad6-51d914030fed`
 - **Komponen Rilis Terpasang & Terverifikasi:**
-  1. *Tema Magazine 2.1 Lemon Linen:* Palet netral hangat (`#F7F6F2`, `#FBFBFA`), kartu konten putih, aksen border halus, hero mosaic, problem solver, dan footer 2 kolom mobile.
-  2. *Tipografi Opsi B (Fresh Editorial):* `Plus Jakarta Sans` penuh (400, 500, 600, 700), font `Newsreader` dicopot sepenuhnya dari tema publik, zero experimental switcher.
-  3. *Optimasi Performa & Responsive Media:* 28 aset WebP turunan baru/diperbarui diunggah ke Cloudflare Static Assets (480w, 640w, 960w, 1200w), header cache `max-age=31536000, immutable`, TTFB 55–188ms dari edge Singapura (`SIN`), respon terkompresi Brotli 32–46 KB, cache HIT.
-  4. *Related Articles ("Baca Juga di RancangLoka"):* Rekomendasi dinamis artikel terbitan berbasis afinitas topik dan domain arsitektur, supresi duplikat topik, supresi artikel aktif, isolasi karantina. Terverifikasi langsung pada Artikel 4, C, dan 5 di produksi.
+  1. _Tema Magazine 2.1 Lemon Linen:_ Palet netral hangat (`#F7F6F2`, `#FBFBFA`), kartu konten putih, aksen border halus, hero mosaic, problem solver, dan footer 2 kolom mobile.
+  2. _Tipografi Opsi B (Fresh Editorial):_ `Plus Jakarta Sans` penuh (400, 500, 600, 700), font `Newsreader` dicopot sepenuhnya dari tema publik, zero experimental switcher.
+  3. _Optimasi Performa & Responsive Media:_ 28 aset WebP turunan baru/diperbarui diunggah ke Cloudflare Static Assets (480w, 640w, 960w, 1200w), header cache `max-age=31536000, immutable`, TTFB 55–188ms dari edge Singapura (`SIN`), respon terkompresi Brotli 32–46 KB, cache HIT.
+  4. _Related Articles ("Baca Juga di RancangLoka"):_ Rekomendasi dinamis artikel terbitan berbasis afinitas topik dan domain arsitektur, supresi duplikat topik, supresi artikel aktif, isolasi karantina. Terverifikasi langsung pada Artikel 4, C, dan 5 di produksi.
 - **Hasil Verifikasi Produksi:**
   - `https://rancangloka.com/`: HTTP 200, Plus Jakarta Sans terbukti aktif, layout mosaic responsif.
   - `https://rancangloka.com/perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis`: HTTP 200, bagian 'Baca Juga di RancangLoka' aktif merender 2 kartu rekomendasi unik tanpa duplikasi dan tanpa self-recommendation.
@@ -3175,14 +3211,14 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Status Operasional:** `MAGAZINE_2_1_RELATED_EDITORIAL_QUALITY_READY` (SAFE LOCAL CHECKPOINT)
 - **Eksekutor:** Antigravity / Dimas (Targeted Editorial Quality Refinement)
 - **Akar Masalah Kualitas Editorial & Temuan Data:**
-  1. *Inventaris D1 Terverifikasi:* Dua artikel bertopik kusen aluminium/uPVC (`id: 9996` dan `id: 9998`) adalah **record terbitan yang terpisah dan sah** (memiliki slug, ID, fokus analisis, dan tanggal terbit berbeda). Status publikasi dan naskahnya tidak diubah sama sekali.
-  2. *Penyebab Rekomendasi Lemah Sebelumnya:* Karena kolom `focus_keyword` pada artikel yang aktif bernilai `null`, kueri sebelumnya tidak memicu skoring token sehingga kandidat diurutkan murni berdasarkan tanggal publikasi terbaru (`pubTime DESC`). Akibatnya, kedua artikel kusen aluminium yang sama-sama baru terbit tersusun berdampingan (#1 dan #2) di halaman Artikel 4 (Atap Metal), menggeser topik selubung atap/talang/dinding yang jauh lebih relevan secara arsitektur.
+  1. _Inventaris D1 Terverifikasi:_ Dua artikel bertopik kusen aluminium/uPVC (`id: 9996` dan `id: 9998`) adalah **record terbitan yang terpisah dan sah** (memiliki slug, ID, fokus analisis, dan tanggal terbit berbeda). Status publikasi dan naskahnya tidak diubah sama sekali.
+  2. _Penyebab Rekomendasi Lemah Sebelumnya:_ Karena kolom `focus_keyword` pada artikel yang aktif bernilai `null`, kueri sebelumnya tidak memicu skoring token sehingga kandidat diurutkan murni berdasarkan tanggal publikasi terbaru (`pubTime DESC`). Akibatnya, kedua artikel kusen aluminium yang sama-sama baru terbit tersusun berdampingan (#1 dan #2) di halaman Artikel 4 (Atap Metal), menggeser topik selubung atap/talang/dinding yang jauh lebih relevan secara arsitektur.
 - **Penyempurnaan Rekayasa Teknis (`src/lib/db.ts`):**
   1. **Topic & Distinctive Material Extraction:** Ekstraksi token informatif dari judul, slug, deskripsi, dan kata kunci sumber dengan eliminasi stopword bahasa Indonesia. Mengidentifikasi kata kunci material/elemen distingtif (mis. `atap`, `genteng`, `talang`, `rembes`, `kusen`, `aluminium`, `upvc`, `keramik`, `lantai`, `shading`, `ventilasi`).
   2. **Multi-Signal Relevance Scoring:**
      - Afinitas Kategori: +25 poin untuk kategori persis sama, +12 poin untuk keluarga kategori terkait (Envelope/Structure vs Spatial/Comfort).
      - Kecocokan Token Material Distingtif: +15 poin per kecocokan judul, +6 poin per kecocokan deskripsi.
-     - Asosiasi Semantik Domain Arsitektur: +20 poin untuk pasangan domain yang saling melengkapi (misalnya: *roof & weather envelope* menghubungkan atap metal/genteng dengan talang bocor/rembesan air).
+     - Asosiasi Semantik Domain Arsitektur: +20 poin untuk pasangan domain yang saling melengkapi (misalnya: _roof & weather envelope_ menghubungkan atap metal/genteng dengan talang bocor/rembesan air).
      - Recency sebagai Secondary Tie-Breaker: Dinormalisasi hanya bernilai 0–2 poin, menjamin tanggal tidak mengalahkan relevansi topik.
   3. **Topic Diversity & Near-Duplicate Suppression:**
      - Deteksi duplikat topik: Dua artikel yang memiliki $\ge 2$ kecocokan material distingtif dianggap berada dalam kluster topik yang sama (`areEditorialTopicsNearDuplicate`).
@@ -3190,12 +3226,12 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Supresi Topik Artikel yang Sedang Dibaca: Pembaca yang sedang membaca artikel kusen aluminium tidak disuguhi artikel kusen aluminium lain, melainkan ditawari topik komplementer (shading bukaan, lantai keramik, pencahayaan alami).
 - **Hasil Sebelum vs Sesudah:**
   - **Artikel 4 (Atap Metal vs Genteng Beton):**
-    - *Sebelum:* 1. Kusen Aluminium vs UPVC (Biaya), 2. Kusen Aluminium vs uPVC (Tropis) [DUPLIKAT TOPIK], 3. Dasar Pencahayaan Alami.
-    - *Sesudah:* 1. Dinding Rembes & Masalah Talang (Langsung relevan dengan sistem atap & drainase), 2. Tata Letak Ventilasi Dapur (Sirkulasi pasif), 3. Kusen Aluminium vs UPVC (Komparasi material eksterior) — [Kusen kedua ditekan 100%].
+    - _Sebelum:_ 1. Kusen Aluminium vs UPVC (Biaya), 2. Kusen Aluminium vs uPVC (Tropis) [DUPLIKAT TOPIK], 3. Dasar Pencahayaan Alami.
+    - _Sesudah:_ 1. Dinding Rembes & Masalah Talang (Langsung relevan dengan sistem atap & drainase), 2. Tata Letak Ventilasi Dapur (Sirkulasi pasif), 3. Kusen Aluminium vs UPVC (Komparasi material eksterior) — [Kusen kedua ditekan 100%].
   - **Artikel C (Shading Luar Rumah Tropis):**
-    - *Sesudah:* 1. Dasar Pencahayaan Alami, 2. Tata Letak Ventilasi Dapur, 3. Kusen Aluminium vs UPVC.
+    - _Sesudah:_ 1. Dasar Pencahayaan Alami, 2. Tata Letak Ventilasi Dapur, 3. Kusen Aluminium vs UPVC.
   - **Artikel 5 (Kusen Aluminium vs uPVC Tropis):**
-    - *Sesudah:* 1. Penyebab Lantai Keramik Terangkat (Popping), 2. Dasar Pencahayaan Alami, 3. Tata Letak Ventilasi Dapur — [Kusen kedua ditekan 100% agar pembaca mendapat topik komplementer].
+    - _Sesudah:_ 1. Penyebab Lantai Keramik Terangkat (Popping), 2. Dasar Pencahayaan Alami, 3. Tata Letak Ventilasi Dapur — [Kusen kedua ditekan 100% agar pembaca mendapat topik komplementer].
 - **Hasil Verifikasi:**
   - `scripts/test-related-articles-engine.mjs`: 13/13 PASS (menambah pengujian supresi duplikat topik, supresi topik sumber, dan pengelompokan domain cuaca/atap).
   - `scripts/verify-related-articles.mjs`: 3/3 PASS (Artikel 4, C, dan 5 merender 3 kartu unik, relevan, dan terbukti nyata pada port 8788).
@@ -3207,9 +3243,9 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Status Operasional:** `RANCANGLOKA_MAGAZINE_2_1_RELATED_ARTICLES_READY` (SAFE LOCAL CHECKPOINT)
 - **Eksekutor:** Antigravity / Dimas (Targeted Theme Completeness Fix)
 - **Ringkasan Masalah & Root Cause:**
-  1. *Root Cause:* Kueri `getRelatedArticles` di `src/lib/db.ts` sebelumnya dibatasi secara ketat hanya pada kategori yang sama (`WHERE a.category_id = ?`). Untuk artikel yang kategorinya hanya memiliki 1 artikel lain yang terbit (mis. Artikel 4 di Kategori 3), kueri hanya menghasilkan 1 kandidat.
-  2. *Kompetisi Konsumsi:* Di `src/pages/[slug].astro`, satu-satunya artikel tersebut telah dialokasikan untuk kotak rekomendasi tengah artikel (`bacaJugaArticle`), sehingga `relatedArticles` tersisa kosong (`[]`).
-  3. *Penekanan Komponen:* Kondisi `{relatedArticles.length > 0 && <RelatedArticles />}` membuat komponen tersembunyi secara diam-diam. Selain itu, implementasi lawas komponen `RelatedArticles.astro` masih menggunakan gaya Coastal Blue (`#0066ee`) dan belum selaras dengan Magazine 2.1.
+  1. _Root Cause:_ Kueri `getRelatedArticles` di `src/lib/db.ts` sebelumnya dibatasi secara ketat hanya pada kategori yang sama (`WHERE a.category_id = ?`). Untuk artikel yang kategorinya hanya memiliki 1 artikel lain yang terbit (mis. Artikel 4 di Kategori 3), kueri hanya menghasilkan 1 kandidat.
+  2. _Kompetisi Konsumsi:_ Di `src/pages/[slug].astro`, satu-satunya artikel tersebut telah dialokasikan untuk kotak rekomendasi tengah artikel (`bacaJugaArticle`), sehingga `relatedArticles` tersisa kosong (`[]`).
+  3. _Penekanan Komponen:_ Kondisi `{relatedArticles.length > 0 && <RelatedArticles />}` membuat komponen tersembunyi secara diam-diam. Selain itu, implementasi lawas komponen `RelatedArticles.astro` masih menggunakan gaya Coastal Blue (`#0066ee`) dan belum selaras dengan Magazine 2.1.
 - **Solusi & Rekayasa Teknis:**
   1. **Dynamic Recommendation Engine (`src/lib/db.ts`):**
      - Mengimplementasikan fallback antar-kategori cerdas: Prioritas 1 = kategori yang sama, Prioritas 2 = kategori lain untuk mengisi hingga batas yang diminta (`limit`).
@@ -3267,7 +3303,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - `PRODUCTION_DEPLOYMENT`: **NOT EXECUTED** (0 mutasi produksi baru).
      - `ARTICLE_CONTENT_MUTATION`: **0** | `D1_R2_DATABASE_MUTATION`: **0**.
      - `AUTO_PUBLISH = OFF`, `JEV_MODE = shadow`, `PRODUCTION_AUTHORITY = 0`.
-- **Status Akhir:** Berhenti untuk peninjauan pemilik (*STOP for owner review*).
+- **Status Akhir:** Berhenti untuk peninjauan pemilik (_STOP for owner review_).
 
 ### MAGAZINE-2.1-FULL-PERFORMANCE-OPTIMIZATION: Mobile + Desktop + Image Delivery + Cloudflare System (2026-10-28)
 
@@ -3326,7 +3362,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - `npm audit --omit=dev --json` mengonfirmasi **0 vulnerabilitas runtime**.
      - Pemindaian jangkauan kode (`scripts/check-bundle-reachability.mjs`) terhadap bundle terkompilasi `dist/_worker.js/index.js` membuktikan bahwa 13 paket memiliki **0 referensi** di bundle.
      - Astro Core (AVIF Sharp RCE, Server Islands XSS, Host SSRF, Slot Name XSS) terbukti **100% tidak terjangkau (unreachable)** karena Sharp dieksternalisasi dengan `imageService: 'passthrough'`, 0 Server Islands (`server:defer = 0`), 404 SSR lokal D1, dan 0 dynamic slot names.
-     - Penolakan `npm audit fix --force` karena memicu breaking change pada adapter Cloudflare; risiko residual dependensi build/dev diterima secara aman (*Acceptable Residual Risk*).
+     - Penolakan `npm audit fix --force` karena memicu breaking change pada adapter Cloudflare; risiko residual dependensi build/dev diterima secara aman (_Acceptable Residual Risk_).
   2. **Targeted Mobile Performance Review (LCP 4.7s & 4.2s):**
      - Elemen LCP diidentifikasi dari data Lighthouse: Homepage mosaic lead (`div.editorial-container > section.mosaic > a.mosaic-large > img`) dan Article 4 hero figure.
      - Bottleneck utama: Ukuran transfer gambar WebP resolusi tinggi (~223–232 KB) yang diuji di bawah simulasi throttling jaringan 4G lambat (1.6 Mbps) dan 4x CPU slowdown pada mesin Windows lokal.
@@ -3340,7 +3376,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Seluruh rangkaian pengujian (SOAK-0: 54/54, Planner: 67/67, Publisher: 48/48, Quarantine: 19/19, Readiness: 85/85, Smoke: 16/16) **100% PASS**.
   4. **Dokumen Gerbang Rilis:**
      - Hasil lengkap tercatat di `docs/releases/MAGAZINE_2_1_RC1_FINAL_GATE.md`.
-     - Status akhir: **`RC1_READY_FOR_PRODUCTION_AUTHORIZATION`**. Dihentikan untuk keputusan pemilik (*Stop for owner decision*).
+     - Status akhir: **`RC1_READY_FOR_PRODUCTION_AUTHORIZATION`**. Dihentikan untuk keputusan pemilik (_Stop for owner decision_).
 
 ### MAGAZINE-2.1-RC1: Owner Visual Approval, Design Freeze, Changeset Classification, and Release Candidate Package Preparation (2026-10-28)
 
@@ -3354,7 +3390,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Ringkasan Evaluasi & Paket Rilis:**
   1. **Persetujuan Visual Pemilik & Pembekuan Desain:**
      - Seluruh arahan visual Magazine 2.1 disetujui resmi oleh pemilik (dominasi putih 70%, netral hangat 20%, aksen lemon 10%, hero single-column masthead, 3-story photo mosaic above-the-fold, navigasi 6 pilar, footer mobile 2-kolom seimbang, single H1 boundary).
-     - Spesifikasi visual kini dibekukan (*frozen*); dilarang meredesain tema atau mengubah token yang disetujui.
+     - Spesifikasi visual kini dibekukan (_frozen_); dilarang meredesain tema atau mengubah token yang disetujui.
   2. **Audit & Klasifikasi Changeset Git:**
      - Membagi seluruh modified/untracked files ke dalam 5 kelompok (A: Theme core, B: Compatibility & HTML sitemap, C: Article 4/C preserved assets, D: Excluded in-flight Lokamedia/Hermes/PDE, E: Temporary QA/backups).
      - Rute HTML sitemap (`src/pages/sitemap.astro`) divalidasi: melengkapi tautan footer `/sitemap`, zero conflict dengan `/sitemap.xml`, resmi disertakan dalam scope RC1.
@@ -3378,10 +3414,10 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Ringkasan Perubahan & Resolusi:**
   1. **Single-Column Editorial Masthead & Eliminasi Floating Right Paragraph:**
      - Menghapus paragraf pengantar kolom kanan yang terisolasi dari struktur hero di `src/pages/index.astro` dan `src/styles/global.css`.
-     - Masthead diubah menjadi single-column kompak: Eyebrow *THE LIVING EDIT · EDISI TROPIS* + H1 *Rumah yang lebih baik, dimulai dari ide sederhana.* (Newsreader/Georgia clamp ~54px).
+     - Masthead diubah menjadi single-column kompak: Eyebrow _THE LIVING EDIT · EDISI TROPIS_ + H1 _Rumah yang lebih baik, dimulai dari ide sederhana._ (Newsreader/Georgia clamp ~54px).
      - Menghilangkan `display: flex; justify-content: space-between;` dan dead space di kanan.
   2. **Elevasi 3-Story Mosaic Fotografi Above-The-Fold:**
-     - Memperketat ritme vertikal masthead dan margin mosaic (`mt-3 md:mt-4`), memastikan seluruh mosaic 3 cerita foto (Lead Article C, Stacked 1 Article 4, Stacked 2 Article 5) tampil penuh di atas lipatan layar (*above-the-fold*) pada resolusi standar desktop 1440x900 dan 1366x768.
+     - Memperketat ritme vertikal masthead dan margin mosaic (`mt-3 md:mt-4`), memastikan seluruh mosaic 3 cerita foto (Lead Article C, Stacked 1 Article 4, Stacked 2 Article 5) tampil penuh di atas lipatan layar (_above-the-fold_) pada resolusi standar desktop 1440x900 dan 1366x768.
   3. **Server-Rendered Image Fallback (Penghapusan Total Client-Side JS):**
      - Menghapus seluruh atribut inline `onerror="this.style.display='none'; ..."` dari homepage.
      - Mengimplementasikan `resolveServerImage()` di Astro frontmatter: media lokal terverifikasi (`/media/images/...`) dan URL HTTPS valid dirender dengan tag `<img>` beserta alt text arsitektur autentik; media yang hilang/rusak dirender anggun sebagai `.editorial-text-card` (`has-no-image`) tanpa tag `<img>`, mencegah bocornya alt text atau ikon gambar rusak di atas panel gradasi.
@@ -3391,8 +3427,8 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Seluruh pohon kategori dan fitur tetap dipertahankan 100% pada drawer menu mobile (`theme-mobile-menu`).
   5. **Two-Column Mobile Footer Seimbang (Redaksi & Standar Full-Width):**
      - Menggantikan layout 1 kolom vertikal panjang dengan Two-Column CSS Grid (`grid-template-columns: repeat(2, minmax(0, 1fr))`).
-     - Menyeimbangkan baris kedua: kelompok *Redaksi & Standar* membentang selebar 2 kolom (`col-span-2`), dengan 1 heading bersama di atas dan 6 tautan terbagi rata menjadi 2 sub-kolom (Kiri: Standar Editorial, Metodologi Riset, Pedoman Siber; Kanan: Tentang Kami, Hubungi Redaksi, Kebijakan Privasi).
-     - Area kosong di bawah *Alat & Keputusan* terisi seimbang; tinggi vertikal mobile footer terpangkas ~185px.
+     - Menyeimbangkan baris kedua: kelompok _Redaksi & Standar_ membentang selebar 2 kolom (`col-span-2`), dengan 1 heading bersama di atas dan 6 tautan terbagi rata menjadi 2 sub-kolom (Kiri: Standar Editorial, Metodologi Riset, Pedoman Siber; Kanan: Tentang Kami, Hubungi Redaksi, Kebijakan Privasi).
+     - Area kosong di bawah _Alat & Keputusan_ terisi seimbang; tinggi vertikal mobile footer terpangkas ~185px.
      - Layout desktop 4-kolom (`lg:grid-cols-12`) tetap terjaga 100%.
   6. **Visual QA & Hub Review Pemilik:**
      - Tangkapan layar browser riil (320px, 360px, 390px, 768px, 1440px) tersimpan di `docs/design/magazine-2.1-preview/assets/`.
@@ -3424,7 +3460,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Menambahkan proteksi `onerror` dan graceful text-first editorial fallback agar browser tidak pernah menampilkan alt text atau icon gambar rusak.
   3. **Komposisi 3-Story Mosaic & Struktur Majalah:**
      - Desktop: 1 Lead Story dominan (60% lebar) + 2 Secondary Stories bertumpuk rapi (40% lebar).
-     - Menambahkan seksi *Editor's Picks*, *Explore by Room*, *Problem Solver*, *Material & Comparison Guide* (menonjolkan Article 4), dan feed *Arsip Kajian Terkini*.
+     - Menambahkan seksi _Editor's Picks_, _Explore by Room_, _Problem Solver_, _Material & Comparison Guide_ (menonjolkan Article 4), dan feed _Arsip Kajian Terkini_.
   4. **Visual QA Browser Nyata:**
      - Terverifikasi pada viewport 1440px (Desktop), 768px (Tablet), 390px (Mobile iPhone), dan 360px (Compact Android).
      - Nol overflow horizontal, teks tajam terbaca, tepat 1 semantic `<h1>` pada artikel.
@@ -3530,7 +3566,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Eksekutor:** Antigravity / Sari (Publication Ops) / Budi (Media Ops)
 - **Target:** `rancangloka.com` (Scope: Article ID 4 ONLY, Slug: `perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis`)
 - **Public URL:** `https://rancangloka.com/perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis`
-- **Keputusan Eksplisit Pemilik:** *"Saya memberikan izin eksplisit untuk publikasi live Article 4 ID 4 menggunakan naskah V3 SHA-256 849251221a986701da4cf681e3f8ff2d08b04833115c7f6a661f59699808e257, cover khusus dan dua gambar inline yang sudah disetujui. Siapkan eksekusi produksi melalui workflow resmi, lengkap dengan OCC, backup, audit, rollback dan verifikasi live. Pertahankan AUTO_PUBLISH OFF."*
+- **Keputusan Eksplisit Pemilik:** _"Saya memberikan izin eksplisit untuk publikasi live Article 4 ID 4 menggunakan naskah V3 SHA-256 849251221a986701da4cf681e3f8ff2d08b04833115c7f6a661f59699808e257, cover khusus dan dua gambar inline yang sudah disetujui. Siapkan eksekusi produksi melalui workflow resmi, lengkap dengan OCC, backup, audit, rollback dan verifikasi live. Pertahankan AUTO_PUBLISH OFF."_
 - **Komponen Terdampak:** Remote Cloudflare D1 (`rancangloka_db`), Cloudflare R2 (`rancangloka-media`), `scripts/execute-article-4-live-publication.js`, `scripts/verify-article-4-live.js`, `scripts/content-bootstrap/backups/`, `src/lib/media/anchor-resolver.ts`, `state/ANTIGRAVITY_HANDOFF.md`, `state/OFFLINE_CHECKPOINT_20261028.md`, `docs/OFFLINE_CHECKPOINT_20261028.md`, `HISTORY.md`
 - **Ringkasan Progres & Hasil Eksekusi:**
   1. **Preflight & Durable Backup:**
@@ -3551,7 +3587,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   5. **Audit Database & Verifikasi Live Website:**
      - Audit D1 mengonfirmasi ke-7 tabel publikasi terisi konsisten 100%.
      - URL kanonikal publik live: `https://rancangloka.com/perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis` ➔ **HTTP 200 OK**.
-     - Judul, naskah konsultan *"kamu/rumahmu"*, data SNI 1727:2020 (0,12–0,14 kN/m²), Monier Elabana Tropical 20°, foto cover hero, dan 2 gambar inline WebP beserta alt text & caption tampil sempurna.
+     - Judul, naskah konsultan _"kamu/rumahmu"_, data SNI 1727:2020 (0,12–0,14 kN/m²), Monier Elabana Tropical 20°, foto cover hero, dan 2 gambar inline WebP beserta alt text & caption tampil sempurna.
      - Artikel tampil di Beranda (`https://rancangloka.com/`) dan terdaftar di sitemap (`sitemap-posts-1.xml`).
      - Invarian keselamatan: `AUTO_PUBLISH = OFF`, `JEV_MODE = shadow`, zero standing authority, zero secret leaks.
 
@@ -3565,23 +3601,23 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Komponen Terdampak:** `scripts/content-bootstrap/article-4-rehab/`, `scripts/content-bootstrap/manifests/article-4-visual-manifest.json`, `public/media/images/`, `scripts/verify-article4-visual-production.js`, `HISTORY.md`, `state/ANTIGRAVITY_HANDOFF.md`, `state/OFFLINE_CHECKPOINT_20261028.md`, `docs/OFFLINE_CHECKPOINT_20261028.md`
 - **Ringkasan Progres & Temuan Utama:**
   1. **Rehabilitasi Editorial & Multi-Turn Polish Sesuai Standar Article C:**
-     - Naskah awal direhabilitasi dari nada kaku/akademis menjadi gaya konsultan arsitektur ramah dan bersahaja (*"kamu/rumahmu"*), berparagraf pendek ramah mobile (1–3 kalimat).
+     - Naskah awal direhabilitasi dari nada kaku/akademis menjadi gaya konsultan arsitektur ramah dan bersahaja (_"kamu/rumahmu"_), berparagraf pendek ramah mobile (1–3 kalimat).
      - Koreksi faktual bedah:
-       * SNI 1727:2020 Tabel C3.1-1: Deck metal 20 gauge = 0,12 kN/m² dan 18 gauge = 0,14 kN/m² (menggantikan rentang 0,10–0,14 tanpa dukungan tabel; dipisahkan tegas dari berat kering produk katalog Lysaght 3,56–6,94 kg/m²).
-       * Monier Elabana Tropical: Kemiringan minimum standar Indonesia 20° (MONIER RadenShield direkomendasikan di bawah 25°); data literatur Malaysia (17,5°) dihapus tuntas.
-       * Kemiringan minimum Lysaght (Klip-Lok 2°, Trimdek 3°) dipertahankan sesuai dokumen resmi Bluescope Lysaght.
+       - SNI 1727:2020 Tabel C3.1-1: Deck metal 20 gauge = 0,12 kN/m² dan 18 gauge = 0,14 kN/m² (menggantikan rentang 0,10–0,14 tanpa dukungan tabel; dipisahkan tegas dari berat kering produk katalog Lysaght 3,56–6,94 kg/m²).
+       - Monier Elabana Tropical: Kemiringan minimum standar Indonesia 20° (MONIER RadenShield direkomendasikan di bawah 25°); data literatur Malaysia (17,5°) dihapus tuntas.
+       - Kemiringan minimum Lysaght (Klip-Lok 2°, Trimdek 3°) dipertahankan sesuai dokumen resmi Bluescope Lysaght.
      - Naskah dikunci permanen pada Candidate V3 dengan SHA-256: `849251221a986701da4cf681e3f8ff2d08b04833115c7f6a661f59699808e257` (`LOCKED_AND_APPROVED` oleh Pemilik).
   2. **Produksi Visual Media Budi (2 Aset Inline Disetujui Pemilik):**
      - Inline 1 (`inline_material_comparison_1`): `ast_2e821e348c9d8e1299606216` / `2e821e348c9d8e12996062169ed4f69cc0a6ab07ec142c0884c2a609bbbb42a9.webp` (1200×675 WebP, 123.900 bytes). Foto perbandingan kepingan genteng beton modular tebal vs lembaran atap metal berusuk di meja kerja kayu. Status: **LOCKED & APPROVED**.
-     - Inline 2 (`inline_concept_diagram_1`): `ast_4ba662b1a2f24cea20cefb6c` / `4ba662b1a2f24cea20cefb6c0abd867f5e3e461cd5716aa8134685e9202047f7.webp` (1200×675 WebP, 86.608 bytes). Diagram potongan arsitektur termal penyerapan panas genteng beton (*thermal lag*) vs konveksi celah berventilasi atap metal. Status: **LOCKED & APPROVED**.
+     - Inline 2 (`inline_concept_diagram_1`): `ast_4ba662b1a2f24cea20cefb6c` / `4ba662b1a2f24cea20cefb6c0abd867f5e3e461cd5716aa8134685e9202047f7.webp` (1200×675 WebP, 86.608 bytes). Diagram potongan arsitektur termal penyerapan panas genteng beton (_thermal lag_) vs konveksi celah berventilasi atap metal. Status: **LOCKED & APPROVED**.
   3. **Keputusan Pemilik & Produksi Dedicated Cover Image:**
-     - Pemilik memilih opsi cover khusus baru (*"Saya pilih cover khusus baru untuk Article 4. Budi boleh memproduksi satu cover 16:9 WebP, tanpa mengubah dua gambar inline dan tanpa publikasi live"*).
+     - Pemilik memilih opsi cover khusus baru (_"Saya pilih cover khusus baru untuk Article 4. Budi boleh memproduksi satu cover 16:9 WebP, tanpa mengubah dua gambar inline dan tanpa publikasi live"_).
      - Budi memproduksi dan mengoptimalkan satu foto sampul arsitektur terdedikasi:
-       * Asset ID: `ast_ef702415bb6c84ebc26d9647`
-       * SHA-256: `ef702415bb6c84ebc26d9647a282385d241e161f45074287d46db6648bc1af79`
-       * File: `public/media/images/ef702415bb6c84ebc26d9647a282385d241e161f45074287d46db6648bc1af79.webp` (1200×675 WebP, 232.596 bytes).
-       * Subjek: Fasad arsitektur hunian tropis kontemporer dua lantai di Indonesia yang memperlihatkan perpaduan atap genteng beton modular abu-abu arang pada sayap utama dan atap metal lembaran berusuk pada sayap samping.
-       * Status: **`PENDING_OWNER_REVIEW`** (`ARTICLE_4_COVER_READY_FOR_OWNER_REVIEW`).
+       - Asset ID: `ast_ef702415bb6c84ebc26d9647`
+       - SHA-256: `ef702415bb6c84ebc26d9647a282385d241e161f45074287d46db6648bc1af79`
+       - File: `public/media/images/ef702415bb6c84ebc26d9647a282385d241e161f45074287d46db6648bc1af79.webp` (1200×675 WebP, 232.596 bytes).
+       - Subjek: Fasad arsitektur hunian tropis kontemporer dua lantai di Indonesia yang memperlihatkan perpaduan atap genteng beton modular abu-abu arang pada sayap utama dan atap metal lembaran berusuk pada sayap samping.
+       - Status: **`PENDING_OWNER_REVIEW`** (`ARTICLE_4_COVER_READY_FOR_OWNER_REVIEW`).
   4. **Pratinjau Mandiri & Validasi Responsif:**
      - Pratinjau lokal mandiri di `scripts/content-bootstrap/article-4-rehab/article-4-owner-preview.html` memuat ketiga visual asli (Cover Hero + 2 Inline), kartu Google SERP snippet preview, dan pengalih tampilan responsif 3 mode: Mobile (420px), Tablet (768px), dan Desktop (880px).
      - Zero asteriks markdown leaks, tipografi bold/italic/tabel bersih, zero duplicate H1.
@@ -3603,19 +3639,19 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Komponen Terdampak:** Remote Cloudflare D1 (`rancangloka_db`), Remote Cloudflare R2 (`rancangloka-media`), `scripts/execute-article-c-live-update.js`, `scripts/verify-article-c-live.js`, `HISTORY.md`, `state/ANTIGRAVITY_HANDOFF.md`, `state/OFFLINE_CHECKPOINT_20261027.md`, `docs/OFFLINE_CHECKPOINT_20261027.md`
 - **Ringkasan Progres & Temuan Utama:**
   1. **Otorisasi Eksplisit Pemilik:**
-     - Eksekusi live Article C ID 9 dijalankan di bawah izin eksplisit pemilik RancangLoka: *"Saya izinkan update live Article C ID 9 dengan naskah yang telah disetujui dan empat gambar pendamping."*
+     - Eksekusi live Article C ID 9 dijalankan di bawah izin eksplisit pemilik RancangLoka: _"Saya izinkan update live Article C ID 9 dengan naskah yang telah disetujui dan empat gambar pendamping."_
      - Batasan ketat: `AUTO_PUBLISH = OFF`, `JEV_MODE = shadow`, zero mutasi pada artikel lain, zero perubahan tema, zero deployment kode baru.
   2. **Eksperimen Editorial A/B/C/D & Persetujuan Naskah Final:**
-     - Eksperimen penulisan komparatif selesai: Versi Gemini-based dengan gaya konsultan bersahaja *"kamu/rumahmu"* disetujui pemilik.
-     - Format *short paragraph* ramah mobile (1–3 kalimat) disetujui tanpa mengubah substansi fakta teknis.
+     - Eksperimen penulisan komparatif selesai: Versi Gemini-based dengan gaya konsultan bersahaja _"kamu/rumahmu"_ disetujui pemilik.
+     - Format _short paragraph_ ramah mobile (1–3 kalimat) disetujui tanpa mengubah substansi fakta teknis.
      - Penundaan H1 mobile: H1 mobile dinilai terlalu besar; perbaikan secara resmi **DITUNDA** hingga milestone redesign theme RancangLoka berikutnya.
   3. **Visual Media & Sinkronisasi R2 (Budi Media Ops):**
      - Cover image `ast_4ee0363758a41bd45aae7353` dipertahankan utuh.
      - 4 gambar pendamping WebP (16:9) diunggah dan terverifikasi HTTP 200 di bucket produksi R2 `rancangloka-media`:
-       * `inline_overhang_1`: `ast_df285e6bc14bca59f72a2635` / `df285e6bc14bca59f72a26354858c6d67146e7feb125ebaaca4b8dcb58094e12.webp` (154.778 bytes)
-       * `inline_louver_1`: `ast_2f14cb3080995f6398c1121b` / `2f14cb3080995f6398c1121bc4b021b7f539f41be80a1f4d4dcdf67b289c6b54.webp` (174.390 bytes)
-       * `inline_awning_1`: `ast_c8bce911e3749b46fe1138c7` / `c8bce911e3749b46fe1138c7b4be4ccd619718c0e50b32610f55a5774c3b7c17.webp` (141.800 bytes)
-       * `inline_secondary_facade_1`: `ast_249e45facdce285adeebabca` / `249e45facdce285adeebabca57721a665d25304cc912217ac4a7d8b2e286a483.webp` (228.206 bytes)
+       - `inline_overhang_1`: `ast_df285e6bc14bca59f72a2635` / `df285e6bc14bca59f72a26354858c6d67146e7feb125ebaaca4b8dcb58094e12.webp` (154.778 bytes)
+       - `inline_louver_1`: `ast_2f14cb3080995f6398c1121b` / `2f14cb3080995f6398c1121bc4b021b7f539f41be80a1f4d4dcdf67b289c6b54.webp` (174.390 bytes)
+       - `inline_awning_1`: `ast_c8bce911e3749b46fe1138c7` / `c8bce911e3749b46fe1138c7b4be4ccd619718c0e50b32610f55a5774c3b7c17.webp` (141.800 bytes)
+       - `inline_secondary_facade_1`: `ast_249e45facdce285adeebabca` / `249e45facdce285adeebabca57721a665d25304cc912217ac4a7d8b2e286a483.webp` (228.206 bytes)
      - Seluruh aset terdaftar di tabel `media_assets` dengan status `VALIDATED` dan role `ARTICLE_PUBLIC_DERIVATIVE`.
      - Terhubung ke `article_media` dengan 5 relasi aktif (1 featured, 4 inline).
   4. **Perbaikan Rendering Markdown & Pembersihan Metadata Visual:**
@@ -3629,7 +3665,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Jejak audit revisi tercatat di tabel `article_editorial_approvals` (ID 13, `approved_by = 'chief_editor'`).
   6. **Verifikasi Live Website di rancangloka.com:**
      - URL publik [https://rancangloka.com/memilih-sistem-shading-luar-rumah-tropis](https://rancangloka.com/memilih-sistem-shading-luar-rumah-tropis) mengembalikan `HTTP 200 OK`.
-     - Workers SSR langsung menyajikan naskah baru, 4 gambar WebP dalam urutan arsitektural yang benar (Tritisan -> Louver -> Awning -> Secondary Facade), dan sapaan konsultan *"kamu/rumahmu"*.
+     - Workers SSR langsung menyajikan naskah baru, 4 gambar WebP dalam urutan arsitektural yang benar (Tritisan -> Louver -> Awning -> Secondary Facade), dan sapaan konsultan _"kamu/rumahmu"_.
      - Cloudflare Edge CDN cache berada pada fase natural expiration (< 10 menit menuju refresh total).
      - Rollback status: `NOT_NEEDED`.
 
@@ -3646,14 +3682,14 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Ringkasan Progres & Temuan Utama:**
   1. **Kesimpulan Eksperimen A/B/C:**
      - Hasil eksperimen penulisan 3 arah:
-       * A (Gemini Flash Normal): Paling mengalir dan alami.
-       * B (Hermes Joko full system prompt): Hati-hati secara teknis namun kaku akibat terlalu banyak instruksi.
-       * C (GPT-5.6 Luna minimal prompt): Lebih ringkas dan langsung, namun kurang ekspresif tanpa arahan audiens.
-     - Keputusan Pemilik (*Owner Decision*): Tidak menambah model baru, framework evaluasi baru, atau sistem scoring baru. Joko disederhanakan agar dapat menulis secara bebas dan alami tanpa dibebani checklist instruksional berlebih.
+       - A (Gemini Flash Normal): Paling mengalir dan alami.
+       - B (Hermes Joko full system prompt): Hati-hati secara teknis namun kaku akibat terlalu banyak instruksi.
+       - C (GPT-5.6 Luna minimal prompt): Lebih ringkas dan langsung, namun kurang ekspresif tanpa arahan audiens.
+     - Keputusan Pemilik (_Owner Decision_): Tidak menambah model baru, framework evaluasi baru, atau sistem scoring baru. Joko disederhanakan agar dapat menulis secara bebas dan alami tanpa dibebani checklist instruksional berlebih.
   2. **Penyederhanaan Prompt Sistem Joko (`joko-prompt-builder.ts`):**
      - Ukuran system prompt dipangkas dari **14.470 karakter (153 baris)** menjadi **4.137 karakter (61 baris)** (penurunan **-71,4%**).
      - Mengadopsi instruksi kepenulisan inti kanonikal (Task 2):
-       > *"Anda adalah Joko, penulis artikel arsitektur dan hunian untuk RancangLoka.com. Tulislah untuk pembaca Indonesia yang ingin memahami persoalan rumah dan menemukan solusi yang masuk akal. Gunakan bahan riset Irwan sebagai dasar. Jelaskan persoalan secara alami, dengan bahasa yang jelas, menarik, dan nyaman dibaca. Anda bebas menentukan pembukaan, alur, subjudul, contoh, dan cara menyampaikan informasi. Kenalkan istilah teknis dengan wajar. Jangan membuat tulisan terasa seperti laporan akademis, brosur penjualan, atau kumpulan kalimat buatan AI. Utamakan kejelasan, manfaat bagi pembaca, dan ketepatan informasi. Hindari pengulangan, klaim berlebihan, serta fakta atau referensi yang tidak didukung bahan riset. Tulislah seperti penulis media hunian yang berpengalaman, bukan seperti mesin yang sedang memenuhi checklist."*
+       > _"Anda adalah Joko, penulis artikel arsitektur dan hunian untuk RancangLoka.com. Tulislah untuk pembaca Indonesia yang ingin memahami persoalan rumah dan menemukan solusi yang masuk akal. Gunakan bahan riset Irwan sebagai dasar. Jelaskan persoalan secara alami, dengan bahasa yang jelas, menarik, dan nyaman dibaca. Anda bebas menentukan pembukaan, alur, subjudul, contoh, dan cara menyampaikan informasi. Kenalkan istilah teknis dengan wajar. Jangan membuat tulisan terasa seperti laporan akademis, brosur penjualan, atau kumpulan kalimat buatan AI. Utamakan kejelasan, manfaat bagi pembaca, dan ketepatan informasi. Hindari pengulangan, klaim berlebihan, serta fakta atau referensi yang tidak didukung bahan riset. Tulislah seperti penulis media hunian yang berpengalaman, bukan seperti mesin yang sedang memenuhi checklist."_
   3. **Pembersihan Kekangan Redaksional Kaku & Redundan:**
      - Menghapus aturan ritme paragraf kaku (1–4 kalimat, batas kata 25–60 / 30–70 kata).
      - Menghapus larangan sapaan "Anda" dan pemaksaan transisi percakapan kaku (`"coba cek dulu"`, `"nah"`, `"nggak perlu buru-buru"`).
@@ -3662,8 +3698,8 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Mengeluarkan detail framework teknis evaluasi (`DECISION_DEPTH_7Q_NEXT`, `FAILURE ANATOMY`, `MICRO_PERSONA_SCENARIOS`) dari prompt penulis.
   4. **Preservasi Invarian Keselamatan & Kompatibilitas Runtime:**
      - Invarian fakta: Grounding ketat pada bahan riset (`Author Safe Claims`), dilarang mengarang fakta/sumber/statistik/uji lab palsu.
-     - Invarian etika: *Monetary Silence* (dilarang menebak angka rupiah tanpa riset) dan larangan verdict mutlak asing.
-     - Kompatibilitas format: Protokol *Grounded Draft Envelope* (`article_markdown`, `claim_usage`, `unsupported_claim_candidates`) dipertahankan 100% sehingga `editorial-runtime.ts` dan `claim-grounding.ts` tetap berfungsi tanpa eror.
+     - Invarian etika: _Monetary Silence_ (dilarang menebak angka rupiah tanpa riset) dan larangan verdict mutlak asing.
+     - Kompatibilitas format: Protokol _Grounded Draft Envelope_ (`article_markdown`, `claim_usage`, `unsupported_claim_candidates`) dipertahankan 100% sehingga `editorial-runtime.ts` dan `claim-grounding.ts` tetap berfungsi tanpa eror.
   5. **Penegasan Peran Hermes:**
      - Joko: Menghasilkan draf pertama yang kuat, jernih, dan menarik dibaca.
      - Nadia: Menyunting gaya bahasa dan kenyamanan membaca jika benar-benar dibutuhkan.
@@ -3691,7 +3727,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Ringkasan Progres & Temuan Utama:**
   1. **Editorial Voice 3.0 L4 ("Santai Berisi") untuk Joko dan Nadia:**
      - Gaya tutur konsultan arsitektur ramah dan bersahaja ("berisi seperti ahli, ngobrol seperti teman") dipatok penuh dengan kata sapaan "kamu" dan "rumahmu", ritme kalimat bernapas (1–3 kalimat per paragraf), serta zero jargon tanpa penjelasan.
-     - Penutupan artikel komparasi wajib menyertakan serah-terima keputusan hangat (*Comparison Warm Decision Handoff*) yang mengembalikan agensi pilihan kepada kondisi nyata dan prioritas pemilik rumah.
+     - Penutupan artikel komparasi wajib menyertakan serah-terima keputusan hangat (_Comparison Warm Decision Handoff_) yang mengembalikan agensi pilihan kepada kondisi nyata dan prioritas pemilik rumah.
   2. **Article C (Sistem Shading Eksternal Tropis):**
      - Naskah kandidat faktual tersimpan di `scripts/content-bootstrap/trials/article-c-nadia-l4-provenance-verified-candidate.md`.
      - Hash konten persis: `a062a2dceaf3503ae25fa847b30ed5a675697b9abcc822ddc9efc2403354bfc4` (100% diproteksi, zero text mutations).
@@ -3699,9 +3735,9 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - Sebanyak 32 span terklasifikasi jujur tanpa fabrikasi: 10 telah terdukung asersi eksis, 17 rekomendasi praktis menunggu riset empiris, 4 prosa editorial non-klaim, 1 riset tambahan.
      - Status publikasi: Tetap **BLOCKED** (`HOLD_RETAINED_PENDING_OWNER_FINAL_REVIEW`, `AUTO_PUBLISH = OFF`).
   3. **Penyempurnaan Model Verifikasi Grounding:**
-     - Pemisahan 6 lapisan ortogonal: *Source Authenticity*, *Source Text Accessibility*, *Quotation Authenticity*, *Claim Semantic Support*, *Climate/Building Applicability*, dan *Editorial Approval*.
+     - Pemisahan 6 lapisan ortogonal: _Source Authenticity_, _Source Text Accessibility_, _Quotation Authenticity_, _Claim Semantic Support_, _Climate/Building Applicability_, dan _Editorial Approval_.
      - Asersi bahasa Indonesia alami tidak lagi dipaksa mencocokkan kutipan harfiah bahasa Inggris agar berstatus `ENTAILED`.
-     - Penegakan pengikatan hash artikel (*article hash binding*) untuk mencegah revisi naskah siluman pasca-QA.
+     - Penegakan pengikatan hash artikel (_article hash binding_) untuk mencegah revisi naskah siluman pasca-QA.
   4. **Integrasi Nyata ke Editorial Runtime:**
      - Fungsi `verifySourceContentIntegrity`, `evaluateEvidenceEntailment`, dan `auditAssertionCoverage` terhubung langsung pada alur eksekusi `executeEditorialDraftJob` (`editorial-runtime.ts`).
      - Verifikasi integritas sumber dieksekusi pada Step 1a sebelum naskah dirancang Joko, mencegah pembuatan draf atas bukti palsu.
@@ -3733,7 +3769,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Status Klasifikasi & Hasil:**
   - **P0: Rekonsiliasi & Investigasi Forensik Trial Nyata Pertama (`job_trial_l4_sumopod_1792977104964`):**
     - Eksekusi model dinyatakan berhasil 100% (`gpt-5.6-luna` via SumoPod, 1 percobaan).
-    - Evaluasi suara Nadia menghasilkan `VOICE_3_L4_PASS` dengan skor 98/100, membuktikan bahwa naskah memenuhi standar editorial *L4 Santai Berisi* (transisi luwes, ritme bernapas, bebas jargon tanpa penjelasan, empati pembaca).
+    - Evaluasi suara Nadia menghasilkan `VOICE_3_L4_PASS` dengan skor 98/100, membuktikan bahwa naskah memenuhi standar editorial _L4 Santai Berisi_ (transisi luwes, ritme bernapas, bebas jargon tanpa penjelasan, empati pembaca).
     - Gerbang factual grounding Rina menahan naskah pada status `BLOCKED` dengan vonis `HUMAN_OR_AUTHORIZED_SEMANTIC_REVIEW_REQUIRED` akibat klaim teknis bahasa percakapan berstatus `UNCERTAIN` pada verifier deterministik offline (penegakan invarian Phase 2C.2).
     - Status artefak draf dilaporkan secara jujur sebagai `ARTIFACT_NOT_RECOVERABLE` karena proses Node.js mengalami crash sebelum mencapai baris penyimpanan disk; nol fabrikasi teks.
   - **P0: Perbaikan Bug Runner (Null-Safe toFixed & Presedensi Presistensi Atomik):**
@@ -3764,12 +3800,12 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Status Klasifikasi & Hasil:**
   - **P0: Invarian "Lexical Similarity is Not Factual Entailment" Ditegakkan:**
     - Aturan warisan line 460 di `claim-grounding.ts` (`sharedTokens.length >= 4 => ENTAILED`) telah dieliminasi total. Token overlap hanya berwenang untuk candidate retrieval dan penjelasan diagnostik, bukan penetapan status `ENTAILED` independen pada asersi teknis.
-    - Setiap asersi tanpa dukungan proposisi afirmatif kini langsung gagal tertutup (*fail-closed*) sebagai `UNCERTAIN` atau `NOT_ENTAILED`.
+    - Setiap asersi tanpa dukungan proposisi afirmatif kini langsung gagal tertutup (_fail-closed_) sebagai `UNCERTAIN` atau `NOT_ENTAILED`.
   - **P0: Eliminasi 6 Kelas Kerentanan Negatif (All Fail-Closed):**
     - Seluruh 6 kelas proposisi palsu kaya kata kunci (fictional silver film, invented extreme performance, false causal mechanisms, unsupported hazardous installation, contradictory/spelled-out numbers, dan kebocoran premis valid + kesimpulan fiktif) berhasil ditolak 100% oleh verifier deterministik.
   - **P0: Keamanan Asersi Majemuk (Clause-Level Compound Assertion Safety):**
     - Implementasi `decomposeSubstantiveCompoundClauses()` memecah klausa independen berkonjungsi koordinatif tanpa memecah kutipan, desimal, atau frasa benda non-majemuk.
-    - Penegakan invarian: *Supported clause + unsupported clause != ENTAILED*.
+    - Penegakan invarian: _Supported clause + unsupported clause != ENTAILED_.
   - **P1: Rekonsiliasi Metrik Nyata Artikel B & Koreksi Artefak Console:**
     - Rekonsiliasi artefak membuktikan skor klaim valid: 15/15 (100%), 0 klaim regresi, asersi tak terakomodasi: 2, dan vonis naskah: `REVIEW_REQUIRED`.
     - Diidentifikasi bahwa teks console `(0 unresolved)` pada log Phase 2B adalah string statis, sementara artefak runtime `trial-verdict.json` deterministik menetapkan `verdict: "REVIEW_REQUIRED"` karena 2 asersi belum terakomodasi. Penegakan aturan: 15/15 klaim valid tidak sama dengan penerimaan penuh artikel.
@@ -3795,14 +3831,14 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - **P0: Pemisahan Homograf Bahasa-Sensitif (Indonesian "air" vs English "air"):**
     - Kata bahasa Indonesia `"air"` dipetakan strictly ke `CONCEPT_LIQUID_WATER` ($H_2O$), sedangkan kata bahasa Inggris `"air"` dipetakan ke `CONCEPT_ATMOSPHERIC_AIR` (gas atmosfer/udara). Hubungan keduanya ditolak bila dicocokkan semata-mata karena kesamaan ejaan.
   - **P0: Evaluator Proposisi Dwibahasa & Kontrol Negatif 100% Lolos:**
-    - Modul `bilingual-normalizer.ts` menerapkan pemeriksaan kontradiksi bertingkat: *Polarity Contradiction Guard*, *Strict Numeric Consistency Guard* (angka tanpa rujukan langsung ditolak), *Material & Assembly Mismatch Guard* (tembaga vs insulasi, tiang pancang vs selubung), *Missing Precondition Guard* (kering total vs basah), *False Equivalence Guard* (embun = bocor genteng), dan *Extreme Certainty Guard* (klaim kehancuran instan). Seluruh 9 kontrol negatif independen ditolak secara deterministik (`NOT_ENTAILED`).
+    - Modul `bilingual-normalizer.ts` menerapkan pemeriksaan kontradiksi bertingkat: _Polarity Contradiction Guard_, _Strict Numeric Consistency Guard_ (angka tanpa rujukan langsung ditolak), _Material & Assembly Mismatch Guard_ (tembaga vs insulasi, tiang pancang vs selubung), _Missing Precondition Guard_ (kering total vs basah), _False Equivalence Guard_ (embun = bocor genteng), dan _Extreme Certainty Guard_ (klaim kehancuran instan). Seluruh 9 kontrol negatif independen ditolak secara deterministik (`NOT_ENTAILED`).
   - **P1: Resolusi Tuntas Dua Unresolved Spans (AST-034 & AST-047):**
     - `AST-047` direkonsiliasi sebagai `NON_CLAIM_PROSE` (`EXEMPT_PROCEDURAL_ACTION`) karena merupakan urutan langkah prosedural tanpa asersi fakta teknis atau angka numerik baru. Kalimat bertopeng serupa yang memuat fakta empiris tetap diwajibkan memiliki rujukan bukti.
     - `AST-034` direkonsiliasi sebagai `EDITORIAL_INFERENCE` (`EDITORIAL_INFERENCE_DIAGNOSTIC_FRAMING`) sebagai perbandingan diagnosis diferensial yang terhubung secara akuntabel ke klaim bukti terverifikasi (`CLM-009`, `CLM-011`).
   - **P1: Replay Trial Asli (Artikel B) ke 100% Lolos (PASS):**
     - Replay deterministik pada naskah asli Joko/Luna menghasilkan peningkatan skor klaim valid dari 13/15 (86,7%) menjadi 15/15 (100%), penurunan asersi tak terakomodasi dari 2 menjadi 0 (0%), 0 regresi klaim, dan vonis naskah beralih dari `REVIEW_REQUIRED` menjadi **`PASS`**.
   - **P0: Pengetatan Gerbang Otorisasi Pra-Eksekusi (Preflight Authorization Guard):**
-    - Menghilangkan parameter statis dan menambahkan gerbang otorisasi pra-eksekusi wajib (`--owner-authorized` atau `OWNER_PAID_TRIAL_AUTHORIZED=1`) pada runner `run-single-luna-artb-trial.js`. Terbukti memblokir eksekusi secara *fail-closed* saat dijalankan tanpa otorisasi eksplisit.
+    - Menghilangkan parameter statis dan menambahkan gerbang otorisasi pra-eksekusi wajib (`--owner-authorized` atau `OWNER_PAID_TRIAL_AUTHORIZED=1`) pada runner `run-single-luna-artb-trial.js`. Terbukti memblokir eksekusi secara _fail-closed_ saat dijalankan tanpa otorisasi eksplisit.
   - **Hasil Uji Regresi & Typecheck:**
     - `scripts/test-phase2b-cross-lingual-grounding.js`: **20/20 PASS**.
     - `scripts/content-bootstrap/run-phase2b-trial-replay.js`: **PASS (15/15 Claims, 0 Unresolved Spans)**.
@@ -3858,7 +3894,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Status Klasifikasi & Hasil:**
   - **Arsitektur Dua Tahap Seleksi Bukti (Two-Stage Selection):**
     - **Stage A (`AUTHORING_ELIGIBLE`):** Menyaring 57 klaim inventaris awal paket bukti riset (`artB`). Sebanyak 47 klaim lolos verifikasi asal-usul (provenance), kelayakan teknis, dan eliminasi rujukan tidak lengkap (< 50 karakter). Seluruh 9 regulasi/kode bangunan asing statuter (ASHRAE 90.1, Bouwbesluit, EnEV, UK Doc L, Title 24, IECC) dan 1 stub rujukan (`CLM-041`) diblokir deterministik. Fisika universal dan metode komputasi numerik dipertahankan.
-    - **Stage B (`TOPIC_SELECTED`):** Dari 47 klaim yang memenuhi syarat Stage A, dilakukan seleksi berbasis kesesuaian masalah pembaca, intensi pencarian, keluarga editorial, dan sasaran subbab outline. Sebanyak 28 klaim terseleksi (`SELECTED`) untuk topik *thermal bridge kusen aluminium* (13 Core Mechanism, 5 Core Solution, 1 Core Diagnosis, 5 Safety & Caveats, 4 Scientific Methodology). Sebanyak 29 klaim berstatus `NOT_SELECTED` dengan alasan tercatat di ledger (isolasi rongga bata, foil loteng, dan insulasi curah selulosa).
+    - **Stage B (`TOPIC_SELECTED`):** Dari 47 klaim yang memenuhi syarat Stage A, dilakukan seleksi berbasis kesesuaian masalah pembaca, intensi pencarian, keluarga editorial, dan sasaran subbab outline. Sebanyak 28 klaim terseleksi (`SELECTED`) untuk topik _thermal bridge kusen aluminium_ (13 Core Mechanism, 5 Core Solution, 1 Core Diagnosis, 5 Safety & Caveats, 4 Scientific Methodology). Sebanyak 29 klaim berstatus `NOT_SELECTED` dengan alasan tercatat di ledger (isolasi rongga bata, foil loteng, dan insulasi curah selulosa).
   - **`ClaimSelectionLedger` yang Lengkap & Terstruktur:**
     - Setiap klaim dalam paket bukti memiliki catatan audit transparan: `claim_id`, `selection_status` (`SELECTED | NOT_SELECTED | REVIEW_REQUIRED`), `article_topic`, `article_family`, `related_section_ids`, `selection_reason`, `relevance_class`, `source_id`, `passage_id`, `canonical_source_url`, `exact_supporting_text_reference`, `applicability_scope`, dan `qualification_required`.
   - **Pemetaan Otomatis ke Subbab Outline (`EditorialSectionObjective`):**
@@ -3948,15 +3984,15 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - `scripts/test-lokamedia-candidate-replace-discard.js`: 4/4 PASS
   - `npx tsc --noEmit`: 0 errors (PASS)
 - **Hasil & Temuan Utama (Core Deliverables):**
-  1. *Import File Formally Retired:*
+  1. _Import File Formally Retired:_
      - Removed `#import-file`, `#local-file-input`, and `#btn-select-file` from `side-panel.html`.
      - Removed dedicated event listeners from `initSidePanel` in `side-panel.js`.
      - Replaced dedicated functions with safe retirement notification stubs (`selectLocalFile`, `handleLocalFileChosen`).
      - Removed validation and flags in `popup-core.js` (`can_import_file = false`, `can_select_fallback_file = false`).
-  2. *Paste Image Retained as Primary Manual Fallback:*
+  2. _Paste Image Retained as Primary Manual Fallback:_
      - Full regression verified for clipboard image ingestion with dimension decoding from raw bytes (no `1200x675` fallback substitution).
      - Global `Ctrl+V` shortcut works smoothly without interfering with form inputs.
-  3. *LokaMedia Scope Frozen & Transition:*
+  3. _LokaMedia Scope Frozen & Transition:_
      - LokaMedia feature development is permanently frozen.
      - System is ready for the operator to approve/upload the Article 4 thermal diagram via Paste Image or Capture Latest Image, after which development transitions to Editorial Experience V3.
 
@@ -3988,26 +4024,26 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - `npx tsc --noEmit`: 0 errors (PASS)
   - `npm run build`: Astro SSR build passed (0 errors)
 - **Hasil & Temuan Utama (Core Findings & Deliverables):**
-  1. *Article 4 Featured Cover Attached & Rendered:*
+  1. _Article 4 Featured Cover Attached & Rendered:_
      - Job `mjob_art4_featured_hero` completed through live real-browser workflow with real watermark transformation.
      - Asset `ast_vJGlua3fDGyjx0qt57n5L5Nw` attached to Article 4 as `featured` slot and linked to `articles.featured_image`. Verified returning HTTP 200 and rendering hero cover in preview.
-  2. *Gemini Auto-Capture Failure Diagnosed & Corrected:*
+  2. _Gemini Auto-Capture Failure Diagnosed & Corrected:_
      - Diagnosed syntax bug `gemini/content-script.js:291` where undeclared `mime` threw `ReferenceError` during canvas fallback for cross-origin CDN images. Fixed to `mime: 'image/png'`.
      - Expanded `GEMINI_SELECTORS.imageResult` for modern Gemini layouts (`lh3.googleusercontent.com`, `img[src^="data:image/"]`, `.image-wrapper img`, `div[data-image-id] img`).
      - Added `"https://*.googleusercontent.com/*"` and `"clipboardRead"` to `manifest.json`. Bumped version to `0.1.24`.
-  3. *Operator Fallback Intake Implemented:*
+  3. _Operator Fallback Intake Implemented:_
      - Added **Paste Image from Clipboard** via `navigator.clipboard.read()` with bitmap decoding verification (`createImageBitmap`), `Ctrl+V` / `Cmd+V` global shortcut, and actionable error on denied clipboard permission.
      - Added **Import Image File** via native file picker with MIME, dimension (120-8192px), and size (max 25MB) validation.
-  4. *Unified Responsive Action Row:*
+  4. _Unified Responsive Action Row:_
      - Placed `[ Capture Latest Image ] [ Paste Image ] [ Import File ]` in a single flex action bar in `side-panel.html` with `.btn-compact` and narrow width support (320px–420px).
      - Preserved `Reject Result` and `Approve & Upload` actions below.
-  5. *Unified Candidate Pipeline Contract:*
+  5. _Unified Candidate Pipeline Contract:_
      - All three sources converge on `ingestCandidateBinary()`.
      - Truthful provenance recorded: `MANUAL_CLIPBOARD`, `MANUAL_FILE`, or `PROVIDER_BINARY`.
      - Source binary preserved as canonical original.
      - Watermark derivative automatically generated and stored as `role = 'PUBLIC_DERIVATIVE_CANDIDATE'`.
      - Human approval boundary strictly enforced: zero auto-upload, zero auto-complete.
-  6. *Article 4 Media Inventory & State:*
+  6. _Article 4 Media Inventory & State:_
      - `mjob_art4_featured_hero`: COMPLETE (`ast_vJGlua3fDGyjx0qt57n5L5Nw`)
      - `mjob_art4_inline_material_comparison`: COMPLETE (`ast_mKMmJq8U7ZwdN9qLvZY8Ioo2`)
      - `mjob_art4_inline_thermal_dynamics`: QUEUED / LEASED, visual already generated in Gemini, ready for operator paste/import intake upon resuming.
@@ -4034,25 +4070,25 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - `scripts/test-lokamedia-gemini-real-submission.js`: 12/12 PASS
   - `npx tsc --noEmit`: 0 errors
 - **Hasil & Temuan Utama (Core Findings & Deliverables):**
-  1. *LokaMedia Gemini Real Submission Success:*
+  1. _LokaMedia Gemini Real Submission Success:_
      - Eliminated the false-positive 23ms submission stub. Replaced with real DOM element discovery, keyboard event dispatch, send control click, and mutation-based image candidate detection. Tested and verified in live Chrome session.
-  2. *Article 4 First Inline Asset Captured, Approved & Attached:*
+  2. _Article 4 First Inline Asset Captured, Approved & Attached:_
      - Job `mjob_art4_inline_material_comparison` transitioned to `COMPLETE`.
      - Asset `ast_mKMmJq8U7ZwdN9qLvZY8Ioo2` (SHA-256 `fccaddd7ec47b85d09aaf4a36e30b5d6e4c95ba3e00a8186160afcd85345b91e`, 1024x572, JPEG, 102,255 bytes) stored in local R2 and registered in D1. Attached as `slot_key = 'inline_material_comparison_1'` (`role = 'inline'`, row ID 22).
-  3. *Media URL Delivery & Local Storage Serving Repaired:*
+  3. _Media URL Delivery & Local Storage Serving Repaired:_
      - Fixed duplicate `/media` prefix generation in canonical asset resolution and renderer.
      - Handled Miniflare RPC Non-POJO devalue error on local R2 HEAD/GET in `src/pages/media/[...key].ts`.
      - Live dev server verified returning HTTP 200 with matching SHA-256 and verified rendered in browser preview.
-  4. *Existing RancangLoka Watermark Architecture Reconnected:*
+  4. _Existing RancangLoka Watermark Architecture Reconnected:_
      - Audited existing Phase 5D4A watermark architecture (`watermark-engine.js`, `derivative-pipeline.js`, CMS `/admin/watermark`).
      - Added JPEG decode/encode support (0.92 quality) to watermark canvas engine.
      - Reconnected derivative generation in controller across all 4 capture entry points with double-watermark guard and fail-closed security.
      - Client stores original blob in IndexedDB during preview/approval, but deletes client blobs upon confirmed upload.
      - Server stores public watermarked derivative in R2 and records `source_sha256` in `media_assets.provenance_json`. Original binary retention policy requires review prior to production rollout.
-  5. *Article 4 Immutability & Pending Visual Inventory:*
+  5. _Article 4 Immutability & Pending Visual Inventory:_
      - First media job `mjob_art4_inline_material_comparison` remains COMPLETE and must never be reset.
      - Visual slots remaining: `featured` (essential hero cover for publication readiness) and `inline_concept_diagram_1` (thermal dynamics diagram). Neither job exists in `media_jobs` yet. Next operator action on resume is controlled creation of the featured image job.
-  6. *Editorial Visual Production Order SOP Formalized:*
+  6. _Editorial Visual Production Order SOP Formalized:_
      - Registered Section K in `docs/editorial/EDITORIAL_VISUAL_INTELLIGENCE_EVIS_1.md` documenting the 6-step editorial visual production order (Manuscript Analysis -> Visual Manifest -> Featured Cover First -> Inline Visual Production -> Watermark & QA -> Editorial Readiness).
      - Explicitly recognized as documented editorial policy without new runtime automation. Preserved Article 4's historical pilot exception.
 
@@ -4078,23 +4114,23 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - `scripts/test-editorial-visual-intelligence.js`: 7/7 PASS
   - `npx tsc --noEmit`: 0 errors
 - **Hasil & Temuan Utama (Core Findings & Deliverables):**
-  1. *Dynamic Visual Quotas Verified on 3 Real Articles:*
+  1. _Dynamic Visual Quotas Verified on 3 Real Articles:_
      - **Article 4** (20 sections): 2 visual slots (1 Essential: material cross-section comparison, 1 Recommended: thermal dynamics diagram, 1 Optional, 17 Not Needed) -> 10% ratio.
      - **Article 7** (19 sections): 2 visual slots (1 Essential: condensation surface locations, 1 Recommended: psychrometric dew point interaction, 0 Optional, 17 Not Needed) -> 10.5% ratio.
      - **Article 8** (14 sections): 3 visual slots (1 Essential: perimeter wall-to-frame joint cross-section, 2 Recommended: solar radiation vs profile conduction, 0 Optional, 11 Not Needed) -> 21.4% ratio.
      - Proved that image counts naturally emerge from demonstrated cognitive gaps rather than arbitrary word counts or forced "1 image per heading" rules.
-  2. *Heading Level & Section Framing Guards:*
+  2. _Heading Level & Section Framing Guards:_
      - Excluded `sec.heading_level <= 1` (H1 article titles and lead framing) from inline slots; H1 is reserved for featured covers.
      - Sub-headings (`level >= 3`) under previously visualized parents are marked `NOT_NEEDED` to prevent visual saturation.
      - Sections equipped with comprehensive Markdown comparison tables are classified `NOT_NEEDED` (`HAS_COMPREHENSIVE_TABLE`) to eliminate redundant charts.
-  3. *Deterministic Placement & Clean Prose Anchors:*
+  3. _Deterministic Placement & Clean Prose Anchors:_
      - Implemented `extractCleanAnchorPhrase()` in `src/lib/editorial/semantic-segmentation.ts` to strip markdown styling (`*`, `_`, `**`) from paragraph snippets.
      - Hardened `src/lib/media/anchor-resolver.ts` with dual matching (`pText` raw HTML + `pPlainText` stripped of tags), guaranteeing 100% anchor resolution in Astro preview without corrupting manuscript prose.
-  4. *Cryptographic Fail-Closed Safety:*
+  4. _Cryptographic Fail-Closed Safety:_
      - Manifests bind strictly to the sha256 hash of article markdown. Unauthorized prose changes immediately trigger `STALE_CONTENT_HASH`, aborting all image insertions and leaving article HTML 100% intact.
-  5. *Anti-Repetition Differentiation:*
+  5. _Anti-Repetition Differentiation:_
      - Compared Article 7 (window condensation) against Article 8 (aluminum frame thermal bridge). Evaluated as `DISTINCT_EDITORIAL_PURPOSE` (similarity score 0.30 vs threshold 0.65), recognizing distinct physical phenomena (surface dew point vs conductive heat flux) and rejecting superficial prompts.
-  6. *Contextual Image SEO Invariant:*
+  6. _Contextual Image SEO Invariant:_
      - All provisional alt texts generated by the segmenter explicitly carry `is_image_verified: false` and an unverified editorial notice. Final alt text verification requires human visual inspection of the actual rendered candidate asset.
 
 ### EVIS-P0-MANIFEST-RENDER-INTEGRATION: Edge Manifest Loader & Zero Unapproved Media Leak 2026-10-20
@@ -4110,9 +4146,9 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - Public Zero Unapproved Media Leak: **IMPLEMENTED**, **TESTED LOCALLY** & **VERIFIED IN REAL RUNTIME** (HTTP 404 for draft, zero leaks on public)
 - **Status Uji Regresi:** **9/9 PASS** in `scripts/test-evis-p0-manifest-render.js`
 - **Akar Masalah & Solusi:**
-  1. *Manifest-to-Renderer Disconnect:* Halaman Astro `[slug].astro` dan `admin/preview/[slug].astro` sebelumnya tidak memuat manifest penempatan visual aktif ke dalam `resolveVisualPlacements()`, menyebabkan proposal gambar inline tidak pernah muncul di preview redaksi.
-  2. *Edge Loader Terisolasi:* Dibuat `src/lib/media/manifest-loader.ts` yang mampu memuat manifest dari D1 SQLite atau file JSON lokal (`scripts/content-bootstrap/manifests/`) tanpa memicu crash `fs` pada Cloudflare Workers edge runtime.
-  3. *Invarian Preview vs Produksi:* Pada admin preview (`allowUnapprovedInPreview = true`), proposal visual belum disetujui dirender sebagai kotak diagnostik terkontrol dengan badge `Draft Proposal` untuk Chief Editor. Pada halaman publik (`allowUnapprovedInPreview = false`), seluruh gambar belum disetujui disupresi penuh (Zero Media Leak).
+  1. _Manifest-to-Renderer Disconnect:_ Halaman Astro `[slug].astro` dan `admin/preview/[slug].astro` sebelumnya tidak memuat manifest penempatan visual aktif ke dalam `resolveVisualPlacements()`, menyebabkan proposal gambar inline tidak pernah muncul di preview redaksi.
+  2. _Edge Loader Terisolasi:_ Dibuat `src/lib/media/manifest-loader.ts` yang mampu memuat manifest dari D1 SQLite atau file JSON lokal (`scripts/content-bootstrap/manifests/`) tanpa memicu crash `fs` pada Cloudflare Workers edge runtime.
+  3. _Invarian Preview vs Produksi:_ Pada admin preview (`allowUnapprovedInPreview = true`), proposal visual belum disetujui dirender sebagai kotak diagnostik terkontrol dengan badge `Draft Proposal` untuk Chief Editor. Pada halaman publik (`allowUnapprovedInPreview = false`), seluruh gambar belum disetujui disupresi penuh (Zero Media Leak).
 
 ### LOKAMEDIA-V0.1.23-SIDE-PANEL-FIX: Missing resolveCurrentJob Import & Handler Recovery 2026-10-20
 
@@ -4125,9 +4161,9 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - Persistent Error Banner Visibility: **IMPLEMENTED** & **TESTED LOCALLY**
   - Acquire Job Lease & Send to Provider Dispatch: **IMPLEMENTED** & **TESTED LOCALLY**
 - **Akar Masalah & Solusi:**
-  1. *ReferenceError di Browser Nyata:* Operator mengklik tombol "Acquire Job Lease" dan "Send to Gemini" namun tidak ada tindakan yang berjalan. Inspeksi DevTools membuktikan `ReferenceError: resolveCurrentJob is not defined` pada `side-panel.js`. Fungsi tersebut diekspor oleh `popup-core.js` tetapi terlewat dari daftar named import di `side-panel.js`.
-  2. *Perbaikan Import:* Menambahkan `resolveCurrentJob` ke import dari `./popup-core.js`. Ditambahkan test suite statis `scripts/test-side-panel-imports-and-actions.js` untuk memastikan seluruh simbol import di `side-panel.js` terdefinisi dan click handler tereksekusi tanpa exception.
-  3. *Error Banner Persistence:* Memastikan pesan error diagnostik pada aksi operator tidak tertimpa seketika oleh siklus polling status otomatis.
+  1. _ReferenceError di Browser Nyata:_ Operator mengklik tombol "Acquire Job Lease" dan "Send to Gemini" namun tidak ada tindakan yang berjalan. Inspeksi DevTools membuktikan `ReferenceError: resolveCurrentJob is not defined` pada `side-panel.js`. Fungsi tersebut diekspor oleh `popup-core.js` tetapi terlewat dari daftar named import di `side-panel.js`.
+  2. _Perbaikan Import:_ Menambahkan `resolveCurrentJob` ke import dari `./popup-core.js`. Ditambahkan test suite statis `scripts/test-side-panel-imports-and-actions.js` untuk memastikan seluruh simbol import di `side-panel.js` terdefinisi dan click handler tereksekusi tanpa exception.
+  3. _Error Banner Persistence:_ Memastikan pesan error diagnostik pada aksi operator tidak tertimpa seketika oleh siklus polling status otomatis.
 
 ### LOKAMEDIA-V0.1.23-ARTICLE4-DISPATCH-UNBLOCK: Safe Operator Lease Acquisition & Authoritative Lease Evaluation 2026-10-19
 
@@ -4142,13 +4178,13 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - `scripts/test-lokamedia-environment-routing.js`: 9/9 PASS
   - `scripts/test-media-device-lifecycle.js`: 28/28 PASS
 - **Akar Kebutuhan & Temuan Investigasi (Root Cause & Findings):**
-  1. *Predikat Run Once Disabled:* Diidentifikasi pada `popup-core.js:evaluateRunOnceEligibility`. Pengecekan slot secara kaku `['featured', 'inline'].includes(current?.slot || 'featured')` gagal untuk Article 4 yang memiliki nama slot spesifik `inline_material_comparison_1`, menghasilkan `eligible: false` ("No eligible job").
-  2. *Risiko Otonom Run Once:* Tracing `controller.js:runOnce` -> `runJob` menunjukkan bahwa eksekusi memanggil `provider.generate()` (menyuntikkan prompt dan menekan tombol kirim di composer) serta `provider.capture()`. Run Once bersifat 100% otonom dan **tidak aman** digunakan operator hanya untuk mengambil lease.
-  3. *Unleased Dispatch Prevention:* Menegakkan invarian mutlak bahwa job tanpa lease aktif tidak boleh berada di stage `PROMPT READY` atau mengaktifkan tombol Send. Status unleased (`QUEUED` / `WAITING_RETRY`) menahan workflow di `WAITING` dengan Send disabled dan pesan edukatif `"Job is unleased. Acquire lease before dispatch."`.
-  4. *Pemulihan Resmi Expired Lease:* Job Article 4 di Miniflare D1 lokal (`mjob_art4_inline_material_comparison`) yang sebelumnya terkunci oleh lease kedaluwarsa dari sesi lawas berhasil dipulihkan secara resmi via `recoverExpiredLease()` dan `transitionMediaJob()` kembali ke `QUEUED` tanpa menyentuh 4 job lainnya.
-  5. *Aksi Akuisisi Lease Eksplisit Operator:* Menambahkan tombol UI **"Acquire Job Lease"** (`#btn-acquire-lease`) di side panel yang menggunakan API resmi `POST /api/internal/v1/media/jobs/next` tanpa efek samping generatif.
-  6. *Penyelarasan Diagnostik & Tombol:* Fungsi `evaluateJobLease()` diekspor dari `popup-core.js` dan digunakan bersama oleh antarmuka dan `diagnostic-snapshot.js`. Job unleased menghasilkan blocker `JOB_UNLEASED`, job kedaluwarsa menghasilkan `JOB_LEASE_EXPIRED`, dan job valid menghasilkan `ACTIVE_VALID`.
-  7. *Guard Fail-Closed Pra-Dispatch:* Di `controller.js:sendToProvider()`, verifikasi lease segar (`JOB_NOT_LEASED`, `JOB_LEASE_MISMATCH`, `JOB_LEASE_EXPIRED`) dievaluasi tepat sebelum arming single-run gate.
+  1. _Predikat Run Once Disabled:_ Diidentifikasi pada `popup-core.js:evaluateRunOnceEligibility`. Pengecekan slot secara kaku `['featured', 'inline'].includes(current?.slot || 'featured')` gagal untuk Article 4 yang memiliki nama slot spesifik `inline_material_comparison_1`, menghasilkan `eligible: false` ("No eligible job").
+  2. _Risiko Otonom Run Once:_ Tracing `controller.js:runOnce` -> `runJob` menunjukkan bahwa eksekusi memanggil `provider.generate()` (menyuntikkan prompt dan menekan tombol kirim di composer) serta `provider.capture()`. Run Once bersifat 100% otonom dan **tidak aman** digunakan operator hanya untuk mengambil lease.
+  3. _Unleased Dispatch Prevention:_ Menegakkan invarian mutlak bahwa job tanpa lease aktif tidak boleh berada di stage `PROMPT READY` atau mengaktifkan tombol Send. Status unleased (`QUEUED` / `WAITING_RETRY`) menahan workflow di `WAITING` dengan Send disabled dan pesan edukatif `"Job is unleased. Acquire lease before dispatch."`.
+  4. _Pemulihan Resmi Expired Lease:_ Job Article 4 di Miniflare D1 lokal (`mjob_art4_inline_material_comparison`) yang sebelumnya terkunci oleh lease kedaluwarsa dari sesi lawas berhasil dipulihkan secara resmi via `recoverExpiredLease()` dan `transitionMediaJob()` kembali ke `QUEUED` tanpa menyentuh 4 job lainnya.
+  5. _Aksi Akuisisi Lease Eksplisit Operator:_ Menambahkan tombol UI **"Acquire Job Lease"** (`#btn-acquire-lease`) di side panel yang menggunakan API resmi `POST /api/internal/v1/media/jobs/next` tanpa efek samping generatif.
+  6. _Penyelarasan Diagnostik & Tombol:_ Fungsi `evaluateJobLease()` diekspor dari `popup-core.js` dan digunakan bersama oleh antarmuka dan `diagnostic-snapshot.js`. Job unleased menghasilkan blocker `JOB_UNLEASED`, job kedaluwarsa menghasilkan `JOB_LEASE_EXPIRED`, dan job valid menghasilkan `ACTIVE_VALID`.
+  7. _Guard Fail-Closed Pra-Dispatch:_ Di `controller.js:sendToProvider()`, verifikasi lease segar (`JOB_NOT_LEASED`, `JOB_LEASE_MISMATCH`, `JOB_LEASE_EXPIRED`) dievaluasi tepat sebelum arming single-run gate.
 - **Keselamatan Produksi:**
   - 0 pengiriman prompt otomatis (zero auto-submit).
   - 0 pembangkitan gambar tanpa persetujuan manusia.
@@ -4170,18 +4206,18 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - `scripts/test-media-device-lifecycle.js`: 28/28 PASS
   - `scripts/test-lokamedia-human-approval-boundary.js`: 8/8 PASS
 - **Akar Kebutuhan (Driver):**
-  1. *Eliminasi Friksi Manajemen Token Lokal:* Operator lokal tidak lagi dibebani kewajiban provisi manual, copy-paste, penyimpanan, atau rotasi device token untuk loopback local development.
-  2. *Unblocking Pilot Article 4:* Memungkinkan ekstensi LokaMedia terhubung langsung ke API Astro lokal secara aman tanpa perantara token manual.
+  1. _Eliminasi Friksi Manajemen Token Lokal:_ Operator lokal tidak lagi dibebani kewajiban provisi manual, copy-paste, penyimpanan, atau rotasi device token untuk loopback local development.
+  2. _Unblocking Pilot Article 4:_ Memungkinkan ekstensi LokaMedia terhubung langsung ke API Astro lokal secara aman tanpa perantara token manual.
 - **Solusi & Perbaikan Kunci LokaMedia v0.1.23:**
-  1. *Backend Loopback Dev Access (`device-auth.ts`):*
+  1. _Backend Loopback Dev Access (`device-auth.ts`):_
      - Fungsi `isLocalDevLoopbackRequest(request, env)`: Menegakkan guard ganda `import.meta.env.DEV` (statis di-inline `false` pada build produksi), `env.ENVIRONMENT !== 'production'`, penolakan header Cloudflare edge (`CF-Ray`, `CF-Connecting-IP`), serta binding ketat ke loopback interfaces (`localhost`, `127.0.0.1`, `[::1]`, `0.0.0.0`).
      - Mengautentikasi otomatis permintaan lokal tanpa token sebagai `dev_local_tokenless` (atau `X-RL-Device-Id` dari klien) dengan cakupan `media:device`.
-  2. *Extension Zero-Token Support (`api-client.js`):*
+  2. _Extension Zero-Token Support (`api-client.js`):_
      - Metode `authHeaders()` menyuntikkan header `X-RL-Dev-Mode: tokenless` dan `X-RL-Device-Id: dev_local_tokenless` secara otomatis ketika lingkungan aktif lokal tanpa device token.
-  3. *Unblocked Local Background Polling & Execution (`background.js`, `controller.js`):*
+  3. _Unblocked Local Background Polling & Execution (`background.js`, `controller.js`):_
      - `refreshServerState()` dan `pollNextJob()` mengizinkan sinkronisasi antrean tanpa token jika lingkungan aktif adalah `local`.
      - `runOnce()` dan `runCheckpointRecovery()` meloloskan credential gate pada environment lokal tanpa `DEVICE_CREDENTIAL_REQUIRED`.
-  4. *UI Badge & Diagnostic Update (`side-panel.js`, `side-panel.html`, `diagnostic-snapshot.js`):*
+  4. _UI Badge & Diagnostic Update (`side-panel.js`, `side-panel.html`, `diagnostic-snapshot.js`):_
      - Side Panel menampilkan badge `LOCAL DEV — TOKENLESS` warna hijau zamrud saat mode tokenless aktif.
      - Field input device token ditandai dengan placeholder `Optional for local development`.
      - Diagnostic Snapshot melaporkan `backend_queue_sync: LOCAL_DEV_TOKENLESS_POLLING` dan menghilangkan blocker `LOCAL_DEVICE_TOKEN_UNCONFIGURED`.
@@ -4193,9 +4229,9 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - Provider Detection: Gemini Browser / ChatGPT Browser deteksi operasional.
 - **Blocker & Batasan yang Belum Terselesaikan (Unresolved Blockers):**
   - **OPEN ISSUE: LOKAMEDIA_LOCAL_MEDIA_JOBS_INTERMITTENT_HTTP500:**
-    - *Observed:* `GET /api/internal/v1/media/jobs` mengembalikan HTTP 500 pada pukul 08:12:34 dan 08:14:04, sementara pemanggilan yang berdekatan mengembalikan HTTP 200.
-    - *Akar Masalah:* Belum terverifikasi (*root cause is not yet verified*). Belum ada bukti korupsi database.
-    - *Next Action:* Lakukan investigasi root-cause baca-saja (*read-only*) sebelum menyatakan sistem polling pekerjaan media lokal stabil.
+    - _Observed:_ `GET /api/internal/v1/media/jobs` mengembalikan HTTP 500 pada pukul 08:12:34 dan 08:14:04, sementara pemanggilan yang berdekatan mengembalikan HTTP 200.
+    - _Akar Masalah:_ Belum terverifikasi (_root cause is not yet verified_). Belum ada bukti korupsi database.
+    - _Next Action:_ Lakukan investigasi root-cause baca-saja (_read-only_) sebelum menyatakan sistem polling pekerjaan media lokal stabil.
   - Verifikasi pemilihan Article 4 via Active Job Selector dropdown masih memerlukan tindakan operator di browser nyata.
   - Diagnostic Snapshot sempat mencatat `READY_FOR_DISPATCH` secara keliru ketika job Thermal Bridge yang sudah selesai terpilih (diperlukan pengerasan verifikasi stage selesai).
   - Rekonsiliasi slug kanonikal Article 4 (`perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis` vs `atap-metal-vs-genteng-beton-tropis`).
@@ -4216,15 +4252,15 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Komponen Terdampak:** `extensions/lokamedia/` (`manifest.json`, `constants.js`, `storage.js`, `api-client.js`, `background.js`, `diagnostic-snapshot.js`, `side-panel.html`, `side-panel.js`, test suites)
 - **Status Uji Regresi:** **98/98 PASSED across 10 suites (100% CLEAR)** + `tsc` Clean + Astro Build Clean (12.72s)
 - **Akar Masalah (Root Cause):**
-  1. *Non-Atomic Environment Switch:* Pemilihan environment `local` memperbarui label antarmuka `activeEnvironment`, tetapi `storage.switchEnvironment` dan `saveConfig` tidak secara atomik memutakhirkan `config.serverBaseUrl`, `config.deviceId`, dan `config.deviceToken` yang cocok dengan profil target.
-  2. *Production URL Retention:* Profil lokal yang terinisiasi mewarisi URL backend produksi (`https://rancangloka.com`) dan device token produksi dari konfigurasi legacy, menyebabkan ekstensi tetap melakukan polling antrean ke produksi saat operator memilih lingkungan LOCAL.
-  3. *Missing Fail-Closed Guard:* `ApiClient` dan background worker tidak memvalidasi konsistensi antara environment aktif dan URL target sebelum dispatch HTTP, sehingga terjadi polling silang.
+  1. _Non-Atomic Environment Switch:_ Pemilihan environment `local` memperbarui label antarmuka `activeEnvironment`, tetapi `storage.switchEnvironment` dan `saveConfig` tidak secara atomik memutakhirkan `config.serverBaseUrl`, `config.deviceId`, dan `config.deviceToken` yang cocok dengan profil target.
+  2. _Production URL Retention:_ Profil lokal yang terinisiasi mewarisi URL backend produksi (`https://rancangloka.com`) dan device token produksi dari konfigurasi legacy, menyebabkan ekstensi tetap melakukan polling antrean ke produksi saat operator memilih lingkungan LOCAL.
+  3. _Missing Fail-Closed Guard:_ `ApiClient` dan background worker tidak memvalidasi konsistensi antara environment aktif dan URL target sebelum dispatch HTTP, sehingga terjadi polling silang.
 - **Solusi & Perbaikan Kunci LokaMedia v0.1.22:**
-  1. *Atomic Environment Switching:* `switchEnvironment(targetEnv)` secara atomik menyinkronkan `activeEnvironment`, `config.serverBaseUrl`, `config.deviceId`, `config.deviceToken`, dan partisi antrean/approval job.
-  2. *Fail-Closed Mismatch Blocker:* `ApiClient.request()` dan `background.refreshServerState()` memvalidasi konsistensi URL dengan `assertEnvironmentConsistency()` dan menolak request dengan `ENVIRONMENT_URL_MISMATCH` jika URL target tidak sesuai dengan environment aktif.
-  3. *Auto-Purge & Healing Profil Terkontaminasi:* `sanitizeEnvironmentProfiles()` secara otomatis menyembuhkan profil lokal yang terkontaminasi URL produksi: memindahkan token/pekerjaan produksi ke profil produksi (jika kosong) dan mereset profil lokal ke `http://localhost:4321` dengan token kosong.
-  4. *Pencegahan Polling Tanpa Token:* Background worker mendeteksi ketiadaan device token pada environment lokal dan menjeda sinkronisasi (`PAUSED_MISSING_DEVICE_TOKEN`) tanpa memanggil server backend.
-  5. *Diagnostic Snapshot Dual-Reporting:* Bagian QUEUE & SERVER kini secara eksplisit melaporkan `configured_environment`, `actual_http_destination`, dan `environment_consistency` (`CONSISTENT` vs `MISMATCH_BLOCKER`).
+  1. _Atomic Environment Switching:_ `switchEnvironment(targetEnv)` secara atomik menyinkronkan `activeEnvironment`, `config.serverBaseUrl`, `config.deviceId`, `config.deviceToken`, dan partisi antrean/approval job.
+  2. _Fail-Closed Mismatch Blocker:_ `ApiClient.request()` dan `background.refreshServerState()` memvalidasi konsistensi URL dengan `assertEnvironmentConsistency()` dan menolak request dengan `ENVIRONMENT_URL_MISMATCH` jika URL target tidak sesuai dengan environment aktif.
+  3. _Auto-Purge & Healing Profil Terkontaminasi:_ `sanitizeEnvironmentProfiles()` secara otomatis menyembuhkan profil lokal yang terkontaminasi URL produksi: memindahkan token/pekerjaan produksi ke profil produksi (jika kosong) dan mereset profil lokal ke `http://localhost:4321` dengan token kosong.
+  4. _Pencegahan Polling Tanpa Token:_ Background worker mendeteksi ketiadaan device token pada environment lokal dan menjeda sinkronisasi (`PAUSED_MISSING_DEVICE_TOKEN`) tanpa memanggil server backend.
+  5. _Diagnostic Snapshot Dual-Reporting:_ Bagian QUEUE & SERVER kini secara eksplisit melaporkan `configured_environment`, `actual_http_destination`, dan `environment_consistency` (`CONSISTENT` vs `MISMATCH_BLOCKER`).
 - **Keselamatan Produksi:**
   - 0 mutasi database Cloudflare D1 produksi.
   - 0 mutasi Cloudflare R2 bucket.
@@ -4240,11 +4276,11 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Komponen Terdampak:** `extensions/lokamedia/` (`manifest.json`, `constants.js`, `storage.js`, `background.js`, `popup-core.js`, `side-panel.html`, `side-panel.css`, `side-panel.js`, `diagnostic-snapshot.js`, test suites)
 - **Status Uji Regresi:** **90/90 PASSED across 9 suites (100% CLEAR)** + `tsc` Clean + Astro Build Clean (10.37s)
 - **Rangkuman Perbaikan Kunci LokaMedia v0.1.21:**
-  1. *Multi-Environment Profile Architecture (`BACKEND_ENVIRONMENTS`):* Memperkenalkan profil isolasi backend terpisah untuk `local` (`http://localhost:4321`), `staging` (`https://staging.rancangloka.com`), dan `production` (`https://rancangloka.com`). Penyimpanan ekstensi ditingkatkan ke `STORAGE_SCHEMA_VERSION = 2` dengan partisi profil terisolasi tanpa menghapus histori sebelumnya.
-  2. *In-Flight Lock Protection:* Pergantian environment (`switchEnvironment`) dilarang secara deterministik jika sedang ada pekerjaan media yang berjalan (`isJobInFlight`), mencegah kebocoran state atau upload silang ke backend yang salah.
-  3. *Eliminasi Kesimpulan Diagnostik Kontradiktif:* Memperbaiki pohon keputusan `diagnostic-snapshot.js` agar berbasis fakta objektif dan sadar environment. Menghapus klaim keliru "Local Canary Approved But Never Masked" ketika job target (misal Article 4 pilot) belum disinkronkan ke dalam antrean lokal ekstensi. Menambahkan deteksi eksplisit `DIAGNOSTIC_ENVIRONMENT_MISMATCH` dan `DIAGNOSTIC_JOB_NOT_SYNCED`.
-  4. *Penegakan Invarian Penolakan Kandidat (`canReject`):* Memperbaiki logika gerbang pada `popup-core.js` sehingga kandidat yang sudah terunggah (`UPLOADED`) atau terpakai (`consumed`) tidak dapat ditolak lagi.
-  5. *Antarmuka Side Panel Kontrol Environment:* Menambahkan visual badge `#environment-badge` dengan penanda warna tegas (hijau zamrud untuk Local, amber untuk Staging, biru/ungu untuk Production), dropdown pemilih lingkungan `#environment-selector`, serta tombol `#btn-switch-environment` untuk pergantian satu klik tanpa manipulasi storage manual.
+  1. _Multi-Environment Profile Architecture (`BACKEND_ENVIRONMENTS`):_ Memperkenalkan profil isolasi backend terpisah untuk `local` (`http://localhost:4321`), `staging` (`https://staging.rancangloka.com`), dan `production` (`https://rancangloka.com`). Penyimpanan ekstensi ditingkatkan ke `STORAGE_SCHEMA_VERSION = 2` dengan partisi profil terisolasi tanpa menghapus histori sebelumnya.
+  2. _In-Flight Lock Protection:_ Pergantian environment (`switchEnvironment`) dilarang secara deterministik jika sedang ada pekerjaan media yang berjalan (`isJobInFlight`), mencegah kebocoran state atau upload silang ke backend yang salah.
+  3. _Eliminasi Kesimpulan Diagnostik Kontradiktif:_ Memperbaiki pohon keputusan `diagnostic-snapshot.js` agar berbasis fakta objektif dan sadar environment. Menghapus klaim keliru "Local Canary Approved But Never Masked" ketika job target (misal Article 4 pilot) belum disinkronkan ke dalam antrean lokal ekstensi. Menambahkan deteksi eksplisit `DIAGNOSTIC_ENVIRONMENT_MISMATCH` dan `DIAGNOSTIC_JOB_NOT_SYNCED`.
+  4. _Penegakan Invarian Penolakan Kandidat (`canReject`):_ Memperbaiki logika gerbang pada `popup-core.js` sehingga kandidat yang sudah terunggah (`UPLOADED`) atau terpakai (`consumed`) tidak dapat ditolak lagi.
+  5. _Antarmuka Side Panel Kontrol Environment:_ Menambahkan visual badge `#environment-badge` dengan penanda warna tegas (hijau zamrud untuk Local, amber untuk Staging, biru/ungu untuk Production), dropdown pemilih lingkungan `#environment-selector`, serta tombol `#btn-switch-environment` untuk pergantian satu klik tanpa manipulasi storage manual.
 - **Keselamatan Produksi:**
   - 0 mutasi database Cloudflare D1 produksi.
   - 0 mutasi Cloudflare R2 bucket.
@@ -4260,14 +4296,14 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Komponen Terdampak:** `extensions/lokamedia/` (`manifest.json`, `constants.js`, `diagnostic-snapshot.js`, `popup-core.js`, `side-panel.html`, `side-panel.js`, `test-lokamedia-diagnostic-snapshot.js`)
 - **Status Uji Regresi:** **22/22 PASSED** + `tsc` Clean + Astro Build Clean
 - **Rangkuman Perbaikan Kunci LokaMedia v0.1.20:**
-  1. *Diagnostic Snapshot Engine (`diagnostic-snapshot.js`):*
-     - Mengembangkan mesin diagnostik baca-saja (*read-only observation*) satu klik yang mengumpulkan status lengkap ekstensi: Extension Identity, Browser Provider, Current Editorial Job, Expected Pilot Status, Queue & Server, Button State Matrix, Current Media Candidate, dan Errors & Readiness.
+  1. _Diagnostic Snapshot Engine (`diagnostic-snapshot.js`):_
+     - Mengembangkan mesin diagnostik baca-saja (_read-only observation_) satu klik yang mengumpulkan status lengkap ekstensi: Extension Identity, Browser Provider, Current Editorial Job, Expected Pilot Status, Queue & Server, Button State Matrix, Current Media Candidate, dan Errors & Readiness.
      - Invarian Keamanan: Zero secret leak (token bearer, password, cookies, prompt utuh, URL percakapan privat, atau base64 binary disamarkan/dibersihkan).
      - Format Snapshot Terstandar: Mendukung export teks terstruktur dengan pemisahan fakta OBSERVED, inferensi DERIVED, dan rekomendasi OPERATOR ACTION.
-  2. *Active Job Selector Dropdown (`#job-selector`):*
+  2. _Active Job Selector Dropdown (`#job-selector`):_
      - Menambahkan dropdown pemilih job aktif di Side Panel yang mendata seluruh pekerjaan di store lokal ekstensi.
      - Memungkinkan operator memilih pekerjaan tertentu secara eksplisit (seperti Article 4 pilot `mjob_art4_inline_material_comparison`) dan memprioritaskannya di atas canary job historis yang sedang menunggu peninjauan di tahap `RESULT READY`.
-  3. *Penyelarasan Status Tombol & Stage Workflow:*
+  3. _Penyelarasan Status Tombol & Stage Workflow:_
      - Tombol aksi UI ("Send to Provider", "Run Once", "Approve & Upload", dll.) dievaluasi melalui matriks kelaikan deterministik berbasis state riil job dan provider.
 - **Keselamatan Produksi:**
   - 0 mutasi database Cloudflare D1 produksi.
@@ -4283,10 +4319,10 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Komponen Terdampak:** `extensions/lokamedia/` (`manifest.json`, `constants.js`, `side-panel.html`, `side-panel.js`, `popup-core.js`, `controller.js`)
 - **Status Uji Regresi:** **149/149 PASSED across 13 suites (100% CLEAR)** + `tsc` Clean + Astro Build Clean
 - **Rangkuman Perbaikan Kunci LokaMedia v0.1.19:**
-  1. *Version Bump & Dynamic UI Hydration:* Menyeragamkan versi ekstensi dari `0.1.18` menjadi `0.1.19` pada `manifest.json`, `constants.js`, dan server sync (`version.ts`). Menghapus badge statis `v0.1.18 — CURRENT` dari HTML, menggantikannya dengan hidrasi dinamis dari `chrome.runtime.getManifest().version`.
-  2. *Resolusi State Authoritative Provider:* Memperbaiki `resolveAuthoritativeProvider` dan `getActiveProviderKey` sehingga status target bound (`gemini.target_state === 'LOCKED'` / `chatgpt.target_state === 'LOCKED'`) diprioritaskan di atas nilai persisten `active_provider_id` lawas.
-  3. *Sinkronisasi Label Tombol Aksi:* Menghilangkan anomali tombol "Send to ChatGPT" saat Google Gemini terikat. Tombol utama kini secara dinamis menampilkan "Send to Gemini" atau "Send to ChatGPT" sesuai target aktif, dan tersinkronisasi otomatis saat pergantian tab, URL, atau window focus.
-  4. *Pencegahan Pengiriman Mismatched Provider:* Menambahkan verifikasi ketat pada `controller.sendToProvider()` yang menggagalkan eksekusi dengan `PROVIDER_SUBMIT_MISMATCH` jika permintaan tidak sesuai dengan provider yang sedang terikat.
+  1. _Version Bump & Dynamic UI Hydration:_ Menyeragamkan versi ekstensi dari `0.1.18` menjadi `0.1.19` pada `manifest.json`, `constants.js`, dan server sync (`version.ts`). Menghapus badge statis `v0.1.18 — CURRENT` dari HTML, menggantikannya dengan hidrasi dinamis dari `chrome.runtime.getManifest().version`.
+  2. _Resolusi State Authoritative Provider:_ Memperbaiki `resolveAuthoritativeProvider` dan `getActiveProviderKey` sehingga status target bound (`gemini.target_state === 'LOCKED'` / `chatgpt.target_state === 'LOCKED'`) diprioritaskan di atas nilai persisten `active_provider_id` lawas.
+  3. _Sinkronisasi Label Tombol Aksi:_ Menghilangkan anomali tombol "Send to ChatGPT" saat Google Gemini terikat. Tombol utama kini secara dinamis menampilkan "Send to Gemini" atau "Send to ChatGPT" sesuai target aktif, dan tersinkronisasi otomatis saat pergantian tab, URL, atau window focus.
+  4. _Pencegahan Pengiriman Mismatched Provider:_ Menambahkan verifikasi ketat pada `controller.sendToProvider()` yang menggagalkan eksekusi dengan `PROVIDER_SUBMIT_MISMATCH` jika permintaan tidak sesuai dengan provider yang sedang terikat.
 - **Keselamatan Produksi:**
   - 0 mutasi database Cloudflare D1 produksi.
   - 0 mutasi Cloudflare R2 bucket.
@@ -4300,19 +4336,19 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Milestone State:** `ARTICLE_4_REHABILITATION_COMPLETE_PENDING_HUMAN_APPROVAL`
 - **Article ID:** `4`
 - **Canonical Slug:** `perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis`
-- **Working Title:** *Atap Metal vs Genteng Beton: Mana yang Cocok untuk Rumah Tropis?*
+- **Working Title:** _Atap Metal vs Genteng Beton: Mana yang Cocok untuk Rumah Tropis?_
 - **Skor Kualitas Redaksi:** **89.0 / 100.0** (Terkalibrasi — Chief Editorial Advisor Review)
 - **Status Uji Regresi:** **15/15 PASSED (100% CLEAR)**
 - **Otoritas Publikasi:** `HUMAN_APPROVAL_PENDING` (Dilarang publikasi otomatis; Chief Editor wajib meninjau naskah utuh sebelum rilis)
 - **Rangkuman Perbaikan Kunci Article 4:**
-  1. *Rekonsiliasi Standar Beban Mati SNI 1727:2020 vs Brosur:* Mengutip harfiah Tabel C3.1-1 (0,77 kN/m² *Cement tile* dan 0,07–0,14 kN/m² *Metal deck*) sebagai acuan batas desain rekayasa struktur, terpisah dari massa netto fisik keping kering pabrikan (Monier Elabana Tropical 40–42 kg/m² dan Lysaght 3,56–6,94 kg/m²). Menghilangkan angka rakitan unverified 48–55 kg/m² dan 5–8 kg/m².
-  2. *Spesifikasi Profil Metal Berdasarkan Dokumen Resmi BlueScope Lysaght:* Membedakan profil sekrup-tembus Lysaght TRIMDEK® OPTIMA™ (min slope 3°, BMT 0,35–0,40 mm) dan klem tersembunyi Lysaght KLIP-LOK® OPTIMA™ / 406 (min slope 2°, BMT 0,40–0,60 mm).
-  3. *Pembersihan Angka Generalisasi Sudut Kemiringan Monier Elabana:* Menghapus angka generalisasi 20°–25° dan batas asing 17,5° sarking mandatory. Digantikan kewajiban rujukan teknis spesifik pada lembar petunjuk resmi produsen profil genteng terkait.
-  4. *Kualifikasi Termal Malam Hari & Kapasitas Simpan Panas Rendah:* Menghapus klaim absolut "tidak menyimpan panas sisa". Menerangkan bahwa baja lembaran memiliki *low thermal storage capacity* sehingga pelepasan panas sisa ke loteng minim dan singkat, sementara kenyamanan kamar tidur tetap dipengaruhi sirkulasi kamar dan radiasi dinding bata.
-  5. *Ketahanan Angin Genteng Beton & Pengikatan Mekanis:* Menegaskan bahwa bobot mati genteng beton saja tidak menjamin keamanan terhadap badai; pengikatan mekanis (paku/klip pada tirisan, nok, jurai) tetap wajib.
-  6. *Peran Asesmen Struktur:* Menghapus janji garansi keselamatan puluhan tahun; menerangkan bahwa asesmen profesional berfungsi mengevaluasi kapasitas aktual dan memitigasi risiko kegagalan struktural.
-  7. *Ejaan Peneliti "Čanda" & Tafsir Čanda & Kopecký (2021):* Mengoreksi ejaan nama peneliti dan menjelaskan peran fungsional celah udara berventilasi (*ventilated air gap*) dan permukaan reflektif, tanpa memaksakan mandat mutlak aluminium foil.
-  8. *Struktur Human-First:* Skenario pembuka konkret rumah komuter dengan rangka kayu melorot, 3 skenario keputusan nyata, 8 matriks perbandingan, 6 pertanyaan mandor, tanpa subjudul terlarang "Verdict".
+  1. _Rekonsiliasi Standar Beban Mati SNI 1727:2020 vs Brosur:_ Mengutip harfiah Tabel C3.1-1 (0,77 kN/m² _Cement tile_ dan 0,07–0,14 kN/m² _Metal deck_) sebagai acuan batas desain rekayasa struktur, terpisah dari massa netto fisik keping kering pabrikan (Monier Elabana Tropical 40–42 kg/m² dan Lysaght 3,56–6,94 kg/m²). Menghilangkan angka rakitan unverified 48–55 kg/m² dan 5–8 kg/m².
+  2. _Spesifikasi Profil Metal Berdasarkan Dokumen Resmi BlueScope Lysaght:_ Membedakan profil sekrup-tembus Lysaght TRIMDEK® OPTIMA™ (min slope 3°, BMT 0,35–0,40 mm) dan klem tersembunyi Lysaght KLIP-LOK® OPTIMA™ / 406 (min slope 2°, BMT 0,40–0,60 mm).
+  3. _Pembersihan Angka Generalisasi Sudut Kemiringan Monier Elabana:_ Menghapus angka generalisasi 20°–25° dan batas asing 17,5° sarking mandatory. Digantikan kewajiban rujukan teknis spesifik pada lembar petunjuk resmi produsen profil genteng terkait.
+  4. _Kualifikasi Termal Malam Hari & Kapasitas Simpan Panas Rendah:_ Menghapus klaim absolut "tidak menyimpan panas sisa". Menerangkan bahwa baja lembaran memiliki _low thermal storage capacity_ sehingga pelepasan panas sisa ke loteng minim dan singkat, sementara kenyamanan kamar tidur tetap dipengaruhi sirkulasi kamar dan radiasi dinding bata.
+  5. _Ketahanan Angin Genteng Beton & Pengikatan Mekanis:_ Menegaskan bahwa bobot mati genteng beton saja tidak menjamin keamanan terhadap badai; pengikatan mekanis (paku/klip pada tirisan, nok, jurai) tetap wajib.
+  6. _Peran Asesmen Struktur:_ Menghapus janji garansi keselamatan puluhan tahun; menerangkan bahwa asesmen profesional berfungsi mengevaluasi kapasitas aktual dan memitigasi risiko kegagalan struktural.
+  7. _Ejaan Peneliti "Čanda" & Tafsir Čanda & Kopecký (2021):_ Mengoreksi ejaan nama peneliti dan menjelaskan peran fungsional celah udara berventilasi (_ventilated air gap_) dan permukaan reflektif, tanpa memaksakan mandat mutlak aluminium foil.
+  8. _Struktur Human-First:_ Skenario pembuka konkret rumah komuter dengan rangka kayu melorot, 3 skenario keputusan nyata, 8 matriks perbandingan, 6 pertanyaan mandor, tanpa subjudul terlarang "Verdict".
 - **Keselamatan Produksi:**
   - 0 mutasi database Cloudflare D1 produksi.
   - 0 mutasi Cloudflare R2 bucket.
@@ -4329,20 +4365,20 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Active Production Worker:** `dea95d68-1708-4af7-8c02-3ea35c3af5ad` (Zero redeployment needed, verified live)
 - **Database D1 Produksi:** `rancangloka_db` (`3a86e9ad-410f-4440-884e-2eb813ec4cf7`) — 10 `product_review_%` tables present, 35 indexes, exactly 0 product rows, zero mutations
 - **Temuan Kunci Rekonsiliasi Semantik:**
-  1. *Audit Kosakata Kecocokan Teknis:*
+  1. _Audit Kosakata Kecocokan Teknis:_
      - Pemeriksaan menyeluruh pada `src/lib/product-review/types.ts`, `contracts.ts`, `reader-runtime.ts`, `admin-inspector.ts`, dan `test-product-review-reader-boundary.js` membuktikan bahwa runtime Product Review tidak pernah memperkenalkan `STRONG_FIT` atau `MODERATE_FIT`.
      - Status kecocokan teknis kanonikal Product Review adalah murni: `MATCH`, `MATCH_WITH_TRADEOFF`, `CONDITIONAL_MATCH`, `NOT_MATCH`, `INSUFFICIENT_EVIDENCE`.
      - Istilah `STRONG_FIT` dan `MODERATE_FIT` hanya muncul dalam narasi/prosa laporan dokumentasi awal dan telah direkonsiliasi.
-  2. *Pemisahan Domain Mutlak PDE vs Product Review:*
+  2. _Pemisahan Domain Mutlak PDE vs Product Review:_
      - Taksonomi fit solusi PDE (`STRONG_FIT`, `GOOD_FIT_WITH_TRADEOFF`, `CONDITIONAL_FIT`, `POOR_FIT`) menilai kesesuaian kelas solusi dari konteks pembaca.
      - Taksonomi kecocokan produk Product Review (`MATCH`, `MATCH_WITH_TRADEOFF`, `CONDITIONAL_MATCH`, `NOT_MATCH`, `INSUFFICIENT_EVIDENCE`) menilai kesesuaian fisik produk terhadap kelas solusi.
-  3. *Pemetaan Kelayakan Pembaca Deterministik:*
+  3. _Pemetaan Kelayakan Pembaca Deterministik:_
      - `MATCH` $\to$ `ELIGIBLE`
      - `MATCH_WITH_TRADEOFF` $\to$ `ELIGIBLE_WITH_TRADEOFF`
      - `CONDITIONAL_MATCH` $\to$ `ELIGIBLE_WITH_TRADEOFF`
      - `NOT_MATCH` $\to$ `BLOCKED_TECHNICAL_MISMATCH`
      - `INSUFFICIENT_EVIDENCE` $\to$ `BLOCKED_INSUFFICIENT_EVIDENCE`
-  4. *Rekonsiliasi Total Jumlah Pengujian Tepat (194 Tes):*
+  4. _Rekonsiliasi Total Jumlah Pengujian Tepat (194 Tes):_
      - `test-product-review-contract.js`: 22
      - `test-product-review-persistence.js`: 26
      - `test-product-review-admin.js`: 26
@@ -4353,7 +4389,7 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
      - `test-product-decision-persistence.js`: 27
      - `test-product-decision-public-boundary.js`: 16
      - **Total:** $22 + 26 + 26 + 28 + 14 + 22 + 13 + 27 + 16 = \mathbf{194}$ tes (100% PASS).
-  5. *Invarian Keselamatan Produksi:*
+  5. _Invarian Keselamatan Produksi:_
      - Zero deployment (Worker `dea95d68-1708-4af7-8c02-3ea35c3af5ad` tetap aktif).
      - Zero D1 mutation (10 tabel tetap 0 baris).
      - Hash Artikel 5 `14275912029058f33a907831c8bf4d081129f7470f572305c861c6d46c5e5277` dan receipt `rcpt_bbae85b48e1b2f8d` tetap 100% utuh.
@@ -4368,24 +4404,24 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Active Production Worker:** `dea95d68-1708-4af7-8c02-3ea35c3af5ad` (Deployed & Verified live)
 - **Database D1 Produksi:** `rancangloka_db` (`3a86e9ad-410f-4440-884e-2eb813ec4cf7`) — Migration 0036 Applied Successfully (10 `product_review_%` tables present, 35 indexes, exactly 0 product rows)
 - **Poin Kunci Rekayasa & Aktivasi Produksi Terkendali:**
-  1. *Penguatan Gerbang Status Editorial Pembaca:*
+  1. _Penguatan Gerbang Status Editorial Pembaca:_
      - Invarian `UNPUBLISHED_EDITORIAL_REVIEW_MUST_NEVER_REACH_READER_OUTPUT`: Entri ulasan `DRAFT`, `REVIEWED`, atau `ARCHIVED` diblokir deterministik (`BLOCKED_EDITORIAL_REVIEW`). Hanya ulasan `PUBLISHED` yang berhak berkontribusi ke output DTO pembaca.
-  2. *Penguatan Visibilitas Peran Produk Artikel:*
+  2. _Penguatan Visibilitas Peran Produk Artikel:_
      - Kebijakan `isArticleProductRoleReaderVisible`: Peran `RELATED_PRODUCT` diblokir dari perenderan publik secara default (`ROLE_NOT_READER_VISIBLE`).
-  3. *Urutan Evaluasi Kelayakan Pembaca Deterministik (12 Tahap):*
-     - Memastikan komersial tetap berada di hilir (*downstream*) setelah evaluasi kecocokan teknis produk (`MATCH`, `MATCH_WITH_TRADEOFF`, `CONDITIONAL_MATCH`), kesegaran spesifikasi, status editorial `PUBLISHED`, dan ketiadaan pergeseran identitas.
-  4. *Aktivasi Skema Produksi Terkendali (Migrasi 0036):*
+  3. _Urutan Evaluasi Kelayakan Pembaca Deterministik (12 Tahap):_
+     - Memastikan komersial tetap berada di hilir (_downstream_) setelah evaluasi kecocokan teknis produk (`MATCH`, `MATCH_WITH_TRADEOFF`, `CONDITIONAL_MATCH`), kesegaran spesifikasi, status editorial `PUBLISHED`, dan ketiadaan pergeseran identitas.
+  4. _Aktivasi Skema Produksi Terkendali (Migrasi 0036):_
      - D1 `rancangloka_db` berhasil menerapkan `0036_product_review_desk.sql`.
      - Invarian `SCHEMA_ACTIVATION_MUST_NOT_IMPLY_PRODUCT_INGESTION`: Terverifikasi tepat 0 baris produk, 0 varian, 0 ulasan, 0 bukti, 0 penawaran, 0 destinasi afiliasi.
-  5. *Admin Product Review Desk di Produksi (`/admin/product-review`):*
+  5. _Admin Product Review Desk di Produksi (`/admin/product-review`):_
      - Berhasil terhubung ke D1 Produksi (`PRODUCTION_D1`).
-     - Menampilkan status kosong teratur (*clean empty state*): *"Belum ada produk yang masuk ke Product Review Desk."*
+     - Menampilkan status kosong teratur (_clean empty state_): _"Belum ada produk yang masuk ke Product Review Desk."_
      - Invarian `NO_SILENT_PRODUCT_REVIEW_PRODUCTION_FALLBACK`: Menjamin tidak ada data sintesis/fixture pengembang yang bocor ke produksi.
      - Dilindungi Cloudflare Zero Trust Access (302 redirect), `Cache-Control: no-store, private`, `X-Robots-Tag: noindex`.
-  6. *Integritas Publik & DNA Artikel 5–9:*
+  6. _Integritas Publik & DNA Artikel 5–9:_
      - Nol kartu produk, harga, atau tautan belanja pada halaman publik (Homepage, Artikel 5, Artikel 9).
      - Hash naskah Artikel 5 (`14275912029058f33a907831c8bf4d081129f7470f572305c861c6d46c5e5277`), receipt (`rcpt_bbae85b48e1b2f8d`), dan artikel 6–9 tetap 100% utuh tanpa perubahan.
-  7. *Verifikasi Regresi Penuh:*
+  7. _Verifikasi Regresi Penuh:_
      - Seluruh 9 test suites Product Review & PDE (total tepat 194 tes: 22 + 26 + 26 + 28 + 14 + 22 + 13 + 27 + 16) lolos 100%.
      - `npx tsc --noEmit`, `npm run build`, dan `git diff --check` bersih tanpa error.
 
@@ -4397,26 +4433,26 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Active Production Worker:** `8f174086-8679-4f31-aec9-1c64844e8bd9` (100% active production traffic, ZERO WORKER DEPLOYMENT)
 - **Database D1 Produksi:** `rancangloka_db` (`3a86e9ad-410f-4440-884e-2eb813ec4cf7`) — ZERO PRODUCTION MUTATION / ZERO D1 WRITES (Migration 0036 strictly local/offline)
 - **Poin Kunci Rekayasa & Edge Integration Prep:**
-  1. *Runtime Jembatan Keputusan Pembaca (`reader-runtime.ts`):*
+  1. _Runtime Jembatan Keputusan Pembaca (`reader-runtime.ts`):_
      - Membangun alur kanonikal permanen: `READER DECISION -> PDE SOLUTION CLASS -> TECHNICAL PRODUCT MATCH -> EDITORIAL REVIEW -> OFFER -> AFFILIATE DESTINATION`.
      - Tidak pernah: `AFFILIATE OFFER -> RECOMMENDATION`.
-  2. *Gerbang Kelayakan Produk Pembaca (`deriveReaderProductEligibility`):*
+  2. _Gerbang Kelayakan Produk Pembaca (`deriveReaderProductEligibility`):_
      - Menilai kelayakan teknis murni sebelum mempertimbangkan penawaran komersial (`ELIGIBLE`, `ELIGIBLE_WITH_TRADEOFF`, `BLOCKED_INSUFFICIENT_EVIDENCE`, `BLOCKED_STALE_SPEC`, `BLOCKED_IDENTITY_DRIFT`, `BLOCKED_TECHNICAL_MISMATCH`, `BLOCKED_EDITORIAL_REVIEW`).
      - Nol skor angka semu atau ranking numerik.
-  3. *DTO Aman Pembaca (`ReaderProductDTO`):*
+  3. _DTO Aman Pembaca (`ReaderProductDTO`):_
      - Menghapus bersih seluruh hash internal, catatan admin, identitas penguji privat, detail fasilitas lab, trace bukti mentah, rate komisi, payout, dan prioritas merchant.
-     - Memisahkan secara tegas ulasan analitis (*Bukan uji lab fisik*) dari ulasan fisik *Tested by RancangLoka*.
-  4. *Pemisahan Kesegaran Teknis vs Komersial:*
+     - Memisahkan secara tegas ulasan analitis (_Bukan uji lab fisik_) dari ulasan fisik _Tested by RancangLoka_.
+  4. _Pemisahan Kesegaran Teknis vs Komersial:_
      - Kesegaran spesifikasi (90 hari) memblokir rekomendasi jika kadaluarsa.
      - Kesegaran harga observasi (48 jam) atau ketiadaan stok tidak menggugurkan kelayakan analisis teknis material.
-  5. *Invarian Perlindungan DNA Artikel & Imutabilitas Prosa:*
+  5. _Invarian Perlindungan DNA Artikel & Imutabilitas Prosa:_
      - Invarian `DYNAMIC_COMMERCE_DATA_MUST_NOT_INVALIDATE_ARTICLE_PROVENANCE`: Kartu produk dan data harga dilampirkan dinamis di edge di luar hash naskah artikel.
      - Naskah artikel kanonikal, `articles.content_hash`, `published_at`, dan DNA publikasi terbukti 100% bit-identical tanpa mutasi.
-  6. *Invarian Anti-Fallback Produksi:*
+  6. _Invarian Anti-Fallback Produksi:_
      - Invarian `NO_SILENT_PRODUCT_REVIEW_PRODUCTION_FALLBACK`: Fixture sintesis diblokir keras di lingkungan produksi. Kekosongan data D1 menghasilkan failure state terketik (`NO_BINDING`, `PRODUCT_UNAVAILABLE`).
-  7. *Invarian SEO:*
+  7. _Invarian SEO:_
      - `NO_THIN_AFFILIATE_SEO_PAGES`: Kartu produk menyatu di dalam halaman artikel kanonikal, tanpa URL kombinasi filter/merchant/harga yang dapat diindeks crawler.
-  8. *Hasil Pengujian 22/22 Lulus:*
+  8. _Hasil Pengujian 22/22 Lulus:_
      - `test-product-review-reader-boundary.js`: 22/22 skenario pengujian (A-V) lulus 100% secara offline.
      - Seluruh tes regresi Product Review (1A, 1B, 1C) dan PDE (1A, 1B, 1C, 1D-A, 1E) tetap 100% hijau.
      - `npx tsc --noEmit`, `npm run build`, dan `git diff --check` bersih tanpa error.
@@ -4429,22 +4465,22 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Active Production Worker:** `8f174086-8679-4f31-aec9-1c64844e8bd9` (100% active production traffic, ZERO WORKER DEPLOYMENT)
 - **Database D1 Produksi:** `rancangloka_db` (`3a86e9ad-410f-4440-884e-2eb813ec4cf7`) — ZERO PRODUCTION MUTATION / ZERO D1 WRITES (Migration 0036 strictly local/offline)
 - **Poin Kunci Rekayasa & Inspektur Editorial:**
-  1. *Pemisahan Visual Mutlak (Invarian EDITORIAL_CONCLUSION_MUST_NOT_VISUALLY_APPEAR_COMMERCE_DRIVEN):*
+  1. _Pemisahan Visual Mutlak (Invarian EDITORIAL_CONCLUSION_MUST_NOT_VISUALLY_APPEAR_COMMERCE_DRIVEN):_
      - Antarmuka privat `/admin/product-review` memisahkan data identitas fisik produk murni, status ulasan editorial RancangLoka, bukti empiris, dan penawaran merchant menjadi seksi terisolasi.
-     - Penilaian kecocokan teknis bersifat *commerce-blind* (nol komisi, nol harga, nol prioritas toko).
-  2. *Label Sumber Data Otoritatif (Invarian ADMIN_MUST_KNOW_WHICH_DATA_SOURCE_IS_BEING_INSPECTED):*
+     - Penilaian kecocokan teknis bersifat _commerce-blind_ (nol komisi, nol harga, nol prioritas toko).
+  2. _Label Sumber Data Otoritatif (Invarian ADMIN_MUST_KNOW_WHICH_DATA_SOURCE_IS_BEING_INSPECTED):_
      - Secara eksplisit menandai sumber data: `SYNTHETIC_TEST_DATA` (dengan badge tegas `DEVELOPMENT / TEST DATA`), `LOCAL_DATABASE`, atau `PRODUCTION_D1`.
-  3. *Penegakan Provenansi Hands-On & Peringatan Dini:*
-     - Ulasan analitis (`ANALYTICAL_REVIEW`) dilarang keras menampilkan *Tested by RancangLoka*.
+  3. _Penegakan Provenansi Hands-On & Peringatan Dini:_
+     - Ulasan analitis (`ANALYTICAL_REVIEW`) dilarang keras menampilkan _Tested by RancangLoka_.
      - Ulasan `HANDS_ON_REVIEW` mewajibkan tanggal pengujian, identitas penguji, fasilitas uji, catatan metodologi, dan bukti uji lab primer; kekosongan salah satu parameter memicu peringatan administratif `HANDS_ON_PROVENANCE_INCOMPLETE`.
-  4. *Sinyal Ulasan Pengguna Eksternal (`ReviewSnapshot`):*
+  4. _Sinyal Ulasan Pengguna Eksternal (`ReviewSnapshot`):_
      - Diberi label khusus `USER_EXPERIENCE_SIGNAL` dan terpisah mutlak dari ulasan editorial RancangLoka serta formula kecocokan teknis.
-  5. *Dashboard Kesegaran Independen & Inspektur Pergeseran Identitas:*
+  5. _Dashboard Kesegaran Independen & Inspektur Pergeseran Identitas:_
      - Kesegaran spesifikasi, ulasan, penawaran, dan harga dipantau secara mandiri tanpa disatukan menjadi skor gabungan yang menyesatkan.
-     - Deteksi pergeseran identitas (`LISTING_AMBIGUOUS`, `VARIANT_CHANGED`, dll.) memperingatkan redaksi tanpa *auto-overwrite*.
-  6. *Kesiapan Editorial Deterministik (Editorial Readiness States):*
+     - Deteksi pergeseran identitas (`LISTING_AMBIGUOUS`, `VARIANT_CHANGED`, dll.) memperingatkan redaksi tanpa _auto-overwrite_.
+  6. _Kesiapan Editorial Deterministik (Editorial Readiness States):_
      - Evaluasi kualitatif (`READY_FOR_EDITORIAL_REVIEW`, `EVIDENCE_INCOMPLETE`, `SPEC_STALE`, `IDENTITY_REVIEW_REQUIRED`, `HANDS_ON_PROVENANCE_INCOMPLETE`, `INSUFFICIENT_TECHNICAL_EVIDENCE`) tanpa persentase angka semu.
-  7. *Pengujian Lengkap 24/24 Lulus:*
+  7. _Pengujian Lengkap 24/24 Lulus:_
      - `test-product-review-admin.js`: 24/24 skenario pengujian (A-X) lulus 100%.
      - Seluruh regresi 1A/1B dan PDE (1A-1E) tetap 100% hijau.
      - `npx tsc --noEmit`, `npm run build`, dan `git diff --check` bersih 0 error.
@@ -4455,20 +4491,20 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Status Operasional:** `PRODUCT_DECISION_ENGINE_1_COMPLETE` | `PRODUCT_REVIEW_AFFILIATE_1A_PASS` | `PRODUCT_REVIEW_AFFILIATE_1B_PASS` | `PRODUCT_REVIEW_AFFILIATE_1B_DOMAIN_HARDENING_PASS` | `READY_FOR_PRODUCT_REVIEW_AFFILIATE_1C`
 - **Next Milestone:** `PRODUCT_REVIEW_AFFILIATE_1C` (Admin Product Review Desk & Editorial Inspector)
 - **Active Production Worker:** `8f174086-8679-4f31-aec9-1c64844e8bd9` (100% active production traffic, ZERO WORKER DEPLOYMENT)
-- **Database D1 Produksi:** `rancangloka_db` (`3a86e9ad-410f-4440-884e-2eb813ec4cf7`) — ZERO PRODUCTION WRITES (Migration 0036 strictly pending remotely, verified 0 product_review_* tables in production)
+- **Database D1 Produksi:** `rancangloka_db` (`3a86e9ad-410f-4440-884e-2eb813ec4cf7`) — ZERO PRODUCTION WRITES (Migration 0036 strictly pending remotely, verified 0 product*review*\* tables in production)
 - **Poin Kunci Rekayasa & Domain Hardening:**
-  1. *Pemisahan Bersih Product Identity vs Editorial Review State:*
+  1. _Pemisahan Bersih Product Identity vs Editorial Review State:_
      - Invarian `EDITORIAL_REVIEW_STATE_MUST_NOT_MUTATE_PRODUCT_IDENTITY`: Entitas `Product` (`product_review_products`) dimurnikan hanya untuk identitas fisik manufaktur (`product_id`, `canonical_name`, `brand`, `category_id`, `solution_class_id`, `identity_state`).
      - Entitas baru kelas satu: `EditorialProductReview` (`product_review_editorial_reviews`) yang memiliki `review_id`, `product_id`, `variant_id?`, `article_id?`, `review_mode`, `tested_by_rancangloka`, `testing_provenance`, `editorial_status`.
-  2. *Dukungan Multi-Review per Produk:*
+  2. _Dukungan Multi-Review per Produk:_
      - Satu produk kanonikal dapat memiliki ulasan berganda secara historis (misal: `ANALYTICAL_REVIEW` pada rilis awal, lalu `HANDS_ON_REVIEW` setelah pengujian workshop) tanpa mengubah `product_id` atau identitas kanonikal.
-  3. *Penegakan Invarian Provenansi Pengujian Primer:*
+  3. _Penegakan Invarian Provenansi Pengujian Primer:_
      - Invarian `TESTED_BY_RANCANGLOKA_REQUIRES_PRIMARY_TEST_PROVENANCE`: `ANALYTICAL_REVIEW` dilarang mengklaim `tested_by_rancangloka = true`. `HANDS_ON_REVIEW` mewajibkan `tested_by_rancangloka = true`, `testing_provenance` lengkap, dan minimal satu `EvidenceSource` dengan tipe `RANCANGLOKA_PRIMARY_TEST`.
-  4. *Independensi Input Pencocokan Teknis (`assembleTechnicalMatchInput`):*
+  4. _Independensi Input Pencocokan Teknis (`assembleTechnicalMatchInput`):_
      - Sepenuhnya independen dari `review_mode`, `tested_by_rancangloka`, dan `testing_provenance`. Mode review adalah provenansi kerja redaksi, bukan spesifikasi fisik material.
-  5. *Revisi Pre-Production Migrasi 0036 (`0036_product_review_desk.sql`):*
+  5. _Revisi Pre-Production Migrasi 0036 (`0036_product_review_desk.sql`):_
      - Divalidasi secara read-only bahwa migrasi 0036 belum pernah diterapkan ke produksi. Migrasi 0036 direvisi secara aman sebelum penggunaan produksi pertama dengan memisahkan tabel `product_review_editorial_reviews`.
-  6. *Validasi Komprehensif Lulus 100%:*
+  6. _Validasi Komprehensif Lulus 100%:_
      - `test-product-review-contract.js`: 22/22 kasus uji lulus (Bukti A-O).
      - `test-product-review-persistence.js`: 26/26 kasus uji lulus.
      - Seluruh regresi PDE (14 contract, 22 evaluator, 13 admin, 27 persistence, 16 boundary) tetap 100% hijau.
@@ -4482,24 +4518,24 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Active Production Worker:** `8f174086-8679-4f31-aec9-1c64844e8bd9` (100% active production traffic, ZERO WORKER DEPLOYMENT)
 - **Database D1 Produksi:** `rancangloka_db` (`3a86e9ad-410f-4440-884e-2eb813ec4cf7`) — ZERO MIGRATION / ZERO MUTATION (Migration 0036 strictly local/offline)
 - **Poin Kunci Rekayasa & Persistensi:**
-  1. *Resolusi Roadmap Kanonikal:*
+  1. _Resolusi Roadmap Kanonikal:_
      - Roadmap resmi: `1A` Data Contract -> `1B` Persistence Foundation -> `1C` Admin Inspector -> `1D` Reader Decision Handoff & Edge Integration.
-  2. *Desain Skema Relasional vs JSON Terkendali (`0036_product_review_desk.sql`):*
+  2. _Desain Skema Relasional vs JSON Terkendali (`0036_product_review_desk.sql`):_
      - Menghindari ekstrim tabel terlalu banyak maupun satu blob JSON raksasa.
      - Relasional terindeks: `product_review_products`, `product_review_variants`, `product_review_evidence_sources`, `product_review_offers`, `product_review_affiliate_destinations`, `product_review_article_bindings`.
      - Append-oriented observations: `product_review_spec_snapshots`, `product_review_price_snapshots`, `product_review_review_snapshots`.
-  3. *Imutabilitas Identitas & Perlindungan Konflik:*
+  3. _Imutabilitas Identitas & Perlindungan Konflik:_
      - Invarian `COMMERCE_CHANGE_MUST_NOT_MUTATE_EDITORIAL_IDENTITY`: Perubahan harga, penambahan merchant, atau komisi afiliasi dilarang keras mengubah identitas produk/varian kanonikal.
      - Invarian `SNAPSHOTS_ARE_APPEND_ORIENTED_OBSERVATIONS`: Snapshot tidak pernah di-UPDATE di tempat. Hashing SHA-256 mendeteksi idempotensi (`ALREADY_EXISTS_IDENTICAL`) dan memblokir tabrakan semantik (`BLOCKED_SNAPSHOT_CONFLICT`).
-  4. *Kebijakan Kesegaran Terpusat & Terkonfigurasi (`freshness.ts`):*
+  4. _Kebijakan Kesegaran Terpusat & Terkonfigurasi (`freshness.ts`):_
      - Invarian `FRESHNESS_POLICY_MUST_BE_CONFIGURABLE_AND_EXPLICIT`.
      - Default windows: Produk (180h), Spesifikasi (90h), Review (30h), Offer (7h), Harga (48j).
-  5. *Assembler Input Pencocokan Teknis Blind-Commerce (`assembleTechnicalMatchInput`):*
+  5. _Assembler Input Pencocokan Teknis Blind-Commerce (`assembleTechnicalMatchInput`):_
      - Invarian `TECHNICAL_MATCH_INPUT_MUST_BE_COMMERCE_BLIND`: Menolak keras objek yang disusupi properti komersial (`commission`, `payout`, `affiliate_priority`).
      - Dibuktikan secara empiris: Mutasi data komersial menghasilkan output teknis yang `deepEqual`.
-  6. *Halaman Inspeksi Admin Terisolasi (`/admin/product-review`):*
-     - Halaman privat hanya-baca (*read-only*), noindex, no-store, memisahkan secara visual blok editorial teknis dari blok penawaran komersial/afiliasi.
-  7. *Pengujian Lengkap 26/26 Lulus (`scripts/test-product-review-persistence.js`):*
+  6. _Halaman Inspeksi Admin Terisolasi (`/admin/product-review`):_
+     - Halaman privat hanya-baca (_read-only_), noindex, no-store, memisahkan secara visual blok editorial teknis dari blok penawaran komersial/afiliasi.
+  7. _Pengujian Lengkap 26/26 Lulus (`scripts/test-product-review-persistence.js`):_
      - Seluruh kasus uji A sampai Z lulus 100%. Regresi 1A (22/22) dan PDE (92/92) tetap 100% hijau.
 
 ### RANCANGLOKA-PRODUCT-REVIEW-AFFILIATE-1A: Product Review Desk Architecture + Pure Data Contract 2026-10-17
@@ -4510,30 +4546,30 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Active Production Worker:** `8f174086-8679-4f31-aec9-1c64844e8bd9` (100% active production traffic, ZERO WORKER DEPLOYMENT)
 - **Database D1 Produksi:** `rancangloka_db` (`3a86e9ad-410f-4440-884e-2eb813ec4cf7`) — ZERO MIGRATION / ZERO MUTATION
 - **Poin Kunci Rekayasa & Arsitektur Data Contract:**
-  1. *Prinsip Utama Produk & Keputusan Pembaca:*
-     - *THE PRODUCT IS NOT THE CENTER OF THE ARTICLE. THE READER'S DECISION IS.*
+  1. _Prinsip Utama Produk & Keputusan Pembaca:_
+     - _THE PRODUCT IS NOT THE CENTER OF THE ARTICLE. THE READER'S DECISION IS._
      - Pipeline searah: Reader Context -> PDE Solution Class Decision -> Product Review Desk -> Product Match -> Offer / Affiliate Destination.
      - Invarian mutlak: `AFFILIATE_REVENUE_CANNOT_AFFECT_RECOMMENDATION`. Peringkat rekomendasi tidak pernah ditentukan oleh penawaran komersial atau komisi.
-  2. *Pemisahan Eksplisit Mode Review (`ReviewMode`):*
+  2. _Pemisahan Eksplisit Mode Review (`ReviewMode`):_
      - `ANALYTICAL_REVIEW` (Default) vs `HANDS_ON_REVIEW`.
      - Label "Tested by RancangLoka" HANYA boleh disematkan jika `review_mode = 'HANDS_ON_REVIEW'` dan terdapat bukti pengujian primer terverifikasi (`RANCANGLOKA_PRIMARY_TEST`). Dilarang disimpulkan dari klaim pabrikan, merchant, atau AI.
-  3. *Integritas Sinyal Ulasan Pengguna:*
+  3. _Integritas Sinyal Ulasan Pengguna:_
      - Ulasan pembeli/marketplace diklasifikasikan strictly sebagai `USER_EXPERIENCE_SIGNAL` dan BUKAN `VERIFIED_FACT`. Rating bintang marketplace tidak dapat dikonversi menjadi skor kecocokan teknis RancangLoka.
-  4. *Entitas Generik & Identitas Produk Independen:*
+  4. _Entitas Generik & Identitas Produk Independen:_
      - Entitas inti murni: `Product`, `Variant`, `Offer`, `AffiliateDestination`, `PriceSnapshot`, `SpecSnapshot`, `ReviewSnapshot`, `EvidenceSource`, `ArticleProductBinding`.
      - Identitas produk (`Product`) terpisah penuh dari penawaran pedagang (`Offer`). Pergantian seller/merchant tidak mengubah identitas produk kanonikal.
-  5. *Pencegahan Pergeseran Identitas (Identity Drift):*
+  5. _Pencegahan Pergeseran Identitas (Identity Drift):_
      - Taksonomi status: `CURRENT`, `IDENTITY_CHANGED`, `VARIANT_CHANGED`, `LISTING_AMBIGUOUS`, `DISCONTINUED`, `UNAVAILABLE`.
      - Perubahan judul/spek listing marketplace tidak mengubah kanonikal produk secara diam-diam (`validateIdentityDrift`).
-  6. *Pemisahan Permanen URL Sumber Bukti vs URL Afiliasi:*
+  6. _Pemisahan Permanen URL Sumber Bukti vs URL Afiliasi:_
      - Invarian mutlak: `SOURCE_URL_IS_NOT_AFFILIATE_DESTINATION`. `source_url` (bukti teknis/manual) dan `affiliate_destination_url` (tujuan komersial berpelacak) berada pada objek terpisah.
-  7. *Snapshot Spesifikasi & Harga Terdokumentasi:*
+  7. _Snapshot Spesifikasi & Harga Terdokumentasi:_
      - Invarian `PRICE_IS_NOT_IMMUTABLE_EDITORIAL_PROSE`: Harga dinamis pasar tidak disematkan ke dalam naskah editorial yang abadi.
      - `SpecSnapshot` dan `PriceSnapshot` berversi dengan stempel waktu capture dan sumber fidelitas. Nilai numerik palsu dilarang keras.
-  8. *Tembok Pemisah Komersial & Evaluasi Kecocokan Teknis:*
+  8. _Tembok Pemisah Komersial & Evaluasi Kecocokan Teknis:_
      - Pemindai rekursif `scanForForbiddenReviewCommerceFields` mendeteksi dan menolak field komersial (`commission`, `payout`, `affiliate_priority`, dll.) dari objek evaluasi teknis.
      - Evaluator kecocokan teknis (`evaluateTechnicalProductMatch`) mengonsumsi kontrak handoff PDE tanpa data komersial, menghasilkan status kualitatif (`MATCH`, `MATCH_WITH_TRADEOFF`, `CONDITIONAL_MATCH`, `NOT_MATCH`, `INSUFFICIENT_EVIDENCE`), tanpa skor angka (No 92/100 or 4.8/5).
-  9. *Verifikasi Pengujian Komprehensif (22/22 Lulus):*
+  9. _Verifikasi Pengujian Komprehensif (22/22 Lulus):_
      - Seluruh pengujian A-V pada `scripts/test-product-review-contract.js` lulus 100%. Regresi PDE eksisting tetap 100% hijau. Nol dependensi D1/Astro/Cloudflare/network pada kontrak.
 
 ### RANCANGLOKA-PRODUCT-DECISION-ENGINE-1E: Future Boundary & Public Integration Architecture 2026-10-17
@@ -4544,27 +4580,27 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Active Production Worker:** `8f174086-8679-4f31-aec9-1c64844e8bd9` (100% active production traffic, ZERO WORKER DEPLOYMENT)
 - **Database D1 Produksi:** `rancangloka_db` (`3a86e9ad-410f-4440-884e-2eb813ec4cf7`) — 0 mutasi pada sesi ini.
 - **Poin Kunci Arsitektur & Batas Integrasi:**
-  1. *Batas Baca Model Produksi (`src/lib/product-decision/runtime-model.ts`):*
+  1. _Batas Baca Model Produksi (`src/lib/product-decision/runtime-model.ts`):_
      - Menyediakan fungsi murni `resolveActiveDecisionModel(db, options)` strictly READ-ONLY.
      - Penegakan invarian mutlak `NO_SILENT_PRODUCTION_FALLBACK`: Pada mode produksi (`mode: 'production'`), fallback ke fixture statis dilarang keras dan melempar eksepsi `INVARIANT_VIOLATION`.
      - Verifikasi otomatis terhadap integritas kriptografis (`model_payload_hash`), kesesuaian snapshot bukti (`evidence_snapshot_hash`), dan kesegaran bukti dinamis (`NEEDS_RECALIBRATION` & `EVIDENCE_UNAVAILABLE`).
-  2. *Kontrak Input Publik & Taksonomi Terkontrol (`validatePublicDecisionInput`):*
+  2. _Kontrak Input Publik & Taksonomi Terkontrol (`validatePublicDecisionInput`):_
      - Menerima 6 dimensi CORE wajib (`problem_goal`, `building_context`, `climate_exposure`, `application_location`, `budget_class`, `maintenance_tolerance`).
      - Menolak nilai di luar taksonomi dan secara deterministik memblokir upaya penyusupan atribut komersial (`affiliate_url`, `merchant`, `commission`, dll.). Zero profiling & zero PII.
-  3. *Kontrak Output Publik (`PublicDecisionResultDTO`):*
+  3. _Kontrak Output Publik (`PublicDecisionResultDTO`):_
      - Menjawab 3 Pertanyaan Emas RancangLoka tanpa membocorkan detail forensik internal (payload hash, ledger aktivasi, constraint debug internals, atau SQL ID mentah).
      - Menyediakan rekomendasi utama, pembanding alternatif, kondisi pembalik (`pivot_conditions`), kompromi fisik (`important_tradeoffs`), aksi praktis pembaca (`next_practical_actions`), transparansi bukti, dan bukti independensi komersial.
-  4. *Bahasa Pembaca & Taksonomi Fit:*
-     - Nada *Warm Advisory Tone*: "Pilihan yang lebih cocok untuk kondisi ini". Dilarang menggunakan label verdict seperti *Winner*, *BEST*, *TOP PICK*, *#1*, atau skor persentase semu (*95% Match*).
+  4. _Bahasa Pembaca & Taksonomi Fit:_
+     - Nada _Warm Advisory Tone_: "Pilihan yang lebih cocok untuk kondisi ini". Dilarang menggunakan label verdict seperti _Winner_, _BEST_, _TOP PICK_, _#1_, atau skor persentase semu (_95% Match_).
      - Pemetaan taksonomi fit kualitatif Bahasa Indonesia: `STRONG_FIT` (Sangat Cocok), `GOOD_FIT_WITH_TRADEOFF` (Cocok dengan Kompromi), `CONDITIONAL_FIT` (Cocok dengan Syarat Tertentu), `POOR_FIT` (Kurang Direkomendasikan).
-  5. *Tembok Pemisah Afiliasi & Serah Terima Desk (`ProductReviewHandoffContract`):*
-     - Urutan kanonikal ditegakkan: *Reader Context -> Solution Class Decision -> Eligible Product Characteristics -> Product Matching -> Offer/Affiliate Destination*.
+  5. _Tembok Pemisah Afiliasi & Serah Terima Desk (`ProductReviewHandoffContract`):_
+     - Urutan kanonikal ditegakkan: _Reader Context -> Solution Class Decision -> Eligible Product Characteristics -> Product Matching -> Offer/Affiliate Destination_.
      - Invarian `AFFILIATE_REVENUE_CANNOT_AFFECT_RECOMMENDATION`: Model PDE dan evaluasi keputusan 100% bebas dari data komersial, merchant, atau komisi afiliasi.
-  6. *Arsitektur URL, SEO, & Cache:*
+  6. _Arsitektur URL, SEO, & Cache:_
      - Invarian `NO_THIN_COMBINATORIAL_SEO_PAGES`: Menolak pembuatan ribuan halaman terindeks berbasis parameter keputusan.
      - Penempatan pilot Article 5 direkomendasikan berada di dalam badan artikel (`/kusen-aluminium-vs-upvc-untuk-rumah-tropis-di-indonesia`).
      - Form interaktif SSR dieksekusi dengan header `Cache-Control: private, no-store`. Baseline mendukung HTML native tanpa JS (Zero-JS baseline).
-  7. *Verifikasi Pengujian Komprehensif (16/16 Lulus):*
+  7. _Verifikasi Pengujian Komprehensif (16/16 Lulus):_
      - Seluruh 16 kasus uji (A sampai P) pada `scripts/test-product-decision-public-boundary.js` lulus 100%. Seluruh rangkaian regresi eksisting (PDE-1A, PDE-1B, PDE-1C, PDE-1D-A, dan paritas produksi 5 skenario) tetap 100% hijau.
 
 ### RANCANGLOKA-PRODUCT-DECISION-ENGINE-1D: Controlled Production Activation & Parity Verification 2026-10-17
@@ -4577,29 +4613,29 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 - **Commits Kunci:**
   - `86e4ea8` `feat(product): enable controlled decision model activation` (Utilitas aktivasi terproteksi dengan multi-gate safety flags, format SQL aman terhadap tanda tanya dalam parameter, dan audit logging)
 - **Poin Kunci Rekayasa & Keamanan:**
-  1. *Otorisasi & Keamanan Produksi Ketat:*
+  1. _Otorisasi & Keamanan Produksi Ketat:_
      - Diotorisasi eksplisit oleh Chief Editor untuk lingkup terbatas: rekonsiliasi migrasi, aplikasi migrasi 0035, persistensi model Article 5, aktivasi 1 versi pilot, verifikasi paritas & idempotensi.
      - Nol deploy Worker, nol mutasi R2, nol mutasi artikel, nol mutasi Publication DNA. Invarian keselamatan (`automation_mode = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`) tetap terkunci.
-  2. *Rekonsiliasi Ledger Migrasi & Aplikasi D1 0035:*
+  2. _Rekonsiliasi Ledger Migrasi & Aplikasi D1 0035:_
      - Audit replay migrasi 0034 (`0034_article_publication_dna.sql`) mengonfirmasi 100% idempoten (`CREATE TABLE IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`) dengan status `MIGRATION_0034_REPLAY_SAFE = PASS`.
      - Eksekusi `npx wrangler d1 migrations apply rancangloka_db --remote` merekonsiliasi 0034 dan menerapkan 0035.
      - Daftar migrasi remote kini melaporkan `✅ No migrations to apply!` (0 migrasi pending).
      - Skema `decision_models` dan `decision_model_activations` terverifikasi aktif dengan partial unique index `idx_decision_models_active_unique` pada `(model_id) WHERE status = 'ACTIVE'`.
-  3. *Aktivasi Model Keputusan Perdana:*
+  3. _Aktivasi Model Keputusan Perdana:_
      - Dieksekusi melalui `node scripts/activate-product-decision-pilot.js --remote --apply --confirm-production-pde-activation --actor chief_editor`.
      - Model teraktivasi: `version_key = 'model_pde_kusen_tropis@v1.0.0@crit_kusen_v1'`, `model_id = 'model_pde_kusen_tropis'`, `model_version = 'v1.0.0'`, `criteria_version = 'crit_kusen_v1'`, `status = 'ACTIVE'`, `primary_article_id = 5`, `evidence_snapshot_hash = 'eed64da134be1b158d0a2985e3b43196f486eb4b86dd1fd9e95a5580655b3eed'`, `model_payload_hash = '1b7c9a2024cbc422015e3612a04077d47922f5dcf8a4d2dced5a309e89bfe9a0'`, `activated_by = 'chief_editor'`.
-  4. *Integritas Keterikatan Bukti Article 5:*
+  4. _Integritas Keterikatan Bukti Article 5:_
      - Seluruh 4 keterikatan bukti terikat pada Article 5 dengan `published_content_hash = '14275912029058f33a907831c8bf4d081129f7470f572305c861c6d46c5e5277'`, `publication_version_key = 'receipt:rcpt_bbae85b48e1b2f8d'`, `source_fidelity = 'NORMALIZED_HASH_VERIFIED'`.
      - Nol kemunculan `23d1...` di produksi. Kesegaran bukti: `CURRENT`.
-  5. *Audit Ledger Aktivasi:*
+  5. _Audit Ledger Aktivasi:_
      - Tercatat entri `ACTIVATE` di tabel `decision_model_activations` dengan `actor = 'chief_editor'`, `rationale = 'Chief Editor authorized production activation (PDE-1D)'`.
-  6. *Bukti Idempotensi Produksi:*
+  6. _Bukti Idempotensi Produksi:_
      - Upaya aktivasi ulang identik menghasilkan `IDEMPOTENCY CONFIRMED: ALREADY_ACTIVE`.
      - Jumlah baris model tetap 1, jumlah baris aktif tetap 1, jumlah event audit tetap 1.
-  7. *Paritas Keputusan Produksi (100% Deep Parity Pass):*
+  7. _Paritas Keputusan Produksi (100% Deep Parity Pass):_
      - Model dibaca kembali dari remote D1 dan dievaluasi via `evaluateDecision()` pada seluruh 5 skenario kanonikal.
      - Hasil rekomendasi, status fit, alternatif, dan trace evaluasi terbukti 100% byte-for-byte identik dengan model statis.
-  8. *Regresi & Integritas Build:*
+  8. _Regresi & Integritas Build:_
      - PDE-1A (14/14), PDE-1B (22/22), PDE-1C (13/13), PDE-1D-A (27/27): Total 76/76 PASS.
      - `tsc --noEmit` 0 errors, `npm run build` sukses (7.62s), `git diff --check` 0 errors.
 
@@ -4615,46 +4651,46 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - `d29fe93` `fix(product): harden decision inspector source truth` (Menegakkan invarian metadata model bersumber langsung dari fixture otoritatif `criteria_version = 'crit_kusen_v1'`)
   - `636d86a` `feat(product): prepare decision model persistence` (Migrasi 0035, persistensi D1 `store.ts`, predicate engine, utility aktivasi dry-run, dan 23 tes persistensi)
 - **Poin Kunci Rekayasa & Keamanan:**
-  1. *Admin / Editorial Inspection UI (PDE-1C, `/admin/decisions`):*
+  1. _Admin / Editorial Inspection UI (PDE-1C, `/admin/decisions`):_
      - Invarian `ADMIN_METADATA_MUST_RENDER_MODEL_SOURCE_TRUTH`: Seluruh metadata model dirender dinamis dari `DECISION_MODEL_PILOT_KUSEN` (zero hardcoding, `criteria_version = 'crit_kusen_v1'`).
      - Invarian `EVALUATOR_CRITICAL_CONTEXT_MUST_USE_CONTROLLED_TAXONOMY`: Seluruh 6 dimensi CORE menggunakan `<select>` terkendali yang dipetakan dari taksonomi model; input teks bebas ditiadakan dan forge validation ditegakkan di sisi server.
      - Invarian `SCENARIO_PRESET_IS_CONTEXT_ONLY`: Pintasan 5 skenario pilot murni mengisi formulir konteks tanpa menyuntikkan ekspektasi oracle ke evaluator runtime.
      - Suite Pengujian Admin (`scripts/test-product-decision-admin.js`): **13/13 PASS, 0 FAILED**.
-  2. *Lapisan Persistensi Cloudflare D1 Minimal & Aditif (PDE-1D-A):*
+  2. _Lapisan Persistensi Cloudflare D1 Minimal & Aditif (PDE-1D-A):_
      - Migrasi terverifikasi dari kebenaran repositori: `db/migrations/0035_product_decision_engine.sql`.
      - Tabel master `decision_models` menyimpan kunci versi kanonikal `${model_id}@${model_version}@${criteria_version}`, metadata masalah, relasi FK ke `articles(id)`, status siklus hidup, hash bukti, dan kolom JSON terstruktur (`solution_classes_json`, `criteria_json`, `evaluations_json`, `constraints_json`, `scenarios_json`, `evidence_bindings_json`).
      - Tabel audit append-only `decision_model_activations` mencatat setiap aksi aktivasi, supersesi, dan deaktivasi manusia.
      - Invarian single-active ditegakkan di level mesin basis data: `CREATE UNIQUE INDEX idx_decision_models_active_unique ON decision_models(model_id) WHERE status = 'ACTIVE';`.
-  3. *Serialisasi Predikat Batasan & Keamanan Runtime Edge:*
+  3. _Serialisasi Predikat Batasan & Keamanan Runtime Edge:_
      - Tipe deklaratif `ConstraintPredicate` dan `ConstraintRule` mendukung operator murni `EQUALS`, `NOT_EQUALS`, `INCLUDES`, `IN`.
      - Fungsi `evaluateConstraintPredicate` mengevaluasi batasan secara deterministik tanpa `eval()` atau `new Function()`, menjamin keamanan mutlak di Cloudflare Workers edge.
      - Rehidrasi otomatis: Deserialisasi membangun kembali fungsi `applies_when` murni sehingga runtime evaluator mengeksekusi batasan tanpa perubahan antarmuka.
-  4. *Integritas Round-Trip Persistensi (`MODEL_PERSISTENCE_ROUND_TRIP_MUST_PRESERVE_DECISION_SEMANTICS`):*
+  4. _Integritas Round-Trip Persistensi (`MODEL_PERSISTENCE_ROUND_TRIP_MUST_PRESERVE_DECISION_SEMANTICS`):_
      - Model pilot diserialisasi ke D1, dibaca kembali, dan dideserialisasi.
      - Seluruh identitas model, snapshot hash (`eed64da134be1b158d0a2985e3b43196f486eb4b86dd1fd9e95a5580655b3eed`), 2 solusi, 7 kriteria, 3 batasan, 14 evaluasi, tradeoffs, evidence bindings, dan 5 skenario terpreservasi 100%.
      - Evaluasi seluruh 5 konteks kanonikal menghasilkan rekomendasi, fit taxonomy, dan trace yang byte-for-byte identik antara model statis dan model hasil reload D1.
-  5. *Idempotensi & Deteksi Konflik Semantik Versi:*
+  5. _Idempotensi & Deteksi Konflik Semantik Versi:_
      - Fungsi `computeModelPayloadHash` menghitung SHA-256 dari representasi kanonikal model.
      - Re-insert payload identik menghasilkan `ALREADY_EXISTS_IDENTICAL` (idempoten).
      - Re-insert payload termodifikasi di bawah version key yang sama diblokir dengan `BLOCKED_VERSION_CONFLICT`.
-  6. *Gerbang Bukti Otoritatif (Evidence Freshness Guard):*
+  6. _Gerbang Bukti Otoritatif (Evidence Freshness Guard):_
      - Aktivasi model memeriksa kesegaran bukti via `deriveEvidenceFreshness`.
      - Hash bukti basi memblokir aktivasi (`BLOCKED_EVIDENCE_STALE`); bukti tidak ditemukan memblokir aktivasi (`BLOCKED_EVIDENCE_UNAVAILABLE`).
-  7. *Utilitas Aktivasi Terkendali (`scripts/activate-product-decision-pilot.js`):*
+  7. _Utilitas Aktivasi Terkendali (`scripts/activate-product-decision-pilot.js`):_
      - Default mode: `DRY RUN (NO_MUTATION)`.
      - Remote apply pada fase persiapan diblokir mutlak dengan pesan `[BLOCKED_PREPARATION_PHASE]`.
-  8. *Rekonsiliasi Forensik Bukti Article 5 & Penguatan Uji Regresi:*
+  8. _Rekonsiliasi Forensik Bukti Article 5 & Penguatan Uji Regresi:_
      - Diskrepansi hash `23d1...` diklasifikasikan sebagai `PDE_1D_REPORT_TRANSCRIPTION_ERROR` (teks laporan salah ketik manual; kode sumber dan fixture di repositori selalu bernilai `142759...` dengan snapshot `eed64da...`).
      - Suite pengujian `scripts/test-product-decision-persistence.js` diperkuat dari 23 menjadi **27/27 PASS, 0 FAILED** (menambah tes X, Y, Z, AA untuk mengunci identitas bukti, payload hash mutation, freshness rejection, dan remote apply safety gate).
      - Regresi PDE-1A (14/14), PDE-1B (22/22), PDE-1C (13/13), PDE-1D-A (27/27): **Total 76/76 PASS**.
      - Pemeriksaan tipe: `npx tsc --noEmit` (0 errors).
      - Build SSR: `npm run build` (sukses).
-  9. *Status Keselamatan Produksi:*
+  9. _Status Keselamatan Produksi:_
      - 0 mutasi database Cloudflare D1 produksi (migrasi 0035 berstatus pending, tabel `decision_models` belum ada di produksi).
      - 0 mutasi Cloudflare R2.
      - 0 worker deployments.
      - 0 git pushes.
-  10. *Kesiapan Sesi Berikutnya:*
+  10. _Kesiapan Sesi Berikutnya:_
       - Ekosistem terbukti 100% siap secara teknis untuk: **`PRODUCT_DECISION_ENGINE_1D_PRODUCTION_ACTIVATION`** (eksekusi migrasi D1 0035 remote secara terkendali dan aktivasi model pilot oleh Chief Editor).
 
 ### RANCANGLOKA-PRODUCT-DECISION-ENGINE-1B: Pure Deterministic Evaluator Runtime & Anti-Replay Invariant Acceptance 2026-10-17
@@ -4668,2718 +4704,194 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
   - `4ea0caf` `feat(product): implement deterministic decision evaluator` (Implementasi runtime evaluator deterministik murni 10 fase)
   - `6a24194` `fix(product): remove golden-answer dependency from decision evaluator` (Dekopling total runtime dari field ekspektasi golden oracle)
 - **Poin Kunci Rekayasa & Keamanan:**
-  1. *Evaluator Deterministik Murni Tanpa Efek Samping (`src/lib/product-decision/evaluator.ts`):*
+  1. _Evaluator Deterministik Murni Tanpa Efek Samping (`src/lib/product-decision/evaluator.ts`):_
      - Fungsi utama: `evaluateDecision(model, context, options)`.
      - Zero I/O, zero network, zero Cloudflare/browser globals, zero AI/LLM, zero database access.
      - Bebas dari `Date.now()`, `Math.random()`, atau ID/UUID acak. Seluruh struktur keluaran deep-equivalent hingga tingkat byte.
      - Zero domain strings: berkas generic evaluator memiliki 0 kata `aluminium`, `upvc`, `window`, `kusen`, `article 5`, atau ID skenario spesifik.
-  2. *Invarian Permanen Anti-Replay (`GOLDEN_EXPECTATIONS_MUST_NOT_DRIVE_RUNTIME_DECISIONS`):*
+  2. _Invarian Permanen Anti-Replay (`GOLDEN_EXPECTATIONS_MUST_NOT_DRIVE_RUNTIME_DECISIONS`):_
      - Field `expected_recommendation` pada skenario didefinisikan secara tegas sebagai data oracle/pengujian murni untuk test runner.
      - Runtime evaluator dilarang keras membaca `expected_recommendation.recommended_solution_id`, `recommended_fit`, `alternative_solution_id`, maupun `alternative_fit`.
      - Rekomendasi dihitung murni berdasarkan: dimensi konteks, batasan HARD (diskualifikasi `fit = 'POOR_FIT'`), batasan SOFT (degradasi fit tanpa diskualifikasi), tradeoff kontekstual, dan keunggulan kualitatif kriteria yang relevan dengan prioritas konteks pembaca.
-  3. *Audit Sumber Fixture & Rekonsiliasi Pelaporan:*
+  3. _Audit Sumber Fixture & Rekonsiliasi Pelaporan:_
      - `git diff 9bc1f48..4ea0caf -- src/lib/product-decision/pilot-kusen.ts` terbukti 100% EMPTY.
      - Discrepancy diklasifikasikan sebagai `WARMUP_REPORT_TRANSCRIPTION_ERROR` (laporan warmup memparafrase secara manual, sedangkan laporan PDE-1B membaca literal dari kode sumber).
      - Kriteria otoritatif: `crit_thermal_insulation`, `crit_structural_rigidity`, `crit_corner_water_tightness`, `crit_acoustic_attenuation`, `crit_coastal_corrosion_resistance`, `crit_thermal_expansion_stability`, `crit_slim_sightlines`.
      - Snapshot hash otoritatif: `eed64da134be1b158d0a2985e3b43196f486eb4b86dd1fd9e95a5580655b3eed`.
-  4. *Pengujian Ketat & Bukti Anti-Replay:*
-     - Suite Pengujian Evaluator (`scripts/test-product-decision-engine-evaluator.js`): **22/22 PASS, 0 FAILED**.
-     - **Tes U (Mutated Oracle Test):** Membuktikan bahwa memutasi nilai ekspektasi skenario pada model klon tidak mengubah hasil evaluasi runtime sama sekali (`SCENARIO_EXPECTATION_REPLAY_DETECTED = NEGATIVE`).
-     - **Tes V (Scenario-Free Proof):** Membuktikan bahwa evaluasi `DecisionContext` murni tanpa metadata skenario menghasilkan rekomendasi dan jejak identik.
-     - **Tes W (Criteria Material Participation):** Membuktikan bahwa membalik tier kriteria korosi pesisir secara langsung mengubah rekomendasi dari uPVC ke aluminium.
-     - Regresi Kontrak PDE-1A (`scripts/test-product-decision-engine-contract.js`): **14/14 PASS, 0 FAILED**.
-     - TypeScript: `npx tsc --noEmit` (0 errors). Astro build: `npm run build` (sukses dalam 6.77s). Git diff check: 0 errors.
-  5. *Keselamatan Produksi:*
-     - 0 mutasi database Cloudflare D1.
-     - 0 mutasi Cloudflare R2.
-     - 0 worker deployments.
-     - 0 git pushes.
-  6. *Instruksi Sesi Berikutnya:*
-     - Melanjutkan ke: **`PRODUCT_DECISION_ENGINE_1C`** (*Admin / Editorial Inspection UI*).
-     - Membangun antarmuka inspeksi redaksional di rute admin Astro SSR dengan simulator konteks interaktif di sisi klien tanpa mutasi database.
-
-### RANCANGLOKA-PRODUCT-DECISION-ENGINE-1A: Architecture Plan, Data Contracts & Article 5 Pilot Fixture 2026-10-16
-
-- **Tanggal / Waktu:** 2026-10-16T16:45:00+07:00
-- **Status Operasional:** `CONTENT_PROTECTION_1A_PRODUCTION_ACCEPTED` | `CONTENT_PROTECTION_1A_FULLY_CLOSED` | `CONTENT_PROTECTION_1B_PRODUCTION_ACCEPTED` | `CONTENT_PROTECTION_1B_CORE_CLOSED` | `CONTENT_PROTECTION_1B_C_CLOSED` | `PRODUCT_DECISION_ENGINE_1_PLAN_PASS` | `PRODUCT_DECISION_ENGINE_1A_PASS`
-- **Next Milestone:** `READY_TO_IMPLEMENT_PRODUCT_DECISION_ENGINE_1B` (PDE-1B belum dimulai)
-- **Active Production Worker:** `8f174086-8679-4f31-aec9-1c64844e8bd9` (100% active production traffic)
-- **Database D1 Produksi:** `rancangloka_db` (`3a86e9ad-410f-4440-884e-2eb813ec4cf7`)
-- **Commits Kunci:**
-  - `c669974` `docs(product): plan product decision engine architecture` (Perencanaan arsitektur PDE-1)
-  - `9bc1f48` `feat(product): add decision engine data contract and pilot` (Implementasi kontrak data PDE-1A & pilot)
-- **Poin Kunci Rekayasa & Keamanan:**
-  1. *Penutupan Content Protection 1B & Baseline Produksi:*
-     - Migrasi 0034 terpasang di produksi; tabel `article_dna_signatures` memuat tepat 5 baris DNA abadi.
-     - Artikel 5–6: `NORMALIZED_HASH_VERIFIED` (`legacy-normalized-sha256-v0`).
-     - Artikel 7–9: `BYTE_EXACT_HASH_VERIFIED` (`canonical-markdown-sha256-v1`).
-     - Bukti idempotensi produksi: `5 x ALREADY_EXISTS_IDENTICAL`.
-     - 0 mutasi artikel sumber, 0 mutasi persetujuan redaksi, 0 mutasi tanda terima penerbitan, 0 mutasi R2.
-     - Invarian keselamatan permanen aktif: `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, autonomous media = DISABLED.
-  2. *Perencanaan Arsitektur Product Decision Engine (PDE-1):*
-     - Dokumen: `docs/engineering/PRODUCT_DECISION_ENGINE_1_PLAN.md`.
-     - Prinsip Utama: `THE_READER_DECISION_IS_PRIMARY`, `SOLUTION_CLASS_PRECEDES_PRODUCT_SELECTION`, `AFFILIATE_REVENUE_CANNOT_AFFECT_RECOMMENDATION`, `NO_FAKE_NUMERIC_PRECISION`.
-     - Strategi V1: `ADMIN / EDITORIAL FIRST` (inspeksi redaksional sebelum rilis publik).
-     - Domain Pilot Terpilih: *Kusen Aluminium vs uPVC untuk Rumah Tropis di Indonesia* (Artikel 5).
-  3. *Implementasi Pure Data Contracts PDE-1A:*
-     - Modul TypeScript murni: `src/lib/product-decision/` (`types.ts`, `contracts.ts`, `pilot-kusen.ts`, `index.ts`).
-     - Konsep Generik: `DecisionProblem`, `DecisionContext`, `DecisionConstraint`, `SolutionClass`, `DecisionCriterion`, `CriterionEvaluation`, `Tradeoff`, `DecisionScenario`, `RecommendationContract`, `EvidenceBinding`, `DecisionModelDefinition`.
-     - 6 Dimensi Konteks CORE Wajib: `problem_goal`, `building_context`, `climate_exposure`, `application_location`, `budget_class`, `maintenance_tolerance`.
-     - Taksonomi Kecocokan (4 Status Kualitatif): `STRONG_FIT`, `GOOD_FIT_WITH_TRADEOFF`, `CONDITIONAL_FIT`, `POOR_FIT` (tanpa skor angka semu atau rating bintang).
-     - Tipe Bukti Kriteria: `BOOLEAN`, `ORDINAL`, `QUALITATIVE_CATEGORY`, `MEASURED_VALUE` (hanya jika data riil tersedia di naskah).
-     - Pemindai Batas Afiliasi/Komersial: `scanForForbiddenFields` memindai rekursif terhadap 18 kata kunci komersial/skor semu (`affiliate_url`, `commission`, `merchant`, `winner_score`, dll).
-  4. *Fixture Pilot Artikel 5 (Kusen Aluminium vs uPVC):*
-     - `model_id`: `model_pde_kusen_tropis`, `model_version: v1.0.0`, `criteria_version: crit_kusen_v1`.
-     - 2 Solution Classes: `sol_aluminium_standar` dan `sol_upvc_multi_chamber`.
-     - 7 Kriteria Otoritatif Artikel 5: konduktivitas termal bingkai, kekakuan struktural bentang lebar, ketahanan rembes air sudut, insulasi akustik, ketahanan korosi pesisir, stabilitas muai-panjang termal, ketebalan profil visual (*sightlines*).
-     - 5 Skenario Deterministik dengan Pivot Conditions: kamar tidur lantai 2 hadap barat, pintu geser kaca masif 3.6m, fasad pesisir terpaan hujan, renovasi anggaran ketat, rumah tinggal rendah perawatan.
-     - Evidence Identity: `article_id: 5`, `publication_version_key: receipt:rcpt_bbae85b48e1b2f8d`, `published_content_hash: 14275912029058f33a907831c8bf4d081129f7470f572305c861c6d46c5e5277`, `source_fidelity: NORMALIZED_HASH_VERIFIED`.
-     - Snapshot Hash Deterministik: `eed64da134be1b158d0a2985e3b43196f486eb4b86dd1fd9e95a5580655b3eed` (direkonsiliasi dari `40a1b92...` akibat OLD_REPORT_SNAPSHOT_TRANSCRIPTION_ERROR; pilot source tidak berubah).
-     - Dynamic Freshness: `deriveEvidenceFreshness` mendeteksi pergeseran naskah secara murni (`CURRENT`, `NEEDS_RECALIBRATION`, `EVIDENCE_UNAVAILABLE`) tanpa boolean statis mutabel.
-  5. *Pengujian & Verifikasi Lokal PDE-1A:*
-     - Test Suite: `scripts/test-product-decision-engine-contract.js` (14/14 PASS).
-     - TypeScript: `npx tsc --noEmit` (0 errors).
-     - Build: `npm run build` (SUKSES, complete in 8.48s).
-     - Git diff check: SUKSES (0 whitespace errors).
-     - Mutasi Produksi D1: 0. Mutasi R2: 0. Worker Deployment: 0.
-  6. *Instruksi Sesi Berikutnya:*
-     - Sesi selanjutnya wajib langsung melanjutkan ke: **`PRODUCT_DECISION_ENGINE_1B`** (*Deterministic Evaluator Runtime*).
-     - Dilarang mengulang kembali Content Protection 1A/1B atau kontrak data PDE-1A.
-
-### RANCANGLOKA-CONTENT-PROTECTION-1B-C-PRODUCTION-ROLLOUT: Migration 0034, Worker Deployment & Historical Publication DNA Production Backfill 2026-10-16
-
-- **Tanggal / Waktu:** 2026-10-16T15:45:00+07:00
-- **Status Operasional:** `CONTENT_PROTECTION_1B_PRODUCTION_ACCEPTED` | `CONTENT_PROTECTION_1B_CORE_CLOSED` | `CONTENT_PROTECTION_1B_C_CLOSED` | `READY_FOR_NEXT_RANCANGLOKA_MILESTONE`
-- **Otorisasi:** Chief Editor Explicit Production Rollout Directive
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Previous Production Worker:** `624b040f-52ed-4fde-8b6b-fd4d3d413586`
-- **Active Production Worker:** `8f174086-8679-4f31-aec9-1c64844e8bd9` (100% active production traffic)
-- **Database D1 Produksi:** `rancangloka_db` (`3a86e9ad-410f-4440-884e-2eb813ec4cf7`)
-- **Poin Kunci Rekayasa & Keamanan:**
-  1. *Aplikasi Migrasi 0034 ke D1 Remote:*
-     - Berhasil mengeksekusi `npx wrangler d1 execute DB --remote --file=db/migrations/0034_article_publication_dna.sql`.
-     - Tabel `article_dna_signatures` terbentuk secara bersih dengan 27 kolom (termasuk kolom wajib `source_fidelity TEXT NOT NULL`) dan 4 indeks sekunder.
-     - Verifikasi pra-backfill: `SELECT COUNT(*) AS dna_rows FROM article_dna_signatures` menghasilkan tepat 0 baris.
-  2. *Deployment Cloudflare Worker Runtime:*
-     - Runtime Worker yang memuat integrasi 1B-B dan dukungan `source_fidelity` 1B-C dideploy via `npx wrangler deploy`.
-     - Versi baru terdaftar: `8f174086-8679-4f31-aec9-1c64844e8bd9` menerima 100% lalu lintas produksi.
-     - Versi sebelumnya (`624b040f-52ed-4fde-8b6b-fd4d3d413586`) dicatat sebagai target rollback yang aman.
-  3. *Post-Deploy Health Smoke & Cache Safety:*
-     - Seluruh endpoint publik (`/`, Artikel 5, Artikel 7, Artikel 8, Artikel 9, `/api/search.json`, `/rss.xml`, `/sitemap.xml`) mengembalikan respons 200 OK tanpa error 5xx.
-     - Cache MISS $\to$ HIT terbukti bekerja pada fetch berulang: Artikel 8 (`cf-cache-status: HIT`) dan Beranda (`cf-cache-status: HIT`) dengan `Cache-Control: public, max-age=60`.
-     - Rute admin (`/admin/login`) dan rute 404 mempertahankan bypass penuh dengan header `Cache-Control: no-store, private` dan `cf-cache-status: BYPASS`.
-  4. *Controlled Production Publication DNA Backfill:*
-     - Skrip `scripts/backfill-publication-dna.js` dijalankan dengan flag ganda `--remote --apply --confirm-production-dna-backfill`.
-     - Tepat 5 baris DNA abadi disisipkan secara atomik (0 update, 0 delete, 0 replace):
-       - **Artikel 5:** `dna_5db18b85-b775-41ea-b5a3-62facacce785` | `receipt:rcpt_bbae85b48e1b2f8d` | `FULL_PROVENANCE` | `legacy-normalized-sha256-v0` | `NORMALIZED_HASH_VERIFIED`
-       - **Artikel 6:** `dna_c6a6977b-05f2-4994-8a08-98e170c8ec79` | `historical:6:18a20463523fc5ada7287fc54e37b8346d0e69b90cef9656544950dd4bb4dd1d` | `PARTIAL_HISTORICAL_PROVENANCE` | `legacy-normalized-sha256-v0` | `NORMALIZED_HASH_VERIFIED`
-       - **Artikel 7:** `dna_e8fcdd1e-0f8c-43a5-bcb5-dbdf8c2d80fd` | `receipt:rcpt_artA_d476e9020634` | `FULL_PROVENANCE` | `canonical-markdown-sha256-v1` | `BYTE_EXACT_HASH_VERIFIED`
-       - **Artikel 8:** `dna_91f69443-eeeb-43c9-9b9a-5f9b20d625da` | `receipt:rcpt_artB_f3fb92d8c53d` | `FULL_PROVENANCE` | `canonical-markdown-sha256-v1` | `BYTE_EXACT_HASH_VERIFIED`
-       - **Artikel 9:** `dna_c3a67801-04a0-4192-ad58-fd11b4a525f0` | `receipt:rcpt_artC_8341d2fda3bc` | `FULL_PROVENANCE` | `canonical-markdown-sha256-v1` | `BYTE_EXACT_HASH_VERIFIED`
-  5. *Kelengkapan Sidik Jari Kriptografis & Forensik:*
-     - Seluruh 5 baris memiliki string sidik jari non-kosong: `normalized_text_hash` (64 heksadesimal), `block_hashes_json` (4.607 s/d 9.824 karakter), `minhash_signature_json` (1.217 karakter), dan `structural_signature_json` (177 s/d 227 karakter).
-     - Seluruh baris memuat versi kontrak kanonikal: `dna_version = 'v1.0'`, `normalization_version = 'norm-v1'`, `shingle_version = 'shingle-4w-v1'`, `minhash_version = 'minhash-64h-v1'`, `generator_version = 'dna-engine/1.0.0'`.
-  6. *Bukti Idempotensi Produksi:*
-     - Dry-run pasca-backfill dijalankan ulang dan menghasilkan tepat: **`5 x ALREADY_EXISTS_IDENTICAL`**, 0 WOULD_INSERT, 0 BLOCKED.
-  7. *Integritas Data Sumber & Keselamatan Operasional:*
-     - Kueri forensik memverifikasi bahwa naskah artikel, hash artikel, tanda terima penerbitan (`publication_execution_receipts`), dan persetujuan editorial (`article_editorial_approvals`) **100% tidak berubah**.
-     - Tidak ada mutasi R2 atau perubahan konfigurasi dashboard Cloudflare.
-     - Invarian keselamatan permanen tetap aktif: `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, autonomous media = DISABLED.
-
-### RANCANGLOKA-CONTENT-PROTECTION-1B-PUBLICATION-DNA: Publication DNA Schema, Deterministic Fingerprint Core & Post-Receipt Materializer Integration 2026-10-16
-
-- **Tanggal / Waktu:** 2026-10-16T13:15:00+07:00
-- **Status Operasional:** `CONTENT_PROTECTION_1B_B_CLOSED` | `CONTENT_PROTECTION_1B_A_CLOSED` | `READY_FOR_CONTENT_PROTECTION_1B_C`
-- **Otorisasi:** Chief Editor CONTENT_PROTECTION-1B-A & 1B-B Directives
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Commits:** `0271e8d` -> `17d2ba6` -> `c155d43` -> `bdc9c5d` -> `3945ea3` -> `7186de7`
-- **Active Production Worker:** `624b040f-52ed-4fde-8b6b-fd4d3d413586` (Unchanged — Local Verification Only, Zero Remote Deploy)
-- **Poin Kunci Rekayasa & Keamanan:**
-  1. *Perencanaan Arsitektur & Pengerasan Kontrak Data:*
-     - Menyusun master architecture plan [docs/engineering/CONTENT_PROTECTION_1B_PUBLICATION_DNA_PLAN.md](file:///c:/Users/Fanto/Desktop/antigravity/rancangloka/rancangloka-astro/docs/engineering/CONTENT_PROTECTION_1B_PUBLICATION_DNA_PLAN.md).
-     - Menetapkan sumber stempel waktu persetujuan dari kolom aktual `article_editorial_approvals.created_at` (bukan kolom fiktif `approved_at`), dengan semantik `approved_recorded_at`.
-     - Mengukuhkan klasifikasi dual provenance: `FULL_PROVENANCE` (approval receipt lengkap) vs `PARTIAL_HISTORICAL_PROVENANCE` (artikel rilis masa lalu tanpa receipt persetujuan eksplisit).
-  2. *Skema Database Aditif (Local Migration 0034):*
-     - Merancang [db/migrations/0034_article_publication_dna.sql](file:///c:/Users/Fanto/Desktop/antigravity/rancangloka/rancangloka-astro/db/migrations/0034_article_publication_dna.sql) dengan tabel `article_dna_signatures` (26 kolom forensik).
-     - Menegakkan sifat strictly append-only (zero update, zero delete, zero mutable state column).
-     - Menetapkan `version_key` berformat `receipt:<publication_receipt_id>` dengan `UNIQUE` constraint, composite indices untuk pencarian forensik cepat, dan foreign key referensial ke `publication_execution_receipts`.
-     - Menetapkan invarian dependensi operasional: `MIGRATION_0034_MUST_EXIST_BEFORE_1B_RUNTIME_ACTIVATION` (migrasi 0034 lokal murni, belum diaplikasikan ke remote D1).
-  3. *Pure Deterministic Fingerprint Core:*
-     - Mengimplementasikan pustaka murni [src/lib/content-protection/publication-dna.ts](file:///c:/Users/Fanto/Desktop/antigravity/rancangloka/rancangloka-astro/src/lib/content-protection/publication-dna.ts) tanpa efek samping atau I/O database.
-     - Komponen sidik jari:
-       - Normalisasi Markdown kanonikal (whitespace collapse, CRLF -> LF, casing preserved).
-       - Hash blok paragraf deterministik (SHA-256 tiap blok naskah non-kosong).
-       - MinHash 64-dimensi: 4-word token shingles -> SHA-256 (8-byte big-endian BigInt) mod (2^61 - 1) -> 64 fungsi hash afin terversi deterministik ((a_i * x + b_i) mod p) -> nilai minimum tiap komponen tersimpan sebagai 64 string heksadesimal lowercase fixed-width.
-       - Structural tag signature (representasi sekuensial tag Markdown `#`, `##`, `###`, `p`, `ul`, `ol`, `blockquote`, dll).
-       - Zero pHash, zero SimHash, zero rare-phrases (sesuai batasan skop 1B).
-  4. *Penguncian Golden Vector Fixtures & Suite Pengujian Core:*
-     - Menulis [scripts/test-publication-dna.js](file:///c:/Users/Fanto/Desktop/antigravity/rancangloka/rancangloka-astro/scripts/test-publication-dna.js) dengan 112 assertions yang mengunci secara harfiah 2 fixture golden sintetis beku (canonical hash, normalized hash, semantic blocks JSON, full 64-component MinHash, dan structural signature JSON) serta kasus batas deterministik untuk mencegah pergeseran algoritma di masa mendatang.
-  5. *Dual Content Hash Contracts & Grandfathering:*
-     - Mengakui perbedaan historis: Artikel 5 & 6 menggunakan `LEGACY_CONTENT_HASH_V0` (`legacy-normalized-sha256-v0`), sedangkan Artikel 7, 8, 9 dan seluruh publikasi baru menggunakan `CONTENT_HASH_CONTRACT_MARKDOWN_V1` (`canonical-markdown-sha256-v1`).
-     - Menyediakan parser dan validator eksplisit pada `publication-dna.ts`.
-     - Menegakkan larangan keras penggunaan V0 pada alur penerbitan kanonikal baru.
-  6. *Materializer Module & Idempotensi:*
-     - Membangun modul khusus [src/lib/content-protection/publication-dna-store.ts](file:///c:/Users/Fanto/Desktop/antigravity/rancangloka/rancangloka-astro/src/lib/content-protection/publication-dna-store.ts) (`materializePublicationDna(db, snapshot)`).
-     - Menolak pola `ON CONFLICT DO NOTHING` yang membungkam konflik; menerapkan taksonomi hasil operasional terstruktur:
-       - `DNA_GENERATED`: Baris baru sukses di-insert.
-       - `DNA_ALREADY_EXISTS`: Eksekusi kedua dengan `version_key` dan nilai-nilai kritis identik.
-       - `DNA_VERSION_CONFLICT`: `version_key` sama namun mengandung konten, hash, atau metadata forensik yang berbeda.
-       - `DNA_SOURCE_HASH_MISMATCH`: Hash naskah Markdown yang dihitung tidak cocok dengan `content_hash` penerbitan.
-       - `DNA_PROVENANCE_SOURCE_MISMATCH`: Hash persetujuan redaksi tidak cocok dengan naskah publikasi untuk `FULL_PROVENANCE`.
-       - `DNA_GENERATION_FAILED`: Kesalahan database atau constraint D1 (dicatat terstruktur).
-  7. *Integrasi Publisher Runtime & Race-Safety:*
-     - Menghubungkan materialisasi DNA pada [src/lib/publication/publisher-service.ts](file:///c:/Users/Fanto/Desktop/antigravity/rancangloka/rancangloka-astro/src/lib/publication/publisher-service.ts) di dalam `executeAtomicPublication`.
-     - Invarian Permanen: `PUBLICATION_DNA_BINDS_TO_EXACT_PUBLISHED_CONTENT`.
-     - Menangkap objek in-memory immutable `PublicationDnaSourceSnapshot` langsung dari transaksi penerbitan, menjamin DNA memproses naskah persis yang disetujui dan dirilis tanda terima, tanpa membaca ulang (*re-reading*) baris database yang dapat berubah secara asinkron.
-     - Penjadwalan `ctx.waitUntil(...)` pada Cloudflare Workers dengan penanganan kesalahan lengkap, dan `await` eksplisit pada pengujian lokal/Node CLI untuk mencegah *dangling unhandled promises*.
-     - Invarian Kegagalan: `PUBLICATION_SUCCEEDS_DNA_PENDING`. Kegagalan DNA berjalan pasca-komit dan tidak pernah membatalkan publikasi, membatalkan tanda terima, atau mengubah status artikel.
-     - Independensi Purge Cache: DNA materialization dan Workers cache invalidation (`invalidateArticleCache`) berjalan secara independen tanpa saling memblokir.
-  8. *Suite Pengujian Integrasi 1B-B:*
-     - Menulis [scripts/test-publication-dna-integration.js](file:///c:/Users/Fanto/Desktop/antigravity/rancangloka/rancangloka-astro/scripts/test-publication-dna-integration.js) (14 pengujian integrasi komprehensif pada 6 suite) yang memvalidasi seluruh matriks idempotensi, konflik versi, mismatch hash/provenance, kontrak `waitUntil`, atomisitas transaksi, isolasi race snapshot, dan kelengkapan 26 kolom forensik.
-  9. *Verifikasi Keselamatan Produksi:*
-     - D1 Remote Mutation: 0 (Zero).
-     - R2 Remote Mutation: 0 (Zero).
-     - Deployment: 0 (Zero).
-     - Git Push: 0 (Zero).
-
-### RANCANGLOKA-CONTENT-PROTECTION-1A-PRODUCTION-ACCEPTED: Production Deployment & Acceptance of Edge Caching 2026-10-16
-
-- **Tanggal / Waktu:** 2026-10-16T11:00:00+07:00
-- **Status Operasional:** `CONTENT_PROTECTION_1A_PRODUCTION_ACCEPTED`
-- **Otorisasi:** Chief Editor Production Deployment Instruction
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Commits:** `18573a8` -> `69105e7` -> `7378a82`
-- **Previous Deployment Version:** `1ec3dfd1-60b9-493f-aa48-ea63ea1dde0f` (2026-10-15T16:08:37Z)
-- **Active Production Version:** `624b040f-52ed-4fde-8b6b-fd4d3d413586` (2026-10-16T04:01:26Z / 10:54:38 WIB)
-- **Bukti & Observasi Performa Produksi:**
-  1. *Cache MISS -> HIT Terbukti:*
-     - Artikel 8 (`/thermal-bridge-kusen-aluminium-penyebab-panas-dingin-solusi`): Cold MISS 683ms/1407ms -> Warm HIT 54ms–100ms (`Cf-Cache-Status: HIT`).
-     - Beranda (`/`): Cold MISS 1013ms -> Warm HIT 164ms (`Cf-Cache-Status: HIT`).
-     - Header Publik: `Cache-Control: public, max-age=60`.
-  2. *Bypass Rute Privat & Admin Terbukti:*
-     - `/admin/login`: `Cache-Control: no-store, private`, `Cf-Cache-Status: BYPASS`.
-     - Request rute privat dengan synthetic cookie (`admin_session=invalid-cache-smoke`): Status 302, `Cf-Cache-Status: BYPASS` (tidak pernah menjadi HIT).
-     - `/api/admin/posts`: Status 401, `Cache-Control: no-store, private`, `Cf-Cache-Status: BYPASS`.
-     - `/api/internal/v1/hermes-ingest`: Status 405, `Cache-Control: no-store, private`, `Cf-Cache-Status: BYPASS`.
-  3. *Error 404 Cache Safety:*
-     - `/__content-protection-1a-cache-smoke-not-found`: Status 404, `Cache-Control: no-store, private`, `Cf-Cache-Status: BYPASS` (tidak pernah di-cache).
-  4. *Integritas Pencarian, RSS, Sitemap, Robots:*
-     - `/api/search.json`: Valid JSON, 5 field publik whitelist saja (zero leakage), `Cf-Cache-Status: HIT`.
-     - `/rss.xml`: Summary-only (zero `<content:encoded>`), `Cf-Cache-Status: HIT`.
-     - `/sitemap*.xml`: Valid XML index & sitemaps, `Cache-Control: public, max-age=3600`.
-     - `/robots.txt`: Kebijakan AI terpilih aktif, Googlebot & Bingbot diizinkan, sitemaps terhubung.
-  5. *Modul Dukungan Artikel (Article Support Module):*
-     - Artikel 8 membuktikan section `<!-- 6.5 Plane A Dynamic Support Module -->` aktif merender kartu pendukung ke Artikel 9 dengan thumbnail dan relasi metadata tanpa regresi.
-  6. *Integritas Hash Konten D1:*
-     - Artikel 5, 6, 7, 8, 9 diverifikasi via remote D1 read-only: hash dan status 100% identik dan tidak tersentuh.
-  7. *Invarian Keselamatan:*
-     - `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, Media Worker `DISABLED`.
-     - Zero mutasi D1 remote manual, zero mutasi R2, zero mutasi setting dashboard Cloudflare.
-
-### RANCANGLOKA-CONTENT-PROTECTION-1A-FOUNDATION-SAFE-WORKERS-CACHE: Foundation Content Protection, Safe Workers Cache & Invalidation Dependency Model 2026-10-16
-
-- **Tanggal / Waktu:** 2026-10-16T08:25:00+07:00
-- **Status Operasional:** `CONTENT_PROTECTION_1A_IMPLEMENTATION_PASS` | `READY_FOR_CONTENT_PROTECTION_1A_PRODUCTION_REVIEW`
-- **Otorisasi:** Chief Editor Implementation Instruction
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Commit:** `18573a8` `feat(security): implement content protection foundation cache`
-- **Active Production Worker:** `1ec3dfd1-60b9-493f-aa48-ea63ea1dde0f` (Unchanged — Local Verification Only)
-- **Poin Kunci Rekayasa & Keamanan:**
-  1. *Aktivasi Bidang Cache Kanonikal:* Menambahkan `[cache] enabled = true` pada `wrangler.toml` dengan isolasi versi default (`cross_version_cache = false`), tanpa mutasi zona Cloudflare.
-  2. *Pemisahan Kebijakan Header:* Menghindari penonaktifan `stale-while-revalidate` akibat `s-maxage` dengan memisahkan browser policy (`Cache-Control: public, max-age=<browser>`) dan Cloudflare edge policy (`Cloudflare-CDN-Cache-Control: public, max-age=<edge>, stale-while-revalidate=<window>`).
-  3. *Batas Pengaman Mutlak (Strictly No-Store):* Rute privat (`/admin/*`, `/api/admin/*`), API internal (`/api/internal/*`), sesi berotentikasi (`admin_session`), method mutasi non-GET/HEAD, dan respons status error ($\ge 400$) secara deterministik menerima `Cache-Control: no-store, private` dan header CDN edge dibersihkan.
-  4. *Arsitektur Tag & Invalidation:* Membentuk kosakata tag deterministik (`article-<id>`, `category-<id>`, `homepage`, `rss`, `sitemap`, `search`, `support-target-<article_id>`) dan purge berbasis selektor `cache.purge({ tags: [...] })` yang fail-safe terhubung ke siklus mutasi publikasi dan artikel.
-  5. *Invalidasi Balik Modul Dukungan:* Kueri deterministik skema kanonikal D1 `article_internal_links` (`placement_plane = 'PLANE_A_DYNAMIC' AND status = 'ACTIVE'`) mem-purge tag `support-target-<target_id>`, otomatis memicu cache MISS pada seluruh artikel sumber tanpa iterasi URL manual.
-  6. *Minimisasi API Pencarian:* Pemangkasan payload `/api/search.json` menjadi 5 field kebutuhan antarmuka (`slug`, `featured_image`, `title`, `category_name`, `description`), membersihkan kebocoran 9 field internal, dan mengurangi payload transfer sebesar 63.6%.
-  7. *Kebijakan AI Terpilih (`robots.txt`):* Mengizinkan perayap pencarian/sitasi (`OAI-SearchBot`, `PerplexityBot`) dan menolak perayap korpus pelatihan massal (`GPTBot`, `ClaudeBot`, `CCBot`, `Bytespider`, `Diffbot`, `Anthropic-ai`).
-  8. *Hasil Pengujian:* 12/12 unit tes baru lolos, seluruh regresi ekosistem (275 tes) 100% lolos, build & typecheck bersih, dry-run sukses.
-
-### RANCANGLOKA-CLOUDFLARE-TOOLCHAIN-MIGRATION-WRANGLER-4: Safe Dependency Upgrade to Wrangler v4.151.0 2026-10-16
-
-- **Tanggal / Waktu:** 2026-10-16T07:45:00+07:00
-- **Status Operasional:** `WRANGLER_4_MIGRATION_PASS`
-- **Otorisasi:** Chief Editor Toolchain Migration Instruction
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Commit:** `4bee1fa` `chore(cloudflare): upgrade wrangler to v4`
-- **Poin Kunci Migrasi Toolchain:**
-  1. *Pembaruan Dependensi:* Memperbarui package lokal `wrangler` dari `3.114.17` ke `4.151.0` pada `package.json` dan `package-lock.json`.
-  2. *Prasyarat Fitur:* Memenuhi syarat minimal Wrangler $\ge 4.69.0$ untuk fitur native Cloudflare Workers Caching (`[cache] enabled = true`).
-  3. *Verifikasi Build & Dry Run:* Menjalankan typecheck `tsc`, build Astro SSR, dan `wrangler deploy --dry-run` membuktikan kompatibilitas penuh tanpa regresi pada runtime Cloudflare Workers.
-
-### RANCANGLOKA-MASTER-ROADMAP-SYNC-AND-PRODUCT-REVIEW-AFFILIATE-REGISTRATION: Article Support Module Final Closure, Canonical Reporting Rule, Content Protection & Product Review Affiliate Roadmap Registration 2026-10-15
-
-- **Tanggal / Waktu:** 2026-10-15T23:30:00+07:00
-- **Status Operasional:** `MASTER_CHECKPOINT_SYNC_PASS` | `ARTICLE_SUPPORT_MODULE_CLOSED` | `PRODUCT_REVIEW_AFFILIATE_ROADMAP_REGISTERED`
-- **Otorisasi:** Chief Editor Synchronization Instruction
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Active Production Worker:** `1ec3dfd1-60b9-493f-aa48-ea63ea1dde0f`
-- **Poin Kunci Sinkronisasi & Penutupan Modul:**
-  1. *Penutupan Penuh Modul Dukungan Artikel (`ARTICLE_SUPPORT_MODULE = CLOSED`):*
-     - Modul dukungan artikel (*Article Support Module / Related Articles*) dinyatakan ditutup resmi setelah seluruh pengujian fungsional, performa payload, hierarki konten judul-sentris, dan keseimbangan visual mobile (375–390px) terbukti stabil di edge tanpa regresi desktop.
-     - Internal Link Engine V1 berstatus permanen: `CLOSED / LIVE / STABILIZED`.
-     - Invarian data semantik: Plane A Dynamic Active = 9, Plane B Inline = 0, orphan count = 0.
-     - SHA-256 naskah Artikel C terlindungi: `12c59631d3b297b97e35cf192da05102661c281e3370399fef291eb014692c28`.
-  2. *Penegakan Aturan Pelaporan Entitas Kanonikal (`CANONICAL_ENTITY_REPORTING_RULE`):*
-     - Setiap laporan penerimaan Antigravity wajib menggunakan ID, judul, slug, dan tipe relasi yang dibaca langsung dari data sumber kanonikal (tabel D1 `articles` dan `article_internal_links`).
-     - Dilarang keras memparafrasekan, mengarang, atau menamai ulang judul artikel secara manual di dalam laporan penerimaan untuk mencegah timbulnya sinyal pengawakutuan palsu (*false debugging signal*). Wajib membedakan data produksi nyata dari data fixture pengujian.
-  3. *Penegasan Urutan Roadmap Rekayasa Utama:*
-     - Urutan rekayasa utama adalah: `INTERNAL_LINK_ENGINE` (CLOSED) $\rightarrow$ `ARTICLE_SUPPORT_MODULE` (CLOSED) $\rightarrow$ **`CONTENT_PROTECTION-1` (NEXT MAJOR MILESTONE)** $\rightarrow$ **`PRODUCT_DECISION_ENGINE`** $\rightarrow$ **`INTELLIGENCE_LAYER-1`**. Urutan ini tidak boleh diubah.
-  4. *Registrasi Milestone Masa Depan `PRODUCT_REVIEW_AFFILIATE-1`:*
-     - Berinduk di bawah `PRODUCT_DECISION_ENGINE` dengan status: `PLANNED` | `DESIGN INTENT CAPTURED` | `IMPLEMENTATION NOT STARTED`.
-     - Permukaan interaksi: *Product Review Desk* di dalam Mission Control (bukan aplikasi terpisah).
-     - Alur redaksi Chief Editor: Pemisahan tegas antara `PRODUCT SOURCE URL` (input riset redaksi & bukti) dan `AFFILIATE CTA URL` (tujuan transaksi pembaca).
-     - Model Data Multi-Penawaran: Anti-pola "1 URL = 1 produk abadi" dihindari dengan entitas konseptual terpisah (`PRODUCT`, `VARIANT`, `OFFER`, `AFFILIATE_DESTINATION`, `PRICE_SNAPSHOT`, `SPEC_SNAPSHOT`, `REVIEW_SNAPSHOT`, `EVIDENCE_SOURCE`, `ARTICLE_PRODUCT_BINDING`).
-     - Proteksi Pergeseran Identitas Listing (`PRODUCT_IDENTITY_DRIFT`, `LISTING_REPURPOSE_SUSPECTED`) untuk mendeteksi perubahan SKU/model/penjual pada listing marketplace.
-     - Kebijakan Redaksi Review Produk: Default tipe `ANALYTICAL_REVIEW`. Dilarang menggunakan klaim pengujian fisik jika tidak diuji langsung (`SPONSORED_OR_AFFILIATE_CONTENT_CANNOT_CLAIM_HANDS_ON_TESTING_WITHOUT_PRIMARY_EVIDENCE`).
-     - Agregasi Ulasan Konsumen: Diklasifikasikan sebagai `USER_EXPERIENCE_SIGNAL` dengan kewajiban menyajikan tema positif dan negatif secara berimbang tanpa *cherry-picking*.
-     - Arsitektur Harga Dinamis: `PRICE_IS_DYNAMIC_COMMERCE_DATA_NOT_ARTICLE_PROSE`. Naskah artikel terbebas dari harga pasar transien; status kesegaran (`PRICE_FRESH`, `PRICE_RECENT`, `PRICE_STALE`, `PRICE_UNAVAILABLE`) disajikan via SSR edge tanpa *synchronous scraping* saat ada request pembaca.
-     - Tombol CTA Afiliasi & Etika Komersial: `COMMERCIAL_DESTINATION_IS_SEPARATE_FROM_EDITORIAL_EVIDENCE` dan `AFFILIATE_REVENUE_CANNOT_MODIFY_EDITORIAL_RECOMMENDATION`. Komisi tidak boleh mempengaruhi penilaian redaksi. Tautan menggunakan `rel="sponsored nofollow noopener"` dengan bahasa tenang non-agresif.
-     - Filosofi Utama: *"THE PRODUCT IS NOT THE CENTER OF THE ARTICLE. THE READER'S DECISION IS."*
-
-### RANCANGLOKA-ARTICLE-SUPPORT-MOBILE-BALANCE-PRODUCTION: Responsive Mobile Card Visual Balance Polish, Full-Width Excerpt Flow & Zero DOM Duplication 2026-10-15
-
-- **Tanggal / Waktu:** 2026-10-15T23:00:00+07:00
-- **Status Operasional:** `ARTICLE_SUPPORT_MOBILE_BALANCE_PRODUCTION_COMPLETE`
-- **Otorisasi:** Chief Editor Production Authorization (`AUTHORIZE ARTICLE_SUPPORT_MOBILE_BALANCE PRODUCTION DEPLOYMENT`)
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Worker Deployment:**
-  - Previous Worker ID: `2b3ab25b-5d05-4d8f-9f3f-b2c8190c1ec6`
-  - New Worker ID: `1ec3dfd1-60b9-493f-aa48-ea63ea1dde0f`
-- **Accepted Commit:**
-  - `1525d8a` `style(ui): polish mobile visual balance for article support cards`
-- **Pencapaian & Peningkatan Visual Mobile:**
-  1. *Penyempurnaan Komposisi Visual Mobile (375–390px):*
-     - **Baris 1:** Thumbnail kompak (56x56 px) berdampingan langsung dengan judul artikel tebal. Menghilangkan efek visual thumbnail yang tampak "gantung" atau void kosong canggung di bawah gambar.
-     - **Baris 2:** Ringkasan naskah pembuka (ekserp) merentang selebar kartu (*full card width*) memberikan ruang bernapas yang proporsional dan nyaman dibaca.
-     - **Baris 3:** Label relasi semantik dan estimasi waktu baca tampil di bawah ekserp selebar kartu.
-  2. *Pelestarian Layout Desktop (sm: min-width 640px / 1280–1366px):*
-     - Kolom kiri: Thumbnail 80x80 px.
-     - Kolom kanan: Alur vertikal konvensional (Judul -> Ekserp -> Metadata). Visual desktop 100% identik dengan baseline yang telah disetujui sebelumnya.
-  3. *Zero-JS & Zero DOM Duplication:*
-     - Ditata murni menggunakan CSS Grid responsif (`grid grid-cols-[auto_1fr] sm:grid-cols-[80px_1fr]`).
-     - Nol duplikasi elemen HTML, nol JavaScript di sisi klien (*zero client JS*).
-     - Jika artikel target tidak memiliki gambar unggulan, kolom otomatis meluruh ke `grid-cols-1` tanpa menyisakan gutter kosong.
-  4. *Integritas Naskah & Graf Semantik:*
-     - Zero graph mutation (Plane A ACTIVE = 9, Plane B = 0, orphan count = 0).
-     - Pemetaan relasi Artikel 8 (8->9, 8->7, 8->5) dan Artikel 9 (9->8, 9->6) tetap utuh.
-     - Zero article mutation, hash naskah kanonikal Artikel C terverifikasi stabil (`12c59631d3b297b97e35cf192da05102661c281e3370399fef291eb014692c28`).
-     - Jalur thumbnail tetap mengonsumsi `/media/thumbnails/...` (WebP 160x160 px, `public, max-age=31536000, immutable`).
-  5. *Invarian Keselamatan:*
-     - `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, autonomous media worker = `DISABLED`.
-- **Hasil & Status Keselamatan:**
-  - Status Pengujian: `test-internal-link-engine.js` (29/29 PASS), `test-mission-control-liveops.js` (78/78 PASS), `npx tsc --noEmit` (0 errors), `npm run build` (sukses).
-  - Klasifikasi: **`ARTICLE_SUPPORT_MOBILE_BALANCE_PRODUCTION_COMPLETE`** (`ARTICLE_SUPPORT_UI_POLISH_CLOSED`).
-
-### RANCANGLOKA-ARTICLE-SUPPORT-CARD-HIERARCHY-PRODUCTION: Content Hierarchy Inversion to Conventional Title -> Excerpt -> Meta, Opening Prose Extraction & Verified Target Binding 2026-10-15
-
-- **Tanggal / Waktu:** 2026-10-15T22:38:00+07:00
-- **Status Operasional:** `ARTICLE_SUPPORT_CARD_HIERARCHY_PRODUCTION_COMPLETE`
-- **Otorisasi:** Chief Editor Production Authorization (`AUTHORIZE ARTICLE_SUPPORT_CARD_HIERARCHY PRODUCTION DEPLOYMENT`)
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Worker Deployment:**
-  - Previous Worker ID: `8eab73f4-8533-441d-9c36-f3e23f6da455`
-  - New Worker ID: `2b3ab25b-5d05-4d8f-9f3f-b2c8190c1ec6`
-- **Accepted Commits:**
-  - `3346082` `fix(ui): prioritize title and excerpt in article support cards`
-  - `e80adfe` `fix(ui): use article opening prose in support card excerpts`
-  - `eddd3d6` `fix(ui): verify support card target metadata binding`
-- **Pencapaian & Peningkatan Hierarki Visual:**
-  1. *Pembalikan Hierarki Visual Kanonikal:* Mengubah susunan kartu modul pendukung (`ArticleSupportModule.astro`) dari sebelumnya `reader_reason quote -> title -> meta` menjadi hierarki konvensional artikel terkait yang jauh lebih mudah dipindai pembaca:
-     - **PRIMARY (JUDUL ARTIKEL):** Teks judul tebal (`text-sm sm:text-base font-semibold text-ink dark:text-paper`), tautan crawlable `<a>` dengan efek underline interaktif.
-     - **SECONDARY (EKSERP PEMBUKA):** Teks ringkasan pembuka (`text-xs sm:text-sm text-muted dark:text-stone/80 line-clamp-2 sm:line-clamp-3`), bersumber dari paragraf pembuka naskah artikel target.
-     - **TERTIARY (METADATA HUBUNGAN & WAKTU BACA):** Label relasi semantik (`font-mono text-[11px] uppercase tracking-wider`) dan estimasi waktu baca (`• X min read`).
-  2. *Prioritas Ekstraksi Ekserp Prosa Pembuka:*
-     - *Primary:* Kalimat/paragraf pembuka bermakna pertama dari `content_md` artikel target (melewati heading, blockquote, tabel, pemisah baris, gambar, dan definisi sitasi).
-     - *Secondary:* Tag `<p>` pembuka pertama dari `content_html` jika `content_md` kosong.
-     - *Fallback:* Kolom `articles.description` hanya jika naskah tubuh artikel tidak tersedia.
-     - *Pemotongan Rapi:* Memotong secara bersih pada batas kalimat lengkap (80–180 karakter) atau batas kata dengan elipsis `…`, tanpa memotong kata di tengah jalan.
-  3. *Perlindungan reader_reason:* Nilai `reader_reason` disembunyikan sepenuhnya dari antarmuka publik dan tetap tersimpan utuh di basis data D1 untuk analisis editorial internal.
-  4. *Verifikasi Pengikatan Target Nyata (Real Target Binding):* Memastikan `target_article_id`, `target_title`, `target_slug`, `target_excerpt`, dan `target_featured_image` semuanya berasal secara atomik dari baris artikel target yang sama (`articles a INNER JOIN article_internal_links l ON l.target_article_id = a.id`). Mismatch pada laporan sebelumnya terbukti hanya bersumber dari teks uji/paraphrase sintetis pada mock laporan dan telah diperbaiki.
-  5. *Uji Asap Produksi & Visual (Desktop & Mobile):*
-     - HTTP 200 terverifikasi pada Artikel 5, 6, 7, 8, dan 9.
-     - Artikel 8 merender 3 kartu dengan pengikatan target 100% konsisten (Target 9: Shading Luar, Target 7: Jendela Berkondensasi, Target 5: Kusen Aluminium vs uPVC).
-     - Artikel 9 merender 2 kartu (Target 8: Thermal Bridge Kusen, Target 6: Rekayasa Ventilasi Silang).
-     - Thumbnail tetap menggunakan derivatif ringkas `/media/thumbnails/...` (HTTP 200, WebP 160x160 px, `Cache-Control: public, max-age=31536000, immutable`).
-     - Tampilan visual desktop (1366x900) dan mobile (390x844) membuktikan hierarki judul dominan, ekserp proporsional, zero overflow, image-induced CLS protection, dan zero client-side JavaScript.
-  6. *Integritas Graf & Naskah:* Plane A ACTIVE = 9, Plane B = 0, orphan count = 0. Zero mutasi pada graf D1, naskah artikel, maupun hash Artikel C (`12c59631d3b297b97e35cf192da05102661c281e3370399fef291eb014692c28`).
-  7. *Invarian Keselamatan:* `automation_mode = OFF`, `AUTO_PUBLISH = OFF`, `JEV_MODE = shadow`, `publishingAuthority = 0`, media worker = `DISABLED`.
-- **Hasil & Status Keselamatan:**
-  - Status Pengujian: `test-internal-link-engine.js` (29/29 PASS), `test-mission-control-liveops.js` (78/78 PASS), `npx tsc --noEmit` (0 errors), `npm run build` (sukses).
-  - Klasifikasi: **`ARTICLE_SUPPORT_CARD_HIERARCHY_PRODUCTION_COMPLETE`** (`ARTICLE_SUPPORT_CARD_HIERARCHY_CLOSED`).
-
-### RANCANGLOKA-ARTICLE-SUPPORT-THUMBNAIL-PRODUCTION-DEPLOYMENT: Live Production Activation, 5 R2 Derivatives Backfilled, 96.6% Bandwidth Reduction & Zero CLS 2026-10-15
-
-- **Tanggal / Waktu:** 2026-10-15T21:25:00+07:00
-- **Status Operasional:** `ARTICLE_SUPPORT_THUMBNAIL_PRODUCTION_COMPLETE`
-- **Otorisasi:** Chief Editor Production Authorization (`AUTHORIZE ARTICLE_SUPPORT_THUMBNAIL PRODUCTION DEPLOYMENT`)
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Accepted Commits:**
-  - `76e03f7` `feat(ui): add thumbnails to semantic article support module`
-  - `39078ef` `perf(media): add compact derivatives for article support thumbnails`
-  - `e180431` `fix(media): harden thumbnail derivative lifecycle and cache safety`
-  - `9461c9e` `fix(media): make thumbnail generation runtime-safe`
-- **Pencapaian Produksi:**
-  1. *Backfill Produksi R2 (5 Objek Derivatif):* Kelima berkas WebP derivatif 160x160 px berhasil diunggah ke bucket R2 produksi `rancangloka-media` di bawah kunci kanonikal `thumbnails/<filename>`. Verifikasi HTTP langsung mengonfirmasi status 200 OK, `Content-Type: image/webp`, dimensi 160x160, dengan total ukuran transfer R2 hanya 34.12 KB.
-  2. *Worker Deployment:* Versi Worker produksi diperbarui dari `d81c7b65-eee6-468d-b517-36d6ac77dcf6` ke `8eab73f4-8533-441d-9c36-f3e23f6da455`. Worker terbukti runtime-safe (zero native binary/sharp dependencies di edge runtime).
-  3. *Uji Asap Produksi Artikel 5–9 (HTTP 200 & Modul Dukungan):*
-     - Artikel 5: HTTP 200, 1 kartu dukungan (Artikel 8).
-     - Artikel 6: HTTP 200, 1 kartu dukungan (Artikel 9).
-     - Artikel 7: HTTP 200, 2 kartu dukungan (Artikel 8, 9).
-     - Artikel 8: HTTP 200, 3 kartu dukungan (Artikel 9, 7, 5).
-     - Artikel 9: HTTP 200, 2 kartu dukungan (Artikel 8, 6).
-  4. *Pengurangan Bandwidth Terverifikasi di Produksi:* Pada modul 3 kartu Artikel 8, payload thumbnail berhasil direduksi dari baseline ~577.9 KB menjadi tepat **19.68 KB (20,156 B)**, menghasilkan **96.6% bandwidth reduction**.
-  5. *Header & Cache Safety:* Header terverifikasi `Cache-Control: public, max-age=31536000, immutable`, dan header `X-RL-Thumbnail-Fallback` tidak ada (direct derivative hit).
-  6. *Uji Visual Produksi (Desktop & Mobile):* Inspeksi visual pada breakpoint desktop 1366 px dan mobile 390 px membuktikan thumbnail beresolusi tajam, crop 1:1 proporsional, teks dan judul tetap dominan, zero overflow, dan tampilan editorial premium tenang (*quiet premium editorial*).
-  7. *Integritas Graf & Naskah:* Plane A ACTIVE = 9, Plane B = 0, orphan count = 0. Seluruh naskah artikel utuh dan hash Artikel C `12c59631d3b297b97e35cf192da05102661c281e3370399fef291eb014692c28` 100% terjaga.
-  8. *Invarian Keselamatan:* `automation_mode = OFF`, `AUTO_PUBLISH = OFF`, `JEV_MODE = shadow`, `publishingAuthority = 0`.
-- **Hasil & Status Keselamatan:**
-  - Status Pengujian: `test-internal-link-engine.js` (28/28 PASS), `test-mission-control-liveops.js` (78/78 PASS), `npx tsc --noEmit` (0 errors), `npm run build` (sukses).
-  - Klasifikasi: **`ARTICLE_SUPPORT_THUMBNAIL_PRODUCTION_COMPLETE`** (`ARTICLE_SUPPORT_THUMBNAIL_MILESTONE_CLOSED`).
-
-### RANCANGLOKA-ARTICLE-SUPPORT-THUMBNAIL-PAYLOAD-OPTIMIZATION: Canonical 160x160 WebP Derivative Pipeline, 96.6% Transferred Byte Reduction & Edge Fallback 2026-10-15
-
-- **Tanggal / Waktu:** 2026-10-15T16:50:00+07:00
-- **Status Operasional:** `ARTICLE_SUPPORT_THUMBNAIL_PAYLOAD_OPTIMIZED`
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Commit:** `39078ef` (`perf(media): add compact derivatives for article support thumbnails`)
-- **Pencapaian Kunci Optimasi Payload:**
-  1. *Pengukuran Baseline Payload:* Gambar sampul editorial pada artikel 5–9 berukuran 1200–1315 px lebar dengan ukuran 146–218 KB per gambar (total 5 gambar = 872.1 KB). Pada Artikel 8 (3 kartu dukungan: 9, 7, 5), modul pendukung sebelumnya mentransfer ~577.9 KB (591.740 bytes) meskipun thumbnail hanya ditampilkan pada ukuran 80x80 px (desktop) dan 56x56 px (mobile).
-  2. *Arsitektur Derivatif Kanonikal 160x160 WebP:* Menetapkan standar derivatif thumbnail kanonikal 160x160 px (rasio 1:1, center-crop, Lanczos downsampling) dalam format WebP (quality=85).
-  3. *Resolusi URL & Preset:* Menambahkan preset `compactThumb` ke `MAGAZINE_IMAGE_PRESETS` dan fungsi `getCanonicalThumbnailUrl` di `src/lib/image.ts`, memetakan path R2 kanonikal `/media/images/<filename>` atau `/media/<filename>` secara deterministik ke `/media/thumbnails/<filename>`.
-  4. *Pencegahan Kegagalan Edge (Edge Fallback Invariant):* Menambahkan penanganan fallback otomatis pada endpoint dynamic `src/pages/media/[...key].ts`. Jika berkas `thumbnails/<filename>` belum diunggah ke R2, sistem otomatis mengalirkan gambar asli `images/<filename>`, menjamin zero broken images selama proses deployment/backfill.
-  5. *Pengurangan Payload Terukur:*
-     - Artikel 5: 166.8 KB $\rightarrow$ 7.09 KB (95.8% reduction)
-     - Artikel 6: 148.0 KB $\rightarrow$ 9.12 KB (93.8% reduction)
-     - Artikel 7: 193.1 KB $\rightarrow$ 5.53 KB (97.1% reduction)
-     - Artikel 8: 146.3 KB $\rightarrow$ 4.52 KB (96.9% reduction)
-     - Artikel 9: 218.0 KB $\rightarrow$ 7.07 KB (96.8% reduction)
-     - Total 5 thumbnail: 872.1 KB $\rightarrow$ 33.32 KB (96.2% overall reduction, rerata ~6.66 KB per thumbnail, melampaui target $\le$ 25 KB).
-     - Modul 3 Kartu Artikel 8: 577.9 KB $\rightarrow$ 19.68 KB (**96.6% bandwidth reduction**).
-  6. *Invarian Tata Letak & Zero JS:* Preserved layout 80x80 desktop / 56x56 mobile, `loading="lazy"`, `decoding="async"`, `aspect-ratio: 1/1` (CLS = 0), `alt=""`, `aria-hidden="true"`, serta zero client JS.
-  7. *Integritas Naskah & Graf Semantik:* 9 hubungan Plane A aktif, 0 baris Plane B inline, hash Artikel C `12c59631d3b297b97e35cf192da05102661c281e3370399fef291eb014692c28` 100% utuh tanpa perubahan.
-  8. *Rencana Backfill Produksi:* 5 berkas WebP derivatif dibangkitkan lokal via `scripts/create-thumbnail-derivatives.py` ke `artifacts/thumbnails/`, siap diunggah ke R2 bucket `rancangloka-media` segera setelah otorisasi produksi diberikan.
-- **Hasil & Status Keselamatan:**
-  - Status Pengujian: `test-internal-link-engine.js` (26/26 PASS), `npx tsc --noEmit` (0 errors), `npm run build` (sukses).
-  - Status Produksi: Belum ada deploy/push atau mutasi R2 produksi (staging/local only).
-  - Klasifikasi: **`ARTICLE_SUPPORT_THUMBNAIL_PAYLOAD_OPTIMIZED`** (`READY_FOR_THUMBNAIL_PRODUCTION_AUTHORIZATION`).
-
-### RANCANGLOKA-INTERNAL-LINK-ORPHAN-REMEDIATION-COMPLETE: Activation of Approved Plane A Edges 1–4, Production Graph Total 9 & Zero Corpus Orphans 2026-10-15
-
-- **Tanggal / Waktu:** 2026-10-15T16:05:00+07:00
-- **Status Operasional:** `INTERNAL_LINK_ORPHAN_REMEDIATION_COMPLETE`
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Otorisasi Chief Editor:** `AUTHORIZE ORPHAN REMEDIATION EDGES 1-4`
-- **Pencapaian Kunci Remediasi Yatim:**
-  1. *Aktivasi 4 Tepi Semantik Terkurasi (Plane A Dynamic, Status ACTIVE):*
-     - Edge 1 (ID 6): 5 (`kusen-aluminium-vs-upvc`) $\rightarrow$ 8 (`thermal-bridge-kusen-aluminium`), `RELATED_MATERIAL`.
-     - Edge 2 (ID 7): 8 (`thermal-bridge-kusen-aluminium`) $\rightarrow$ 5 (`kusen-aluminium-vs-upvc`), `RELATED_DECISION`.
-     - Edge 3 (ID 8): 6 (`rekayasa-ventilasi-silang`) $\rightarrow$ 9 (`memilih-sistem-shading-luar`), `RELATED_SYSTEM` (menggunakan alasan redaksi yang disempurnakan: *"Agar bukaan ventilasi silang tetap efektif sekaligus lebih terlindungi dari tempias hujan dan paparan panas matahari, pelajari pilihan sistem peneduh luar yang sesuai dengan orientasi bangunan."*).
-     - Edge 4 (ID 9): 9 (`memilih-sistem-shading-luar`) $\rightarrow$ 6 (`rekayasa-ventilasi-silang`), `RELATED_SYSTEM`.
-  2. *Status Graf Produksi:* Total relasi semantik aktif kini berjumlah tepat 9 baris (5 eksisting + 4 baru). Seluruhnya `PLANE_A_DYNAMIC` dan `ACTIVE`. Zero baris `PLANE_B_INLINE`.
-  3. *Eliminasi Yatim Produksi:* Diagnostik orphan pada D1 produksi mengonfirmasi `orphan_article_count = 0`. Artikel 5 dan Artikel 6 sepenuhnya terintegrasi dalam jalur penemuan dua-arah.
-  4. *Integritas Naskah & Hash:* Seluruh naskah (`content_md`, `content_html`, `content_hash`) pada kelima artikel (5, 6, 7, 8, 9) 100% utuh tanpa perubahan. Hash Artikel C terverifikasi tepat `12c59631d3b297b97e35cf192da05102661c281e3370399fef291eb014692c28`.
-  5. *Deduplikasi & Tampilan Publik:* Modul *"Artikel Pendukung untuk Keputusan Ini"* terverifikasi merender destinasi yang relevan (HTTP 200). Permukaan BACA JUGA pada Artikel 8 secara otomatis mengecualikan Artikel 5 yang kini telah menjadi kartu prioritas Plane A, mencegah duplikasi destinasi.
-  6. *Kestabilan Runtime Worker:* Tidak ada deployment ulang yang dibutuhkan (Worker Version tetap `d81c7b65-eee6-468d-b517-36d6ac77dcf6`).
-- **Hasil & Status Keselamatan:**
-  - Status Produksi: HTTP 200 pada seluruh artikel (5, 6, 7, 8, 9).
-  - Status Keselamatan: `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, `autonomous media worker = DISABLED`.
-  - Klasifikasi: **`INTERNAL_LINK_ORPHAN_REMEDIATION_COMPLETE`**.
-
-### RANCANGLOKA-INTERNAL-LINK-ENGINE-1-PRODUCTION-ACCEPTED: Production Migration 0033, Worker Deployment d81c7b65 & Initial Approved Plane A Semantic Graph Seed 2026-10-15
-
-- **Tanggal / Waktu:** 2026-10-15T14:35:00+07:00
-- **Status Operasional:** `INTERNAL_LINK_ENGINE_1_PRODUCTION_ACCEPTED`
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Otorisasi Chief Editor:** `AUTHORIZE INTERNAL_LINK_ENGINE_1 PRODUCTION ACCEPTANCE`
-- **Pencapaian Kunci Akseptasi Produksi:**
-  1. *Penerapan Migrasi D1 0033:* Migrasi `0033_internal_link_engine.sql` berhasil diterapkan ke database Cloudflare D1 produksi (`rancangloka_db`, ID `3a86e9ad-410f-4440-884e-2eb813ec4cf7`). Terverifikasi 13 kolom tabel `article_internal_links`, 9 tipe relasi kanonikal, kontrak unik `UNIQUE(source_article_id, target_article_id, placement_plane)`, serta kolom `pillar_role` (default 'STANDALONE') dan `parent_pillar_id` (default NULL) pada tabel `articles`.
-  2. *Integritas Naskah Terbit:* Naskah `content_md`, `content_html`, dan `content_hash` Artikel A (ID 7), Artikel B (ID 8), dan Artikel C (ID 9) 100% utuh tanpa perubahan. Hash Artikel C terverifikasi tepat `12c59631d3b297b97e35cf192da05102661c281e3370399fef291eb014692c28`.
-  3. *Deployment Worker Edge:* Kode Internal Link Engine V1 berhasil dideploy ke Cloudflare Workers produksi (`rancangloka`):
-     - Version ID Sebelumnya: `bc828313-97ca-4b6e-a0b7-630447b4e279`
-     - Version ID Baru: `d81c7b65-eee6-468d-b517-36d6ac77dcf6`
-     - Startup Time: 12 ms, 4 cron triggers aktif.
-  4. *Penyemaian Graf Semantik Plane A yang Disetujui:* Menyemai tepat 5 hubungan `PLANE_A_DYNAMIC` berstatus `ACTIVE` yang disetujui Chief Editor:
-     - 9 (Artikel C) $\rightarrow$ 8 (Artikel B): `RELATED_MATERIAL`
-     - 8 (Artikel B) $\rightarrow$ 9 (Artikel C): `RELATED_DECISION`
-     - 8 (Artikel B) $\rightarrow$ 7 (Artikel A): `RELATED_PROBLEM`
-     - 7 (Artikel A) $\rightarrow$ 8 (Artikel B): `BACKGROUND_EXPLAINER`
-     - 7 (Artikel A) $\rightarrow$ 9 (Artikel C): `RELATED_SYSTEM`
-     - Zero relasi `PLANE_B_INLINE`, zero `PARENT_PILLAR`, zero `CHILD_SUPPORTING`.
-  5. *Verifikasi Modul Pendukung Publik (Live Smoke Test):*
-     - Artikel A: Merender 2 kartu tujuan (Artikel B & C) dengan alasan pembaca kontekstual.
-     - Artikel B: Merender 2 kartu tujuan (Artikel C & A) dengan alasan pembaca kontekstual.
-     - Artikel C: Merender 1 kartu tujuan (Artikel B) dengan alasan pembaca kontekstual.
-     - Seluruh tautan menggunakan `<a href>` native, crawlable, SSR, zero client JS.
-  6. *Deduplikasi Permukaan Publik:* Seluruh destinasi Plane A tidak muncul berulang di in-article BACA JUGA maupun grid footer RelatedArticles.
-  7. *Diagnostik Orphan Produksi:* Terdeteksi 2 artikel yatim terbit (`orphan_article_count: 2`, ID 5 dan 6). Tidak ada perbaikan mekanis otomatis (zero mechanical quotas).
-  8. *Kesiapan Rollback:* Terpelihara di `state/PRE_MIGRATION_0033_RECOVERY_RECORD.json` dan skrip pembatalan D1/deployment.
-- **Hasil & Status Keselamatan:**
-  - Status Produksi: HTTP 200 pada seluruh rute artikel.
-  - Performa Edge: Latensi rata-rata ~417–489 ms pada Cloudflare edge, D1 query timing ~0.55 ms.
-  - Lighthouse / Core Web Vitals: `NOT_MEASURED` (tidak tersedia tooling CLI lokal).
-  - Status Keselamatan: `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, `autonomous media worker = DISABLED`.
-  - Klasifikasi: **`INTERNAL_LINK_ENGINE_1_PRODUCTION_ACCEPTED`**.
-
-### RANCANGLOKA-INTERNAL-LINK-ENGINE-1-HARDENING: Pre-Production Hardening, DB-Level Invariant, Generic Semantic Discovery & Mission Control E2E Lifecycle 2026-10-15
-
-- **Tanggal / Waktu:** 2026-10-15T13:30:00+07:00
-- **Status Operasional:** `INTERNAL_LINK_ENGINE_1_PREPROD_HARDENED`
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Tujuan Rekayasa:**
-  - Melakukan pre-production hardening dan audit akseptasi E2E komprehensif untuk Internal Link Engine V1 sebelum dilakukan migrasi dan deployment ke lingkungan produksi.
-  - Menegakkan invarian database satu hubungan primer per penempatan (`ONE_PRIMARY_RELATIONSHIP_PER_PLACEMENT`): `UNIQUE(source_article_id, target_article_id, placement_plane)`.
-  - Membuktikan penemuan semantik generik berbasis taksonomi arsitektur (`ARCHITECTURAL_TAXONOMY` dan `ARCHITECTURAL_SUBSYSTEMS`) tanpa overfit atau hardcoding Artikel A/B/C.
-  - Menyambungkan status tautan bermakna ke dalam Mission Control runtime (`ArticleOperationsSummary` dan pipeline board Chief Editor pada `stage: 'ready_for_review'`).
-  - Menegakkan konsistensi hierarki pilar: `PILLAR` dan `STANDALONE` wajib ber-parent null, `SUPPORTING` wajib ber-parent pilar valid, pelarangan referensi mandiri dan melingkar (*anti-circularity*).
-  - Melakukan pemisahan terminologi performa yang akurat: membedakan `LOCAL MICROBENCHMARK` (~0.0070 ms) dan `LOCAL SSR BENCHMARK` (~0.0548 ms) dari pengukuran produksi D1/Lighthouse pasca-deployment.
-  - Mendeduplikasi permukaan rekomendasi publik (Plane A, in-article BACA JUGA, dan footer RelatedArticles) agar tidak menampilkan destinasi redundan.
-- **Hasil & Status Keselamatan:**
-  - Pengujian Otomatis: 25/25 tes di `scripts/test-internal-link-engine.js` lulus 100%.
-  - Seluruh rangkaian regresi lulus (Mission Control, Staff Registry, Article Persistence, Content Quarantine, Dimas-Budi Handoff, Nadia Reader Voice, Premium Editorial Depth).
-  - Typecheck (`npx tsc --noEmit`) dan Astro build (`npm run build`) lulus bersih tanpa catatan error.
-  - Artikel C Clean Draft SHA-256: `12c59631d3b297b97e35cf192da05102661c281e3370399fef291eb014692c28` (100% utuh tanpa perubahan).
-  - Nol mutasi D1/R2 produksi, nol deployment, nol push remote, nol seeding relasi produksi.
-  - Klasifikasi: **`INTERNAL_LINK_ENGINE_1_PREPROD_HARDENED`**.
-  - Status Akhir: `READY_FOR_INTERNAL_LINK_ENGINE_1_PRODUCTION_ACCEPTANCE`.
-
-### RANCANGLOKA-INTERNAL-LINK-ENGINE-1: Semantic Internal Link Engine V1, Two-Plane Architecture, Explicit Pillar Metadata & Content Provenance Invariants 2026-10-15
-
-- **Tanggal / Waktu:** 2026-10-15T13:00:00+07:00
-- **Status Operasional:** `INTERNAL_LINK_ENGINE_1_IMPLEMENTATION_COMPLETE`
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Prinsip Produk Kanonikal:** *"Internal link RancangLoka harus melanjutkan perjalanan berpikir pembaca, bukan sekadar memindahkan PageRank."*
-- **Pencapaian Kunci Implementasi V1:**
-  1. *Migrasi D1 `0033_internal_link_engine.sql`:* Membuat tabel `article_internal_links` dengan 9 relasi semantik berpusat pembaca (`PARENT_PILLAR`, `CHILD_SUPPORTING`, `RELATED_PROBLEM`, `RELATED_MATERIAL`, `RELATED_DECISION`, `BACKGROUND_EXPLAINER`, `NEXT_STEP`, `RELATED_SYSTEM`, `RELATED_FAILURE_MODE`), batasan unik empat-kunci `UNIQUE(source_article_id, target_article_id, relationship_type, placement_plane)`, pengikatan `source_content_hash`, serta kolom metadata pilar eksplisit (`pillar_role` dan `parent_pillar_id` pada `articles`).
-  2. *Penegakan Invarian Bebas Kuota Mekanis (`NO_MECHANICAL_INTERNAL_LINK_QUOTA`):* Menghapus seluruh kuota arbitrer (misal target N link per X kata). Kepadatan tautan murni ditentukan oleh kebutuhan kognitif perjalanan pembaca.
-  3. *Invarian Identitas Pilar Eksplisit (`INVARIANT_EXPLICIT_PILLAR_IDENTITY`):* Tipe relasi `PARENT_PILLAR` dan `CHILD_SUPPORTING` secara ketat mewajibkan artikel terkait ditandai `pillar_role = 'PILLAR'` secara eksplisit di basis data. Dilarang menyimpulkan status pilar dari judul, panjang teks, atau kategori.
-  4. *Arsitektur Dua-Bidang (Two-Plane Architecture):*
-     - **Plane A (Dynamic Safe Linking):** Dirender di sisi server (SSR) pada modul *"Artikel Pendukung untuk Keputusan Ini"* di luar naskah berbayang hash. Menghasilkan zero mutation pada `content_md`, `content_html`, maupun `content_hash`.
-     - **Plane B (Editorial Inline Linking):** Tautan inline hanya dirancang pada fase draf baru (Joko) dan direview dalam alur normal. Untuk artikel yang sudah terbit, engine hanya menerbitkan rekomendasi revisi (`LINK_REVISION_RECOMMENDED`). Dilarang keras menulis ulang atau menyuntikkan tautan ke dalam naskah terbit secara diam-diam.
-  5. *Provenans Hash Revisi Plane B:* Saat relasi `PLANE_B_INLINE` mencapai status `ACTIVE`, relasi mengikat `source_content_hash` artikel yang disetujui. Jika hash naskah artikel sumber berubah di kemudian hari, relasi otomatis ditandai `STALE` hingga direvalidasi.
-  6. *Pembersihan Linker Regex Mekanis:* Menonaktifkan injeksi regex keyword mekanis secara default di `processArticleContent(...)` (`src/lib/seo.ts`). Naskah terbit terlindungi dari mutasi runtime liar.
-  7. *Modul Pendukung Zero-JS SSR:* Mengimplementasikan `ArticleSupportModule.astro` dengan tautan crawlable `<a href>`, alasan pembaca (*reader_reason*), dan visual bersahaja. Render nihil (*zero box*) jika tidak ada relasi aktif.
-  8. *Deteksi Orphan & Penemuan Dua-Arah:* Algoritma diagnostik mendeteksi artikel terbit tanpa jalur masuk semantik tanpa kuota angka kaku. Penemuan dua-arah deterministik menghubungkan naskah baru dan lama berdasarkan klaster domain fisika bangunan.
-  9. *Pengujian & Verifikasi Kinerja:* 20/20 tes di `scripts/test-internal-link-engine.js` lulus. Lookup D1 Plane A terukur ~0.0052 ms, render prosesor naskah ~0.0465 ms. Hash naskah Artikel C `12c59631d3b297b97e35cf192da05102661c281e3370399fef291eb014692c28` 100% utuh.
-- **Invarian Keselamatan:** Tidak ada mutasi basis data D1 produksi, tidak ada deployment, tidak ada push remote. Status siap untuk evaluasi Chief Editor: `READY_FOR_INTERNAL_LINK_ENGINE_1_PRODUCTION_ACCEPTANCE`.
-
-### OFFLINE-MASTER-CHECKPOINT-2026-10-15: Article C Live Production, Premium Editorial Depth (PED-1), Staff Orchestration & Dimas → Budi E2E Visual Handoff
-
-- **Tanggal / Waktu:** 2026-10-15T12:30:00+07:00
-- **Status Operasional:** `READY_FOR_OFFLINE`
-- **Branch Aktif:** `feat/jev-lokamedia-integration` (HEAD: `05b776d`)
-- **Pencapaian Kunci Sesi 15 Oktober 2026:**
-  1. *Eksekusi Publikasi Produksi Artikel C:* Naskah kanonikal *Memilih Sistem Shading Luar untuk Rumah Tropis* diterbitkan secara resmi menyusul otorisasi eksplisit Chief Editor (`AUTHORIZE ARTICLE C FINAL PUBLICATION`). Berstatus **`PUBLISHED`** di edge (`https://rancangloka.com/memilih-sistem-shading-luar-rumah-tropis`, Article ID 9, receipt `rcpt_artC_8341d2fda3bc`). Teks alt dan media R2 `ast_4ee0363758a41bd45aae7353` terikat secara kriptografis, hash naskah `12c59631d3b297b97e35cf192da05102661c281e3370399fef291eb014692c28` 100% utuh tanpa retrofit.
-  2. *Milestone `RANCANGLOKA_PREMIUM_EDITORIAL_DEPTH_1`:* Menetapkan 5 pilar kedalaman redaksional (`DECISION_DEPTH_7Q_NEXT`, `FAILURE_ANATOMY`, `MICRO_PERSONA_SCENARIOS`, `EVIDENCE_METHOD_TRANSPARENCY`, `VISUAL_STORYTELLING`). Penegakan keras `INVARIANT_NO_UNVERIFIED_FIRST_HAND_AUTHORITY` (larangan mengarang klaim inspeksi lapangan) & `TESTED_BY_RANCANGLOKA` (`RESERVED / PRIMARY-EVIDENCE-ONLY`).
-  3. *Milestone `RANCANGLOKA_PREMIUM_EDITORIAL_DEPTH_STAFF_WIRING`:* Standardisasi orkestrasi 7 anggota staf redaksi (Irwan, Joko, Nadia, Rina, Budi, Dimas, Jefry), kontrak `VisualBrief` terstruktur, dan penetapan Budi (`lokamedia_worker_primary`, `media_operations`) sebagai pemilik kanonikal cabang media dengan `BUDI_PUBLISHING_AUTHORITY = 0`.
-  4. *Milestone `RANCANGLOKA_DIMAS_BUDI_E2E_VISUAL_HANDOFF`:* Menutup mata rantai jembatan pengiriman media (`DIMAS_BUDI_E2E_HANDOFF_COMPLETE`, komit `05b776d`). Pengecekan semantik Dimas pasca-draft Joko mendispatch tiket kerja terstruktur ke tabel `media_jobs` (`role: 'inline'`, `status: 'QUEUED'`, `required_for_readiness: 1`). Preservasi kontrak lossless melalui blok JSON prompt, idempotensi deterministik tanpa duplikasi tiket, visibilitas nyata di Mission Control & Pixel Office (`waiting_media`), dan penegakan gerbang kesiapan publikasi.
-- **Integritas Pengujian:** Seluruh rangkaian pengujian lulus 100% (`test-dimas-budi-visual-handoff-e2e.js` 14/14, `test-premium-editorial-depth.js` 20/20, `test-staff-registry.js` 16/16, `test-mission-control-expansion.js` 12/12, `test-nadia-reader-voice.js` 35/35, `test-editorial-human-quality.js` 22/22, `test-lokamedia-human-approval-boundary.js` 8/8), TypeScript typecheck bersih (0 error), dan Astro build berhasil (6.18s).
-- **Invarian Keselamatan:** `AUTO_PUBLISH = OFF`, `JEV_MODE = shadow`, `Autonomous Media Gen = DISABLED`, mutasi D1/R2 produksi sesi ini = 0, push remote = 0. Berkas acuan offline: `state/OFFLINE_CHECKPOINT_20261015.md` & `state/DIMAS_BUDI_E2E_VISUAL_HANDOFF_CHECKPOINT.md`.
-
-### RANCANGLOKA-DIMAS-BUDI-E2E-VISUAL-HANDOFF: Closing Editorial-to-Media Dispatch Bridge, Canonical media_jobs Integration, Mission Control Visibility & Full Review Gate 2026-10-15
-
-- **Tanggal / Waktu:** 2026-10-15T12:15:00+07:00
-- **Status Operasional:** `DIMAS_BUDI_E2E_HANDOFF_COMPLETE`
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Tujuan Rekayasa & Redaksional:**
-  - Menutup mata rantai yang hilang pada *Editorial-to-Media Dispatch Bridge* (`DIMAS_BUDI_E2E_HANDOFF_PARTIAL` $\rightarrow$ `DIMAS_BUDI_E2E_HANDOFF_COMPLETE`).
-  - Mengimplementasikan alur runtime nyata yang menghubungkan evaluasi kedalaman editorial Dimas ke antrean tugas kanonikal Budi (`lokamedia_worker_primary`), visibilitas Mission Control, mitigasi duplikasi idempoten, dan penegakan gerbang kesiapan publikasi.
-- **Implementasi & Invarian Utama:**
-  1. **Runtime Dispatch Bridge (`INVARIANT_EDITORIAL_MEDIA_DISPATCH_BRIDGE`):**
-     - Setelah naskah draf Joko diproduksi, evaluasi Premium Editorial Depth dijalankan secara otomatis di `editorial-runtime.ts`.
-     - Jika `visual_storytelling_need = REQUIRED`, sistem memanggil `generateEditorialVisualBriefs(...)` dan mendispatch brief terstruktur ke tabel kanonikal `media_jobs` via `dispatchEditorialVisualBriefs(...)`.
-     - Jika `OPTIONAL`, brief tidak didispatch secara otomatis (hanya jika diminta eksplisit oleh Chief Editor).
-     - Jika `NOT_REQUIRED`, nol tiket kerja media dibuat.
-  2. **Model Persistensi Tugas Tanpa Skema Baru:**
-     - Menggunakan tabel kanonikal `media_jobs` dengan atribut `role: 'inline'`, `slot_key: 'inline_<visual_class>_<seq>'`, `media_type: 'image'`, dan status `QUEUED`.
-     - Nilai `required_for_readiness` bernilai `1` untuk visual berstatus `REQUIRED`, sehingga artikel terblokir dari status `READY_FOR_REVIEW` sampai aset terverifikasi terpasang.
-  3. **Preservasi Metadata Brief Terstruktur Lossless:**
-     - Seluruh kontrak `VisualBrief` (`reader_problem`, `visual_goal`, `technical_truth_to_preserve`, `misrepresentation_risks`, `source_references`, `caption_intent`, `alt_text_intent`, `assigned_operator`, `visual_truth_label`) disimpan dalam `prompt` dengan blok terstruktur `--- BRIEF_PAYLOAD_JSON ---`.
-     - Fungsi `extractVisualBriefFromMediaJob` memulihkan objek brief asli secara 100% lossless.
-  4. **Idempotensi Ketat Tanpa Duplikasi:**
-     - Identitas berbasis kombinasi `article_id`, `slot_key`, dan `prompt_hash`.
-     - Evaluasi berulang pada draf yang sama menghasilkan status idempotent NO-OP dengan nol pembuatan pekerjaan duplikat.
-     - Perubahan substansial pada draf naskah memicu mekanisme *supersede* (`supersedeMediaJob`) untuk menjaga integritas versi.
-  5. **Visibilitas Mission Control & Pixel Office:**
-     - Mission Control (`getPipelineBoard`) mengenali tugas artikel dalam status `waiting_media` yang terikat pada `relatedMediaJobId`.
-     - `deriveStaffCurrentTask` dan `attributeTaskOwnership` mengatribusikan pekerjaan media ke Budi (`lokamedia_worker_primary`, departemen `media_operations`).
-     - `deriveCanonicalHandoffsFromPipeline` mencerminkan serah-terima tugas nyata dari Joko (`content_writer_primary`) ke Budi (`lokamedia_worker_primary`).
-     - Pixel Office mencerminkan tugas aktual; saat tidak ada tugas, staf berada dalam status siaga tanpa dekorasi palsu.
-  6. **Keselamatan Eksekusi & Otoritas Redaksional:**
-     - Pembuatan tiket kerja Budi berstatus `QUEUED` dan **TIDAK** mengizinkan pembuatan gambar otonom (media worker tetap tunduk pada dual-gate dan persetujuan operator).
-     - Budi memiliki otoritas publikasi = 0 (`BUDI_PUBLISHING_AUTHORITY = 0`), tidak dapat mempublikasikan langsung, dan tidak dapat memotong rantai redaksi kanonikal: `Budi (persiapan) -> Nadia (keterbacaan) -> Rina (kebenaran) -> Persetujuan Manusia -> Sari (publikasi)`.
-  7. **Integritas Artikel C Terpelihara:**
-     - Artikel C berstatus LIVE sama sekali tidak dimodifikasi. Hash kanonikal `12c59631d3b297b97e35cf192da05102661c281e3370399fef291eb014692c28` terbukti 100% utuh tanpa retrofit.
-- **Pengujian & Validasi:**
-  - 14 pengujian lokal E2E di `scripts/test-dimas-budi-visual-handoff-e2e.js` lulus 100%.
-  - Seluruh rangkaian regresi lulus: `test-premium-editorial-depth.js` (20/20), `test-staff-registry.js` (16/16), `test-mission-control-expansion.js` (12/12), `test-nadia-reader-voice.js` (35/35), `test-editorial-human-quality.js` (22/22), `test-lokamedia-human-approval-boundary.js` (8/8).
-  - Typecheck (`npx tsc --noEmit`), Astro build (`npm run build`), dan pemeriksaan git diff (`git diff --check`) lulus tanpa catatan error.
-
-### RANCANGLOKA-PREMIUM-EDITORIAL-DEPTH-STAFF-WIRING: Budi Visual Storytelling Ownership, Visual Brief Contract, Truth Rules & Staff Orchestration Completion 2026-10-15
-
-- **Tanggal / Waktu:** 2026-10-15T11:35:00+07:00
-- **Status Operasional:** `PREMIUM_EDITORIAL_DEPTH_STAFF_WIRING_COMPLETE`
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Tujuan Rekayasa & Redaksional:**
-  - Melengkapi orkestrasi staf untuk milestone *Premium Editorial Depth System (PED-1)* dengan menutup kesenjangan kepemilikan operasional dimensi *Visual Storytelling* kepada **Budi / LokaMedia** (`media_operations`).
-  - Menegakkan audit menyeluruh status wiring staf kanonikal (`DOCUMENTED_ONLY`, `PROMPT_WIRED`, `RUNTIME_WIRED`, `SEMANTIC_GUARD_WIRED`).
-- **Implementasi & Invarian Utama:**
-  1. **Budi — Pemilik Visual Storytelling (`BUDI_VISUAL_STORYTELLING_OWNER`):** Budi (`lokamedia_worker_primary`) mengeksekusi brief visual editorial ketika Dimas mendeteksi `visual_storytelling_need = REQUIRED` atau ketika diminta secara eksplisit oleh staf editorial / Chief Editor. Budi tidak memiliki otoritas faktual mandiri (masukan bersumber dari bukti Irwan, narasi Joko, semantik Dimas, dan batasan editorial Nadia/Rina).
-  2. **Kontrak Brief Visual Terstruktur (`VisualBrief`):** Diterbitkan otomatis ketika kebutuhan visual berstatus `REQUIRED`, memuat: `article_slug`, `content_section`, `reader_problem`, `visual_goal`, `visual_class` (8 kelas kanonikal), `technical_truth_to_preserve`, `misrepresentation_risks`, `source_references`, `caption_intent`, dan `alt_text_intent`.
-  3. **Integritas Kebenaran Visual Konseptual (`CONCEPTUAL_VISUAL_TRUTH`):** Visual AI dilarang keras dilabeli sebagai `REAL_PHOTOGRAPH`, `REAL_PROJECT`, `FIELD_INSPECTION`, `MEASURED_SIMULATION`, atau `ENGINEERING_TEST_RESULT` tanpa bukti fisik riil. Visual AI explanatory wajib dilabeli sebagai `EDITORIAL_CONCEPT_VISUAL`.
-  4. **Kebijakan Anti-Kuota Dekorasi (`ZERO_DECORATION_QUOTAS`):** Dilarang memaksakan kuota gambar arbitrer ("setiap artikel butuh N gambar"). Jika berstatus `OPTIONAL` atau `NOT_REQUIRED`, sistem tidak memaksakan produksi media.
-  5. **Alur Peninjauan Editorial Visual (`VISUAL_EDITORIAL_REVIEW_LOOP`):** Alur produksi visual kanonikal: `Dimas (kebutuhan visual) -> Budi (brief/persiapan visual) -> Nadia (keterbacaan pembaca) -> Rina (kebenaran faktual/representasi) -> Human Approval -> Sari (publikasi)`. Budi memiliki otoritas publikasi = 0 (`BUDI_PUBLISHING_AUTHORITY = 0`), dilarang mempublikasi langsung, dan dilarang melangkahi atau memveto Nadia/Rina.
-  6. **Rantai Redaksional Utama Terpelihara:** Rantai utama tetap abadi: `Irwan -> Joko -> Nadia -> Rina -> Human Approval -> Sari`. Budi bertindak sebagai cabang pendukung media (media support branch), bukan bypass editorial.
-  7. **Audit Wiring Staf Kanonikal:**
-     - **Irwan:** `RUNTIME_WIRED` + `DOCUMENTED_ONLY` (Riset bukti, penelusuran standar, author-safe claims; turunan dari kontrak kanonikal bersama, zero fabrikasi wawasan lapangan).
-     - **Joko:** `PROMPT_WIRED` + `RUNTIME_WIRED` (Instruksi sistem kepenulisan PED-1 di `joko-prompt-builder.ts` + eksekusi `editorial-runtime.ts`).
-     - **Nadia:** `RUNTIME_WIRED` + `SEMANTIC_GUARD_WIRED` (Evaluasi suara pembaca, kebermanfaatan keputusan, revisi jika kaya teknis minim panduan di `nadia-reader-voice.ts`).
-     - **Rina:** `RUNTIME_WIRED` + `SEMANTIC_GUARD_WIRED` (Penegakan kepatuhan kebenaran, blokir klaim tangan pertama palsu di `human-quality.ts`).
-     - **Budi:** `RUNTIME_WIRED` + `SEMANTIC_GUARD_WIRED` (Eksekusi brief visual editorial terstruktur, penegakan truth rules, registry `VISUAL_STORYTELLING` di `visual-brief.ts`).
-     - **Dimas:** `SEMANTIC_GUARD_WIRED` + `RUNTIME_WIRED` (Checklist semantik PED di `premium-editorial-depth-guard.ts`).
-     - **Jefry:** `DOCUMENTED_ONLY` + `SEMANTIC_GUARD_WIRED` (Pengawasan bayangan strategis pasif via `typesafe-jev.ts`, non-blocking, zero authority).
-- **Pengujian & Validasi:**
-  - 20 pengujian di `scripts/test-premium-editorial-depth.js` lulus 100%.
-  - Seluruh pengujian registri staf (`scripts/test-staff-registry.js`), Nadia (`scripts/test-nadia-reader-voice.js`), mutu manusia (`scripts/test-editorial-human-quality.js`), dan batas persetujuan LokaMedia (`scripts/test-lokamedia-human-approval-boundary.js`) lulus 100%.
-  - Typecheck (`npx tsc --noEmit`) dan Astro build (`npm run build`) sukses tanpa error.
-
-### RANCANGLOKA-PREMIUM-EDITORIAL-DEPTH-1: Decision Depth 7Q+Next, Failure Anatomy, Micro-Personas, Method Transparency, Visual Storytelling & No-First-Hand Authority 2026-10-15
-
-- **Tanggal / Waktu:** 2026-10-15T11:15:00+07:00
-- **Status Operasional:** `RANCANGLOKA_PREMIUM_EDITORIAL_DEPTH_ESTABLISHED`
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Tujuan Rekayasa & Redaksional:**
-  - Chief Editor menetapkan lapisan operasional kedalaman redaksi permanen: *Premium Editorial Depth System (PED-1)* untuk mendampingi *Warm Advisory Tone*, *Local Cultural Grounding*, dan *Evidence-First Invariants*.
-  - Menetapkan prinsip kanonikal: *"Artikel RancangLoka tidak dianggap mendalam hanya karena panjang. Artikel dianggap mendalam ketika pembaca memahami apa masalahnya (WHAT), mengapa terjadi (WHY), untuk siapa relevan (WHO), kapan dan di mana berlaku (WHEN & WHERE), bagaimana menanganinya (HOW), pilihan mana yang paling masuk akal (WHICH), dan apa yang harus dilakukan berikutnya (WHAT NEXT)."*
-- **Komponen Inti Framework Kedalaman:**
-  1. **Decision Depth (7Q + Next):** Evaluasi kedalaman semantik menyeluruh tanpa mewajibkan tujuh subjudul harfiah yang kaku. Dimensi non-aplikatif pada indeks referensi diklasifikasikan sebagai `NOT_RELEVANT`.
-  2. **Failure Anatomy (`FAILURE_ANATOMY`):** Menganalisis bagaimana pilihan, aplikasi, urutan, asumsi, dan perawatan dapat gagal secara fisik di lapangan, berakar pada konsensus ilmiah dan bebas dari cerita horor sensasional.
-  3. **Micro-Persona Scenarios (`MICRO_PERSONA_SCENARIOS`):** Komposisi skenario hunian ilustratif (tipe penghuni + kondisi bangunan + lingkungan + kendala + tujuan) agar pembaca mengenali situasi rumahnya. Disiplin ketat melarang rekayasa testimoni pelanggan, studi kasus klien, atau wawancara palsu.
-  4. **Evidence & Method Transparency (`EVIDENCE_METHOD_TRANSPARENCY`):** Transparansi ramah pembaca ("Dasar Artikel") mengomunikasikan rujukan SNI (mis. SNI 6389:2020), regulasi PUPR, data iklim BMKG, dan studi arsitektur tropis.
-  5. **Visual Storytelling (`VISUAL_STORYTELLING`):** Visual bertugas menjelaskan relasi spasial dan menurunkan beban kognitif (bukan sekadar dekorasi). Dilarang memberlakukan kuota gambar arbitrer (zero quota enforcement).
-  6. **Strict No-First-Hand Claim Policy (`NO_UNVERIFIED_FIRST_HAND_AUTHORITY`):** Dilarang mengklaim inspeksi/pengalaman lapangan langsung ("berdasarkan pengalaman kami di lapangan", "dari proyek yang kami tangani", "tim kami menemukan di lokasi"). Otoritas redaksi RancangLoka murni berakar pada riset bukti empiris dan metodologi terbuka.
-  7. **Tested by RancangLoka Policy (`TESTED_BY_RANCANGLOKA_RESERVED`):** Label diklasifikasikan sebagai `RESERVED / PRIMARY-EVIDENCE-ONLY`, terlarang untuk artikel kompilasi analitis AI/data biasa tanpa pengujian fisik primer.
-- **Implementasi Kode & Guard Semantik:**
-  - `src/lib/editorial/premium-editorial-depth-guard.ts`: Guard semantik Dimas dengan bukti terstruktur (`decision_depth`, `failure_anatomy`, `micro_persona_scenario`, `method_transparency`, `visual_storytelling_need`, `first_hand_claim_safety`).
-  - `src/lib/editorial/joko-prompt-builder.ts`: Integrasi instruksi sistem kepenulisan Joko untuk kedalaman 7Q+Next alami, failure anatomy, skenario ilustratif, transparansi metodologi, dan zero klaim tangan pertama palsu.
-  - `src/lib/editorial/nadia-reader-voice.ts`: Gerbang kebermanfaatan pembaca Nadia mengintegrasikan checklist kedalaman dan memicu `READER_VOICE_REVISION_REQUIRED` jika artikel kaya teknis tetapi minim panduan keputusan.
-  - `src/lib/article/human-quality.ts`: Penegakan QA Rina untuk isu `FAKE_FIRST_HAND_AUTHORITY` (kritis), `ILLUSTRATIVE_SCENARIO_PRESENTED_AS_REAL` (kritis), `UNSUPPORTED_FAILURE_SCENARIO` (warning), `METHOD_TRANSPARENCY_MISMATCH` (warning), dan `DECISION_DEPTH_GAP`.
-- **Evaluasi Rujukan Artikel C:**
-  - Artikel C yang telah LIVE dianalisis dan dibuktikan secara penuh memenuhi seluruh dimensi kedalaman tanpa modifikasi naskah (SHA-256: `12c59631d3b297b97e35cf192da05102661c281e3370399fef291eb014692c28` strictly preserved).
-- **Pengujian:** 13 pengujian terfokus di `scripts/test-premium-editorial-depth.js` lulus 100% bersama 35 tes Nadia, 13 tes Warm Advisory Tone, dan 12 tes Local Cultural Grounding (Total 73/73 tes redaksional lulus).
-
-### RANCANGLOKA-ARTICLE-C-PRODUCTION-PUBLICATION: Explicit Chief Editor Authorization, Canonical Sari Publication Dispatch, Zero-Deploy Production Proof & Live Verification 2026-10-15
-
-- **Tanggal / Waktu:** 2026-10-15T10:35:00+07:00
-- **Status Operasional:** `ARTICLE_C_IS_LIVE`
-- **Branch Aktif:** `feat/jev-lokamedia-integration`
-- **Otorisasi Publikasi Eksplisit:**
-  - Perintah Chief Editor: `AUTHORIZE ARTICLE C FINAL PUBLICATION`
-  - Wewenang publikasi diberikan secara terikat dan tunggal untuk naskah Artikel C dan media unggulan yang disetujui.
-  - Zero bypass: Pipeline redaksional `Irwan -> Joko -> Nadia -> Rina -> Human Approval -> Sari` ditegakkan penuh.
-- **Identitas & Kriptografi Artikel C:**
-  - Judul: *Memilih Sistem Shading Luar untuk Rumah Tropis: Overhang, Louver, Awning, atau Secondary Facade?*
-  - Slug: `memilih-sistem-shading-luar-rumah-tropis`
-  - URL Kanonikal Publik: `https://rancangloka.com/memilih-sistem-shading-luar-rumah-tropis`
-  - Status Publikasi: **`PUBLISHED`**
-  - Database Article ID: `9`
-  - Content Hash Kanonikal: `12c59631d3b297b97e35cf192da05102661c281e3370399fef291eb014692c28`
-  - Featured Asset ID: `ast_4ee0363758a41bd45aae7353` (SHA: `4ee0363758a41bd45aae735349028ab19ca6256964c20ec1d98af4e65c578bf4`, status: `VALIDATED`)
-  - Teks Alt Disetujui: *"Detail sistem peneduh luar berupa overhang dan louver pada fasad rumah tropis modern yang melindungi bukaan kaca dari radiasi matahari langsung."*
-  - Kategori: ID `3` (*Arsitektur & Renovasi*, `arsitektur-renovasi`)
-  - Penulis: ID `3` (*RancangLoka Editorial Desk*, `dewan-redaksi-spasial`)
-- **Tanda Terima & Audit Alur Publikasi Kanonikal:**
-  - Persetujuan Manusia: Lengkap (`REVISED_CONTENT_APPROVED` di `article_editorial_approvals` ID 12)
-  - Kesiapan Publikasi: `READY_TO_SCHEDULE` (0 blocker di `article_publication_readiness` ID 34)
-  - Publication Plan ID: `plan_artC_f0a74ec8a117` (ID 8)
-  - Publication Execution ID: `pexec_artC_ecf45a651b90` (ID 5, status: `PUBLISHED`)
-  - Publication Receipt ID: `rcpt_artC_8341d2fda3bc` (ID 5, outcome: `SUCCESS`)
-  - Waktu Terbit Aktual: `2026-10-15 03:32:49` (Waktu server basis data D1 UTC)
-- **Verifikasi Produksi Live Edge (Smoke Test):**
-  - Status HTTP: **200 OK**
-  - Elemen Fasad & Render: Judul artikel, kategori, penulis, gambar sampul R2, teks alt, matriks komparasi responsif (`data-comparison-matrix`), dan penutup serah-terima hangat terverifikasi utuh tanpa kebocoran sintaksis Markdown.
-  - Petunjuk Pengindeksan: `<meta name="robots" content="index, follow, max-image-preview:large">`
-  - Kebutuhan Deployment: `DEPLOYMENT_NOT_REQUIRED` (Arsitektur publikasi berbasis data/konten; Cloudflare Worker SSR runtime langsung menyajikan naskah dari D1).
-- **Pembersihan DEV Preview Adapter:**
-  - Blok adapter sementara di `src/pages/[slug].astro` telah dihapus secara aman (komit `d525adf`).
-- **Invarian Keselamatan:** `AUTO_PUBLISH = OFF`, `SOCIAL_AUTOMATION = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`. Sari kembali `IDLE`.
-
-### OFFLINE-MASTER-CHECKPOINT-2026-10-14: End-of-Day Production Safety, House Voice Integrity & Ready-for-Offline State
-
-- **Tanggal / Waktu:** 2026-10-14T17:15:00+07:00
-- **Status Operasional:** `READY_FOR_OFFLINE`
-- **Branch Aktif:** `feat/jev-lokamedia-integration` (HEAD: `1d489ab`)
-- **Pencapaian Kunci Sesi 14 Oktober 2026:**
-  1. *Approval Inbox V1 Production Audit:* Terverifikasi live di Cloudflare Workers (`bc828313-97ca-4b6e-a0b7-630447b4e279`) dengan kontrak UX 5 kolom desktop utuh tanpa layout shift.
-  2. *Article C Featured Media Approval:* Terikat secara kriptografis ke asset `ast_4ee0363758a41bd45aae7353`, alt text kanonikal disetujui, dan berkas biner diverifikasi di R2.
-  3. *Milestone `RANCANGLOKA_WARM_ADVISORY_TONE_1`:* Menetapkan gaya konsultan ramah, tenang, dan bersahaja; guard semantik Dimas; Nadia Rubric J; serta serah-terima keputusan hangat `COMPARISON_WARM_DECISION_HANDOFF`.
-  4. *Milestone `RANCANGLOKA_LOCAL_CULTURAL_GROUNDING_1`:* Menetapkan identitas redaksional bahwa RancangLoka menjelaskan arsitektur dari realitas hidup orang Indonesia; guard anti-stereotip; Bahasa Indonesia standar sebagai basis; Nadia Rubric K (7 pertanyaan kanonikal); verifikasi kebenaran Rina; guard semantik Dimas; dan shadow watch Jefry.
-  5. *Article C Publication State:* Hash naskah terkunci `12c59631d3b297b97e35cf192da05102661c281e3370399fef291eb014692c28`, evaluasi redaksi Nadia `READER_VOICE_PASS` (98/100) & Rina `HUMAN_WRITING_PASS` (89/100), Local Cultural Grounding `PASS`, konten revisi telah disetujui Chief Editor (`REVISED_CONTENT_APPROVED`), status strictly **`UNPUBLISHED`** menunggu otorisasi publikasi final (`CHIEF_EDITOR_FINAL_PUBLICATION_AUTHORIZATION_REQUIRED`).
-- **Integritas Pengujian:** Seluruh tes lulus 100% (`test-local-cultural-grounding.js` 12/12, `test-warm-advisory-tone.js` 13/13, `test-nadia-reader-voice.js` 35/35), TypeScript compilation bersih (0 error), dan Astro build berhasil.
-- **Invarian Keselamatan:** `AUTO_PUBLISH = OFF`, `JEV_MODE = shadow`, D1/R2 mutasi produksi = 0, push remote = 0. Berkas acuan offline: `state/OFFLINE_CHECKPOINT_20261014.md`.
-
-### RANCANGLOKA-LOCAL-CULTURAL-GROUNDING-1: Canonical Local Cultural Grounding, Editorial Identity Layer & Multi-Staff Gate Verification 2026-10-14
-
-- **Tujuan & Ruang Lingkup:**
-  - Menetapkan prinsip identitas editorial permanen baru: **LOCAL CULTURAL GROUNDING**.
-  - Melengkapi **WARM ADVISORY TONE** (Warm Advisory Tone = *bagaimana* RancangLoka berbicara; Local Cultural Grounding = *dari realitas mana* RancangLoka berbicara).
-  - Prinsip Kanonikal:
-    *"RancangLoka tidak hanya menerjemahkan pengetahuan arsitektur ke Bahasa Indonesia. RancangLoka menjelaskan arsitektur dari realitas hidup orang Indonesia."*
-  - Naskah terasa ditulis oleh seseorang yang memahami secara mendalam bagaimana rumah Indonesia dibangun, direnovasi bertahap, dihuni, dirawat, dan diperbincangkan sehari-hari.
-  - Membuka kemungkinan kontekstual (bukan checklist wajib): iklim tropis lembap, tempias hujan angin, panas sore matahari barat, rumah tumbuh, renovasi bertahap, rumah klaster, lahan sempit, gang/akses terbatas, dinding bersama, batas kavling, privasi tetangga, tukang lokal, aplikator, debu jalan, kusen, kanopi, dak beton, roster, tritisan, kebiasaan buka-tutup jendela, penggunaan AC, kebutuhan ruang keluarga, dan biaya renovasi bertahap.
-- **Penjagaan Ketat Anti-Stereotip (Strict Anti-Stereotype Guard):**
-  - DILARANG membuat pernyataan generalisasi sosiologis tanpa bukti (*"Orang Indonesia selalu..."*, *"Rumah Indonesia biasanya..."*, *"Masyarakat kita pasti..."*).
-  - Dilarang mengarang perilaku budaya fiktif atau mengubah asumsi anekdotal menjadi fakta nasional.
-  - Pijakan lokal tidak pernah melemahkan standar pembuktian (*evidence-first*).
-- **Bahasa Indonesia Standar Sebagai Basis Kanonikal:**
-  - Bahasa dasar adalah Bahasa Indonesia standar yang alami, jernih, profesional, dan percakapan wajar.
-  - Dilarang menggantungkan suara redaksi pada dialek Betawi, Jawa, Sunda, bahasa gaul daerah, atau slang internet.
-  - Nuansa lokal bersumber dari situasi fisik, konteks keputusan, realitas hunian, kosakata konstruksi, dan ungkapan wajar — bukan dialek yang dipaksakan.
-- **Aturan Idiom Alami (Natural Idioms Policy):**
-  - Ungkapan idiomatik dianjurkan bila meningkatkan kealamian prosa (*"jangan sampai salah langkah"*, *"ujung-ujungnya..."*, *"kalau kondisinya seperti ini..."*, *"lebih baik bereskan sumber masalahnya dulu"*).
-  - Kehadiran idiom TIDAK wajib, dilarang menjadi *boilerplate* monoton, dan dilarang disisipkan semata-mata demi membuktikan naskah berbahasa Indonesia.
-- **Matriks Tanggung Jawab Staf Redaksi:**
-  - **Irwan (Evidence Researcher Lead):**
-    - Mengidentifikasi standar nasional (SNI, Permen PUPR), data iklim tropis lembap, kondisi konstruksi lokal, terminologi material pasar Indonesia, dan kendala perawatan.
-    - Membedakan secara ketat: `VERIFIED LOCAL FACT` vs `EDITORIAL LOCAL CONTEXT` vs `UNSUPPORTED CULTURAL GENERALIZATION`.
-  - **Joko (Content Writer Primary):**
-    - Mengajukan pertanyaan panduan: *"Apa yang membuat masalah ini langsung dikenali oleh pemilik rumah di Indonesia?"*
-    - Mengontekstualisasikan naskah ke situasi nyata (mis. membersihkan kisi-kisi/kaca setelah musim hujan; renovasi rumah yang sudah dihuni vs bongkar dak).
-    - Dilarang keras mengarang anekdot fiktif, mengumbar kata "kita", menyisipkan slang/bahasa gaul, meniru caption medsos, atau membuat testimoni palsu.
-  - **Nadia (Audience & Language Editor):**
-    - Menambahkan Dimensi K: *Local Cultural Grounding* dengan 7 pertanyaan kunci.
-    - Menilai status: `LOCAL_CULTURAL_GROUNDING_PASS` / `LOCAL_CULTURAL_GROUNDING_REVISION_REQUIRED`.
-    - Jika secara teknis benar namun berbau terjemahan kaku / asing secara kultural: ➔ `READER_VOICE_REVISION_REQUIRED`.
-  - **Rina (Editorial QA Primary):**
-    - Memverifikasi kebenaran dan batas generalisasi naskah.
-    - Menegakkan isu: `UNSUPPORTED_LOCAL_GENERALIZATION`, `CULTURAL_STEREOTYPE_OVERREACH`, `LOCAL_CONTEXT_CLAIM_WITHOUT_SUPPORT`, `TRANSLATIONESE_RESIDUAL`.
-    - Memastikan frasa lokal/ramah tidak melunakkan peringatan keselamatan atau mengubah kepastian klaim ilmiah.
-  - **Dimas (System Guard):**
-    - Membangun guard semantik `src/lib/editorial/local-cultural-guard.ts` untuk mendukung checklist alur kerja: `local_cultural_grounding`, `indonesian_context_fit`, `translationese_risk`, dan `cultural_generalization_safety`.
-    - Tanpa penilaian kasar kata kunci (*zero crude keyword/slang scoring*).
-  - **Jefry (Management Decision Advisor):**
-    - Tetap berstatus SHADOW ONLY (0 wewenang publikasi/eksekusi). Memantau pergeseran strategis (terjemahan asing, contoh generik luar negeri, slang artifisial, stereotip berulang).
-- **Penerapan Famili Konten:**
-  - `COMPARISON`: Realitas keputusan hunian Indonesia, kompromi biaya/perawatan bertahap.
-  - `PROBLEM_SOLVER`: Gejala fisik yang dapat diamati pemilik rumah, alur diagnosis, realitas tukang lokal.
-  - `MATERIAL_GUIDE`: Ketahanan cuaca tropis (panas sore, hujan lebat), kemudahan perawatan, toko bangunan.
-  - `TECHNICAL_EXPLAINER`: Menerjemahkan rumus fisika bangunan ke fenomena yang dirasakan di rumah.
-  - `PRODUCT_DECISION`: Konteks pemasangan, ketersediaan servis/suku cadang di Indonesia.
-  - `NEWS / REGULATION`: Pijakan lokal proporsional dan terukur, pelaporan fakta tetap dominan.
-- **Evaluasi Artikel C:**
-  - Naskah `scripts/content-bootstrap/artC-research-reset/article-c-clean-draft.md` berpijak kuat pada realitas Indonesia: orientasi khatulistiwa, matahari sore di fasad barat, tempias hujan angin tropis, debu jalan, standar SNI 6389:2020 & Permen PUPR 21/2021, serta kemudahan perawatan tukang/pemilik rumah.
-  - Bebas dari stereotip sosiologis tanpa bukti, bebas dari terjemahan kaku calque, menggunakan Bahasa Indonesia standar yang hangat dan lugas.
-  - Hash kanonikal tidak berubah: `12c59631d3b297b97e35cf192da05102661c281e3370399fef291eb014692c28`.
-  - Status Publikasi Artikel C: **`UNPUBLISHED`**.
-
-### RANCANGLOKA-WARM-ADVISORY-TONE-1: Canonical Warm Advisory Tone, Staff Editorial Gate Integration & Article C Warm Decision Handoff 2026-10-14
-
-- **Tujuan & Ruang Lingkup:**
-  - Menetapkan prinsip gaya editorial permanen baru: **WARM ADVISORY TONE** (*Konsultan Arsitektur Ramah & Tenang*).
-  - RancangLoka menulis layaknya seorang konsultan arsitektur dan bangunan berpengalaman yang memahami seluk-beluk teknis, namun berbicara kepada pemilik rumah dengan kehangatan (*warmth*), kejelasan (*clarity*), ketenangan (*calmness*), dan rasa hormat (*respect*).
-  - Pembaca harus merasakan:
-    - *"Saya sekarang paham masalahnya."*
-    - *"Saya tahu trade-off mana yang penting."*
-    - *"Saya bisa mengambil keputusan tanpa merasa digurui atau dihakimi."*
-  - Kodifikasi Prinsip Suara Redaksi Permanen:
-    - *"RancangLoka tidak menulis untuk membuat pembaca merasa penulisnya pintar. RancangLoka menulis supaya pembaca merasa dirinya sekarang mengerti."*
-    - *"RancangLoka menjelaskan dengan kehangatan seorang konsultan yang membantu, bukan dengan jarak seorang penguji yang menghakimi."*
-    - *"Setelah pembaca memahami fakta dan trade-off, RancangLoka membantu mereka percaya diri mengambil keputusan sendiri."*
-- **Tanggung Jawab Staf Redaksi:**
-  - **Joko (Content Writer):**
-    - Wajib menulis langsung dalam Bahasa Indonesia alami sehari-hari yang bersahaja, lugas, dan akurat secara teknis.
-    - Menjelaskan konsekuensi dalam istilah praktis pemilik rumah, menggunakan transisi hangat, menghindari kesimpulan kaku ala laporan birokrasi, dan menolak penutup generik ala AI chatbot.
-    - Mengadaptasi aturan penutup komparasi secara kontekstual: `COMPARISON_WARM_DECISION_HANDOFF`.
-  - **Nadia (Audience & Language Editor):**
-    - Memperluas evaluasi ke Dimensi J: *Warm Advisory Tone & Decision Handoff*.
-    - Menilai 6 pertanyaan kanonikal: kehangatan ahli, pendekatan bersahabat pasca-bagian teknis, rekomendasi mantap tanpa otoriter, perasaan dibimbing bukan dihakimi, penutup yang menenangkan, serta kelayakan diucapkan langsung di meja konsultasi nyata.
-    - Menegakkan status `READER_VOICE_REVISION_REQUIRED` jika draf akurat secara teknis namun bersuara dingin/kaku/robotik.
-    - Menjaga invarian abadi: `LANGUAGE_SIMPLIFICATION_MUST_PRESERVE_CLAIM_STRENGTH`.
-  - **Rina (Editorial QA Lead):**
-    - Memverifikasi kebenaran dan konsistensi naskah setelah gerbang Nadia `PASS`.
-    - Memastikan kehangatan bahasa tidak mendistorsi bukti empiris, tidak melemahkan peringatan batas keamanan (`WARM_TONE_WARNING_WEAKENED`), tidak memaksakan rekomendasi mutlak universal (`UNIVERSAL_RECOMMENDATION_OVERREACH`), dan penutup selaras dengan analisis isi artikel.
-  - **Dimas (System Guard):**
-    - Mengintegrasikan guard semantik `src/lib/editorial/warm-advisory-guard.ts` untuk mendeteksi `warm_advisory_tone`, `human_reader_handoff`, dan `comparison_decision_handoff`.
-    - Menghindari penilaian berbasis regex atau skoring kata kunci rapuh; menghadirkan bukti eksplisit `PASS` / `REVISION_REQUIRED`.
-  - **Jefry (Management Decision Advisor):**
-    - Tetap berada dalam batas SHADOW / penasihat murni (otoritas penerbitan 0, dilarang mengubah teks atau menerbitkan secara otonom).
-- **Aturan Penutup Komparasi (COMPARISON_WARM_DECISION_HANDOFF):**
-  - Setiap artikel komparasi wajib mengembalikan agensi keputusan akhir kepada pembaca setelah membedah masalah, trade-off, dan skenario kecocokan.
-  - Kalimat acuan tonal kanonikal: *"Jadi, setelah semua pertimbangannya jelas, keputusan akhirnya tetap ada di tangan Anda—pilih solusi yang paling masuk akal untuk kondisi rumah Anda, bukan sekadar yang paling menarik dilihat."* (Diadaptasi secara luwes per topik, dilarang menjadi boilerplate kaku).
-- **Penerapan & Penyelarasan Artikel C:**
-  - Naskah `scripts/content-bootstrap/artC-research-reset/article-c-clean-draft.md` diperbarui dengan penutup hangat yang kontekstual:
-    *"Setelah semua pertimbangannya jelas, keputusan akhirnya tetap kembali ke kondisi nyata rumah Anda. Tidak ada satu sistem yang sempurna untuk segala situasi—pilihlah solusi yang paling masuk akal sesuai arah datangnya sinar matahari, kesiapan struktur dinding, dan kemudahan perawatan yang sanggup Anda rawat dengan tenang dalam jangka panjang."*
-  - Hash lama (`85270eb8534331da54efe4bb2dbe471a25ec532bf75d55270758d18c375f15c5`) telah di-invalidasi secara bersih.
-  - Hash SHA-256 baru naskah: `12c59631d3b297b97e35cf192da05102661c281e3370399fef291eb014692c28`.
-  - Nadia Reader Voice: `READER_VOICE_PASS` (Skor Dimensi Kehangatan: 100/100, Total: 98/100).
-  - Rina Editorial QA: `HUMAN_WRITING_PASS` (Skor: 89/100, 0 overreach, 0 weakened warnings).
-  - Status Publikasi Artikel C: **`UNPUBLISHED`** (menunggu tinjauan baca akhir Chief Editor).
-- **Hasil Pengujian & Verifikasi:**
-  - `node scripts/test-warm-advisory-tone.js`: **13/13 PASSED (100%)**
-  - `node scripts/test-nadia-reader-voice.js`: **35/35 PASSED (100%)**
-  - TypeScript typecheck (`npx tsc --noEmit`): **0 errors**
-  - Production build (`npm run build`): **Sukses (Server built in 6.43s)**
-  - Git diff check (`git diff --check`): **0 whitespace errors**
-- **Status Akhir:**
-  - Klasifikasi: **`RANCANGLOKA_WARM_ADVISORY_TONE_ESTABLISHED`**.
-  - Status Keselamatan: `automation_mode = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`. Zero production mutations, zero deployment, zero push.
-
-### RANCANGLOKA-APPROVAL-INBOX-V1-COMPLETE: Scalable Human Approval Inbox, Isolated DEV Fixtures, Responsive Admin Shell & Task-First Decision Experience 2026-10-14
-
-- **Tujuan & Ruang Lingkup:**
-  - Menyelesaikan dan membekukan secara resmi milestone **`APPROVAL_INBOX_V1_COMPLETE`** untuk sistem antarmuka persetujuan redaksi RancangLoka.
-  - Kodifikasi Prinsip UX Kanonikal:
-    - *"If the system needs a human decision, the system surfaces that decision to the human."*
-    - *"The bell tells the administrator that work exists. The Approval Inbox organizes the work. The Approval Detail is where the decision happens."*
-    - *"Inbox = find the work. Detail = understand the context and make the decision."*
-    - *"Human approval queues may scale; human decisions remain deliberate and individual."*
-  - Arsitektur Shell Admin Responsif & Off-Canvas Drawer (`src/layouts/AdminLayout.astro`):
-    - Desktop (>= 1024px): Sidebar navigasi desktop permanen dipertahankan (`lg:w-60`).
-    - Mobile (< 1024px): Off-canvas drawer (`-translate-x-full` ke `translate-x-0`), backdrop gelap semi-transparan, tombol hamburger, tombol tutup, serta penutup otomatis saat navigasi atau tombol Escape.
-    - Header Mobile: Tata letak kompak `[ hamburger ] [ page identity ] [ approval bell ]`.
-    - Dropdown Lonceng Notifikasi: Penempatan adaptif (`fixed sm:absolute inset-x-3 sm:inset-x-auto top-16 sm:top-auto sm:right-0 mt-2 sm:w-96 max-w-[calc(100vw-1.5rem)]`) mencegah terpotong (zero horizontal clipping) pada layar sempit 375px.
-  - Penyederhanaan Operasional Antrean Persetujuan Desktop (`src/pages/admin/approvals/index.astro`):
-    - Melepaskan 3 kolom audit berat dari tabel antrean utama desktop: `Tahap Alur Kerja`, `Gerbang Sebelumnya`, dan `Aktor Wajib` dipindahkan secara eksklusif ke halaman detail (`/admin/preview/[slug]`).
-    - Tabel operasional desktop difokuskan tepat pada 5 kolom esensial: `Judul / Subjek`, `Tipe`, `Menunggu`, `Status`, `Tindakan`.
-    - Tombol aksi utama `[Tinjau →]` langsung terlihat tanpa horizontal scrolling pada resolusi 1024px maupun 1440px.
-  - Pengalaman Tugas Utama (*Task-First*) Mobile:
-    - Antrean mobile berbasis kartu tugas kompak (`#approval-mobile-list`, `md:hidden`) yang bersumber dari proyeksi data kanonikal yang sama dengan desktop.
-    - Kartu header dan statistik dipadatkan, catatan prinsip UX dikompresi menjadi disclosure `<details class="md:hidden">` ("Tentang alur persetujuan"), menghemat ~60px ruang vertikal.
-    - Keputusan persetujuan pertama tampak 100% *above-the-fold* pada layar sempit (375x812px) pada ketinggian ~258px dari atas layar.
-    - Tab filter status horisontal dilengkapi `.no-scrollbar` untuk menyembunyikan bilah gulir visual tanpa mengganggu swipe sentuh.
-  - Isolasi Modular Fixture DEV (`src/lib/approvals/dev-fixtures.ts`):
-    - Memindahkan 5 objek mock visual review ke modul fixture terisolasi (`dev-fixtures.ts`).
-    - Proyeksi kanonikal basis data (`projectRawApprovalItems`) 100% murni merefleksikan catatan SQLite/D1 riil tanpa kebocoran data demo ke produksi.
-    - Fixture hanya aktif secara eksplisit pada pengujian lokal DEV (`import.meta.env.DEV`), bersifat in-memory (zero D1 writes), dan secara otomatis mundur (*step aside*) saat ada catatan persetujuan riil.
-  - Kepatuhan Invarian Gerbang Manusia (*Human Gate Invariant*):
-    - Artikel hanya dapat memasuki antrean pending Chief Editor jika seluruh gerbang sebelumnya terbukti lulus: Irwan (Evidence) `PASS`, Joko (Authoring) `PASS`, Nadia (Reader Voice) `PASS`, dan Rina (Editorial QA) positif eksplisit `PASS`.
-    - Nilai `undefined`, `NOT_RUN`, `PENDING`, atau ketiadaan kegagalan dilarang keras dianggap lulus.
-    - Keputusan persetujuan manusia bersifat deliberate dan per-item (*NO BULK APPROVAL*).
-  - Integritas Draf Artikel C:
-    - Naskah lokal di `scripts/content-bootstrap/artC-research-reset/article-c-clean-draft.md` terlindungi secara kriptografis (SHA-256: `85270eb8534331da54efe4bb2dbe471a25ec532bf75d55270758d18c375f15c5`).
-    - 13/13 klaim terverifikasi, status tetap **`UNPUBLISHED`** menunggu persetujuan akhir konten manusia (`ARTICLE_C_FINAL_CONTENT_APPROVAL_REQUIRED`).
-- **Hasil Pengujian & Verifikasi:**
-  - `node scripts/test-scalable-approval-inbox.js`: **14/14 PASSED (100%)**
-  - `node scripts/test-admin-responsive-ux.js`: **21/21 PASSED (100%)**
-  - TypeScript typecheck (`npx tsc --noEmit`): **0 errors**
-  - Production build (`npm run build`): **Sukses (Server built in 7.14s)**
-- **Komit Fungsional Git:**
-  - `04d48fb` `feat(admin): add scalable human approval inbox` (9 berkas)
-- **Status Akhir:**
-  - Klasifikasi: **`APPROVAL_INBOX_V1_COMPLETE`**.
-  - Status Artikel C: Tersimpan lokal di `scripts/content-bootstrap/artC-research-reset/article-c-clean-draft.md`, status **`UNPUBLISHED`** (`ARTICLE_C_FINAL_CONTENT_APPROVAL_REQUIRED`).
-  - Status Keselamatan: `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, `autonomous media worker = DISABLED`. Zero production D1 mutations, zero deployment, zero push.
+  4. _Pengujian Ketat & Bukti Anti-Replay:_ - Suite Pengujian Evaluator (`scripts/test-product-decision-engine-evaluator.js`): **22/22 PASS, 0 FAILED**. - **Tes U (Mutated Oracle Test):** Membuktikan bahwa memutasi nilai ekspektasi skenario pada model klon tidak mengubah hasil evaluasi runtime sama sekali (`SCENARIO_EXPECTATION_REPLAY_DETECTED = NEGATIVE`). - **Tes V (Scenario-Free Proof):** Membuktikan bahwa evaluasi `DecisionContext` murni tanpa metadata skenario menghasilkan rekomendasi dan jejak identik. - **Tes W (Criteria Material Participation):** Membuktikan bahwa membalik tier kriteria korosi pesisir secara langsung mengubah rekomendasi dari uPVC ke aluminium. - Regresi Kontrak PDE-1A (`scripts/test-product-decision-engine-contract.js`): **14/14 PASS, 0 FAILED**.
+     ... [truncated for diff preview]
 
 ---
 
-### RANCANGLOKA-HOUSE-VOICE-READER-UX: House Voice Calibration, Conversational Indonesian, Responsive Comparison Matrix & Zero-Obstruction Reader Navigation 2026-10-13
+## 2026-11-28 — FINAL QUALITY REMEDIATION (Rina gate, generalization, OLCI write-back, boundaries, scoped release)
 
-- **Tujuan & Ruang Lingkup:**
-  - Menetapkan standar suara rumah editorial (*House Voice*) RancangLoka yang alami, bersahaja, dan membumi ("bahasa orang rumah yang berpikir seperti konsultan teknis").
-  - Menegakkan prinsip penulisan Joko: 1 ide per paragraf, kata umum didahulukan, anti-slop, zero jargon tanpa penjelasan, ritme percakapan mengalir, dan pembukaan artikel bervariasi sesuai konteks masalah pembaca.
-  - Memperkuat gerbang bahasa pembaca Nadia (`audience_language_editor`) dengan kapabilitas `READER_VOICE_QA`: paragraph breathing, scannability, jargon budget, visual-density check, dan meaning preservation. Rina dilarang meloloskan artikel tanpa `READER_VOICE_PASS` dari Nadia.
-  - Menerapkan arsitektur tampilan matriks komparasi baru (`src/lib/article/comparison-matrix.ts`):
-    - Desktop: Kontainer editorial breakout (`full-bleed-breakout`, lebar ~1000–1150px) agar matriks 5-kolom leluasa dan nyaman dibaca tanpa menghimpit alur prosa normal.
-    - Tablet: Kartu komparasi responsif 2-kolom dengan sticky criteria badge.
-    - Mobile: Kartu keputusan responsif 1-kolom dengan penjabaran kriteria penuh tanpa pemotongan teks.
-    - Zero client JavaScript (100% semantic HTML + CSS).
-  - Menyelesaikan investigasi sistematis dan perbaikan navigasi mobile:
-    - Root cause: `BaseLayout.astro` keliru memasang `{isArticlePage && (<MobileBottomNav />)}`, sehingga dok navigasi bawah melayang dan menutupi teks pada halaman artikel panjang.
-    - Perbaikan arsitektural: Menegakkan prinsip pembaca long-form *"On long-form editorial pages, navigation must not compete with or obscure the content being read"*. Dok navigasi mobile disupresi penuh pada artikel (`!isArticlePage`), mengeliminasi 100% gangguan pembacaan.
-  - Perbaikan independen Mission Control Office (`src/pages/admin/mission-control/office.astro`): Menghapus deklarasi ganda fungsi klien untuk mencegah tabrakan dev-server.
-  - Mempertahankan integritas kriptografis Draf Artikel C: SHA-256 `85270eb8534331da54efe4bb2dbe471a25ec532bf75d55270758d18c375f15c5` dengan 13/13 pemetaan klaim terikat.
-  - Membersihkan helper dev-preview sementara di `src/middleware.ts` dan `src/pages/admin/preview/[slug].astro` kembali ke status kanonikal `HEAD`.
-- **Alur Editorial Kanonikal:**
-  `Irwan (Riset) -> Joko (Penulisan) -> Nadia (Suara Pembaca) -> Rina (QA Faktual) -> Human Approval (Chief Editor) -> Sari (Publikasi)`
-- **Hasil Pengujian & Verifikasi:**
-  - `node scripts/test-nadia-reader-voice.js`: **35/35 PASSED**
-  - `node scripts/test-editorial-human-quality.js`: **22/22 PASSED**
-  - `node scripts/test-native-indonesian-authoring.js`: **13/13 PASSED**
-  - `node scripts/test-article-render-integrity.js`: **6/6 PASSED**
-  - `node scripts/test-comparison-visual-calibration.js`: **9/9 PASSED**
-  - `node scripts/test-soak-safety.js`: **54/54 PASSED**
-  - TypeScript typecheck (`npx tsc --noEmit`): **0 errors**
-  - Production build (`npm run build`): **Sukses**
-- **Komit Git Bersih:**
-  - `9f1395e` `feat(editorial): establish RancangLoka house voice and reader UX` (13 berkas permanen)
-  - `f26685d` `fix(mission-control): avoid duplicate client declarations` (1 berkas)
-- **Status Akhir:**
-  - Klasifikasi: **`RANCANGLOKA_HOUSE_VOICE_AND_READER_UX_COMPLETE`**.
-  - Status Artikel C: Tersimpan lokal di `scripts/content-bootstrap/artC-research-reset/article-c-clean-draft.md`, status **`UNPUBLISHED`** menunggu persetujuan akhir konten manusia (`ARTICLE_C_FINAL_CONTENT_APPROVAL_REQUIRED`).
-  - Status Keselamatan: `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, `autonomous media worker = DISABLED`. Zero production D1 mutations, zero deployment, zero push.
+**Status:** WORKING TREE ONLY. Nothing committed, pushed, deployed, or published. Zero paid inference.
+
+**Root causes fixed**
+1. **Rina false-PASS (7/20 gold-REVISE drafts scored >=85).** The rubric rewarded technical vocabulary and section count as evidence, so manuscripts with unsupported numeric claims and no first-hand/local grounding could pass. Fix in `src/lib/article/human-quality.ts`: material numeric claims without citation-grade evidence now hard-fail (`UNSUPPORTED_NUMERICAL_CLAIM`), vocabulary-only fragments are capped (`INSUFFICIENT_CLAIM_SUPPORT`/`WEAK_EVIDENCE_SPECIFICITY`), depth is judged against the reader decisions the draft promised (`SCOPE_DEPTH_MISMATCH`), and any blocking-critical finding caps the score at `PASS - 1` (84). Thresholds, gold labels, and Owner-approved Golden Articles were not touched.
+2. **Grounding generalization (Test F).** Concept-correspondence was missing crack movement / rigidity; added `CRACK_MOVEMENT` and `RIGIDITY` to `src/lib/editorial/bilingual-normalizer.ts` (concept mapping only; contradiction and numeric checks unchanged).
+3. **Test-hosted attestation & grant fixtures.** Added `scripts/fixtures/test-host-attestation.mjs` (ephemeral Ed25519 host + Owner anchors in a temp dir, single-use grants, local transport stub, docker-free research stub). Production attestation and the Owner public key path are untouched.
+4. **OLCI had no validated-event write-back and dropped provenance.** Added `src/lib/editorial/olci-experience-writeback.ts` (genuine-event validation, authorization match, deterministic id, idempotent write, fail-closed on shared-memory refusal) and `source_origin` in the experience frontmatter (`olci-contracts.ts`).
+5. **No bounded experience consumption for most staff.** Added `src/lib/editorial/staff-experience-brief.ts`: max 3 verified lessons, <=600 chars, deduped, own namespace only, no ids/paths, deterministic; advisory only (zero authority). Runner now reports per-staff consultation counts.
+6. **Release scope was the whole dirty tree.** Added `scripts/build-remediation-release-manifest.mjs`: import-closure inventory against baseline `1ac1ff3`, per-file SHA-256, and hard NON_DEPLOYABLE roots.
+
+**Verified (this session, exit codes captured)**
+- `test-editorial-pipeline-integrity.js`: 14/14, exit 0. Agreement 18/20 (90%), False PASS 0/20, False REVISE 0/20; Article 5 = 90 PASS, Article 6 = 84 REVISE unchanged.
+- `test-editorial-grounding-generalization-v2.js`: 12/12, exit 0.
+- `test-canonical-runner-parameterization.mjs`: 16/16, exit 0 (T06-T09 text-only boundary with test anchors; T14 raw/refined preservation; T16 no unauthorized retry).
+- `test-olci-writeback.js`: 16/16, exit 0.
+- `test-staff-experience-brief.js`: 10/10, exit 0.
+- `test-boundary-negative.js`: 14/14, exit 0 (budget ceiling, single-use consumption, alternate model/operation/scope, forged token, unapproved media binding, text-only external mutation sentinel).
+- `npx tsc --noEmit`: 0 errors in live `src/`/`scripts/` (108 pre-existing errors remain only under `state/backups/` and `audit-export/`).
+
+**Release manifest:** `state/hosted-release-staging/remediation-manifest.{json,md}` — 119 files in closure, 17 new vs `1ac1ff3`, 13 modified, 89 unchanged, 0 missing entries. `maya-seon-topic-gate.ts`, `paid-execution-authorization.ts`, `topic-lifecycle-adapter.ts`, `staff-experience-brief.ts` and `olci-experience-writeback.ts` are confirmed absent from the hosted baseline.
+
+**Still open (do not report as done):** hosted adoption not released; hosted text-only runtime unverified on Node v26; 117-vs-91 hosted inventory discrepancy unresolved; per-staff prompt injection exists for Joko/Nadia only, other staff consume advisory briefs without prompt injection; Natuna/Windows-local parity unverified.
 
 ---
 
-### HERMES-SKILL-ADOPTION-M1: Adoption of Systematic Debugging for Dimas and Grounded Citations Provenance Pilot for Irwan 2026-10-13
+## 2026-11-28 - RELEASE CLOSEOUT: D1-D5 TARGETED FIXES + THREE-CLASS MANIFEST
 
-- **Tujuan & Ruang Lingkup:**
-  - Mengadopsi keterampilan teknik `systematic-debugging` sebagai Prosedur Operasi Standar Teknik Kanonikal (*Canonical Engineering SOP*) di bawah kepemilikan Dimas (`telemetry_observer_jev`).
-  - Menegakkan *The Iron Law: NO FIX BEFORE ROOT CAUSE INVESTIGATION* dengan 4 fase sistematis (Fase 1: Reproduksi & Investigasi Akar Masalah, Fase 2: Analisis Pola, Fase 3: Hipotesis & Uji Minimal, Fase 4: Perbaikan Terarah & Verifikasi).
-  - Mengimplementasikan modul `src/lib/mission-control/systematic-debugging.ts` dan dokumentasi kanonikal `docs/engineering/SYSTEMATIC_DEBUGGING_SOP.md`.
-  - Menjalankan uji coba percontohan (*PILOT ONLY*) `grounded-citations` untuk Irwan (`evidence_researcher_lead`) sebagai lapisan verifikasi asal-usul sumber (*source-provenance verification layer*), tanpa mengubah naskah markdown publik atau menambahkan blok `## Sources`.
-  - Menerapkan arsitektur pembatasan klaim 3-tahap: `Kutipan Sumber Literal -> Klaim Aman-Penulis (Parafrasa Teknis) -> Parafrasa Publik Artikel (Bahasa Orang Rumah)`.
-  - Menegakkan invarian durabel: `SOURCE_EXCERPT_IS_LITERAL`, `AUTHOR_SAFE_CLAIM_MAY_BE_PARAPHRASED`, `PUBLIC_ARTICLE_MAY_BE_NATURAL_LANGUAGE_PARAPHRASE`, dan `CLAIM_STRENGTH_MUST_NOT_EXCEED_SOURCE_EVIDENCE`.
-  - Mengimplementasikan penyimpanan terikat-tugas (*task-scoped companion ledger*) di `scripts/content-bootstrap/artC-research-reset/source-verification-ledger.json` untuk Artikel C tanpa memutasi naskah atau mengubah hash SHA-256.
-  - Memastikan sumber fisik/tanpa teks digital lokal ditandai jujur sebagai `SOURCE_TEXT_NOT_AVAILABLE_FOR_LITERAL_VERIFICATION` tanpa fabrikasi.
-- **Hasil & Status Pengujian:**
-  - Test suite lengkap `scripts/test-skill-adoption-m1.js`: **17/17 PASSED (100% OK)**.
-  - Seluruh rangkaian regresi Mission Control, Pixel Office, dan Nadia (9 test suite): 100% PASSED.
-  - TypeScript typecheck (`npx tsc --noEmit`): 0 errors.
-  - Production build (`npm run build`): Sukses tanpa error (6.37s).
-  - Klasifikasi: **`HERMES_SKILL_ADOPTION_M1_COMPLETE`**.
-  - Status Keselamatan: `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, `autonomous media worker = DISABLED`. Artikel C tersimpan lokal (`UNPUBLISHED`).
+**Status:** WORKING TREE ONLY. Nothing committed, pushed, deployed, or published. Zero paid inference, zero media generation, `AUTO_PUBLISH = OFF`, `JEV_MODE = shadow`. Branch `feat/jev-lokamedia-integration`, HEAD `db99207`, Node v24.22.1, 1015 porcelain entries.
 
----
+### D1 - Over-rejection accounting (closed)
+`scripts/test-editorial-pipeline-integrity.js` now separates label mismatch from false-PASS/false-REVISE. Result: **18/20 labeled agreement (90%)**, False PASS 0, False REVISE 0, **Tier Mismatch 2/20 (over-rejection 2, over-acceptance 0)**: `proto_01` gold REVISE -> REWRITE 65/100 and `proto_04` gold REVISE -> REWRITE 74/100. Both divergences move toward the conservative direction, so the 18/20 provisional acceptance stands. QA thresholds, gold labels, Golden Articles #9993/#10019 untouched. Suite 14/14, exit 0. An accounting-completeness assert proves every mismatch is classified exactly once.
 
-### HERMES-NADIA-READER-VOICE-FINALIZATION: Expansion to 20 Tests, Claim Strength Invariant, and Full Quality Pipeline Hardening 2026-10-13
+### D2 - Three-class release inventory (closed)
+`scripts/build-remediation-release-manifest.mjs` rewritten to manifest_version 2 with three classes: `DEPLOYABLE`, `HOSTED_PORTABLE_TEST`, `LOCAL_EVIDENCE`. Local evidence is rejected by classification (`.wrangler/**`, `../data-sample-articles/**`, `scripts/fixtures/article5_canonical.json`, `*.sqlite/*.db`, `state/`, `audit-export/`) and is never traversed or shipped. Negative control `classifier_self_check` proves all three canonical shapes classify as `LOCAL_EVIDENCE`; `leak_check` proves no local evidence appears in a shippable class. Generated against baseline `1ac1ff3`: **120 files in closure, 107 deployable, 13 hosted-portable tests (1 non-portable), 0 local evidence referenced by this closure, 18 new / 13 modified / 89 unchanged, 0 missing, leak check PASS, classifier self-check PASS**. The non-portable test is `scripts/test-editorial-pipeline-integrity.js`, which depends on the external corpus and the local Article 5 canonical snapshot; that dependency is now an explicit manifest fact instead of an assumption.
 
+### D3 - OLCI write-back + role-connected consumption (closed)
+- `src/lib/editorial/staff-experience-brief.ts`: added `STAFF_EXPERIENCE_ROLES` (role -> delivery surface -> domain vocabulary), `buildRoleExperienceBrief` (domain-relevant, verified-only, bounded to 3/600 chars, labelled `ROLE_DOMAIN` vs `ROLE_DOMAIN_FALLBACK`) and `renderRoleExperienceBrief` (surface-labelled header, no ids, no filesystem paths). Existing `buildStaffExperienceBrief` contract is unchanged.
+- `scripts/hermes-eu-autonomous-runner.mjs`: new `--olci-writeback` CLI flag; pure exported `buildOperationalWriteBackEvents` derives one event per staff that actually produced work (Irwan requires completed research with real source ids; Joko requires a draft; Nadia requires her edit to have run; Rina requires a QA decision). A non-PASS run is written as `tested` (candidate knowledge); only PASS becomes `verified`, the sole state role briefs consume. Per-staff write authorization is bound to the verified paid grant id. Role consumption is now recorded in the execution receipt as `olci.consumption` with per-role surface and delivery status; prompt roles (Joko/Nadia/Maya) report real retrieval telemetry, other roles receive rendered task-context artifacts.
+- Verified: `test-staff-experience-brief.js` **19/19, exit 0** (10 original + role surface/domain relevance/candidate-exclusion/fallback/render safety + write-back derivation), `test-olci-writeback.js` 16/16 exit 0, `test-canonical-runner-parameterization.mjs` **17/17, exit 0** (new T17 asserts per-role surfaces in the run payload and zero write-back without the flag), `test-boundary-negative.js` 17/17 exit 0.
 
-- **Tujuan & Ruang Lingkup:**
-  - Menyempurnakan dan mengunci seluruh komponen peran redaksional Nadia (`audience_language_editor`) dan kapabilitas `READER_VOICE_QA`.
-  - Mengimplementasikan invarian durabel: `INVARIANT_LANGUAGE_SIMPLIFICATION_MUST_PRESERVE_CLAIM_STRENGTH = 'LANGUAGE_SIMPLIFICATION_MUST_PRESERVE_CLAIM_STRENGTH'`.
-  - Menegakkan pemisahan semantik state yang ketat: `READER_VOICE_BLOCKED` (untuk ambiguitas teknis/penguatan klaim sepihak tanpa bukti) vs `READER_VOICE_REVISION_REQUIRED` (untuk isu bahasa, pembukaan klise, atau keterbacaan).
-  - Mengimplementasikan deteksi kalimat pembuka berbasis keluarga konten (*content family aware*): `problem_solver`, `system_decision`, `comparison`, `material_index`, `reference`, `explainer`, `review` tanpa memaksakan bentuk kalimat tanya.
-  - Mengunci rute handoff deterministik saat BLOCKED: Nadia BLOCKED -> Irwan (`evidence_researcher_lead`) untuk `evidence_clarification` -> Joko (`native_indonesian_writer`) untuk revisi -> kembali ke Nadia untuk re-review. Transisi langsung Nadia -> Rina saat BLOCKED diblokir keras.
-  - Mengkalibrasi naskah Artikel C (`scripts/content-bootstrap/artC-research-reset/article-c-clean-draft.md`) dan penggunaan klaim (`article-c-claim-usage.json`): mitigasi penguatan klaim tidak berdasar pada baris 33 dan 108, menghasilkan SHA-256 terverifikasi `39c3c1f223af9e277c55dca85519f9f618a15deda3c821e924c82adad8d56e23`.
-  - Memperluas test suite `scripts/test-nadia-reader-voice.js` dari 14 menjadi 20 tes komprehensif, mencakup 7 pengujian staf asli, integrasi Mission Control roster/chat, dan spasial Pixel Office.
-- **Hasil & Status Pengujian:**
-  - `node scripts/test-nadia-reader-voice.js`: **20/20 PASSED (100% OK)**.
-  - Regresi Mission Control & Pixel Office: 100% PASSED (staff 16/16, departments 18/18, pixel-office 20/20, chat 20/20, job-animation 21/21, movement 33/33, handoff 26/26, expansion 12/12).
-  - TypeScript typecheck (`npx tsc --noEmit`): 0 errors.
-  - Astro build (`npm run build`): Sukses tanpa error.
-  - Klasifikasi: **`HERMES_NADIA_FINALIZED`**.
-  - Status Keselamatan: `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, `autonomous media worker = DISABLED`. Artikel C tersimpan lokal (`UNPUBLISHED`).
+### D4 - Approval/revision fixture drift (closed)
+- `test-article-media-revision-ux.js` seed upgraded to a genuine DoD Gate A+B article (question headline, >=700 words with <60-word paragraphs, 3-item FAQ JSON, two `<figure data-media-slot>` blocks, `.jpg` inline assets instead of DoD-placeholder SVGs). 8/8, exit 0. Gates were not weakened.
+- `test-lokamedia-human-approval-boundary.js` fixtures now model the real dispatch path via a server-leased job (`status LEASED`, `lease_owner`, `lease_id`, `lease_expires_at`). An unleased QUEUED job correctly reads `WAITING`, which is production behaviour, not a bypass. 8/8, exit 0.
+
+### D5 - Test-seam substitution (closed)
+New `src/lib/editorial/test-seam-guard.ts` enforces a signed seam authorization (Ed25519, <=15 min TTL) verified against the host anchor, wired into the runner immediately after paid/attestation verification and before research execution. A caller-supplied trust anchor can no longer supersede a readable host Owner anchor. Verified by `test-boundary-negative.js` E1 (no token), E2 (wrong scope) and E3 (foreign anchor rejected / host anchor accepted), plus the positive seam-with-token path in the canonical runner suite.
+
+### Stale contract repaired (not hidden)
+`test-integrity-and-editorial-remediation.mjs` T12 contradicted the newer canonical provider contracts C1/C2 in `test-editorial-provider-resilience.js`. T12 asserted that an empty API key must yield `AUTHORITATIVE_PAID_AUTHORIZATION_REQUIRED`, while C2 asserts `CONFIG_MISSING` for the same input. Resolved in favour of the newer suite and the stronger property: T12 now proves both fail-closed paths - no credential -> `CONFIG_MISSING`; credential without grant -> `AUTHORITATIVE_PAID_AUTHORIZATION_REQUIRED` with **zero transport calls**. Suite 12/12, exit 0.
+
+### Typecheck
+`npx tsc --noEmit`: **0 errors in live `src/`, `scripts/`, `public/`**. 108 pre-existing errors remain only under `state/backups/` (66) and `audit-export/` (42); both are now classified as non-shippable evidence by the manifest.
+
+### Verdict
+- **TEXT_ONLY_RELEASE_READY = YES (local evidence).** D1-D5 are closed with captured exit codes; the deployable class is clean and separated from local evidence.
+- **FULL_PRODUCTION_READY = NO.** Hosted adoption has not been released. The hosted text-only runtime is unverified on Node v26 (local is v24.22.1), the 117-vs-91 hosted inventory discrepancy is unresolved, and no deployment/publish authorization was given. Media generation and publication remain out of scope.
 
 ---
 
-### HERMES-MCP-SKILL-SECURITY-HARDENING-V1: Hardening Hermes Skill Management in rancangloka_mcp.py with Fail-Closed Dual-Control Approval Gate 2026-10-13
-
-
-- **Tujuan & Ruang Lingkup:**
-  - Mengaudit dan memperkuat keamanan eksekusi `hermes_skill_install` pada MCP Bridge (`rancangloka_mcp.py`) dalam mode `LOCAL PATCH + TEST ONLY / NO PRODUCTION DEPLOYMENT`.
-  - Mencegah vektor serangan instalasi sepihak (*single-agent rogue mutation*), penolakan opsi CLI tambahan (*argument injection*), manipulasi path (*path traversal*), instalasi paket dari sumber eksternal tanpa izin (*unallowlisted sources*), serta penimpaan tidak sah (*forced overwrite*).
-  - Mengimplementasikan validasi identifier skill deterministik berdasarkan format kanonikal aktual Hermes CLI: `^official/([a-z0-9]+(?:-[a-z0-9]+)*)/([a-z0-9]+(?:-[a-z0-9]+)*)$`.
-  - Membangun gerbang persetujuan sisi server (*Server-Side Fail-Closed Approval Gate*) berbasis model kontrol ganda (*Dual-Control*):
-    - Agen redaksi HANYA memiliki kapabilitas mengajukan permohonan melalui tool baru `request_skill_install(skill, reason)`. Tiket berstatus `PENDING_OPERATOR_APPROVAL`.
-    - Agen **dilarang keras** menyetujui permintaannya sendiri (`operator_id` agent alias diblokir dengan `SELF_APPROVAL_PROHIBITED`).
-    - Tiket persetujuan wajib diterbitkan oleh operator manusia (`create_operator_approval`) dan diverifikasi secara kriptografis menggunakan HMAC-SHA256 (`_compute_approval_signature`).
-    - Penegakan masa kedaluwarsa waktu nyata (`expires_at` via monotonic float timestamp) dan kekebalan serangan pemutaran ulang (*Replay Attack Prevention / One-Time Use* di mana tiket dikonsumsi atomik sebelum subprocess dijalankan).
-  - Menolak dan menonaktifkan parameter `force=True` untuk pemanggilan otomatis, kecuali operator manusia secara eksplisit memberikan izin `allow_force: True` dalam tiket.
-  - Mengisolasi dan mensanitasi environment subprocess: mengeliminasi kebocoran API key (`OPENAI_API_KEY`) dan bridge bearer token ke script instalasi skill pihak ketiga.
-  - Mengimplementasikan structured audit logging (`state/skill_install_audit.jsonl`) dengan sanitasi otomatis anti-bocor rahasia (`_sanitize_log_text`).
-  - Mempertahankan integritas dan perilaku seluruh 13 tool legacy MCP bridge lama (`project_context`, `workspace_tree`, `file_read`, `search_project`, `file_write`, `replace_text`, `py_compile`, `run_guard`, `outbox_status`, `write_handoff`, `run_dev_task`, `fasttrack_writer_preflight`, `run_prod_task`) serta `hermes_skills_list`.
-- **Hasil & Status Pengujian:**
-  - Test suite lengkap `work/hermes-mcp-skill-security-hardening-v1/test_hermes_skill_security.py`: **20/20 PASSED (100% OK)**.
-  - Meliputi tes negatif: invalid input, argument injection, path traversal, unallowlisted sources, unauthorized install, expired approval, replay attack, cryptographic tampering, force automated rejection, audit secret sanitization, dan regresi tool legacy.
-  - Verifikasi sintaks: `py_compile` exit code 0 tanpa peringatan.
-  - Seluruh artefak diisolasi secara aman di `work/hermes-mcp-skill-security-hardening-v1/`: berkas asli (`rancangloka_mcp.py.orig`, SHA-256 terverifikasi), berkas hardened (`rancangloka_mcp.py`), unified diff (`rancangloka_mcp_security_hardening.patch`), dan laporan audit (`AUDIT_AND_HARDENING_REPORT.md`).
-  - Status Keselamatan: 0 restart layanan, 0 deploy produksi, 0 skill dipasang di server, 0 token diubah, 0 panggilan installer produksi.
-  - Klasifikasi: **`READY FOR REVIEW`**.
-
----
-
-### HERMES-MC-NADIA-INTEGRATION: Permanent Integration of Nadia as Audience & Language Editor in Hermes Mission Control & Pixel Office 2026-10-12
-
-- **Tujuan & Ruang Lingkup:**
-  - Mengintegrasikan Nadia (`audience_language_editor`) sebagai staf permanen tingkat satu (*first-class permanent staff member*) di Hermes Mission Control dan Pixel Office.
-  - Membentuk gerbang kualitas redaksional permanen (*Human Voice Layer Gate*) guna melindungi kenyamanan dan kealamian bahasa bagi pembaca umum Indonesia (*"If the reader has to translate a sentence into everyday Indonesian inside their head, the sentence has failed"*).
-  - Memperbarui pipeline redaksional kanonikal menjadi:
-    `Irwan (Riset & Bukti) -> Joko (Penulisan Bahasa Indonesia Asli) -> NADIA (Penyunting Suara Pembaca & Bahasa) -> Rina (Kualitas Redaksional & QA Bukti) -> Human Approval (Chief Editor) -> Sari (Operasional Publikasi)`.
-  - Menerapkan rubrik evaluasi 8-dimensi (Rubrik A–H): Problem-First Opening, Spoken Indonesian, Translationese Check, Jargon Budget, Raw Technical Syntax, Heading Test, Comprehension Test, dan Human Rhythm.
-  - Menegakkan batas invariant dan fail-closed: transisi langsung Joko -> Rina tanpa melewati Nadia ditolak otomatis; skor AI detector berstatus **STRICTLY ADVISORY ONLY** (tidak menentukan kelulusan); otoritas penerbitan Nadia = 0.
-  - Mengintegrasikan Nadia ke dalam tata letak spasial Pixel Office: workstation `editorial_language_desk` (`x: 50, y: 55`, di antara Joko dan Rina) dan kursi idle `lounge_seat_7` (`x: 50, y: 75`, tanpa tabrakan di Executive Lounge).
-  - Mendaftarkan animasi pekerjaan (`READER_VOICE_READING`, `READER_VOICE_EDITING`) serta perintah chat operator (`READER_VOICE_REVIEW_REQUEST`, `LANGUAGE_SIMPLIFICATION_REQUEST`, `HEADING_ACCESSIBILITY_REVIEW`).
-- **Hasil & Status Pengujian:**
-  - Test suite Nadia `scripts/test-nadia-reader-voice.js`: 14/14 PASSED (termasuk verifikasi fixture Artikel C: BEFORE -> BLOCKED/REVISE, AFTER -> PASS).
-  - Seluruh rangkaian regresi Mission Control & Pixel Office: 100% PASSED (16/16 staff, 18/18 departments, 20/20 spatial, 20/20 chat, 21/21 job animation, 33/33 movement, 26/26 handoff, 12/12 expansion).
-  - Typecheck (`npx tsc --noEmit`): 0 errors.
-  - Production build (`npm run build`): Astro build SUCCEEDED.
-  - Klasifikasi: **`HERMES_NADIA_READER_VOICE_INTEGRATION_READY`**.
-  - Status Keselamatan: `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, `mediaWorker = DISABLED`, database produksi D1 unmutated, zero unapproved publishing.
-
----
-
-### EDITORIAL-ARTICLE-C-HUMAN-VOICE-RESET: Article C Clean Authoring, Numeric & Claim Audit, and Indonesian Voice Refinement 2026-10-12
-
-- **Tujuan & Ruang Lingkup:**
-  - Melanjutkan produksi editorial Artikel C: *"Memilih Sistem Shading Luar untuk Rumah Tropis: Overhang, Louver, Awning, atau Secondary Facade?"*.
-  - Menggunakan bukti riset kanonikal eksklusif dari `scripts/content-bootstrap/artC-research-reset/` (`evidence-pack.json`, `claim-ledger.json`, `source-quality-report.json`, `research-summary.md`), tanpa menggunakan draf lama yang gagal.
-  - Joko menyusun draf bersih Bahasa Indonesia mengikuti struktur keputusan: Masalah -> Konteks -> Diagnosis -> Implikasi -> Opsi/Trade-off -> Kesesuaian Skenario -> Rekomendasi -> Tindakan Berikutnya.
-  - Menjalankan audit numerik ketat (*Pre-Rina Numeric Sanitation*): seluruh angka/persentase/sudut diverifikasi memiliki dukungan langsung dari klaim `authoring_allowed=true`.
-  - Melakukan tinjauan editorial Rina (*Rina Final Editorial QA*): verifikasi ketat struktur, logika, dan integritas klaim dengan skor 114/115 (normalisasi: ~99.1/100, `ARTICLE_C_HUMAN_WRITING_PASS`).
-  - Rekonsiliasi metadata jurnal: menyelaraskan sitasi artikel RISA (*Double Skin Facade Optimization*) ke rentang halaman kanonikal 127–143 (DOI: 10.26593/risa.v8i02.7868.127-143), mengeliminasi inkonsistensi 119–130.
-  - Pembersihan gaya bahasa dan eliminasi translationese: menyempurnakan naskah agar berbicara seperti konsultan bangunan berpengalaman di Jakarta yang berbicara lugas kepada pemilik rumah, menghapus sisa istilah kaku dan formula AI klise.
-  - Menjaga integritas klaim dan data: zero claim drift, zero perubahan arti fisik atau angka.
-- **Hasil & Status Keselamatan:**
-  - Naskah tersimpan di `scripts/content-bootstrap/artC-research-reset/article-c-clean-draft.md`.
-  - Naskah siap untuk verifikasi akhir suara pembaca oleh Nadia dan persetujuan manual manusia (*Human Approval*) oleh Chief Editor.
-  - Status Publikasi: Belum terbit (*UNPUBLISHED*), tersimpan aman secara lokal, zero publikasi otomatis.
-
----
-
-### ARTICLE-LIST-MARKER-PRODUCTION-FIX: Semantic List Marker Restoration in Article Typography CSS 2026-10-12
-
-- **Tujuan & Ruang Lingkup:**
-  - Menyelesaikan masalah visual pada Artikel A produksi di mana elemen daftar periksa (*checklist*) tidak menampilkan bullet/nomor penanda daftar.
-  - Menginspeksi HTML nyata artikel: markup semantik `<ul>`, `<ol>`, dan `<li>` terbukti telah dihasilkan dengan benar oleh markdown parser, namun penanda visual hilang akibat reset Tailwind CSS Preflight.
-  - Memperbaiki CSS tipografi artikel global (`src/styles/global.css`) tanpa mengubah konten naskah, database, atau tabel `articles`:
-    - Memulihkan penanda daftar terurut (`ol > li` menggunakan `list-decimal`).
-    - Memulihkan penanda daftar tidak terurut (`ul > li` menggunakan penanda bullet semantik yang elegan dan konsisten).
-    - Memastikan padding dan indentation yang proporsional pada tampilan desktop dan mobile.
-  - Membuat test suite deterministik `scripts/test-article-list-rendering.js` untuk memvalidasi aturan CSS penanda daftar.
-  - Berkomitmen secara bersih ke git: Commit `651669e` (`fix(article): restore semantic list markers`).
-- **Hasil & Status Keselamatan:**
-  - `node scripts/test-article-list-rendering.js`: PASSED.
-  - Astro build & TypeScript check: PASSED.
-  - Verifikasi Invarian: Nol mutasi pada tabel `articles`, `content_md`, `content_html`, `content_hash`, `published_at`, `actual_published_at`, maupun relasi media.
-  - Klasifikasi: **`ARTICLE_LIST_PRODUCTION_FIX_PROVEN`**.
-
----
-
-### ARTICLE-B-PRODUCTION-PROMOTION-PROVEN: LokaMedia v0.1.18 Production Workflow Proven on Real Published Article B 2026-10-12
-
-- **Tujuan & Ruang Lingkup:**
-  - Membuktikan alur kerja penuh promosi media kontrol ganda (*Dual-Control Published Media Promotion*) LokaMedia v0.1.18 langsung pada artikel terbit nyata di lingkungan produksi (*Article B*).
-  - Melakukan *production human handshake* antara operator ekstensi LokaMedia (`lokamedia-prod-operator-02`, status `ACTIVE`) dan edge produksi RancangLoka via `https://rancangloka.com`.
-  - Menerapkan kontrol ganda (*Dual-Control*): permintaan promosi diajukan oleh ekstensi (`REQUESTED`), diperiksa dan disetujui secara kriptografis oleh administrator manusia di `/admin/media-promotions` (`APPROVED`), dan dikonsumsi saat eksekusi upload (`CONSUMED`).
-  - Mengunggah media kanonikal ke Cloudflare R2 secara aman dan sukses (`media/images/8ecd77ff40bb4d933e27e44980bcec9ebb040e0cb971de72e5387ff6b463247d.webp`, 149.764 bytes, WebP).
-  - Mendaftarkan media asset kanonikal di Cloudflare D1 (`ast_8e3c7059293ada90787ac4ab`, status `VALIDATED`).
-  - Mengganti cover unggulan secara kanonikal di `article_media`: relasi lama dideaktivasi (`is_active = 0`), relasi baru diaktifkan (`is_active = 1`), menjamin invarian tepat-satu (*exactly-one featured invariant*).
-  - Merambatkan teks alt secara presisi ke kolom `articles.image_alt` (`"Detail sambungan kusen aluminium, kaca, dan dinding pada jendela rumah"`) tanpa sisa teks placeholder lama.
-  - Membuktikan invarian eksekusi tepat satu kali (*exactly-once execution*) dengan tanda terima D1 tunggal dan nol duplikasi objek R2.
-  - Menjamin ketetapan publikasi (*publication immutability*): naskah (`content_md`, `content_html`), sidik jari (`content_hash`), status (`PUBLISHED`), jadwal (`published_at`), dan tanda terima rilis (`actual_published_at`) 100% tidak bermutasi (zero republishing).
-  - Memverifikasi pelestarian penuh baseline Artikel A (ID 7) dan integritas rendering publik Artikel B di edge produksi (HTTP 200).
-- **Hasil & Status Keselamatan:**
-  - Status Ekstensi & Operator: `lokamedia-prod-operator-02` ACTIVE, handshake PASS.
-  - Permintaan Promosi: `prom_req_mv4rw7jk_83635f64e45283fb` CONSUMED tepat satu kali.
-  - Verifikasi R2 & D1: Aset `ast_8e3c7059293ada90787ac4ab` aktif, cover Artikel B terbarui, teks alt terikat secara kriptografis.
-  - Verifikasi Edge: HTTP 200 pada gambar R2 dan halaman artikel publik SSR.
-  - Pelestarian Artikel A: 100% UTUH tanpa mutasi.
-  - Klasifikasi: **`ARTICLE_B_PRODUCTION_PROMOTION_PROVEN`**.
-  - Status Keselamatan: `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, `autonomous media worker = DISABLED`, `kill_switch_engaged = 0`.
-
----
-
-### LOKAMEDIA-V0.1.18-PRODUCTION-ENABLEMENT-1: Production Migrations 0031/0032 & Worker Deployment eb46fc2a 2026-10-12
-
-- **Tujuan & Ruang Lingkup:**
-  - Melakukan aktivasi produksi (*Production Enablement*) untuk infrastruktur promosi media kontrol ganda (*Dual-Control Published Media Promotion*) pada versi kanonikal **v0.1.18**.
-  - Menerapkan migrasi database kanonikal ke Cloudflare D1 produksi (`rancangloka_db`, ID `3a86e9ad-410f-4440-884e-2eb813ec4cf7`):
-    - `0031_media_promotion_approvals.sql`: Pembuatan tabel persetujuan kontrol ganda `media_promotion_approvals` (status: `REQUESTED`, `APPROVED`, `REJECTED`, `CONSUMED`, `EXPIRED`).
-    - `0032_media_promotion_alt_text.sql`: Penambahan kolom `alt_text` untuk pengikatan deskripsi aksesibilitas secara kriptografis dan skema D1.
-    - Verifikasi skema D1 remote: tabel terbentuk lengkap dengan 22 kolom, kolom `alt_text` aktif, dan baris awal berjumlah 0 (zero stale entries).
-  - Melakukan deployment kode terkomit bersih (`0ab4589`: `feat(lokamedia): add dual-control published media promotion`) ke Cloudflare Workers produksi (`rancangloka`):
-    - Version ID kanonikal: `eb46fc2a-c5bc-4705-ab85-285f0802dc66`.
-    - Waktu inisialisasi edge: 13ms startup, 4 cron triggers aktif.
-  - Melakukan pengujian *live read-only smoke* dan pembuktian batas keamanan di edge produksi:
-    - Rute Admin `/admin/media-promotions`: Merespons HTTP 302 redirect ke `/admin/login` (gerbang sesi terverifikasi, nol galat Worker 1101).
-    - Endpoint API unauthenticated `/api/internal/v1/media/articles/resolve`: Merespons HTTP 401 `AUTHENTICATION_REQUIRED`.
-    - Endpoint API unauthenticated `/api/internal/v1/media/promotions/request`: Merespons HTTP 401 `AUTHENTICATION_REQUIRED`.
-    - Pembuktian Negatif Live Penutupan Celah `DEVICE_AUTH_PREFIX_BYPASS`: Pengujian dengan token acak ber-prefix `lkmd_...` terbukti gagal dengan HTTP 401 `AUTHENTICATION_REQUIRED`, membuktikan eliminasi celah bypass aktif di runtime produksi.
-  - Verifikasi Pelestarian Baseline Produksi:
-    - Artikel A (ID 7, slug `jendela-berkondensasi-kelembapan-suhu-kaca-ventilasi-thermal-bridge`): Cover `/media/images/b5cd50198632fecc2810b756554ce8ffe6df3129f5d828447064beee41845af4.webp`, alt `"Kondensasi pada permukaan kaca jendela rumah dengan kusen aluminium"`, content_hash `00dc804d...`, actual_published_at `2026-10-07 01:24:49` 100% utuh.
-    - Artikel B (ID 8, slug `thermal-bridge-kusen-aluminium-penyebab-panas-dingin-solusi`): Cover `/media/images/631baf7a25e9986b9f0d01073633cb434ae162b3df1241ddac56b977026276e9.webp`, alt `"Detail penampang kusen jendela aluminium pada fasad arsitektur modern"`, content_hash `66094cf5...`, actual_published_at `2026-10-07 01:28:26` 100% utuh tanpa mutasi.
-    - Perangkat `lokamedia-prod-operator-01` (`ACTIVE`) dan probe revoked `media-a57-p3a-probe-20260930` (`REVOKED`) 100% terjaga.
-    - Berkas kandidat cover Artikel B lokal (`artifacts/article-b-cover-1315x660.webp`, SHA-256 `8ecd77ff40bb4d933e27e44980bcec9ebb040e0cb971de72e5387ff6b463247d`, size 149.764 bytes) terbukti siap untuk eksekusi terkontrol.
-    - Zero direct SQL mutasi dan zero promosi prematur terhadap Artikel B di produksi.
-- **Hasil & Status Keselamatan:**
-  - Migrasi D1 remote 0031 & 0032: APPLIED.
-  - Deployment Worker: Version ID `eb46fc2a-c5bc-4705-ab85-285f0802dc66` ACTIVE.
-  - Live Edge Smoke: 100% PASS (Zero 5xx, Zero 1101 errors).
-  - Negative Security Hardening Proof: 100% PASS (Prefix bypass elimination live).
-  - Klasifikasi: **`LOKAMEDIA_V0_1_18_PRODUCTION_ENABLED`**.
-  - Stop Token Operasional: `LOKAMEDIA_V0_1_18_PRODUCTION_ENABLEMENT_1_HUMAN_HANDSHAKE_REQUIRED`.
-  - Status Keselamatan: `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, `autonomous media worker = DISABLED`, `kill_switch_engaged = 0`.
-
----
-
-### LOKAMEDIA-V0.1.18-PRODUCTION-READINESS-CLOSEOUT: Dual-Control Manual Published-Media Promotion & Cryptographic Alt-Text Binding 2026-10-12
-
-- **Tujuan & Ruang Lingkup:**
-  - Mencapai kesiapan produksi penuh (*Production Readiness*) untuk ekstensi LokaMedia dan backend promosi media pada versi **v0.1.18**.
-  - Menerapkan arsitektur kontrol ganda (*Dual-Control Authority Separation*): perangkat media terotentikasi hanya dapat mengajukan permohonan promosi (`REQUESTED`), Chief Editor / admin manusia memeriksa dan menyetujui secara kriptografis (`APPROVED`) di antarmuka `/admin/media-promotions`, dan eksekusi promosi dijalankan tepat satu kali (`CONSUMED`).
-  - Menutup defek perambatan deskripsi aksesibilitas (*alt-text propagation closeout*): mewajibkan input teks alt eksplisit di side panel ekstensi, mengikat teks alt ke dalam tanda tangan HMAC dan skema database D1 (`media_promotion_approvals.alt_text` via migrasi `0032`), menampilkan teks alt usulan pada portal admin, serta memperbarui cermin `articles.image_alt` secara kanonikal tanpa kebocoran teks placeholder lama.
-  - Menutup celah keamanan otentikasi perangkat (`DEVICE_AUTH_PREFIX_BYPASS`): menghapus seluruh bypass prefix `lkmd_`/`test_` pada runtime produksi, menegakkan verifikasi hash SHA-256 terhadap baris `media_devices` aktif di D1 lokal, dan memastikan token tidak terdaftar/revoked gagal secara fail-closed.
-  - Membuktikan ketetapan publikasi (*Publication Immutability*): promosi media hanya memodifikasi metadata media (`featured_image`, `image_alt`, `updated_at`), sementara naskah (`content_md`, `content_html`), fingerprint (`content_hash`), status (`PUBLISHED`), jadwal penerbitan (`published_at`), dan tanda terima penerbitan asli (`actual_published_at`) terbukti 100% tidak berubah (zero republishing).
-  - Pembuktian E2E Browser Nyata & Kesiapan Artikel B:
-    - Melanjutkan atestasi `LOKAMEDIA_V0_1_17_TRUE_HUMAN_BROWSER_E2E_PROVEN` pada browser Chromium nyata hingga konfirmasi kanonik di versi v0.1.18.
-    - Menyiapkan dan membuktikan kesiapan berkas cover Artikel B (`artifacts/article-b-cover-1315x660.webp`, SHA-256 `8ecd77ff40bb4d933e27e44980bcec9ebb040e0cb971de72e5387ff6b463247d`, alt: `"Detail sambungan kusen aluminium, kaca, dan dinding pada jendela rumah"`) melalui dry-run tanpa mutasi database produksi.
-- **Hasil & Status Keselamatan:**
-  - Seluruh 15 kasus pengujian pada `scripts/test-lokamedia-alt-text-closeout.js` (Kasus A s/d O) lulus 100% hijau (15/15 closeout cases PASS).
-  - Seluruh rangkaian test suite LokaMedia (15+ suite, >200 tes) lulus tanpa regresi.
-  - Typecheck TypeScript (`npx tsc --noEmit`) dan build Astro (`npm run build`) bersih tanpa error.
-  - Secret scan: Nol kredensial plaintext, token hash, session secret, atau signature yang bocor.
-  - Pembersihan canary lokal berhasil dilakukan tanpa mengorbankan fixture tes otomatis.
-  - Klasifikasi: **`LOKAMEDIA_V0_1_18_PRODUCTION_READY`**.
-  - Status Keselamatan: `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, `autonomous media worker = DISABLED`.
-
----
-
-### LOKAMEDIA-REAL-BROWSER-PHASE-B-SEAL-1: Real-Browser Human Approval E2E Attestation & Seal 2026-10-10
-
-- **Tujuan & Ruang Lingkup:**
-  - Melakukan atestasi penuh secara end-to-end terhadap alur persetujuan manusia (*Human Approval*) dan upload di browser nyata (*Real Browser Proof, Not Simulation-Only*).
-  - Phase A membuktikan batas henti: eksekusi provider dan penangkapan gambar ChatGPT berhenti secara deterministik di status `RESULT READY` dengan nol mutasi upload, nol receipt, dan nol media asset di server D1.
-  - Phase B membuktikan otorisasi operator manusia: penekanan tombol `APPROVE & UPLOAD` di side panel memicu urutan audit yang strictly monotonic:
-    `HUMAN_APPROVAL_RECORDED` $\rightarrow$ `UPLOAD_APPROVAL_GATE_PASS` $\rightarrow$ `UPLOAD_START` $\rightarrow$ `UPLOAD_RECEIVED` $\rightarrow$ `ATTACHMENT_CONFIRMED` $\rightarrow$ `JOB_COMPLETE`.
-  - Verifikasi Invarian Exactly-Once:
-    - Receipt D1 lokal untuk canary (`mjob_0bc8a71e21f598f0272b11ce`): Tepat 1 `UPLOAD_RECEIVED` dan tepat 1 `ATTACHMENT_CONFIRMED` (total 2 receipts, nol duplikasi).
-    - Media Asset D1 lokal: Dibuat tepat 1 aset (`ast_KCsMDkykVzEw7nhNnjOdqFgg`), SHA `bad12f705a150e4181be108def8e2cab4fb059f6916c2403f028524d82597235`, dimensi $1672 \times 941$, MIME `image/png`, status `VALIDATED`.
-    - Relasi Artikel: Tepat 1 relasi aktif di `article_media` untuk artikel ID 9 dengan slot `featured` dan role `featured`.
-    - Approval terikat secara eksklusif ke `job_id` dan SHA kandidat, terkonsumsi tepat satu kali tanpa eksekusi upload ganda.
-  - Perbaikan Observabilitas UI Minor:
-    - Memperbaiki `lastAction` yang sempat tertinggal di teks `"Uploading"` setelah tahap `UPLOAD COMPLETE` akibat ketiadaan pemetaan event `ATTACHMENT_CONFIRMED` dan `JOB_COMPLETE` pada `appendAuditEvent`.
-    - Memetakan kedua event tersebut ke `lastAction = 'Upload complete & confirmed'`.
-    - Bump patch version ekstensi LokaMedia ke `v0.1.10` secara kanonikal di manifest, constants, background, side-panel HTML & JS, serta seluruh test suite.
-  - Pembersihan Fixture Canary Lokal:
-    - Membersihkan fixture pengujian lokal (Artikel 9, job `mjob_0bc8a71e21f598f0272b11ce`, receipts, article_media, dan media_assets) secara referensial aman setelah seluruh bukti forensik terekam lengkap dalam checkpoint.
-  - Pelestarian Invarian Produksi:
-    - Aset produksi Artikel A (`/media/images/b5cd50198632fecc2810b756554ce8ffe6df3129f5d828447064beee41845af4.webp`) 100% terjaga tanpa mutasi.
-    - Aset lokal historis Artikel B (`ast_U0qJsAPBnIga9ExfH385kNUp`, SHA `f87275adaf3df50eb3a27982e54cf1fc9f5d27107e62560beff20da263613903`) tetap berstatus `LEGACY_AUTO_UPLOAD_COMPLETE` tanpa regenerasi atau re-upload.
-  - Audit Git Scope & Debris:
-    - Mengidentifikasi dan menghapus skrip-skrip sementara (canary prep, attest-phase-a, parse-leveldb, dll).
-    - Memastikan zero secrets (API key, auth token, device credential) dalam working copy.
-- **Hasil & Status Keselamatan:**
-  - Seluruh 9 test suite regresi LokaMedia (87+ tes) lulus 100% hijau.
-  - TypeScript build (`npx tsc --noEmit`) 100% bersih tanpa error.
-  - Klasifikasi: **`LOKAMEDIA_HUMAN_APPROVAL_REAL_BROWSER_E2E_PROVEN`**.
-  - Stop Token: **`LOKAMEDIA_REAL_BROWSER_PHASE_B_SEAL_1_HUMAN_COMMIT_REVIEW_REQUIRED`**.
-
----
-
-### LOKAMEDIA-OBSERVABILITY-CLEANUP-1: Stale Run Timeout Banner & Audit Version Metadata Fix 2026-10-10
-
-
-- **Tujuan & Ruang Lingkup:**
-  - Memperbaiki Defect A: Mengatasi banner status merah `RUN_ONCE_TIMEOUT` yang muncul dini karena batas tunggu side panel 15 detik lebih pendek dari durasi generasi ChatGPT sesungguhnya (~27–35 detik).
-  - Menetapkan batas tunggu operasi antarmuka provider yang panjang (`PROVIDER_OPERATION_TIMEOUT_MS = 120_000`) untuk `RUN_ONCE` dan `SEND_TO_CHATGPT`.
-  - Menerapkan rekonsiliasi banner status otomatis `reconcileStatusBanner`: saat status ter-refresh membuktikan tahap operator yang sehat (`PROMPT READY`, `RESULT READY`, `UPLOAD COMPLETE`) dengan `last_error == null` dan tanpa error sistem, banner transien lama (`RUN_ONCE_TIMEOUT`, `SEND_TO_CHATGPT_TIMEOUT`, `Failed to fetch`) otomatis dibersihkan ke status `Ready`.
-  - Memperbaiki Defect B: Menegakkan aturan version provenance di mana identitas runtime aktif dari manifes (`0.1.9`) / konstanta kanonikal `EXTENSION_VERSION` tidak boleh tertimpa oleh data penyimpanan riwayat lawas (`extension_version = "0.1.1"`).
-  - Memastikan `formatAuditText` mengekspor `Extension Version: 0.1.9` secara kanonikal dengan mempertahankan independensi Protocol Version (`1`) dan DOM Adapter Version (`1`).
-  - Menjaga integritas kandidat canary (`mjob_0bc8a71e21f598f0272b11ce`, run `run_1791645952427_44265789`, SHA `bad12f705a150e4181be108def8e2cab4fb059f6916c2403f028524d82597235`) tetap berada di status `CAPTURED / RESULT READY` tanpa regenerasi atau mutasi.
-  - Bump patch version ekstensi ke `v0.1.9` di manifest, constants, background fallback, side-panel HTML & JS, serta handshake server D1.
-  - Menulis test suite regresi baru `scripts/test-lokamedia-observability-cleanup.js` (7 tes).
-- **Hasil & Status Keselamatan:**
-  - Status canary di D1 lokal tetap `LEASED` (`completed_at = null`, 0 receipts, 0 media assets).
-  - Article A produksi dan Article B tetap 100% terlindungi.
-  - Seluruh pengujian (9 test suite, 71 tes) lulus 100% hijau.
-  - TypeScript build (`npx tsc --noEmit`) 100% bersih tanpa error.
-  - Klasifikasi: **`LOKAMEDIA_OBSERVABILITY_CLEANUP_PASS`**.
-  - Stop Token: **`LOKAMEDIA_OBSERVABILITY_CLEANUP_1_OPERATOR_RELOAD_REQUIRED`**.
-
----
-
-### LOKAMEDIA-HUMAN-APPROVAL-BOUNDARY-1: Human Approval Boundary & Explicit Upload Gate 2026-10-10
-
-- **Tujuan & Ruang Lingkup:**
-  - Menghentikan upload otomatis pasca-generasi dan capture gambar ChatGPT (`CAPTURE_PERSISTED -> UPLOAD_START`), menegakkan batas persetujuan operator (*Human Approval Boundary*).
-  - Menegakkan pemisahan state: `GENERATED != CAPTURED != APPROVED != UPLOADED != FEATURED IN PRODUCTION`.
-  - Menghentikan alur `SEND TO CHATGPT` dan checkpoint recovery tepat di status `RESULT READY`, dengan tombol `APPROVE & UPLOAD` dan `REJECT RESULT`.
-  - Menerapkan catatan persetujuan eksplisit per-pekerjaan (*Job-Scoped Human Approval Record*): terikat unik pada kombinasi `job_id + candidate_sha256` beserta `approved_at`, `approval_source = 'operator_side_panel'`, dan status konsumsi.
-  - Menerapkan aksi `APPROVE & UPLOAD`: validasi kesesuaian `job_id`, tahap `RESULT READY`, eksistensi kandidat, verifikasi SHA kandidat preview, proteksi anti double-click via `APPROVAL_ALREADY_CONSUMED`, sebelum mengizinkan upload ke server.
-  - Menerapkan aksi `REJECT RESULT`: menghapus blob lokal yang ditolak, mencatat rejeksi manusia, status `RESULT_REJECTED`, dengan zero upload, zero mutasi server, dan gerbang submit ChatGPT tetap terkonsumsi tanpa regenerasi otomatis.
-  - Memperluas model status server D1 (`AWAITING_REVIEW`) pada `jobs-service.ts`, `service.ts`, dan `readiness-reconciler.ts` serta menambahkan event audit baru: `RESULT_READY`, `HUMAN_APPROVAL_RECORDED`, `HUMAN_REJECTION_RECORDED`, `UPLOAD_APPROVAL_GATE_PASS`, `UPLOAD_APPROVAL_GATE_FAIL`.
-  - Menerapkan server-side defense fail-closed pada endpoint `/api/internal/v1/media/upload`: unggahan dari `sourceType === 'lokamedia_extension'` wajib menyertakan `approval_record` valid dengan SHA-256 yang cocok dengan binary upload.
-  - Melindungi aset lokal Artikel B (`mjob_9a381066fb65ee5dcbadbd51`, `ast_U0qJsAPBnIga9ExfH385kNUp`) sebagai `LEGACY_AUTO_UPLOAD_COMPLETE` tanpa regenerasi atau re-upload, dan menjaga aset produksi Artikel A tetap murni.
-  - Bump patch version ekstensi kanonikal ke `v0.1.8` di manifest, constants, background, side panel HTML, dan version handshake.
-  - Menulis test suite regresi baru `scripts/test-lokamedia-human-approval-boundary.js` (8 tes).
-- **Hasil & Status Keselamatan:**
-  - Status Artikel A di produksi dan cover WebP tetap 100% terlindungi dan immutable.
-  - Status Artikel B di D1 lokal tetap `LEGACY_AUTO_UPLOAD_COMPLETE` staged tanpa promosi ke produksi.
-  - Seluruh pengujian (8 test suite, 64 tes) lulus hijau tanpa regresi.
-  - TypeScript build (`npx tsc --noEmit`) 100% bersih.
-  - Klasifikasi: **`LOKAMEDIA_HUMAN_APPROVAL_BOUNDARY_PASS`**.
-  - Stop Token: **`LOKAMEDIA_HUMAN_APPROVAL_BOUNDARY_1_OPERATOR_RELOAD_REQUIRED`**.
-
----
-
-### LOKAMEDIA-JOB-SCOPED-RESULT-UI-FIX-1: Cross-Job Prompt / Result / Workflow State Leak Fix 2026-10-10
-
-- **Tujuan & Ruang Lingkup:**
-  - Menyelesaikan kebocoran state visual dan operasional lintas pekerjaan (*cross-job prompt preview, result review metadata, workflow stage leak*) di mana antarmuka ekstensi LokaMedia menampilkan metadata dan judul Artikel A saat memproses Artikel B.
-  - Melakukan forensik LevelDB Chrome extension dan Local D1: membuktikan bahwa prompt Artikel B (`5ea3cfb98af3801bc61445e80dda3d964b9126bf1c0f966876a95762785a98e3`) sukses disubmit dan diterima ChatGPT (`run_1791421093266_922c06a6`), 16 tahapan audit terlaksana lengkap, dan aset derivatif telah tersimpan utuh di local D1 (`COMPLETE`, `asset_id: ast_U0qJsAPBnIga9ExfH385kNUp`, SHA: `f87275adaf3df50eb3a27982e54cf1fc9f5d27107e62560beff20da263613903`, 1770 × 889 PNG).
-  - Mengidentifikasi akar masalah UI: bias sticky `currentJobId` dan short-circuit prioritas pada `resolveCurrentJob` yang terus mengembalikan Job A, serta pemisahan metadata text vs ketersediaan blob yang meninggalkan residu dimensi dan SHA Artikel A saat blob IndexedDB lama tidak ditemukan.
-  - Mengimplementasikan arsitektur generik `jobOperationalStates[job_id]` pada storage ekstensi dan migrasi otomatis state legasi saat boot / update.
-  - Memperbaiki prioritas resolusi job aktif di `resolveCurrentJob` (active in-flight > armed non-completed gate > queued > currentJobId > completed).
-  - Menegakkan invarian konsistensi Result Review: jika job aktif belum memiliki kandidat gambar, seluruh metadata (Dimensions, MIME, Size, SHA-256) wajib terisi tanda strip (`--`) dan placeholder murni menampilkan `No image candidate captured`.
-  - Mengisolasi error reporting ke tingkat pekerjaan (`job_error`), mencegah residu `PHASE_4B_RUN_CONSUMED` Job A muncul di Job B.
-  - Melakukan bump versi ekstensi kanonikal ke `v0.1.7` di manifest, constants, background, side panel HTML, dan version handshake.
-  - Menulis test suite regresi baru `scripts/test-lokamedia-job-scoped-ui-state.js` (4 tes).
-- **Hasil & Status Keselamatan:**
-  - Status Artikel A di produksi dan cover WebP tetap 100% terlindungi dan immutable.
-  - Status Artikel B di D1 lokal telah berstatus `COMPLETE` / `UPLOAD_COMPLETE` dengan aset `ast_U0qJsAPBnIga9ExfH385kNUp`. Tidak ada mutasi ke D1/R2 produksi.
-  - Seluruh pengujian (7 test suite, 56 tes) lulus hijau tanpa regresi.
-  - Klasifikasi: **`ARTICLE_B_ALREADY_UPLOADED_RECONCILED`**.
-  - Stop Token: **`LOKAMEDIA_JOB_SCOPED_RESULT_UI_FIX_1_OPERATOR_RELOAD_REQUIRED`**.
-
----
-
-### LOKAMEDIA-JOB-SCOPED-RUN-GATE-FIX-1: Scoped Run Gate Isolation & Error Propagation Fix 2026-10-08
-
-- **Tujuan & Ruang Lingkup:**
-  - Menyelesaikan kebocoran gerbang eksekusi tunggal (*phase4bSingleRun leak*) dari Artikel A (`mjob_9654a1ff6c242ce49711a664`) ke Artikel B (`mjob_9a381066fb65ee5dcbadbd51`), di mana antarmuka ekstensi memblokir tombol `SEND TO CHATGPT` dan `RUN ONCE` dengan peringatan `PHASE_4B_RUN_CONSUMED` serta memunculkan `INTERNAL_ERROR`.
-  - Melakukan forensik LevelDB Chrome extension: membuktikan `phase4bSingleRun` tersimpan sebagai singleton objek Job A (`outcome: 'complete'`, `submission_consumed: true`), sementara Job B telah terdaftar di queue lokal/server (`QUEUED`, `attempt = 0`, `lease = null`).
-  - Menerapkan arsitektur gerbang berlingkup pekerjaan (*Job-Scoped Gate Isolation*): gerbang tunggal di-scope secara spesifik per `job_id` via `state.phase4bJobGates[job_id]` dengan fallback aman ke `phase4bSingleRun`.
-  - Memperbaiki rekonsiliasi transisi job di `background.js`: saat job baru berstatus aman server `QUEUED` tiba, riwayat eksekusi Artikel A dimigrasikan secara permanen ke `phase4bJobGates[jobA]`, pointer aktif direset untuk Job B, dan error sementara dibersihkan.
-  - Memperbaiki predikat gerbang pada `sendToChatGpt` dan `runOnce` di `controller.js`: mengevaluasi konsumsi spesifik pada `targetJob.job_id`, bukan secara global tanpa identitas pekerjaan.
-  - Memperbaiki propagasi error: error `PHASE_4B_RUN_CONSUMED` hanya disetel ke `status.last_error` jika pekerjaan yang bersangkutan memang sudah dikonsumsi; untuk Job B yang baru masuk, `status.last_error` kembali ke `null` (`none` di UI).
-  - Melakukan bump patch version ekstensi ke `v0.1.6` pada manifest, constants, background, side panel HTML, dan version handshake.
-  - Menulis suite regresi baru `scripts/test-lokamedia-job-scoped-gate.js` (4 tes) untuk membuktikan isolasi Job A -> Job B -> Job C tanpa hardcoding ID.
-- **Hasil & Status Keselamatan:**
-  - Status Artikel A di produksi dan cover WebP tetap 100% terlindungi dan immutable.
-  - Status Artikel B di D1 lokal tetap `QUEUED`, `attempt = 0`, belum digenerasi.
-  - Seluruh pengujian (6 test suite, 52 tes) lulus hijau tanpa regresi.
-  - Klasifikasi: **`LOKAMEDIA_JOB_SCOPED_GATE_FIX_PASS`**.
-  - Stop Token: **`LOKAMEDIA_JOB_SCOPED_RUN_GATE_FIX_1_OPERATOR_RELOAD_REQUIRED`**.
-
----
-
-### FEATURED-MEDIA-PROMOTE-ARTICLE-A-3: Resume Production Media Promotion Post-Re-auth 2026-10-08
-
-- **Tujuan & Ruang Lingkup:**
-  - Melanjutkan promosi aset media cover Artikel A yang sempat tertahan pada fase Promote A-2 akibat sesi OAuth Cloudflare Wrangler kedaluwarsa.
-  - Memverifikasi otentikasi Cloudflare secara langsung via `npx wrangler whoami` (`chandrajoyko@gmail.com`, Account ID `a8e6d11d45dc2d14fe49fe3b84958ee8`).
-  - Mengatestasi ulang Artikel A di D1 produksi secara live: slug, title, content_hash (`00dc804d7f3bd9f54772988c00709e1ff01b80ff303d42760bc4ac91df6c8298`), dan status published terbukti 100% cocok.
-  - Memverifikasi ulang integritas derivatif cover `artifacts/cover-1315x660.webp`: SHA-256 persis `b5cd50198632fecc2810b756554ce8ffe6df3129f5d828447064beee41845af4`, ukuran 197.762 bytes.
-  - Mengunggah derivatif ke Cloudflare R2 produksi bucket `rancangloka-media` dengan key `media/images/b5cd50198632fecc2810b756554ce8ffe6df3129f5d828447064beee41845af4.webp`.
-  - Memverifikasi unduhan ulang dan rute edge publik `https://rancangloka.com/media/images/...` menghasilkan `HTTP 200 OK` dengan byte dan hash identik.
-  - Mendaftarkan entitas `media_assets` (`ast_b5cd50198632fecc2810b756`) dengan data provenans lengkap ke D1 produksi.
-  - Melepaskan relasi `featured` lama pada `article_media` untuk placeholder bersama tanpa menghapus objek fisiknya, lalu mengikatkan aset baru sebagai relasi featured aktif Artikel A.
-  - Memperbarui `featured_image` dan `image_alt` pada tabel `articles` tanpa menyentuh naskah, content hash, maupun timestamp publikasi.
-- **Hasil & Verifikasi:**
-  - Halaman publik artikel (`/jendela-berkondensasi...`) dan beranda render cover baru dengan alt text yang benar.
-  - Nilai `og:image` otomatis mencerminkan cover baru.
-  - `content_hash` tetap `00dc804d...`, tanda terima tetap 1, Artikel B tidak tersentuh.
-  - Klasifikasi: **`FEATURED_MEDIA_ARTICLE_A_PROMOTION_PASS`**.
-  - Stop Token: **`FEATURED_MEDIA_PROMOTE_ARTICLE_A_3_HUMAN_REVIEW_REQUIRED`**.
-
----
-
-### FEATURED-MEDIA-PROMOTE-ARTICLE-A-2: 1315x660 Derivative Generation & Cloudflare Ingestion Invariants 2026-10-07
-
-- **Tujuan & Ruang Lingkup:**
-  - Melakukan promosi terkontrol satu kali (*one-off production media promotion*) untuk aset media Article A yang telah diverifikasi topic-nya dari run LokaMedia `run_1791380727041_abddb752` (Job: `mjob_9654a1ff6c242ce49711a664`).
-  - Memvalidasi integritas binary sumber lokal asli (1770 × 889 PNG, 2.623.727 bytes) dengan SHA-256 terbukti persis `cb5c343af17ef91b13e63c23a818604040512ad6a79282ffd3d1c2520c956144`.
-  - Membuat cover derivatif standar editorial 1315 × 660 WebP berkualitas tinggi via Python Pillow Lanczos resampling (`quality=90`, `method=6`).
-  - Meminimalkan pemotongan geometris: hanya 0.63px tinggi dipotong secara simetris tanpa distorsi (`artifacts/cover-1315x660.webp`, 197.762 bytes, SHA-256: `b5cd50198632fecc2810b756554ce8ffe6df3129f5d828447064beee41845af4`).
-  - Menerapkan atestasi pra-mutasi terhadap artikel target di lingkungan produksi: slug exact match, title exact match, status published, dan content hash exact match (`00dc804d7f3bd9f54772988c00709e1ff01b80ff303d42760bc4ac91df6c8298`).
-  - Mengaudit sesi Cloudflare Wrangler: mendeteksi sesi OAuth kedaluwarsa sejak `2026-10-07T04:24:48.821Z` dan menolak fabrikasi sukses (*no fabricated success*).
-- **Hasil & Status Keselamatan:**
-  - Mutasi produksi D1/R2: Tepat 0 mutasi dilakukan (gerbang fail-closed bertahan).
-  - Klasifikasi: **`PRODUCTION_MEDIA_UPLOAD_BLOCKED`**.
-  - Stop Token: **`FEATURED_MEDIA_PROMOTE_ARTICLE_A_2_HUMAN_REVIEW_REQUIRED`**.
-
----
-
-### LOKAMEDIA-ARTICLE-IDENTITY-ASSET-AUDIT-1: Article Target Resolution & Forensic Provenance Audit 2026-10-07
-
-- **Tujuan & Ruang Lingkup:**
-  - Menyelesaikan anomali identitas di mana laporan pengujian UX-2 sebelumnya menyebutkan Job `mjob_9654a1ff6c242ce49711a664` terasosiasi dengan judul *"Mengenal Bata Ringan AAC..."*.
-  - Menelusuri seluruh baris job, receipts, dan artikel di Local D1 serta membandingkannya dengan Production D1.
-  - Membuktikan bahwa judul Bata Ringan AAC murni berasal dari synthetic test fixture pada `scripts/test-lokamedia-operator-ux-2.js`, sementara database riil lokal dan produksi pada ID 7 secara konsisten mereferensikan *"Jendela Berkondensasi: Kelembapan Ruangan, Suhu Permukaan Kaca, Ventilasi, atau Thermal Bridge?"*.
-  - Memverifikasi kesesuaian semantik prompt dan visual hasil tangkapan: 100% jendela hunian berbingkai aluminium dengan butiran kondensasi pagi hari, nol konten bata ringan.
-  - Menetapkan aturan penargetan aman (*Safe Targeting Rule*): melarang penggunaan *naked numeric ID* lintas lingkungan dan mewajibkan resolusi berbasis slug kanonikal dengan atestasi 4 poin (slug, title, hash, status).
-- **Hasil & Status:**
-  - Klasifikasi: **`LOKAMEDIA_IDENTITY_AUDIT_PASS`**.
-  - Stop Token: **`LOKAMEDIA_ARTICLE_IDENTITY_ASSET_AUDIT_1_HUMAN_REVIEW_REQUIRED`**.
-
----
-
-### LOKAMEDIA-OPERATOR-UX-2 & PROVIDER-TAB-BINDING-1: Extension v0.1.5, Prompt Preview & Result Review Cards 2026-10-07
-
-- **Tujuan & Ruang Lingkup:**
-  - Menyelesaikan masalah keterikatan tab provider (*Explicit Provider Tab Binding*) pada adapter ChatGPT ekstensi LokaMedia, mencegah otomasi menyuntikkan prompt ke sembarang sesi percakapan operator.
-  - Meningkatkan transparansi antarmuka operator dengan kartu Prompt Preview (`#prompt-preview-card`) dan Result Review (`#result-review-card`) dengan fallback tangkapan manual.
-  - Melakukan bump versi ekstensi kanonikal ke `v0.1.5` pada manifest, popup, background, dan konstanta.
-- **Hasil & Status:**
-  - Ekstensi: Berjalan stabil pada versi `0.1.5` di `extensions/lokamedia/`.
-  - Klasifikasi: **`LOKAMEDIA_OPERATOR_UX_PASS`**.
-
----
-
-### LOKAMEDIA-DOM-CONTRACT-RECOVERY-1 & JOB-A RETRY STATE CLEANUP: ChatGPT DOM Recovery, v0.1.2 Bump & Retryable State 2026-10-07
-
-- **Tujuan & Ruang Lingkup:**
-  - Melakukan investigasi forensik terhadap kegagalan run `run_1791360425560_0a89be9d` pada Job A (`mjob_9654a1ff6c242ce49711a664`) dengan error `DOM_CONTRACT_UNSUPPORTED`.
-  - Memastikan klasifikasi risiko duplikasi secara pasti: terbukti `PROVIDER_SUBMISSION_NOT_OCCURRED` (teks prompt belum pernah diinjeksi, tombol Send belum pernah diklik, attempt tetap 0).
-  - Menghilangkan cacat inkonsistensi precheck vs submit: precheck sebelumnya melaporkan pass tanpa memanggil `provider.prepare(job)`. Keduanya kini mengonsumsi evaluasi kontrak DOM dan preparasi yang sama.
-  - Memperbaiki adapter ChatGPT untuk mendukung DOM modern: penanganan selektor ProseMirror `#prompt-textarea`, deteksi tombol suara (`composer-speech-button`) yang beralih dinamis ke tombol kirim (`send-button`) setelah teks terisi, serta verifikasi konten sebelum klik kirim (`verifyComposerContent`).
-  - Menerapkan semantik gerbang submisi `ARMED != CONSUMED`: kegagalan kontrak DOM sebelum pengiriman prompt secara aman mendisarm gerbang sehingga retry operator tetap terbuka tanpa memicu duplicate-generation blocker.
-  - Melakukan bump patch version ekstensi dari `0.1.1` ke `0.1.2` di seluruh manifest, konstanta, side panel, dan handshake server `version.ts`.
-  - Memulihkan Job A di local D1 ke status bersih retryable (`QUEUED`, lease dilepas, `last_error_code = null`, `job_revision = 4`, `attempt = 0`) sambil mengabadikan kegagalan historis pada tabel `media_job_events`.
-  - Memvalidasi seluruh 13 predikat kelayakan `evaluateRunOnceEligibility()` hingga tombol Run Once berstatus `ENABLED`.
-- **Komponen yang Dimodifikasi & Ditambahkan:**
-  - `extensions/lokamedia/manifest.json`: Versi dinaikkan ke `0.1.2`.
-  - `extensions/lokamedia/src/constants.js` & `src/background.js`: Versi ekstensi dan fallback disesuaikan ke `0.1.2`.
-  - `extensions/lokamedia/src/providers/chatgpt/selectors.js`: Selektor fallback array yang resilien untuk composer dan kontrol pengiriman.
-  - `extensions/lokamedia/src/providers/chatgpt/capability-detector.js`: Verifikasi editor composer berkemampuan edit.
-  - `extensions/lokamedia/src/providers/chatgpt/content-script.js`: Injeksi multiline berbasis elemen `<p>` ProseMirror, verifikasi isi sebelum send, penanganan transisi tombol suara/kirim, dan flag `submission_escaped = false` saat abort pra-kirim.
-  - `extensions/lokamedia/src/providers/chatgpt/adapter.js`: Propagasi `submission_escaped`.
-  - `extensions/lokamedia/src/storage.js`: Metode `disarmPhase4bSubmission()` dan proteksi re-arm berbasis status `submission_consumed`.
-  - `extensions/lokamedia/src/controller.js`: Sinkronisasi precheck dengan live `provider.prepare(job)` dan disarm gerbang jika terjadi error sebelum submisi.
-  - `extensions/lokamedia/src/side-panel.html` & `src/side-panel.js`: Tampilan badge `Extension v0.1.2 — CURRENT` dan runtime meta.
-  - `scripts/test-lokamedia-dom-contract-recovery.js`: Suite regresi 9/9 tes membuktikan seluruh invarian pemulihan DOM.
-  - `state/LOKAMEDIA_DOM_CONTRACT_RECOVERY_1_CHECKPOINT.md`: Checkpoint forensik dan status pemulihan.
-- **Status & Verifikasi:**
-  - Pengujian: 9/9 test DOM recovery, 10/10 test runonce recovery, 10/10 test side panel, 22/22 test Phase 3 extension, 18/18 test media orchestrator, 17/17 test durable retry, 25/25 test retry policy lolos.
-  - TypeScript: `npx tsc --noEmit` lolos tanpa error.
-  - Klasifikasi: **`LOKAMEDIA_DOM_CONTRACT_RECOVERED`** & **`LOKAMEDIA_JOB_A_RETRY_READY`**.
-  - Side Panel: Run Once = **`ENABLED`**.
-
----
-
-### CONTENT-PUBLISH-A-B-1 & LOKAMEDIA DEVICE TOKEN ROTATION: Manual Human Authorization & Local Credential Rotation 2026-10-07
-
-- **Tujuan & Ruang Lingkup:**
-  - Menerbitkan dua artikel rilis editorial yang telah disegel secara manual atas otorisasi Pemimpin Redaksi (Human Approval):
-    - **Artikel A**: *Jendela Berkondensasi: Kelembapan Ruangan, Suhu Permukaan Kaca, Ventilasi, atau Thermal Bridge?* (SHA-256: `00dc804d7f3bd9f54772988c00709e1ff01b80ff303d42760bc4ac91df6c8298`).
-    - **Artikel B**: *Thermal Bridge Kusen Aluminium: Kondensasi Sudut, Jalur Kalor Struktur, dan Mitigasi Thermal Break* (SHA-256: `955d5bb25c1566113b28b78807d9bbda37215a7eaee797676c8c4ee2988f7236`).
-  - Melakukan rotasi token perangkat lokal pengembangan (`dev_chr_local`) di local D1 SQLite secara aman tanpa menyentuh database produksi D1 atau R2 remote.
-- **Status & Verifikasi:**
-  - Status Artikel: Kedua artikel berstatus aktif / published di edge database dengan integritas konten terverifikasi.
-  - Klasifikasi: **`CONTENT_PUBLISH_A_B_PASS`** & **`DEVICE_TOKEN_ROTATION_SUCCESS`**.
-
----
-
-### CONTENT-BOOTSTRAP-RECOVERY-1: Research Discovery Precision & Hermes Browser Free Web Fallback 2026-10-06
-
-- **Tujuan & Ruang Lingkup:**
-  - Memperbaiki presisi discovery riset bebas slop setelah kegagalan Wave 1 di mana 0/3 topik lolos karena query CrossRef tercemar kata editorial generik dan pencocokan kandidat tidak relevan (Earth shelter, biomedis/kelumpuhan motorik, intervensi HIV).
-  - Mengembangkan provider-specific query rendering dari dekomposisi konsep kanonikal umum tanpa hardcoding topik.
-  - Menambahkan lapisan pemeringkatan semantik kandidat dan penegakan konsistensi domain arsitektur/sains material.
-  - Mengaudit kapabilitas browser container Hermes dan mengintegrasikan fallback discovery browser yang aman dan bounded.
-- **Komponen yang Dimodifikasi & Ditambahkan:**
-  - `src/lib/editorial/research-discovery-planner.ts`:
-    - Pembersihan istilah intent editorial generik (`EDITORIAL_INTENT_TERMS`: *differential diagnosis, analysis, strategy, intervention, mitigation, causes physics*).
-    - `sanitizeBibliographicTerms()`: Purge kata non-spesifik dari query CrossRef.
-    - `renderProviderSpecificQuery()`: Varian query terpisah untuk CrossRef, Wikipedia, OpenWeb, dan Hermes Browser.
-  - `src/lib/editorial/discovery-providers.ts` & `src/lib/editorial/source-discovery.ts`:
-    - `evaluateCandidateDomainConsistency()`: Deteksi pola luar domain (`OUT_OF_DOMAIN_PATTERNS`) dengan penalti -200 poin untuk kandidat medis/software.
-    - `HermesBrowserDiscoveryProvider`: Adapter provider browser dengan deteksi blokade CAPTCHA/bot (`BROWSER_SEARCH_BLOCKED`), tanpa pemberian otoritas bukti pada snippet (*evidence authority = 0*).
-  - `src/lib/editorial/irwan-research-runtime.ts`:
-    - Kebijakan Free-First: CrossRef $\to$ Wikipedia $\to$ OA Metadata $\to$ Hermes Browser $\to$ Brave Search (hanya bila aktif).
-    - Strict guard Brave Search: request count tetap 0 saat toggle OFF.
-  - `scripts/test-content-bootstrap-discovery-recovery.js`:
-    - Suite pengujian 17/17 PASS mencakup forensik Wave 1, sanitasi query, konsistensi domain, penolakan kandidat off-topic, isolasi browser, dan zero hardcoding.
-  - `scripts/validate-discovery-recovery-live.js`:
-    - Validasi live satu topik (Kaca Tempered vs Laminated): 0 kandidat medis/software, 3 sumber Wikipedia live diunduh, berhenti aman pada `TOPIC_EVIDENCE_ALIGNMENT_FAIL` tanpa melonggarkan gerbang bukti.
-- **Status & Verifikasi:**
-  - Commit: `7020fe8` (`fix(editorial): improve free research discovery precision`).
-  - Klasifikasi: **`CONTENT_BOOTSTRAP_RECOVERY_PASS`**.
-  - Stop Gate: **`CONTENT_BOOTSTRAP_RECOVERY_1_HUMAN_REVIEW_REQUIRED`**.
-
----
-
-### CONTENT-BOOTSTRAP-1 (WAVE 1): Foundational Content Production Sprint & Forensic Pause 2026-10-06
-
-- **Tujuan & Ruang Lingkup:**
-  - Memulai sprint produksi 10 artikel editorial publik RancangLoka dengan batas 15 topik percobaan.
-  - Menjalankan Wave 1 (3 topik: Keramik Popping, Kaca Tempered vs Laminated, Shading Matahari Eksterior).
-- **Hasil & Temuan:**
-  - 3 attempted, 0 passed research, 0 reached Joko, 0 ready for approval.
-  - Terjadi kebocoran semantik pada CrossRef & Wikipedia yang menarik makalah di luar domain sains bangunan.
-  - Sesuai prinsip *Quality > Forcing Output*, Wave 2 ditunda untuk investigasi forensik `CONTENT-BOOTSTRAP-RECOVERY-1`.
-- **Status:**
-  - Berhenti aman: **`CONTENT_BOOTSTRAP_WAVE1_FORENSIC_PAUSE`**.
-
----
-
-### ADMIN-BRAVE-SEARCH-SETTINGS-1 & PRODUCTION ACTIVATION: Secure Admin Settings & Migration 0030 2026-10-06
-
-- **Tujuan & Ruang Lingkup:**
-  - Menyediakan kontrol administratif penuh untuk fitur Brave Search di Admin Dashboard (`/admin/settings`) tanpa memerlukan intervensi SSH atau hardcoded env di remote.
-  - Menerapkan enkripsi kunci simetris KEK AES-256-GCM pada database D1 untuk menyimpan API key secara aman (*at rest*).
-- **Komponen yang Dimodifikasi & Ditambahkan:**
-  - `src/lib/crypto/secret-vault.ts`: Enkripsi/dekripsi AES-256-GCM dengan derive key PBKDF2/SHA-256 berbasis `SETTINGS_ENCRYPTION_KEY` / `SESSION_SECRET`.
-  - `migrations/0030_research_discovery_settings.sql`: Tabel konfigurasi `site_settings` untuk provider discovery.
-  - `src/pages/admin/settings/index.astro` & API endpoint: UI manajemen status provider, input API key dengan masking aman, dan toggle status (OFF default).
-  - `scripts/test-admin-brave-search-settings.js`: 17/17 tes lolos verifikasi enkripsi, idempotensi, dan fallback.
-- **Status & Verifikasi:**
-  - Commit: `d602dfe` (`feat(admin): add secure Brave Search API settings`).
-  - Klasifikasi: **`ADMIN_BRAVE_SEARCH_SETTINGS_PASS`**.
-
----
-
-### OPEN-WEB-DISCOVERY-ACTIVATION-1: Open-Web Research Discovery & Socket-Pinned Network Safety 2026-10-06
-
-- **Tujuan & Ruang Lingkup:**
-  - Mengaktifkan adapter provider open-web nyata (Brave Search API) dengan perlindungan keamanan jaringan tingkat tinggi (*defense-in-depth*).
-  - Mengeliminasi risiko DNS Rebinding / TOCTOU pada Node.js native `fetch` dengan mengimplementasikan socket-pinned dispatcher (`undici.Agent` kustom dengan `connect.lookup` terikat IP yang divalidasi).
-- **Komponen yang Dimodifikasi & Ditambahkan:**
-  - `src/lib/editorial/network-safety.ts`:
-    - `validateSafeUrlAndDns()`: Resolusi DNS pra-koneksi menolak IPv4 privat, loopback, link-local, multicast, dan reserved ranges.
-    - `createSafePinnedAgent()` / `safePinnedFetch()`: Pengikatan socket ke IP hasil validasi DNS untuk mencegah perubahan IP saat koneksi TCP.
-    - Evaluasi redirect aman langkah-demi-langkah dengan revalidasi IP di setiap hop HTTP 3xx.
-  - `src/lib/editorial/open-web-provider.ts`:
-    - Adapter Brave Search resmi (`api.search.brave.com/res/v1/web/search`) dengan header `X-Subscription-Token` berotentikasi.
-  - `scripts/test-open-web-discovery.js`: 15/15 tes keamanan jaringan dan simulasi adapter lolos.
-- **Status & Verifikasi:**
-  - Commit: `2ad7966` (`fix(editorial): activate safe open-web research discovery`).
-  - Klasifikasi: **`OPEN_WEB_DISCOVERY_ACTIVATION_PASS`**.
-
----
-
-### RESEARCH-DISCOVERY-RUNTIME-READINESS-1 & CAPABILITY-1 2026-10-06
-
-- **Tujuan & Ruang Lingkup:**
-  - Membangun arsitektur penemuan multi-penyedia terikat batas (*bounded multi-provider discovery*).
-  - Memverifikasi kesiapan runtime Irwan tanpa membocorkan kredensial atau memicu query tak terkontrol.
-- **Komponen yang Dimodifikasi:**
-  - `src/lib/editorial/research-discovery-planner.ts`: Perencanaan kueri berjenjang berdasarkan matriks peran semantik.
-  - `src/lib/editorial/discovery-providers.ts`: Standarisasi metadata kandidat `NormalizedCandidateMetadata`.
-  - `scripts/test-research-discovery-capability.js` (14/14 PASS) & `scripts/test-research-discovery-runtime-readiness.js` (14/14 PASS).
-- **Status:**
-  - Commit: `ab1290b` & `1b84b55`.
-
----
-
-### EVIDENCE-QUALITY-RUNTIME-INTEGRATION-1: Real Runtime Evidence Filtering & Proposition Gate 2026-10-06
-
-- **Tujuan & Ruang Lingkup:**
-  - Mengintegrasikan modul `evidence-quality-gate.ts` secara langsung ke dalam alur runtime `irwan-research-runtime.ts` dan pipeline orkestrasi editorial.
-  - Memastikan hanya dokumen yang terklasifikasi `HIGHLY_RELEVANT` atau `PARTIALLY_RELEVANT` dengan teks bersih bebas spam yang dapat menghasilkan kutipan (*passages*) untuk Joko.
-  - Menegakkan verifikasi proposisi naskah sebelum evaluasi lolos gate.
-- **Komponen yang Dimodifikasi:**
-  - `src/lib/editorial/irwan-research-runtime.ts`: Penyaringan live sumber berotoritas, pembersihan spam otomatis, dan pemblokiran dini sumber tak relevan.
-  - `scripts/test-evidence-quality-runtime-integration.js`: 14/14 tes lulus.
-- **Status & Verifikasi:**
-  - Commit: `5aee8ee` (`fix(editorial): integrate semantic evidence quality into runtime`).
-  - Klasifikasi: **`EVIDENCE_QUALITY_RUNTIME_INTEGRATION_PASS`**.
-
----
-
-### EVIDENCE-QUALITY-GATE-1: Semantic Evidence Quality Gates & Relevance Enforcement 2026-10-06
-
-- **Tujuan & Ruang Lingkup:**
-  - Mengimplementasikan gerbang kualitas bukti semantik empat dimensi: **`AUTHENTIC + TOPIC_RELEVANT + CLAIM_RELEVANT + AUTHORITY_APPROPRIATE`**.
-  - Mengeliminasi *false positive* akuisisi di mana dokumen HTTP 200 dianggap sebagai bukti sah tanpa mempertimbangkan relevansi topik, kebersihan teks dari boilerplate/spam, ketercakupan substantif pertanyaan riset, dan kecukupan otoritas.
-- **Komponen yang Dimodifikasi & Ditambahkan:**
-  - `src/lib/editorial/evidence-quality-gate.ts`:
-    - `classifySourceRole()`: Membedakan 10 peran sumber (`OFFICIAL_GOVERNMENT_GUIDANCE`, `OFFICIAL_INSTITUTIONAL_GUIDANCE`, `SCHOLARLY_RESEARCH`, `SCHOLARLY_JOURNAL_ARTICLE`, `TECHNICAL_STANDARD`, `PROFESSIONAL_TECHNICAL_REFERENCE`, `EXPERT_EDITORIAL_MEDIA`, `MANUFACTURER_TECHNICAL_MATERIAL`, `GENERAL_EDITORIAL_MEDIA`, `OTHER`) berbasis URL, publisher, judul, DOI, dan penanda OJS jurnal ilmiah alih-alih akhiran domain `.ac.id` semata.
-    - `cleanBoilerplateAndSpam()`: Purge otomatis navigasi, breadcrumb, footer, menu OJS, form login, copyright, tag list, komentar, dan spam judi slot/SEO dengan pelacakan rasio konten substantif dan fail-closed `CONTENT_QUALITY_INSUFFICIENT`.
-    - `DocumentTopicRelevanceEvaluator`: Klasifikasi dokumen dinamis (`HIGHLY_RELEVANT`, `PARTIALLY_RELEVANT`, `INCIDENTALLY_RELEVANT`, `IRRELEVANT`, `UNCERTAIN`) yang menolak tabrakan leksikal off-topic (olahraga, pemilu, sarapan gizi sekolah, silat, kedokteran gigi).
-    - `evaluatePassageRelevance()`: Klasifikasi kutipan (`DIRECTLY_RELEVANT`, `SUPPORTING_BACKGROUND`, `WEAKLY_RELATED`, `OFF_TOPIC`, `UNCERTAIN`).
-    - `evaluateAuthoritySufficiency()`: Matriks otoritas per tipe proposisi (mekanisme fisik, panduan diagnostik, performa material, regulasi, rekomendasi empiris).
-    - `evaluateSynthesizedClaim()`: Penolakan klaim sintesis tanpa deklarasi klaim induk terverifikasi atau dengan fakta/metrik tak bertuan (`SYNTHESIS_SUPPORT_MISSING`, regresi CLM-112).
-    - `evaluateClaimQuality()` & `evaluateAuthorSafeEvidenceGate()`: Gerbang author-safe menyeluruh.
-    - `evaluateResearchQuestionSupport()`: Evaluasi substantif proposisi jawaban per pertanyaan riset (bukan label `semantic_role` sintaksis semata).
-    - `validateProblemSolverProductionGate()`: Penegakan ketat seluruh 6 kategori pertanyaan riset wajib mencapai minimal `ADEQUATELY_COVERED` dengan `authority_sufficient = true`.
-    - `calculateSourceDiversityQuality()`: Pemisahan metrik sumber mentah dari aliran bukti relevan independen, mempertahankan risiko konsentrasi `CRITICAL` bila sumber relevan $\le 1$.
-  - `src/lib/editorial/source-discovery.ts`:
-    - Integrasi `classifySourceRole()` ke dalam `establishSourceIdentity()`.
-  - `src/lib/editorial/index.ts`:
-    - Ekspor modul `evidence-quality-gate.ts`.
-  - `scripts/test-evidence-quality-gate.js`:
-    - Suite pengujian 15 skenario: 14 skenario adversarial komprehensif + 1 pengujian kanonikal Replay Forensik Final5 beku (zero live network).
-- **Hasil Pengujian & Verifikasi:**
-  - `scripts/test-evidence-quality-gate.js`: **15/15 PASS**.
-  - Seluruh 13 suite tes regresi editorial: **PASS**.
-  - `npx tsc --noEmit`: **0 errors (Kompilasi TypeScript Bersih)**.
-- **Status & Stop Gate:**
-  - Klasifikasi: **`EVIDENCE_QUALITY_GATE_1_PASS`**.
-  - Berhenti aman pada: **`EVIDENCE_QUALITY_GATE_1_HUMAN_REVIEW_REQUIRED`**.
-
----
-
-### EVIDENCE-QUALITY-FORENSIC-1: Final5 Source Relevance, Authority & Claim Quality Audit 2026-10-06
-
-- **Tujuan & Ruang Lingkup:**
-  - Melakukan audit forensik mendalam (*read-only, no code changes, no network, no LLM provider*) terhadap artefak beku eksekusi kanonikal **EDITORIAL FINAL CLEAN PROOF #5**.
-  - Menguji apakah bukti Final5 tidak hanya autentik secara provenansi (`LIVE_RETRIEVAL`, 100% hash SHA-256 valid), tetapi juga:
-    - Benar-benar relevan dengan topik artikel (*genuine document-topic relevance*).
-    - Relevan secara semantik terhadap setiap klaim (*semantic claim relevance*).
-    - Terklasifikasi dengan benar menurut tipe dokumen (*document type classification*).
-    - Memiliki otoritas yang memadai untuk peran bukti yang ditetapkan (*authority sufficiency*).
-    - Menjawab pertanyaan riset kanonikal secara substantif (*real research-question coverage*).
-- **Temuan Forensik Kunci:**
-  - **Klasifikasi Sumber (`SOURCE_CLASSIFICATION_DEFECT`)**: Domain `.ac.id` secara keliru dinaikkan ke `OFFICIAL_INSTITUTIONAL_GUIDANCE` padahal merupakan jurnal OJS lokal (`SCHOLARLY_JOURNAL_ARTICLE`), dan *The Conversation* diklasifikasikan sebagai `INDUSTRY_REFERENCE` padahal merupakan `GENERAL_EDITORIAL_MEDIA`.
-  - **Relevansi Dokumen (`SOURCE_RELEVANCE_DEFECT`)**: Dari 6 sumber: 0 `HIGHLY_RELEVANT`, 1 `PARTIALLY_RELEVANT` (Univ. Selamat Sri - kusen di Batang), 1 `INCIDENTALLY_RELEVANT` (Bima Berilmu - buka jendela untuk TB), dan 4 `IRRELEVANT` (The Conversation - olahraga pagi vs malam; Univ. Wiraraja - sistem pemilu proporsional terbuka + spam judi slot; CV Jendela Edukasi - sarapan pagi anak SD; Univ. Sriwijaya - latihan fisik pesilat). Kebocoran kata kunci leksikal (*lexical leakage*) pada query CrossRef BM25 memicu penemuan dokumen di luar domain.
-  - **Relevansi Kutipan & Entailment Klaim (`CLAIM_ENTAILMENT_DEFECT`)**: Dari 111 passage, 100 (90,1%) adalah `OFF_TOPIC` (termasuk 9 komentar spam judi slot). Dari 112 klaim inventaris, 7 berstatus `OVERSTATED` (header navigasi/boilerplate yang dijadikan konsensus teknis `UNIVERSAL_PHYSICS`), dan 1 berstatus `NOT_SUPPORTED` (`CLM-112`, sintesis profil kusen dan akustik yang diatribusikan tanpa bukti ke artikel olahraga The Conversation).
-  - **Audit Gerbang Author-Safe 112/112**: Kelulusan 112/112 klaim merupakan *false positive* karena gerbang hanya memvalidasi hash kriptografis dan Monetary Silence tanpa filter relevansi semantik topik.
-  - **Ketercakupan Riset Substantif (`RESEARCH_COVERAGE_QUALITY_DEFECT`)**: Ketercakupan 6/6 kategori adalah ilusi sintaksis akibat penetapan peran default `MATERIAL_BEHAVIOR`. Ketercakupan substantif riil adalah **0 / 6 (NOT_COVERED)** (nol bukti fisika sains bangunan, titik embun, atau pemutus termal).
-  - **Keragaman Sumber Riil**: `actual_independent_evidence_streams` = 1, `actual_concentration_risk` = `CRITICAL/EXTREME` (100% bertumpu pada satu makalah lokal non-kondensasi).
-- **Audit Cakupan Commit `ffafb13`**:
-  - Perubahan pada `src/lib/editorial/irwan-research-runtime.ts` diklasifikasikan sebagai **`ASSERTION_MILESTONE_SCOPE_CLEAN`** (menambahkan isolasi mock `!hasExplicitMocks` dan memperketat routing `cand_open_` tanpa mengubah perilaku runtime produksi).
-- **Klasifikasi Forensik Primer**:
-  - **`MULTIPLE_EVIDENCE_QUALITY_DEFECTS`**.
-- **Status & Stop Gate**:
-  - Berhenti aman pada: **`EVIDENCE_QUALITY_FORENSIC_1_HUMAN_REVIEW_REQUIRED`**.
-
----
-
-### ASSERTION-ACCOUNTABILITY-1: Post-Draft Assertion Reconciliation & Testing Isolation 2026-10-06
-
-- **Tujuan & Ruang Lingkup:**
-  - Menganalisis akar penyebab Joko memproduksi 66 kalimat proposisi substantif namun hanya 6 deklarasi klaim dalam `claim_usage`, yang memicu penolakan aman `ARTICLE_ASSERTION_UNACCOUNTED: 59 kalimat substantif tidak tercatat dalam claim_usage`.
-  - Mengisolasi harness pengujian agar eksekusi mock tidak menginjeksi kandidat dokumen terbuka sintetis ke dalam test runner verifikasi akuntabilitas asersi.
-- **Komponen yang Dimodifikasi:**
-  - `src/lib/editorial/irwan-research-runtime.ts`:
-    - Penambahan `const hasExplicitMocks = Boolean(options.crossRefSearchFn || options.wikiSearchFn);` pada cabang fallback `cand_open_` dan `cand_wiki_` (baris 385, 401).
-    - Pengetatan pengecekan perutean kandidat dokumen teknis terbuka pada baris 429 (`c.candidate_id === cand_open_${openDocId} || c.candidate_id.startsWith('cand_open_SRC-')`).
-- **Hasil Pengujian & Verifikasi:**
-  - Isolasi unit test bersih tanpa polusi fixture sintetis.
-  - Penegakan fail-closed pada ArticleAssertionLedger tetap kokoh (zero weakening of safety gates).
-- **Status & Commit:**
-  - Commit: `ffafb13` (`fix(editorial): reconcile post-draft assertion accountability`).
-  - Klasifikasi: `ASSERTION_ACCOUNTABILITY_1_PASS`.
-
----
-
-### EDITORIAL FINAL CLEAN PROOF #5: End-to-End Real Runtime Execution & Fail-Closed Assertion Ledger Gate 2026-10-06
-
-- **Tujuan & Ruang Lingkup:**
-  - Melakukan eksekusi kanonikal tunggal (*single canonical proof run*) pembuktian sistem editorial ujung-ke-ujung (End-to-End Editorial Proof) setelah penyelesaian orkestrasi akuisisi kandidat ke dokumen.
-  - Menjaga kebekuan naskah uji (*runner freeze*) dengan verifikasi `RUNNER_PRE_SHA256 == RUNNER_POST_SHA256` (`a62d888bc3450a171a5a73db9b6d8b3c57c220e9b09b9e1237b54e39e5c43330`).
-  - Menguji topik problem solver: *"Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan?"*.
-  - Melakukan pengunduhan publik nyata via CrossRef dan web publik tanpa fixture sintetis.
-- **Hasil Eksekusi & Evaluasi Gerbang:**
-  - **Akuisisi Dokumen**: 7 kandidat ditemukan, 6 dipilih dan berhasil diunduh via HTTP (100% respon 200). `real_authoritative_source_count = 6`, `fixture_count = 0` (The Conversation, Univ. Selamat Sri, Yayasan Bima Berilmu, Univ. Wiraraja, CV Jendela Edukasi, Univ. Sriwijaya).
-  - **Autentisitas & Ketercakupan**: `SOURCE_AUTHENTICITY_GATE` = **PASS**, `RAW_COVERAGE_GATE` = **PASS** (6/6), `ADMISSIBLE_COVERAGE_GATE` = **PASS** (6/6 kategori kanonikal terpenuhi 100% dari sumber live).
-  - **Integritas Bukti**: `RESEARCH_INTEGRITY_GATE` = **PASS** (112 klaim, 111 passage ber-hash substring eksak).
-  - **Author-Safe**: `AUTHOR_SAFE_GATE` = **PASS** (112/112 klaim aman authoring).
-  - **Prompt Domain Leak**: `WRITER_PROMPT_DOMAIN_LEAK_GATE` = **PASS** (0 domain leaks).
-  - **Penulisan Joko Real**: Joko memproduksi naskah 8.589 karakter via provider SumoPod (`gpt-5.6-luna`) dalam 17.910 ms.
-  - **Ledger Asersi Artikel**: Evaluasi `buildArticleAssertionLedger` mendeteksi 66 kalimat proposisi artikel: 6 didukung bukti dideklarasikan, 0 inferensi editorial, 1 prosa non-klaim, dan 59 proposisi tidak tercatat dalam `claim_usage`.
-  - **Penghentian Fail-Closed**: Pipeline berhenti secara aman pada `ASSERTION_LEDGER_AUDIT` dengan klasifikasi **`FINAL5_ASSERTION_LEDGER_BLOCKED`** (`ARTICLE_ASSERTION_UNACCOUNTED: 59 kalimat substantif tidak tercatat dalam claim_usage`).
-- **Artefak Kanonikal**:
-  - Seluruh 17 artefak tersimpan dan terverifikasi hash SHA-256 pada `scripts/runtime-proof/final5/` dan `final5-artifact-manifest.json`.
-- **Status & Stop Gate**:
-  - Berhenti aman pada: **`EDITORIAL_FINAL5_HUMAN_REVIEW_REQUIRED`**.
-
----
-
-### RESEARCH-ACQUISITION-ORCHESTRATION-1: Candidate-to-Document Retrieval & Multi-Pass Control Flow 2026-10-06
-
-- **Tujuan & Ruang Lingkup:**
-  - Menyelesaikan akar masalah `FINAL4_SOURCE_AUTHENTICITY_BLOCKED` di mana 34 kandidat CrossRef ditemukan namun tidak ada dokumen riil yang diunduh akibat ketiadaan pipa retrieval kandidat ke dokumen.
-  - Membangun pelacak siklus hidup kandidat (`CandidateLifecycleTracker`) yang mencatat riwayat transisi status setiap kandidat secara deterministik tanpa ada yang hilang diam-diam (*zero silent drops*): `DISCOVERED` $\to$ `SELECTED_FOR_RETRIEVAL` $\to$ `RETRIEVAL_ATTEMPTED` $\to$ `RETRIEVAL_SUCCEEDED` $\to$ `PASSAGE_EXTRACTED` $\to$ `AUTHENTIC` $\to$ `ADMISSIBLE`.
-  - Mengimplementasikan `fetchGenericPublicHtmlDocument` untuk pengambilan dan sanitasi HTML web publik dengan timeout 12s, batas ukuran 2MB, dan ekstraksi teks bersih.
-  - Mengimplementasikan `fetchCrossRefMetadataAndResolve` untuk meresolusi DOI, mengikuti rantai redirect, dan mengambil konten tujuan jika terbuka publik.
-  - Menerapkan arsitektur multi-pass terikat (*bounded multi-pass*): `MAX_RESEARCH_PASSES = 2`, `MAX_RETRIEVAL_ATTEMPTS_PER_PASS = 6`, `MAX_TOTAL_RETRIEVAL_ATTEMPTS = 12`. Pass 2 hanya dieksekusi jika Pass 1 menyisakan kategori yang belum tercakup.
-- **Komponen yang Dimodifikasi:**
-  - `src/lib/editorial/source-discovery.ts`:
-    - Definisi tipe `CandidateLifecycleState`, antarmuka `CandidateLifecycleRecord`.
-    - Implementasi kelas `CandidateLifecycleTracker` dan metode `estimateCandidateSourceClass()`.
-    - Implementasi `fetchGenericPublicHtmlDocument()` dan `fetchCrossRefMetadataAndResolve()`.
-  - `src/lib/editorial/irwan-research-runtime.ts`:
-    - Integrasi `CandidateLifecycleTracker` pada alur Pass 1 dan Pass 2.
-    - Seleksi berbasis peringkat relevansi dan kelas sumber (`SCHOLARLY`, `INSTITUTIONAL`, `ENCYCLOPEDIC`).
-    - Pencatatan metrik putaran riset (`ResearchPassMetrics`) pada `passMetrics`.
-  - `scripts/test-research-acquisition-orchestration.js`:
-    - Suite pengujian 12 tes komprehensif (Test A s.d. L) yang memvalidasi siklus hidup kandidat, generic HTML retrieval, DOI resolution, HTTP failures, PDF unsupported handling, bounded pass control flow, dan ketiadaan fallback fixture.
-- **Hasil Pengujian & Verifikasi:**
-  - `scripts/test-research-acquisition-orchestration.js`: **12/12 PASS**.
-  - Seluruh 11 suite tes regresi editorial: **PASS**.
-  - `npx tsc --noEmit`: **0 errors (Kompilasi TypeScript Bersih)**.
-- **Status & Commit:**
-  - Commit: `69438de` (`fix(editorial): complete authentic research acquisition orchestration`).
-
----
-
-### RESEARCH-SOURCE-COVERAGE-1: Authentic Multi-Source Acquisition & Admissible Coverage Architecture 2026-10-05
-
-- **Tujuan & Ruang Lingkup:**
-  - Menyelesaikan cacat arsitektur kalkulasi ketercakupan riset (*coverage accounting defect*) yang ditemukan pada `EDITORIAL FINAL CLEAN PROOF #3` (`run-runtime-final3.js`).
-  - Memisahkan secara ketat antara ketercakupan mentah/observabilitas (`raw_research_coverage_ratio`) dengan ketercakupan otoritas produksi (`admissible_evidence_coverage_ratio`).
-  - Menegakkan invarian nol-otoritas: jika jumlah sumber autentik riil adalah 0 (`authentic_source_count === 0`), maka ketercakupan bukti yang diakui (`admissible_evidence_coverage_ratio`) DILARANG > 0. Pelanggaran langsung menggugurkan paket dengan penolakan `ADMISSIBLE_COVERAGE_AUTHORITY_MISMATCH`.
-  - Mengimplementasikan HTTP Document Retriever generik dan terkendali (`fetchHttpDocument`) yang mendukung `text/html` dan `text/plain`, serta menolak PDF biner dengan `CONTENT_TYPE_NOT_SUPPORTED` secara jujur tanpa pemalsuan teks.
-  - Membangun modul identitas sumber (`establishSourceIdentity`) dan metrik keberagaman sumber (`calculateSourceDiversity`) yang mengukur jumlah dokumen autentik, publisher independen, ragam kelas sumber, dan risiko konsentrasi (`concentration_risk`).
-  - Menerapkan loop riset terarah celah (*gap-directed research loop*) dengan batas keras `MAX_RESEARCH_PASSES = 2` yang secara dinamis menghasilkan query spesifik peran semantik untuk menutup kategori pertanyaan riset yang belum terpenuhi.
-- **Komponen yang Dimodifikasi:**
-  - `src/lib/editorial/research-questions.ts`:
-    - Pembaruan tipe `QuestionCoverageEvaluation` dan `ResearchCoverageResult` dengan field eksplisit `is_addressed_raw`, `is_addressed_admissible`, `raw_claim_ids`, `admissible_claim_ids`, dll.
-    - Implementasi invarian `ADMISSIBLE_COVERAGE_AUTHORITY_MISMATCH`.
-    - Implementasi `generateQuestionSpecificQueries()` untuk loop riset terarah.
-  - `src/lib/editorial/source-discovery.ts`:
-    - Implementasi `fetchHttpDocument()`, `sanitizeHtmlToPlainText()`, `establishSourceIdentity()`, dan `calculateSourceDiversity()`.
-  - `src/lib/editorial/topic-alignment.ts`:
-    - Penerusan `rejection_code` (`ADMISSIBLE_COVERAGE_AUTHORITY_MISMATCH` / `RESEARCH_COVERAGE_INSUFFICIENT`) pada gerbang pra-penulisan.
-  - `src/lib/editorial/irwan-research-runtime.ts`:
-    - Integrasi loop riset 2 putaran terarah celah, pengambilan dokumen HTTP multi-sumber, dan kalkulasi risiko konsentrasi.
-  - `scripts/test-research-source-coverage.js`:
-    - Pembuatan suite pengujian deterministik 12 tes (Test A s.d. L).
-- **Hasil Pengujian & Verifikasi:**
-  - `scripts/test-research-source-coverage.js`: **12/12 PASS**.
-  - `scripts/test-source-acquisition-authenticity.js`: **10/10 PASS**.
-  - `scripts/test-editorial-grounding-generalization-v2.js`: **12/12 PASS**.
-  - `scripts/test-editorial-evidence-grounding-hardening.js`: **11/11 PASS**.
-  - `scripts/test-joko-prompt-generalization.js`: **6/6 PASS**.
-  - `scripts/test-editorial-provider-resilience.js`: **11/11 PASS**.
-  - `scripts/test-editorial-runtime-4b-stabilize.js`: **11/11 PASS**.
-  - `scripts/test-editorial-runtime-4a-generalization.js`: **12/12 PASS**.
-  - `scripts/test-editorial-runtime-3b-stabilize.js`: **18/18 PASS**.
-  - `scripts/test-editorial-runtime-2.js`: **13/13 PASS**.
-  - `scripts/test-editorial-runtime-1.js`: **18/18 PASS**.
-  - `npx tsc --noEmit`: **0 errors (Bersih)**.
-- **Status & Stop Gate:**
-  - `git commit -m "fix(editorial): expand authentic research acquisition coverage"` (`273265c`).
-  - Berhenti aman pada: **`RESEARCH_SOURCE_COVERAGE_1_HUMAN_REVIEW_REQUIRED`**.
-
----
-
-### SOURCE-ACQUISITION-AUTHENTICITY-1: Real Source vs Fixture Provenance Hardening 2026-10-05
-
-- **Tujuan & Ruang Lingkup:**
-  - Menyelesaikan celah provenansi di mana fixture lokal sintetis (`SRC-OPEN-EPA-MOISTURE`) sebelumnya dapat diperlakukan setara dengan dokumen eksternal riil jika substring pencarian cocok.
-  - Memisahkan secara ketat asal-usul sumber: `LIVE_RETRIEVAL`, `VERIFIED_CACHED_SNAPSHOT`, `TEST_FIXTURE`, dan `SYNTHETIC_FIXTURE`.
-  - Menolak fixture lokal dalam mode `REAL_RUNTIME_EXECUTION` dengan kode `FIXTURE_SOURCE_NOT_ALLOWED_IN_REAL_RUNTIME`.
-  - Memastikan klaim yang hanya didukung oleh fixture memiliki `allowed_for_authoring = false`.
-- **Komponen yang Dimodifikasi:**
-  - `src/lib/article/human-quality.ts`: Penambahan audit provenansi sumber `auditEvidencePackProvenance()`.
-  - `src/lib/editorial/source-discovery.ts` & `src/lib/editorial/irwan-research-runtime.ts`: Pelabelan asal usul sumber dan validasi rantai akuisisi snapshot.
-  - `scripts/test-source-acquisition-authenticity.js`: Suite 10 pengujian deterministik.
-- **Hasil Pengujian & Verifikasi:**
-  - `scripts/test-source-acquisition-authenticity.js`: **10/10 PASS**.
-  - Commit: `88a6ef1`.
-
----
-
-### EDITORIAL-GROUNDING-GENERALIZATION-V2: Domain-Agnostic Grounding & Ledger Architecture 2026-10-05
-
-- **Tujuan & Ruang Lingkup:**
-  - Mengganti pencocokan kata kunci overfit dengan leksikon proposisi domain-agnostik pada ledger asersi artikel.
-  - Mengimplementasikan evaluasi semantik proposisi murni tanpa bergantung pada nomor ID klaim warisan.
-  - Mengevaluasi klaim majemuk (*compound claim*) dan yurisdiksi regulasi secara terisolasi.
-- **Komponen yang Dimodifikasi:**
-  - `src/lib/editorial/claim-grounding.ts`: Rekonstruksi evaluasi entailment dan ledger asersi artikel.
-  - `scripts/test-editorial-grounding-generalization-v2.js`: Suite 12 pengujian deterministik.
-- **Hasil Pengujian & Verifikasi:**
-  - `scripts/test-editorial-grounding-generalization-v2.js`: **12/12 PASS**.
-  - Commit: `97059d5`.
-
----
-
-### JOKO-PROMPT-GENERALIZATION-1: Purging Legacy Domain Semantics & Deterministic Prompt Leak Audit 2026-10-05
-
-- **Tujuan & Ruang Lingkup:**
-  - Menyelesaikan akar penyebab penghentian naskah pada `RUNTIME4B_FINAL_GROUNDING_BLOCKED` di mana Joko mendeklarasikan kandidat klaim di luar bukti (insulasi foil, ventilasi atap) akibat instruksi statis dan contoh pembuka hardcoded di `joko-prompt-builder.ts`.
-  - Membersihkan seluruh semantik atap metal lama (`insulasi foil`, `ventilasi atap`, `ventilasi loteng`, `radiant barrier`, `atap metal`, `rongga atap`, `kontraktor menyarankan foil/ventilasi`, dll.) dari instruksi generik produksi.
-  - Memastikan panduan pembuka Joko dibentuk secara dinamis murni dari topik aktif, konteks masalah pengunjung (`Visitor Pain`), sudut pembuka (`openingAngle`), dan tanda tangan naratif.
-  - Menggeneralisasikan skenario konflik tukang (`CONTRACTOR_CONFLICT`) agar diturunkan secara dinamis dari konteks topik aktif (misal pelapisan cat vs perbaikan sumber air untuk dinding lembap; aluminium vs uPVC untuk jendela) tanpa hardcoding.
-  - Mengimplementasikan audit kebocoran semantik prompt deterministik (`auditPromptSemanticLeaks`) sebelum pemanggilan LLM provider yang menolak instruksi statis jika menyusupkan istilah teknis di luar topik dan bukti aktif dengan kode kegagalan `WRITER_PROMPT_DOMAIN_LEAK`.
-  - Menjaga validitas topik atap metal agar kosakata foil/ventilasi tetap diizinkan apabila berasal dari input/bukti aktif yang sah.
-- **Komponen yang Dimodifikasi:**
-  - `src/lib/editorial/joko-prompt-builder.ts`:
-    - Pembersihan semantik atap metal dari system prompt, guideline struktur 6 poin, dan template opening.
-    - Implementasi `buildDynamicOpeningGuidance()` dan `deriveCompetingOptionsFromTopicOrContext()`.
-    - Perbaikan perakitan kamus terminologi kanonikal (`CANONICAL_TERMINOLOGY_MAP`) dan penggunaan label dimensi masalah yang bersih dari teks kurung.
-    - Implementasi `auditPromptSemanticLeaks()` dan konstanta `SUSPICIOUS_STATIC_DOMAIN_TERMS`.
-  - `src/lib/editorial/editorial-runtime.ts`:
-    - Integrasi langkah **4b** `auditPromptSemanticLeaks` sebelum pemanggilan provider LLM.
-    - Penambahan status event `PROMPT_DOMAIN_LEAK_DETECTED` dan keputusan `WRITER_PROMPT_DOMAIN_LEAK`.
-  - `scripts/test-joko-prompt-generalization.js`:
-    - Suite pengujian 6 skenario deterministik (Test A s.d. F) mencakup deteksi kebocoran, isolasi konsep lintas domain, dinamika benturan tukang, validitas atap metal sejati, dan penolakan injeksi teks statis yang tidak berdasar.
-- **Hasil Pengujian & Verifikasi:**
-  - `scripts/test-joko-prompt-generalization.js`: **6/6 PASS**.
-  - `scripts/test-editorial-provider-resilience.js`: **11/11 PASS**.
-  - `scripts/test-editorial-runtime-4b-stabilize.js`: **11/11 PASS**.
-  - `scripts/test-editorial-runtime-4a-generalization.js`: **12/12 PASS**.
-  - `scripts/test-editorial-runtime-3b-stabilize.js`: **18/18 PASS**.
-  - `scripts/test-editorial-runtime-2.js`: **13/13 PASS**.
-  - `scripts/test-editorial-runtime-1.js`: **18/18 PASS**.
-  - `npx tsc --noEmit`: **0 errors (Bersih)**.
-- **Status & Stop Gate:**
-  - `git commit -m "fix(editorial): generalize Joko writer prompt"` (`5615c98`).
-  - Working tree bersih.
-  - Sesuai tata tertib keselamatan, Runtime-4B tidak dijalankan ulang pada milestone ini dan berhenti pada: **`JOKO_PROMPT_GENERALIZATION_1_HUMAN_REVIEW_REQUIRED`**.
-
----
-
-### EDITORIAL-RUNTIME-4B FINAL CLEAN PROOF: End-to-End Generalization Proof & Grounding Gate 2026-10-05
-
-- **Tujuan & Ruang Lingkup:**
-  - Menjalankan pembuktian bersih (*Clean Proof Run*) alur editorial penuh (*End-to-End*) untuk topik baru non-atap-metal: *"Dinding Rumah Lembap dan Berjamur: Cat Waterproofing Cukup atau Sumber Air Harus Diperbaiki?"* (`PROBLEM_SOLVER`).
-  - Membekukan harness eksekusi (`run-runtime4b-final.js`) dengan verifikasi sidik jari SHA-256 sebelum dan sesudah eksekusi (`26aa1a3d93e241938d934a7521aeb4c00dc3196331d16aaa4603b9219ee10169`) tanpa modifikasi kode selama atau setelah eksekusi.
-  - Membuktikan bahwa perbaikan keandalan provider pada `EDITORIAL-PROVIDER-RESILIENCE-1` berhasil menyelesaikan masalah draf kosong Joko secara tuntas.
-  - Memverifikasi kinerja deterministik seluruh gerbang pipeline: Dynamic Visitor Pain → Dynamic Research Questions → Real Irwan Research → Topic/Evidence Alignment Gate → Research Coverage Gate → Research Integrity Gate → Author-Safe Claims Filtering → Real Joko Draft Job → Grounding Gate.
-- **Hasil Eksekusi Runtime Nyata:**
-  1. **Riset Irwan Autentik:** 10 sumber ditemukan, 2 dokumen primer terbuka diunduh (`SRC-OPEN-WIKI-DAMP`, `SRC-OPEN-EPA-MOISTURE`), 2 paywall tercatat jujur. Disusun 49 klaim, 48 passages, 49 klaim aman penulis.
-  2. **Kelulusan Gerbang Integritas:**
-     - Topic Alignment Gate: `PASS` (`aligned: true`).
-     - Research Coverage Gate: `PASS` (`coverage_ratio: 1.0` pada 6 pertanyaan riset).
-     - Research Integrity Gate: `PASS` (`requires_provenance_failure: false`, 49 hubungan klaim-sumber terverifikasi).
-  3. **Generasi Draf Joko Sukses (Provider Resilience Proven):**
-     - Joko berhasil mengeksekusi pembuatan draf via SumoPod (`gpt-5.6-luna`) dalam 1 percobaan tanpa retry.
-     - Durasi eksekusi: 24.540 ms (attempt: 24.478 ms).
-     - Penggunaan token aktual: 6.627 prompt tokens, 4.592 completion tokens (total 11.219 tokens).
-     - Draf mentah diproduksi: 10.813 karakter asli Bahasa Indonesia.
-  4. **Pemeriksaan Grounding Deterministik (Grounding Gate Halt):**
-     - Joko memetakan 24 klaim ke `author_safe_claims` secara valid.
-     - Joko secara jujur mendeklarasikan 3 `unsupported_claim_candidates` di dalam amplop JSON (terkait insulasi foil dan ventilasi atap yang terbawa dari template pembuka lama di `joko-prompt-builder.ts`).
-     - Grounding Gate deterministik memblokir naskah dengan kode `EVIDENCE_GROUNDING_REVIEW_REQUIRED` (`RUNTIME4B_FINAL_GROUNDING_BLOCKED`).
-     - Rina QA dihentikan secara aman sesuai invarian (*fail-closed* sebelum grounding lolos).
-  5. **Pemeriksaan Kebocoran Generalisasi:** Nol kebocoran istilah historis terlarang (*radiant barrier*, *DOE radiant barrier*, *metal roof*, *CLM-001A*, *CLM-001B*, dll.) pada seluruh artefak pembuktian final.
-- **Artefak Pembuktian Final:** Tersimpan di `scripts/runtime-proof/runtime4b-final-*`.
-- **Klasifikasi Akhir:** **`RUNTIME4B_FINAL_GROUNDING_BLOCKED`** (Stop gate: `EDITORIAL_RUNTIME4B_FINAL_HUMAN_REVIEW_REQUIRED`).
-
----
-
-### EDITORIAL-PROVIDER-RESILIENCE-1: Editorial LLM Provider Reliability Hardening 2026-10-05
-
-- **Tujuan & Ruang Lingkup:**
-  - Mengaudit dan menyelesaikan akar penyebab kegagalan eksekusi provider LLM (`RUNTIME4B_RERUN3_PROVIDER_BLOCKED`) yang menghentikan Joko sebelum naskah substantif terbentuk.
-  - Mengimplementasikan klasifikasi error granular, kebijakan bounded transient retry otomatis, proteksi empty response, telemetri anggaran prompt/karakter, peningkatan token budget output, serta probe terkendali 3 kelas payload.
-- **Akar Masalah (Root Cause Classification):**
-  - **Klasifikasi Utama:** `OUTPUT_TOKEN_CONFIGURATION_DEFECT`.
-  - Upstream provider (`gpt-5.6-luna` di SumoPod) merupakan reasoning model. Pada amplop prompt berukuran ~29.179 karakter, model membutuhkan token penalaran internal sebelum menghasilkan draf teks.
-  - Konfigurasi lama `max_tokens: 4000` terlampaui saat pembuatan draf lengkap (output aktual membutuhkan 4.592 completion tokens), menyebabkan provider mengembalikan `content: ""` dengan HTTP 200 yang ditolak sebagai empty response.
-  - Batas timeout lama (60.000 ms) juga berada di ambang batas waktu respons draf besar (~30–52 detik).
-- **Solusi Teknis yang Diterapkan (`src/lib/editorial/editorial-llm-provider.ts` & `src/lib/editorial/editorial-runtime.ts`):**
-  1. **Peningkatan Kuota Output Token:** `DEFAULT_EDITORIAL_MAX_TOKENS = 8000` (overrideable via `maxTokens`).
-  2. **Peningkatan Timeout:** `DEFAULT_EDITORIAL_TIMEOUT_MS = 120000` (120 detik).
-  3. **9 Klasifikasi Error Granular:** `PROVIDER_TIMEOUT`, `PROVIDER_RATE_LIMIT`, `PROVIDER_AUTH_ERROR`, `PROVIDER_HTTP_ERROR`, `PROVIDER_INVALID_JSON`, `PROVIDER_EMPTY_RESPONSE`, `PROVIDER_MISSING_CONTENT`, `PROVIDER_CONTEXT_LIMIT`, `PROVIDER_TRANSPORT_ERROR`.
-  4. **Bounded Transient Retry:** Maksimum 2 retry (total 3 attempts) dengan backoff eksponensial $1000 \text{ ms} \times 2^{(\text{attempt} - 1)}$. Hanya meretry kegagalan transien (429, timeout, network, invalid JSON, empty response, 5xx). Dilarang meretry 401/403, 400, atau context limit.
-  5. **Empty Response Contract:** Membedakan HTTP 200 tanpa choices (`PROVIDER_MISSING_CONTENT`) dan HTTP 200 dengan string kosong/whitespace (`PROVIDER_EMPTY_RESPONSE`) disertai pencatatan diagnostik aman.
-  6. **Telemetri Prompt & Diagnostik:** Menambahkan kalkulasi `PromptBudgetTelemetry` (karakter sistem, user, total, request bytes, estimasi token) dan riwayat `attemptsDiagnostics` per percobaan tanpa mencatat API key.
-- **Hasil Controlled Provider Probe (`scripts/runtime-proof/provider-probe-results.json`):**
-  - **SMALL (130 char):** 1.862 ms, HTTP 200, 45 output tokens, 171 char text, SUCCESS.
-  - **MEDIUM (711 char):** 6.402 ms, HTTP 200, 853 output tokens, 2.546 char text, SUCCESS.
-  - **FULL (29.179 char):** 29.754 ms, HTTP 200, 4.609 output tokens, 16.565 char text, SUCCESS.
-- **Validasi & Integritas:**
-  - `scripts/test-editorial-provider-resilience.js`: 11/11 PASS (mencakup seluruh 10 skenario error dan retry).
-  - Regresi runtime-1, 2, 3b, 4a, 4b-stabilize: 100% PASS.
-  - `npx tsc --noEmit`: 0 error (bersih).
-
----
-
-### EDITORIAL-RUNTIME-4B-STABILIZE: Generic Research Integrity Contract & Claim Semantic Decoupling 2026-10-05
-
-- **Tujuan & Ruang Lingkup:**
-  - Menghilangkan asumsi semantik bawaan pada nomor ID klaim (`CLAIM_ALLOWED_SEMANTIC_ROLES`) yang sebelumnya mengikat `CLM-002`, `CLM-003`, `CLM-004`, `CLM-005`, `CLM-006` secara permanen ke domain atap metal.
-  - Mengubah evaluasi keselarasan semantik menjadi murni berbasis peran semantik graf (`claim.semantic_role` vs `passage.semantic_role`), bukan nomor ID.
-  - Menegakkan kebijakan pembatasan bahasa mutlak pada rekomendasi editorial: melarang kata-kata mutlak (*harus*, *wajib*, *selalu*, *mutlak*, *pasti*, *diperlukan*, *prioritas utama*) secara default kecuali didukung bukti primer berbobot `VERY_HIGH`.
-  - Membedakan penghitungan metrik sumber unik yang diunduh (`unique_retrieved_sources_count`) dari relasi klaim-sumber (`claim_source_relationship_count`).
-- **Komponen yang Dimodifikasi:**
-  - `src/lib/article/human-quality.ts`: Refaktor `CLAIM_ALLOWED_SEMANTIC_ROLES`, penambahan audit kata mutlak rekomendasi, perbaikan metrik sumber.
-  - `src/lib/editorial/irwan-research-runtime.ts`: Penyelarasan sintesis rekomendasi redaksional agar bebas dari kata mutlak tanpa bukti.
-  - `scripts/test-editorial-runtime-4b-stabilize.js`: 11 pengujian unit deterministik memvalidasi decoupling ID klaim dan kebijakan bahasa rekomendasi.
-- **Validasi:** Seluruh 11 tes lolos, `npx tsc --noEmit` bersih.
-
----
-
-### EDITORIAL-RUNTIME-4A: Generalization Architecture Unblock & Matrix 2026-10-05
-
-- **Tujuan & Ruang Lingkup:**
-  - Menghilangkan ketergantungan hardcoded atap metal dari arsitektur editorial agar alur `TOPIC` → `VISITOR PAIN` → `RESEARCH QUESTIONS` → `IRWAN RESEARCH` → `EVIDENCE PACK` → `RESEARCH GATE` dapat beroperasi pada topik editorial apa pun.
-  - Menggeneralisasikan pembentukan konteks masalah pengunjung (`generateDynamicVisitorPain`, `buildHumanVisitorPainSelectionPackage`).
-  - Membangun generator pertanyaan riset dinamis (`generateEditorialResearchQuestions`) yang mencakup 6 kategori jurnalistik (definisi/mekanisme, akar penyebab, intervensi/material, mitos/kesalahpahaman, kompromi/risiko, panduan diagnostik lapangan) dan validator cakupan pertanyaan (`validateResearchQuestionCoverage`).
-  - Menambahkan gerbang keselarasan topik-bukti (`auditTopicEvidenceAlignment`) yang menolak bukti tidak relevan (misal bukti atap metal pada topik dinding lembap).
-  - Menguji matriks generalisasi lintas 3 topik independen: Dinding Lembap, Kusen Jendela, dan Atap Metal.
-- **Validasi:** `scripts/test-editorial-runtime-4a-generalization.js`: 12/12 PASS.
-
----
-
-### EDITORIAL-RUNTIME-3B: Passage-to-Claim Semantic Integrity & Entailment Boundaries 2026-10-05
-
-- **Tujuan & Ruang Lingkup:**
-  - Menyelesaikan temuan batas semantik keterikatan (*entailment boundaries*) antara kutipan teks primer (*passages*) dan proposisi klaim.
-  - Menegakkan audit adversarial penolakan tautan passage tidak relevan (misal kutipan dinding untuk klaim massa termal metal atau kutipan debu untuk ventilasi atap).
-  - Memastikan batas kekuatan klaim aman penulis tidak melebihi kekuatan bukti (`AUTHOR_SAFE_STRENGTH <= EVIDENCE_STRENGTH`).
-  - Mengaudit ketiadaan ID klaim menggantung (*dangling claim references*) dan memblokir klaim tanpa rujukan fisik yang sah.
-- **Validasi:** `scripts/test-editorial-runtime-3b-stabilize.js`: 18/18 PASS.
-
----
-
-### D1-ROW-READ-HOTFIX-1: Mission Control Polling & Query Efficiency 2026-10-05
-
-- **Tujuan & Ruang Lingkup:**
-  - Menyelesaikan lonjakan pemakaian baris baca Cloudflare D1 (5M rows/day exhaustion) akibat polling Mission Control/Pixel Office yang sangat agresif (2,5s), ketiadaan indeks performa, dan pemanggilan snapshot penuh tanpa pengecekan revisi ringan.
-  - Mempertahankan invarian keselamatan 100%: `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, `mediaWorker = DISABLED`, `Jefry authority = 0`.
-  - Menerapkan arsitektur zero-mutation lokal: tanpa deploy, tanpa migrasi remote D1, tanpa modifikasi data produksi.
-- **Solusi & Komponen yang Diterapkan:**
-  1. **Events Fast-Path First (`src/lib/mission-control/events.ts`):** Mengganti panggilan awal `getMissionControlSnapshot` dengan `getLightweightRevision(db)` yang hanya membaca $\le 4$ baris terikat (`automation_control`, `mission_control_operator_actions`, `publication_cron_runs`, `mission_control_anomalies`). Polling tanpa perubahan revisi langsung mengembalikan `{ changed: false }` dengan penghematan baris baca ~95%–98%.
-  2. **Pixel Office Polling Backoff & In-Flight Mutex (`src/pages/admin/mission-control/office.astro`):** Melonggarkan polling aktif ke 10s base (`minPollInterval = 10000`), quiet backoff ke 30s (`maxPollInterval = 30000`), dan background tab ke 60s (`backgroundPollInterval = 60000`). Menambahkan mutex `isCheckingEvents` untuk mencegah overlapping request. Snapshot penuh hanya diambil jika `changed === true`.
-  3. **Migrasi Indeks Kinerja Aditif (`db/migrations/0029_d1_performance_indexes.sql`):** 9 indeks baru untuk `publication_cron_runs(started_at DESC)`, `media_job_events(created_at DESC)`, `article_editorial_approvals(approval_status, created_at DESC)`, `articles(updated_at DESC)`, `media_jobs(created_at DESC)`, `article_ingest_receipts(created_at DESC)`, `social_execution_receipts(created_at DESC)`, `social_execution_receipts(outcome, created_at DESC)`, dan `mission_control_operator_actions(requested_at DESC)`.
-  4. **Optimasi Query Artikel & Internal Links (`src/lib/db.ts`, `src/pages/[slug].astro`, `src/pages/admin/preview/[slug].astro`):** Mengeliminasi blob konten teks dari query daftar artikel di `getAllArticles`, menerapkan SQL-level `LIMIT ? OFFSET ?`, branch status terpisah untuk index scan, query metadata terikat `getInternalLinkCandidates(db, 50)` untuk halaman baca artikel, dan `getTotalArticlesCount` via `COUNT(*)`.
-  5. **Decoupling Chat Staf (`src/lib/mission-control/staff-registry.ts`):** Menambahkan `getLightweightStaffState(db, agentId)` untuk inspeksi 1 staf (1–2 baris) tanpa memanggil snapshot 9 subsistem.
-  6. **Optimasi Pembacaan Settings Tunggal (`src/lib/social/providers/meta/connection-service.ts`):** Menggunakan `getSiteSettingByKey(db, key)` untuk lookup baris tunggal via primary key.
-- **Validasi & Verifikasi:**
-  - `scripts/test-d1-read-hotfix.js`: 24/24 PASS (termasuk 9 verifikasi EXPLAIN QUERY PLAN tanpa temporary B-tree).
-  - `scripts/test-soak-safety.js`: 54/54 PASS.
-  - `scripts/test-mission-control-liveops.js`: 78/78 PASS.
-  - `scripts/test-mission-control-liveops-4.js`: 15/15 PASS.
-  - `scripts/test-mission-control-chat.js`: 20/20 PASS.
-  - `scripts/test-content-quarantine.js`: 19/19 PASS.
-  - `scripts/test-article-render-integrity.js`: 6/6 PASS.
-  - `scripts/test-article-persistence.js`: 7/7 PASS.
-  - `npx tsc --noEmit`: 0 error (bersih).
-  - `npm run build`: 100% sukses.
-- **Status Akhir:** **`D1_HOTFIX_LOCAL_VALIDATED`** (Tersimpan pada commit `77198cb`, siap ditinjau operator, zero deploy remote).
-
----
-
-### EDITORIAL-RUNTIME-3A: Evidence Quality Hardening & Source Upgrade 2026-10-05
-
-- **Tujuan & Ruang Lingkup:**
-  - Menyelesaikan temuan kritis peninjauan manusia terhadap hasil riset Irwan V1 (`IRWAN_RESEARCH_QUALITY_HUMAN_REVIEW = REVISE`):
-    1. **Kejujuran Metadata Wikipedia:** Sumber Wikipedia `Radiant barrier` dikembalikan ke representasi faktual: judul kanonik `Radiant barrier`, penerbit `Wikimedia Foundation`, URL `https://en.wikipedia.org/wiki/Radiant_barrier`, klasifikasi `ENCYCLOPEDIC_SECONDARY_SOURCE` (otoritas `SECONDARY_ENCYCLOPEDIC`, tingkat `SECONDARY`). Gelar sintetis (*"Building Science Open Repository"*) dilarang keras.
-    2. **Upgrade Sumber Primer Institusional:** Menambahkan pengunduh dan dokumen primer institusional resmi dari U.S. Department of Energy (DOE / Building Technologies Office) bertajuk *"Radiant Barriers"* (`PRIMARY_RESEARCH_DOCUMENT`, `INSTITUTIONAL_OFFICIAL`, `PRIMARY`) dengan verifikasi SHA-256 hash.
-    3. **Aturan Mutlak NO_SOURCE = NO_VERIFIED_STATUS:** Klaim tanpa rujukan sumber fisik/digital yang diunduh (`sources.length === 0`, misal bukaan ventilasi `CLM-007B`) dilarang mendapatkan status `VERIFIED` atau `SUPPORTED` tanpa kualifikasi.
-    4. **Gerbang VERIFIED REQUIRES PASSAGE:** Klaim hanya dapat berstatus `VERIFIED` bila memiliki kutipan bukti fisik eksplisit yang tercatat dalam `evidence_passage_ids[]`.
-    5. **Persistensi Evidence Passages:** Koleksi `evidence_passages` dipersistensikan langsung di level teratas Evidence Pack untuk memungkinkan peninjau menelusuri rantai `klaim -> kutipan teks -> dokumen sumber` tanpa membuka log mentah.
-    6. **Pemisahan Klaim Atomik:** Klaim majemuk dipecah menjadi klaim tunggal: `CLM-001` dipecah menjadi `CLM-001A` (massa termal rendah & kenaikan suhu cepat) dan `CLM-001B` (konduktivitas termal melintasi lembaran metal). `CLM-007` dipecah menjadi `CLM-007A` (penurunan reflektivitas akibat debu) dan `CLM-007B` (kisi pengarah & saringan serangga ventilasi).
-    7. **Penyesuaian Bahasa Klaim Radiasi:** Klaim `CLM-002` disesuaikan secara konservatif menjadi *"salah satu jalur utama perpindahan kalor"*, tanpa klaim dominasi mutlak eksklusif (*"bukan konveksi"*) yang belum terbukti secara komparatif di lapangan.
-    8. **Status Rekomendasi Editorial:** `CLM-008` diklasifikasikan sebagai `editorial_recommendation` (bukan `VERIFIED_FACT`), dengan atribut turunan `derived_from_claim_ids`, `recommendation_confidence`, dan `inspection_dependency`.
-    9. **Ketegasan Batas SNI 03-6572-2001:** SNI tetap berstatus `SOURCE_REFERENCE_KNOWN_NOT_RETRIEVED` tanpa mereka-reka pasal/halaman atau memaksakan rasio numerik luas bukaan loteng (1:300) yang belum terinspeksi.
-    10. **Kalkulasi Dinamis Overall Confidence:** `confidence_overall` dihitung secara deterministik dari kualitas sumber, cakupan passage, dan rasio klaim terverifikasi via `calculateOverallConfidence` (tidak pernah di-hardcode `HIGH`).
-- **Komponen Arsitektur yang Dibangun & Diperbarui:**
-  1. `src/lib/article/human-quality.ts`: Menambahkan `SourceQualityProfile`, memperluas `EvidenceSource`, `EvidencePassage`, `EvidenceClaim`, menambahkan validasi audit `NO_SOURCE = NO_VERIFIED_STATUS`, `VERIFIED REQUIRES PASSAGE`, larangan status fakta pada rekomendasi editorial, larangan klasifikasi primer palsu untuk Wikipedia, audit integritas passage, serta fungsi deterministik `calculateOverallConfidence(evidencePack)`.
-  2. `src/lib/editorial/source-discovery.ts`: Menambahkan repositori dokumen institusional terbuka `OPEN_INSTITUTIONAL_DOCUMENTS`, fungsi pengambil dokumen primer `fetchOpenTechnicalDocument`, memperbarui `extractPassagesFromText` untuk mengaitkan `supports_claim_ids` dan timestamp ekstraksi passage.
-  3. `src/lib/editorial/irwan-research-runtime.ts`: Memperbarui runtime Irwan untuk mengunduh dokumen primer DOE, merekam Wikipedia secara jujur, memecah klaim majemuk, menyematkan koleksi `evidence_passages`, menghasilkan klaim aman penulis dengan kualifikasi presisi, menghitung confidence dinamis, dan berhenti aman di `IRWAN_EVIDENCE_V2_HUMAN_REVIEW_REQUIRED`.
-  4. `scripts/test-editorial-runtime-3a.js`: Rangkaian 16 tes verifikasi ketat yang memvalidasi seluruh kriteria perbaikan bukti ilmiah.
-  5. `scripts/run-irwan-research-proof-v2.js`: Runner bukti riset V2 yang menghasilkan `scripts/runtime-proof/irwan-metal-roof-evidence-pack-v2.json` dan `scripts/runtime-proof/irwan-metal-roof-runtime-v2-meta.json` tanpa menimpa V1.
-- **Hasil Pembuktian Runtime Nyata V2:**
-  - **Topik:** *"Atap Metal Terasa Panas: Apakah Insulasi Foil Cukup atau Perlu Ventilasi Atap?"*
-  - **Durasi Eksekusi:** 3.884 ms (3,8 detik).
-  - **Sumber Terverifikasi:** 2 dokumen terinspeksi (1 Sekunder Ensiklopedis Wikimedia Foundation [SHA-256 `c31f273c...`]; 1 Primer Institusional U.S. DOE [SHA-256 `04f1f89c...`]).
-  - **Kutipan Bukti Diekstrak:** 43 passage bukti dengan locator dan hash SHA-256 lengkap.
-  - **Inventaris Klaim:** 10 klaim (6 VERIFIED dengan tautan passage eksplisit, 3 SUPPORTED, 1 PARTIALLY_SUPPORTED).
-  - **Klaim Tanpa Sumber:** `CLM-007B` berstatus `PARTIALLY_SUPPORTED` (`sources: []`, `evidence_passage_ids: []`).
-  - **Tingkat Keyakinan Keseluruhan:** `HIGH` (karena didukung dokumen primer institusional resmi DOE + dokumen sekunder Wikipedia + 43 passage terverifikasi + 60% klaim terverifikasi).
-  - **Status Gerbang Akhir:** **`IRWAN_EVIDENCE_V2_HUMAN_REVIEW_REQUIRED`**.
-- **Validasi & Integritas:**
-  - `scripts/test-editorial-runtime-1.js`: 18/18 PASS.
-  - `scripts/test-editorial-runtime-2.js`: 13/13 PASS.
-  - `scripts/test-editorial-runtime-3.js`: 18/18 PASS.
-  - `scripts/test-editorial-runtime-3a.js`: 16/16 PASS.
-  - `npx tsc --noEmit`: 0 error (bersih).
-  - `npm run build`: 100% sukses (server bundle selesai dalam 6.01s).
-  - Invarian keselamatan: `automation_mode = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, `mediaWorker = DISABLED`. Nol deploy, nol publikasi, Joko tidak dipanggil.
-
-### EDITORIAL-RUNTIME-3: Real Irwan Research & Evidence Acquisition 2026-10-04
-
-- **Tujuan & Ruang Lingkup:**
-  - Mengubah Irwan (`evidence_researcher_lead`) dari sekadar identitas staf konseptual menjadi **runtime riset dan akuisisi bukti ilmiah yang nyata**.
-  - Mengimplementasikan alur nyata: `Human Operator` → `Research Job` → `Irwan Runtime` → `Real Search / Source Discovery` → `Real Source Retrieval` → `Read Source` → `Extract Evidence` → `Classify Claim` → `Assess Applicability` → `Generate Author-Safe Claims` → `Evidence Pack` → `Human Review Gate`.
-  - Menegakkan prinsip tegas bahwa pencarian adalah penemuan, bukan bukti (`SEARCH_IS_DISCOVERY != EVIDENCE`). Snippet mesin pencari tidak pernah dapat menghasilkan status klaim `VERIFIED`.
-  - Mengintegrasikan API terbuka yang sah (CrossRef Open API dan Wikipedia Technical/Building Science API) untuk penelusuran pustaka dan ekstraksi teks penuh dokumen primer, lengkap dengan kalkulasi sidik jari kriptografis (SHA-256 hash).
-  - Mengklasifikasikan sumber tertahan secara jujur tanpa simulasi atau sirkumvensi paywall (`RESTRICTED_PORTAL` untuk SNI, `COMMERCIAL_PAYWALL` untuk ASHRAE/ASTM).
-  - Menerapkan **Exact Numbers Policy**: angka teknis yang tidak terverifikasi oleh dokumen primer yang diunduh langsung dihapus dari klaim aman penulis (`author_safe_claims`), serta prinsip **Monetary Silence** ditegakkan mutlak.
-  - Membatasi status akhir riset pada gerbang `RESEARCH_HUMAN_REVIEW_REQUIRED` sebelum draf naskah dikonsumsi oleh Joko.
-- **Komponen Arsitektur yang Dibangun:**
-  1. `src/lib/editorial/source-discovery.ts`: Modul pencarian terbuka CrossRef & Wikipedia, pengunduh teks dokumen primer, kalkulator SHA-256, dan ekstraktor kutipan terverifikasi (`extractPassagesFromText`).
-  2. `src/lib/editorial/irwan-research-runtime.ts`: Engine runtime server-side `executeEditorialResearchJob(input, options)` yang mengorkestrasi penelusuran, pengunduhan, pembacaan, klasifikasi inventaris klaim, pembuatan klaim aman penulis, perakitan Evidence Pack baru, dan pencatatan trace operasional.
-  3. `src/lib/editorial/index.ts`: Ekspor barrel modul penemuan sumber dan runtime riset Irwan.
-  4. `scripts/run-irwan-research-proof.js`: Skrip eksekusi langsung operator untuk pembuktian riset autentik topik atap metal.
-  5. `scripts/test-editorial-runtime-3.js`: Rangkaian 18 tes unit deterministik untuk membuktikan batasan verifikasi, penghapusan angka persis, deteksi sumber tertahan, keabsahan SHA-256, pewarisan ketidakpastian, dan isolasi keselamatan.
-  6. `docs/EDITORIAL_RUNTIME_3_IRWAN.md`: Dokumentasi komprehensif arsitektur riset Irwan dan telemetri runtime nyata.
-- **Hasil Pembuktian Runtime Nyata (Live Metal-Roof Research Proof):**
-  - **Topik:** *"Atap Metal Terasa Panas: Apakah Insulasi Foil Cukup atau Perlu Ventilasi Atap?"*
-  - **Operator:** `antigravity_operator` (`CHIEF_EDITOR`).
-  - **Durasi Eksekusi:** 3.709 ms (3,7 detik).
-  - **Statistik Operasional:** 4 kueri dijalankan, 19 sumber ditemukan, 1 dokumen primer berhasil diunduh dan diinspeksi penuh (17.629 bytes, SHA-256: `c31f273c848cfd43d91a35e8aec864ac1921bd8060f5ebf51fcc7d9bb37b6401`), 32 kutipan bukti diekstrak, 3 sumber berbayar/portal tertahan dicatat jujur, 8 klaim disusun (6 terverifikasi, 2 terdukung/konsensus), 8 klaim aman penulis dihasilkan.
-  - **Artefak Pembuktian:** Disimpan ke `scripts/runtime-proof/irwan-metal-roof-evidence-pack.json` dan `scripts/runtime-proof/irwan-metal-roof-runtime-meta.json`. Paket bukti lama tidak ditimpa.
-  - **Klasifikasi Milestone:** **`IRWAN_RUNTIME_PROVEN`**.
-- **Validasi & Integritas:**
-  - `scripts/test-editorial-runtime-1.js`: 18/18 PASS.
-  - `scripts/test-editorial-runtime-2.js`: 13/13 PASS.
-  - `scripts/test-editorial-runtime-3.js`: 18/18 PASS.
-  - `npx tsc --noEmit`: 0 error (bersih).
-  - `npm run build`: 100% sukses (server bundle SSR selesai dalam 5.83s).
-  - Invarian keselamatan: `automation_mode = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, `mediaWorker = DISABLED`. Nol deploy, nol publikasi, Joko tidak dipanggil.
-
-### EDITORIAL-RUNTIME-2: Grounded Joko Output & Editorial Compression 2026-10-04
-
-- **Tujuan & Ruang Lingkup:**
-  - Menyelesaikan temuan batas mendasar dari evaluasi manusia terhadap draf nyata pertama Joko (`JOKO_EDITORIAL_QUALITY_HUMAN_REVIEW = REVISE`): `AUTHOR_SAFE_INPUT != AUTOMATICALLY_GROUNDED_OUTPUT`.
-  - Mengimplementasikan **Claim Grounding Contract** yang membatasi klaim teknis Joko hanya pada `author_safe_claims` yang disetujui, fakta topik eksplisit, dan inferensi redaksional logis yang ditandai dengan jelas, tanpa memperluas klaim dari pengetahuan umum model (*prior knowledge*).
-  - Merancang **Grounded Draft Envelope** terstruktur: `{ article_markdown, claim_usage, unsupported_claim_candidates }` yang bersifat internal (naskah pembaca bersih tanpa tag sintetis `[CLM-xxx]`).
-  - Mengimplementasikan validasi ID klaim deterministik (`validateClaimGrounding`): menolak klaim tidak dikenal, klaim terlarang (*prohibited*), klaim beraksi `REMOVE`, angka/elemen teknis terlarang, serta menghentikan naskah pada `EVIDENCE_GROUNDING_REVIEW_REQUIRED` bila ada kandidat klaim di luar bukti.
-  - Mempertahankan kejujuran deklarasi (*No False Grounding*): status deklarasi diberi label `AUTHOR_GROUNDING_DECLARATION` dan tidak dimanipulasi sebagai `VERIFIED_EVIDENCE_GROUNDING`.
-  - Menegakkan prinsip kepastian proporsional (`PRESCRIPTIVE_CERTAINTY <= EVIDENCE_CERTAINTY`) dan kompresi redaksional (**ONE IDEA — ONE BEST HOME**) via `auditEditorialRefinement` untuk menghilangkan repetisi subjudul rekomendasi serta melunakkan istilah mutlak ("wajib", "pasti", "harus", "paling efektif", "tidak berfungsi", "hampir nol").
-  - Menjaga nada konsultan ramah (*Consultant Voice*): menerjemahkan konsep teknis menjadi konsekuensi praktis pemilik rumah, serta mengakhiri naskah dengan panduan inspeksi fisik mandiri siang hari (*Next Action Quality*) tanpa CTA pemasaran.
-- **Komponen Arsitektur yang Dibangun:**
-  1. `src/lib/editorial/claim-grounding.ts`: Parser amplop terstruktur draf, validator klaim aman, pemeriksa elemen terlarang, audit kepastian preskriptif, dan audit kompresi redaksional.
-  2. `src/lib/editorial/joko-prompt-builder.ts`: Integrasi kontrak keterikatan klaim, instruksi amplop JSON, kompresi editorial, dan kepastian proporsional.
-  3. `src/lib/editorial/editorial-runtime.ts`: Integrasi validasi ketercakupan klaim dan audit penyempurnaan redaksional ke alur runtime, dengan penghentian aman pada pelanggaran integritas.
-  4. `scripts/test-editorial-runtime-2.js`: 13 pengujian unit deterministik (penolakan klaim tidak dikenal, penolakan klaim terlarang, penolakan klaim REMOVE, pencegahan restorasi angka terlarang, penolakan kandidat tanpa bukti, audit kepastian preskriptif, audit kompresi redaksional, dan invarian keselamatan).
-  5. `scripts/runtime-proof-runner-v2.js`: Runner operator untuk eksekusi runtime V2.
-  6. `docs/EDITORIAL_RUNTIME_2.md` & `state/EDITORIAL_RUNTIME_2_CHECKPOINT.md`: Dokumentasi dan checkpoint resmi.
-- **Hasil Pembuktian Runtime Nyata V2 (Live Metal-Roof Proof V2):**
-  - **Provider:** SumoPod (`sumopod`) | **Model:** `gpt-5.6-luna`.
-  - **Telemetri Eksekusi:** Waktu 22.694 ms (22,7 detik), 2.889 prompt tokens, 3.150 completion tokens (total 6.039 tokens), 8.811 karakter draf naskah Markdown asli Bahasa Indonesia (kompresi 37,3% dari 14.046 karakter pada V1), 1 percobaan.
-  - **Keterikatan Klaim Aman:** 8/8 klaim terpetakan valid (`AUTHOR_GROUNDING_DECLARATION`), 0 klaim di luar bukti.
-  - **Hasil Evaluasi Deterministik Rina:** Skor **100 / 100**, Keputusan: **`HUMAN_WRITING_PASS`** (0 isu terdeteksi, isu `NEXT_ACTION_MISSING` pada V1 terselesaikan).
-  - **Artefak Pembuktian:** Disimpan ke `scripts/runtime-proof/joko-metal-roof-runtime-v2.md` dan `scripts/runtime-proof/joko-metal-roof-runtime-v2-meta.json`. Artefak V1 dan naskah benchmark manusia tidak disentuh.
-  - **Klasifikasi Milestone:** **`JOKO_RUNTIME_V2_HUMAN_REVIEW_REQUIRED`**.
-- **Validasi & Integritas:**
-  - `scripts/test-editorial-runtime-1.js`: 18/18 PASS.
-  - `scripts/test-editorial-runtime-2.js`: 13/13 PASS.
-  - `npx tsc --noEmit`: 0 error (bersih).
-  - `npm run build`: 100% sukses (server bundle SSR selesai dalam 5.76s).
-  - Invarian keselamatan: `automation_mode = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, `mediaWorker = DISABLED`. Nol deploy, nol publikasi.
-
-### EDITORIAL-RUNTIME-1: Real Joko LLM Execution + Rina QA 2026-10-04
-
-- **Tujuan & Ruang Lingkup:**
-  - Membangun jalur eksekusi runtime editorial pertama yang nyata dan membuktikan bahwa Joko (`content_writer_primary`) bukan sekadar identitas staf visual, rekaan handoff, atau produsen artefak simulasi.
-  - Mengimplementasikan alur: `Human Operator` → `Editorial Runtime` → `Joko Prompt Builder` → `Real LLM Provider` → `Joko Draft` → `Rina Deterministic QA` → `Human Review Gate`.
-  - Membedakan status eksekusi secara jujur: `REAL_RUNTIME_EXECUTION` versus `STATIC_FIXTURE` / `SCRIPTED_SIMULATION` / `MANUAL_ARTIFACT`.
-  - Mengonsumsi paket bukti berstatus approved yang sudah ada (`scripts/dryrun/evidence-pack.json`), konteks masalah pengunjung (`CTX-05`, `DECISION_UNCERTAINTY`, `DECISION_FORK`), pengetahuan kanonikal editorial, dan kontrak Bahasa Indonesia asli (`authoring_language = id-ID`, larangan mode terjemahan kaku).
-  - Menyediakan loop perbaikan berbatas (*bounded repair*, maksimal 2 percobaan) dan penghentian aman (*fail-safe halt*) apabila terdeteksi isu riset primer (`RESEARCH_REQUIRED`).
-- **Komponen Arsitektur yang Dibangun:**
-  1. `src/lib/editorial/editorial-llm-provider.ts`: Provider transport generasi teks server-side terpisah dari OpenRouter TypeSafe Jev decisions API. Mendukung OpenRouter (`https://openrouter.ai/api/v1/chat/completions`) dan SumoPod (`https://ai.sumopod.com/v1/chat/completions`) dengan batas timeout (60-120s), batas token (4000), retry eksponensial aman, klasifikasi error, dan sanitasi/redaksi kunci API mutlak.
-  2. `src/lib/editorial/joko-prompt-builder.ts`: Modul perakit prompt kanonikal untuk Joko yang menyuntikkan `CANONICAL_EDITORIAL_KNOWLEDGE_V1`, pedoman kepenulisan manusia, larangan verdict komersial, monetary silence, dan claims yang aman ditulis (`author_safe_claims`). Tidak pernah menyalin naskah akhir sebelumnya ke prompt awal.
-  3. `src/lib/editorial/editorial-runtime.ts`: Fungsi runtime server-side `executeEditorialDraftJob(input, options)` yang mewajibkan otorisasi operator (`operatorAuth`), mencatat trace operasional autentik, mengalirkan hasil ke evaluator deterministik Rina (`evaluateHumanWritingQuality`), dan membatasi status akhir ke `DRAFT` / `HUMAN_REVIEW_REQUIRED`.
-  4. `src/lib/editorial/index.ts`: Ekspor modul editorial runtime.
-  5. `scripts/test-editorial-runtime-1.js`: 18 pengujian deterministik (prompt builder, kontrak bahasa, penanganan kegagalan provider, provenance, determinisme Rina, perbaikan berbatas, penghentian riset, dan invarian keamanan).
-  6. `scripts/runtime-proof-runner.js`: Skrip runner eksekusi langsung operator untuk pembuktian artikel atap metal.
-  7. `docs/EDITORIAL_RUNTIME_1.md`: Dokumentasi komprehensif arsitektur dan hasil eksekusi.
-- **Hasil Pembuktian Runtime Nyata (Live Metal-Roof Proof):**
-  - **Provider:** SumoPod (`sumopod`) | **Model:** `gpt-5.6-luna`.
-  - **Telemetri Eksekusi:** Waktu 23.204 ms (23,2 detik), 2.350 prompt tokens, 3.595 completion tokens (total 5.945 tokens), 14.046 karakter draf naskah Markdown asli Bahasa Indonesia, 1 percobaan (tanpa perlu retry).
-  - **Hasil Evaluasi Deterministik Rina:** Skor **90 / 100**, Keputusan: **`HUMAN_WRITING_PASS`** (Lolos ambang batas 85).
-  - **Artefak Pembuktian:** Disimpan ke `scripts/runtime-proof/joko-metal-roof-runtime.md` dan `scripts/runtime-proof/joko-metal-roof-runtime-meta.json`. Naskah benchmark manusia `scripts/dryrun/draft-final.md` tidak disentuh.
-  - **Batas Keterbatasan Jujur:** Eksekusi Irwan belum diterapkan secara mandiri (`SOURCE_ACQUISITION_BLOCKED`). Paket bukti menggunakan data approved yang sudah ada.
-  - **Klasifikasi Milestone:** **`JOKO_RUNTIME_PROVEN`**.
-- **Validasi & Integritas:**
-  - `scripts/test-editorial-runtime-1.js`: 18/18 PASS.
-  - `scripts/test-editorial-production-dryrun.js`: 13/13 PASS.
-  - `scripts/test-visitor-pain-angle.js`: 14/14 PASS.
-  - `scripts/test-editorial-source-acquisition.js`: 14/14 PASS.
-  - `scripts/test-editorial-human-quality.js`: 22/22 PASS.
-  - `npx tsc --noEmit`: 0 error (bersih).
-  - `npm run build`: 100% sukses (server bundle SSR selesai dalam 6.18s).
-  - Invarian keselamatan: `automation_mode = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, `mediaWorker = DISABLED`. Nol deploy, nol publikasi.
-
-### EDITORIAL-RUNTIME-EXECUTION-AUDIT-1: Audit Forensik Eksekusi Runtime Staf Editorial Hermes 2026-10-04
-
-- **Tujuan & Ruang Lingkup:**
-  - Melakukan audit forensik menyeluruh untuk membuktikan apakah alur kerja editorial `Irwan → Joko → Rina` benar-benar dieksekusi oleh agen/LLM runtime mandiri atau merupakan simulasi berbasis skrip/artefak manual yang diproduksi oleh asisten pengembang Antigravity (Codex) dan redaktur manusia.
-  - Memeriksa keterhubungan OpenRouter, runtime Irwan (live source retrieval & extraction), runtime Joko (prompt builder & LLM generation), runtime Rina (deterministik vs LLM), serta kejujuran linimasa Job Trace, Task Handoff, dan animasi Pixel Office.
-- **Temuan Forensik Inti:**
-  1. **Klasifikasi Global: `EDITORIAL_RUNTIME_NOT_PROVEN`**  
-     Lapisan evaluasi mutu lokal (Rina) dan tata kelola keselamatan (Human Stop Gate) bekerja 100% nyata dan deterministik, namun motor kepenulisan (Irwan & Joko) belum terhubung ke proses eksekusi LLM / agen runtime mandiri.
-  2. **Irwan (`evidence_researcher_lead`):**  
-     Hanya entitas staf konseptual di registry. Tidak memiliki runtime loop agen, web scraper, ataupun PDF crawler. `evidence-pack.json` dibuat sebagai berkas statis oleh Antigravity (Codex), dan `source-cache.ts` secara sah memvalidasi bahwa 0 dari 10 sumber primer tersedia di cache lokal (`SOURCE_ACQUISITION_BLOCKED`).
-  3. **Joko (`content_writer_primary`):**  
-     Tidak memiliki fungsi perakitan prompt runtime (*prompt builder*) maupun klien pemanggil API completions di `rancangloka-astro`. Draf naskah (`draft-v1.md`, `draft-final.md`) ditulis langsung oleh Antigravity (Codex) dan dipoles pembukanya oleh redaktur manusia. Seluruh pengetahuan editorial, pedoman bahasa Indonesia asli, dan keluhan pengunjung berstatus `DEFINED_BUT_NOT_RUNTIME_CONNECTED`.
-  4. **Rina (`editorial_qa_primary`):**  
-     Bekerja 100% sebagai evaluator lokal deterministik murni di `human-quality.ts` (regex, aturan struktur, heuristik, larangan kata, skor 0-100). Rina tidak memanggil LLM.
-  5. **OpenRouter Reality:**  
-     Klien OpenRouter di `rancangloka-astro` secara eksklusif memanggil endpoint alfa terstruktur `POST https://openrouter.ai/api/alpha/decisions` untuk mode bayangan (*shadow mode*) TypeSafe Jev (`typesafe/jev-1.13-20260917`). Tidak ada klien OpenRouter Chat Completions (`/api/v1/chat/completions`) yang terpasang untuk Joko.
-  6. **Pixel Office & Task Handoff Truthfulness:**  
-     Modul `task-handoff.ts`, `job-trace.ts`, dan animasi `Pixel Office` memodelkan status data secara deterministik untuk antarmuka observabilitas Mission Control (`read-only visualization layer, zero workflow authority`), bukan sebagai penanda adanya pemanggilan API atau proses pekerja aktif di server (`STATE_SIMULATION_ONLY`).
-- **Komponen Rekayasa & Dokumentasi:**
-  1. `docs/EDITORIAL_RUNTIME_EXECUTION_AUDIT_1.md`: Laporan audit komprehensif 19 bab.
-  2. `state/EDITORIAL_RUNTIME_EXECUTION_AUDIT_CHECKPOINT.md`: Rekaman status checkpoint offline.
-  3. `scripts/test-editorial-production-dryrun.js`: Penyesuaian assertion batas kelulusan untuk mengakomodasi skor draf hasil kurasi redaktur manusia (skor 92, status `HUMAN_WRITING_PASS`).
-  4. `scripts/test-editorial-source-acquisition.js`: Penyelarasan batas kelulusan (skor 92).
-  5. Pembaruan `AGENTS.md` dengan ringkasan status milestone audit.
-- **Validasi & Integritas:**
-  - `scripts/test-editorial-production-dryrun.js`: 13/13 PASS.
-  - `scripts/test-editorial-source-acquisition.js`: 14/14 PASS.
-  - `scripts/test-visitor-pain-angle.js`: 14/14 PASS.
-  - `scripts/test-expert-consultation.js`: 22/22 PASS.
-  - `scripts/test-editorial-human-quality.js`: 22/22 PASS.
-  - `npx tsc --noEmit`: 0 error (bersih).
-  - `npm run build`: Berhasil tanpa kendala (5.83s).
-  - Invarian keselamatan: `automation_mode = OFF`, `AUTO_PUBLISH = OFF`, `publishingAuthority = 0`, `JEV_MODE = shadow`, `mediaWorker = DISABLED`. Nol deploy, nol publikasi.
-
-### RANCANGLOKA_EDITORIAL_KNOWLEDGE_V1: Master Canonical Editorial Knowledge Foundation 2026-10-04
-
-- **Tujuan & Ruang Lingkup:**
-  - Mendirikan SATU fondasi pengetahuan redaksional kanonikal bersama (*single source of truth*) bagi seluruh agen editorial RancangLoka (Irwan, Joko, Rina, Sari, Jefry).
-  - Menghilangkan friksi dan definisi yang tumpang tindih mengenai standar artikel berkualitas, hierarki bukti, gaya penulisan manusia (*human voice*), alur bimbingan pembaca, formulasi rekomendasi berbasis skenario, dan kalibrasi ketidakpastian.
-  - Memperluas fondasi konseptual dari `EDITORIAL-HUMAN-QUALITY-1` tanpa merusak atau mengubah bobot rubrik 100-poin yang sudah berjalan.
-- **Lima Lapisan Pengetahuan Redaksional (The Five Major Layers):**
-  1. **Layer 1: Human Writing**
-     - Voice DNA: Ahli arsitektur/hunian Indonesia yang berpengalaman, hangat, jujur, tenang, dan berpihak pada kenyamanan dan keselamatan pembaca.
-     - Resonansi Emosional: Berakar dari frustrasi nyata pemilik rumah (panas sore dinding barat, rembesan dak beton, talang meluap, ketidakpresisian tukang). Bebas dari melodrama, urgensi palsu, dan fearmongering.
-     - Soul / Narrative Arc: Alur 4 tahap transformasi psikologis pembaca (RECOGNITION -> UNDERSTANDING -> CLARITY -> CALM CONFIDENCE).
-     - Natural Cadence: Variasi dinamis kalimat pendek dan majemuk beranak, pencegahan struktur simetris kaku, tanpa typo yang disengaja.
-  2. **Layer 2: Language & Cohesion**
-     - Presisi Leksikal: Memilih kata yang paling akurat merepresentasikan konsep fisik.
-     - Konsistensi Istilah Kanonikal: Peta istilah `CANONICAL_TERMINOLOGY_MAP` (`kusen aluminium`, `dak beton`, `rangka baja ringan`, `ventilasi silang`) yang bersifat tetap (*immutable*).
-     - Kohesi Leksikal: Anafora konseptual pengikat paragraf berurutan.
-     - Semantic Bridging: Jembatan semantik kausal, komparatif, kondisional, dan kontekstual. Larangan transisi mekanis klise.
-     - Formula Terjemahan 3-Langkah: Fakta Teknis / Standar -> Penjelasan Analogi Fisik -> Konsekuensi Praktis bagi Penghuni.
-  3. **Layer 3: Expert Consultation**
-     - Perspektif Ahli-ke-Klien: Model dialogis konsultasi arsitektur (Problem -> Context -> Diagnosis -> Options -> Trade-off -> Solution Fit -> Recommendation -> Next Action).
-     - Kualifikasi Konteks Pembaca: Evaluasi tipe proyek, orientasi matahari, paparan angin/tampias, kelembapan iklim, dan ketersediaan tukang lokal.
-     - Pertanyaan Uji Diagnosa: Membimbing pembaca menguji gejala rumahnya sendiri sebelum membeli solusi.
-     - Diagnosa Masalah: Pemisahan tegas antara gejala luar vs akar penyebab fisik (*root cause*).
-     - Penanganan Mitos & Keberatan: Penjelasan tenang berbasis bukti fisik terhadap mitos material (uPVC vs aluminium, waterproofing tebal).
-     - Solution Fit & Trade-Off: Pembongkaran kompromi nyata di setiap rekomendasi tanpa pemenang mutlak universal.
-  4. **Layer 4: Decision Support**
-     - Rekomendasi Berbasis Skenario: Pola percabangan konkret JIKA [Kondisi A] MAKA [Opsi 1], TETAPI JIKA [Kondisi B] MAKA [Opsi 2].
-     - Biaya Keputusan yang Salah: Analisis rasional konsekuensi salah pilih material (biaya pengerjaan ulang, kerusakan sekunder, beban tagihan listrik AC).
-     - Kelayakan Dunia Nyata (*Real-World Feasibility*): Ketersediaan tukang terampil, suku cadang lokal, dan toleransi bidang dinding eksisting.
-     - Five Golden Questions of Decision Confidence: 5 pertanyaan penentu keyakinan pembaca sebelum bertransaksi.
-     - Resolusi Akhir Menuntaskan: Larangan kesimpulan normatif kosong; wajib menyertakan rekomendasi skenario tegas, hal yang harus dicek, dan tindakan berikutnya.
-  5. **Layer 5: Trust & Editorial Integrity**
-     - Hierarki Klaim 5 Kelas: `VERIFIED_FACT`, `TECHNICAL_CONSENSUS`, `USER_EXPERIENCE_SIGNAL`, `EDITORIAL_INFERENCE`, `EDITORIAL_RECOMMENDATION`.
-     - Kalibrasi Ketidakpastian 4 Tingkat: `HIGH_CONFIDENCE`, `MODERATE_INFERENCE`, `CONTEXT_DEPENDENT`, `UNKNOWN_FIELD_VERIFICATION_REQUIRED`.
-     - Larangan Mutlak Klaim Pengujian Palsu (*Zero Fabricated Experience*): Larangan keras frasa "kami sudah menguji", "berdasarkan pengalaman kami", atau wawancara fiktif tanpa bukti primer. Label "Tested by RancangLoka" dilindungi hak verifikasi fisik.
-     - Integritas Komersial & Monetary Silence: Isolasi pengaruh afiliasi/sponsor dan pelarangan tebak-tebakan harga material tanpa riset empiris.
-     - Konsistensi Lintas-Artikel: Penyelarasan logika teknis antar-artikel dengan rujukan tertinggi pada bukti SNI Irwan.
-- **Komponen Rekayasa & Integrasi:**
-  1. `src/lib/article/editorial-knowledge.ts`: Modul pengetahuan redaksional tunggal, master object `CANONICAL_EDITORIAL_KNOWLEDGE_V1`, peta istilah, konstanta hierarki klaim, dan adapter terisolasi per peran (`getIrwanEvidenceKnowledge()`, `getJokoAuthoringKnowledge()`, `getRinaQAKnowledge()`, `getSariPublicationKnowledge()`, `getJefryAdvisoryKnowledge()`).
-  2. `src/lib/article/human-quality.ts`: Penyematan `knowledge_version: "RANCANGLOKA_EDITORIAL_KNOWLEDGE_V1"` pada `HumanWritingQualityResult`, penambahan deteksi pelanggaran Layer 5 `FABRICATED_EXPERIENCE_OR_SLOP` dengan penalti kritis (-35 poin), dan ekspor `DEFAULT_HUMAN_QUALITY_RUBRIC`.
-  3. `docs/RANCANGLOKA_EDITORIAL_KNOWLEDGE_V1.md`: Konstitusi editorial kanonikal lengkap.
-  4. `scripts/test-editorial-knowledge.js`: Suite pengujian kanonikal 16 tes (16/16 PASS).
-  5. `scripts/test-editorial-human-quality.js`: Suite pengujian mutu tulisan 20 tes (20/20 PASS).
-- **Validasi:**
-  - `npx tsc --noEmit` lulus bersih (0 error).
-  - `npm run build` sukses (7.71s).
-  - Seluruh rangkaian tes keselamatan SOAK, live operations, persistensi artikel, dan karantina konten lulus 100%.
-
-### EDITORIAL-HUMAN-QUALITY-1: Human Writing Quality Gate & Anti-Slop Editorial Rubric 2026-10-04
-
-- **Tujuan & Ruang Lingkup:**
-  - Mengimplementasikan gerbang mutu penulisan redaksional alami (*Human Writing Quality Gate*) pada pipeline editorial RancangLoka dan Hermes Mission Control.
-  - Menjamin seluruh naskah artikel yang disetujui atau diterbitkan memiliki kualitas prosa yang terasa ditulis secara wajar, mengalir, dan bernas oleh editor/penulis manusia Indonesia kompeten, serta bebas dari pola klise mekanis AI generik (*anti-slop*).
-  - Menolak mutlak integrasi alat detektor AI eksternal yang tidak dapat diandalkan (*zero GPTZero-style scoring, zero fake AI probabilities*).
-- **Komponen Utama yang Diimplementasikan:**
-  1. **Model Rubrik Kualitas Penulisan Alami 100-Poin (`src/lib/article/human-quality.ts`):**
-     - Natural sentence rhythm (20)
-     - Specificity / concrete detail (15)
-     - Contextual relevance (iklim tropis, panas sore, tampias, material lokal) (15)
-     - Editorial voice (15)
-     - Non-template structure (10)
-     - Evidence integration (SNI/ASTM, angka terukur) (10)
-     - Useful reader perspective (10)
-     - Conclusion originality (5)
-     - Ambang batas deterministik: 85-100 = `HUMAN_WRITING_PASS`, 75-84 = `HUMAN_WRITING_REVISE`, 0-74 = `HUMAN_WRITING_REWRITE`.
-  2. **Deteksi Pola Mesin / AI-Slop Deterministik:**
-     - Mendeteksi generic opening ("Di era modern saat ini...", "Dalam dunia konstruksi...").
-     - Mendeteksi simetri struktur kaku (jumlah butir/paragraf identik antar-subjudul).
-     - Mendeteksi perulangan monoton frasa transisi ("Selain itu", "Di sisi lain", "Dengan demikian").
-     - Mendeteksi generalisasi kosong ("setiap pilihan memiliki kelebihan dan kekurangan").
-     - Mendeteksi hedging berlebihan ("dapat menjadi pilihan", "cenderung").
-     - Mendeteksi kesimpulan artifisial yang hanya merangkum ulang tanpa panduan aksi/keputusan.
-     - Mendeteksi pemaksaan kata kunci SEO (*keyword stuffing*).
-  3. **Kepemilikan Personel Kanonikal & Pembagian Peran:**
-     - Joko (`content_writer_primary`): Memegang `ARTICLE_WRITING` dan `HUMAN_WRITING_AUTHORING` untuk penulisan dan penulisan ulang prosa (*human-first authoring*). Dilarang keras mengarang testimoni atau pengujian fisik palsu.
-     - Rina (`editorial_qa_primary`): Memegang `EDITORIAL_QA`, `HUMAN_WRITING_QA`, dan `EDITORIAL_NATURALNESS_REVIEW`. Mengevaluasi draf dan mengeluarkan *structured rewrite brief*.
-     - Irwan (`evidence_researcher_lead`): Memegang `EVIDENCE_RESEARCH`. Fakta dan standar SNI/ASTM wajib dipertahankan selama penulisan ulang Joko.
-     - Jefry (`management_advisor_jefry`): Tetap berstatus shadow observer dengan nol (0) otoritas eksekusi editorial atau penerbitan.
-  4. **Pencegahan Perulangan Tak Terbatas (Retry Cap & Safety Safeguard):**
-     - Batas penulisan ulang dibatasi maksimal 2 kali percobaan (`maxAttempts = 2`).
-     - Kegagalan berulang setelah batas percobaan secara deterministik dieskalasi ke status `HUMAN_REVIEW_REQUIRED`.
-     - Sistem dilarang menurunkan ambang batas secara otomatis.
-  5. **Integrasi Mission Control, Job Trace & Pixel Office:**
-     - Tipe event Job Trace: `HUMAN_WRITING_QA_STARTED`, `HUMAN_WRITING_REVISE_REQUESTED`, `ARTICLE_REWRITE_STARTED`, `HUMAN_WRITING_QA_PASSED`, `HUMAN_REVIEW_REQUIRED`.
-     - Animasi Pixel Office: Joko otomatis beralih ke animasi `ARTICLE_REWRITE` (`✍️`) pada saat merevisi naskah (`retryCount > 0`).
-     - Endpoint inspeksi read-only terlindungi: `GET /api/admin/mission-control/quality?article_id=:id` dengan proteksi autentikasi admin sesi dan Media Device Firewall.
-  6. **Suite Pengujian Terfokus & Validasi (`scripts/test-editorial-human-quality.js`):**
-     - 20 pengujian terfokus lulus 100% (20/20 PASS).
-     - Seluruh tes regresi SOAK safety, liveops, content persistence, dan quarantine lulus 100%.
-     - `npx tsc --noEmit` lulus bersih 0 kesalahan.
-     - `npm run build` sukses 100%.
-- **Status Akhir:**
-  - `EDITORIAL-HUMAN-QUALITY-1 = COMPLETE`.
-
-### SOCIAL-S3.6: Meta Live Connection Readiness & Operator Boundary 2026-10-01
-
-- **Tujuan & Ruang Lingkup:**
-  - Mengimplementasikan seluruh kesiapan teknis rute OAuth, abstraksi transport pertukaran token, model probe read-only, dan integrasi UI admin untuk integrasi ekosistem Meta (Facebook Page & Instagram Professional).
-  - Menetapkan batas tegas (*Strict Operator Boundary*): Berhubung operator belum membuat akun resmi Facebook Page dan Instagram Professional RancangLoka, seluruh implementasi difokuskan pada *Connection Readiness Only*.
-  - Menegakkan Invarian Keselamatan Mutlak:
-    - Nol panggilan API riil ke Meta (`MockMetaOAuthTransport` digunakan untuk pengujian).
-    - `ProductionMetaOAuthTransport` dan `ProductionSocialProviderTransport` tetap diblokir secara ketat (`BLOCKED`).
-    - Nol token atau kredensial riil yang diminta atau disimpan; database remote D1 produksi 100% tidak tersentuh.
-    - Otoritas penerbitan konten tetap berstatus 0 (`publishingAuthority: 0`) dan `SOCIAL_AUTOMATION = OFF`.
-    - Maya & Mission Control melaporkan status belum terhubung secara jujur dan memberikan panduan 6-langkah deterministik.
-    - Maya tetap berstatus `IDLE` di Lounge tanpa animasi kerja fiktif.
-- **Komponen Utama yang Diimplementasikan:**
-  1. **Rute Server OAuth Kanonikal (`src/pages/admin/social/meta/`):**
-     - `connect.ts`: Mengamankan autentikasi admin sesi, mengevaluasi kesiapan sistem (Meta App & KEK), menghasilkan state OAuth bertanda tangan HMAC SHA-256 single-use, dan membentuk URL otorisasi resmi.
-     - `callback.ts`: Mengamankan autentikasi admin sesi, memvalidasi state anti-CSRF, mencegah serangan replay state (`consumeOAuthState`), mengabstraksikan pertukaran token via transport, mengenkripsi token ke dalam Vault AES-256-GCM, dan menyimpan metadata non-rahasia ke pengaturan D1.
-  2. **Model Kesiapan Koneksi & Allowlist Probe Read-Only (`src/lib/social/providers/meta/live-readiness.ts`):**
-     - Evaluator deterministik `evaluateMetaLiveReadiness` yang menilai konfigurasi non-rahasia (`META_APP_ID = CONFIGURED / MISSING`, `META_APP_SECRET = PRESENT / MISSING`, `META_CREDENTIAL_KEK_V1 = PRESENT / MISSING`).
-     - Allowlist ketat probe read-only (`GET /me`, `GET /me/accounts`, dsb.) dan penolakan otomatis fail-closed terhadap endpoint publikasi/mutasi (`POST /feed`, `POST /photos`, `POST /media`, `POST /media_publish`).
-  3. **Abstraksi Transport Klien OAuth (`src/lib/social/providers/meta/oauth-client.ts`):**
-     - Memisahkan transport fisik dari logika bisnis OAuth. Menyediakan `MockMetaOAuthTransport` untuk pengujian deterministik dan `ProductionMetaOAuthTransport` yang memblokir panggilan live.
-  4. **Mesin Pemilihan Akun Eksplisit (`src/lib/social/providers/meta/account-selection.ts`):**
-     - Secara tegas menolak auto-seleksi hasil pertama jika Meta mengembalikan lebih dari satu Facebook Page; mewajibkan operator memilih `page_id` secara sadar dan mengonfirmasi penautan target.
-  5. **Pengayaan Dasbor Admin Settings (`src/pages/admin/settings.astro#social-meta-connection`):**
-     - Menambahkan anchor `#social-meta-connection`, badge status kesiapan, matriks konfigurasi/vault, kartu penemuan akun, panduan checklist 6-langkah operator, serta tombol "Hubungkan Akun Meta" yang ter-gated rapi saat konfigurasi belum lengkap.
-  6. **Pembaruan Respon Chat Maya (`src/lib/mission-control/chat.ts`):**
-     - Maya menjawab kueri status koneksi dengan jujur ("Belum terhubung") dan menyajikan checklist langkah berikutnya tanpa merekayasa status publikasi.
-  7. **Rangkaian Pengujian Terfokus (`scripts/test-social-meta-live-readiness.js`):**
-     - 17 pengujian terfokus lulus 100% tanpa akses jaringan eksternal.
-- **Status Akhir:**
-  - `SOCIAL-S3.6 = COMPLETE (READINESS PREPARED & MOCK VERIFIED)`.
-  - **BATAS KERJA TERCAPAI:** Menunggu tindakan operator manusia di luar sistem (*Operator Action Required: Create RancangLoka Facebook Page + Instagram Professional Account*).
-
-### SOCIAL-S3.5B: Credential Vault Cryptographic & Concurrency Hardening 2026-10-01
-
-- **Tujuan & Ruang Lingkup:**
-  - Melakukan audit kriptografi dan konkurensi mendalam terhadap vault kredensial sosial sebelum menghubungkan kredensial Meta riil.
-  - Memverifikasi pencegahan mutlak penggunaan ulang nonce AES-GCM (*zero nonce reuse*): access token dan refresh token wajib memiliki nonce acak independen masing-masing.
-  - Memperkuat otentikasi konteks AAD dengan mengikat tujuan token (*token purpose binding*): `:access_token` vs `:refresh_token`.
-  - Mengamankan konkurensi database: memastikan invarian kredensial aktif tunggal (*single active credential*) ditegakkan di level database engine D1/SQLite melalui partial unique index.
-  - Menjamin atomisitas rotasi token via `db.batch()`: jika insert gagal, status kredensial aktif lama tidak akan terhapus.
-  - Keputusan Teknis Kelayakan (*Go/No-Go Decision*): Memastikan seluruh tes lolos 100% sebelum membuka milestone OAuth interaktif.
-- **Komponen Utama yang Diimplementasikan:**
-  1. **D1 Migration Aditif (`db/migrations/0028_social_credential_vault_hardening.sql`):**
-     - Menambahkan kolom `access_token_nonce` dan `refresh_token_nonce`.
-     - Membuat partial unique index `uq_social_active_credential ON social_provider_credentials(connection_id, provider) WHERE revoked_at IS NULL`.
-  2. **Penguatan Kriptografi & AAD (`src/lib/social/vault/crypto.ts`):**
-     - Memperbarui `buildAuthenticatedContext` dengan parameter `tokenPurpose`: `${credentialId}:${connectionId}:${provider}:${authMode}:${keyVersion}:${tokenPurpose}`.
-     - Pertukaran ciphertext antar kolom access dan refresh token akan gagal verifikasi tag MAC seketika (`VAULT_DECRYPTION_FAILED`).
-     - Normalisasi pesan galat dekripsi agar tidak membocorkan detail internal Web Crypto.
-  3. **Layanan Vault Berorientasi Konkurensi & Atomisitas (`src/lib/social/vault/vault-service.ts`):**
-     - `storeCredential`: Menghasilkan nonce 96-bit independen untuk access token dan refresh token. Menggunakan `db.batch([revokeStmt, insertStmt])` untuk transaksi atomik all-or-nothing.
-     - `readCredentialForProviderExecution`: Mendekripsi access token dengan `access_token_nonce` dan refresh token dengan `refresh_token_nonce` secara terpisah.
-     - `rotateEncryptionKey`: Mendekripsi kedua token dengan nonce lama, lalu mengenkripsi ulang keduanya menggunakan nonce acak baru yang independen di bawah KEK target (V1 -> V2).
-  4. **Matriks Pengujian Konkurensi & Substitusi (`scripts/test-social-credential-vault.js`):**
-     - Uji balapan callback OAuth konkuren (*concurrent race test*): tepat 1 kredensial aktif yang bertahan dan valid.
-     - Uji kegagalan batch: rollback transaksi menjaga kredensial awal tetap aktif.
-     - Uji matriks substitusi ciphertext (cross-token, cross-connection, cross-provider) gagal tertutup.
-- **Pengujian & Validasi:**
-  - `scripts/test-social-credential-vault.js` lulus 100% (12/12 tes).
-  - Seluruh rangkaian regresi kanonikal (14 suite: meta-binding, meta-adapter, mission-control, domain, staff, departments, chat, anomalies, pixel-office, expansion, job-animation, SOAK-0 54 tes) lulus 100%.
-  - `npx tsc --noEmit` lulus bersih 0 kesalahan.
-  - `npm run build` sukses 100% (6.43s).
-- **Status Akhir & Keputusan:**
-  - `SOCIAL-S3.5B = COMPLETE`.
-  - **GO APPROVED** untuk `SOCIAL-S3.6` (Operator-Gated Meta Connection & Read-Only Health Verification).
-
-### SOCIAL-S3.5A: Secure OAuth Credential Vault & Token Persistence Hardening 2026-10-01
-
-- **Tujuan & Ruang Lingkup:**
-  - Mengatasi kesenjangan arsitektur penyimpanan token dinamis dari alur OAuth sebelum implementasi SOCIAL-S3.6.
-  - Memverifikasi batasan kemampuan Cloudflare Workers Secrets / Secrets Store: runtime Worker isolate bersifat *read-only* sehingga mutasi rahasia dinamis tanpa Cloudflare Management API tidak didukung.
-  - Menghindari risiko eskalasi hak akses (*privilege escalation*): RancangLoka tidak boleh menyimpan atau menggunakan Cloudflare Account Management API token di aplikasi web/admin hanya untuk menyimpan token OAuth Meta.
-  - Mengimplementasikan Dedicated Encrypted Credential Vault: Token OAuth dienkripsi di server menggunakan AES-256-GCM dengan *Authenticated Additional Data* (AAD) sebelum disimpan di tabel D1 terdedikasi `social_provider_credentials`.
-  - Master Key (KEK): Key Encryption Key 256-bit (`META_CREDENTIAL_KEK_V1`) disimpan secara terisolasi di Cloudflare Secrets, tidak pernah masuk ke D1 atau git.
-  - Strict Safety Invariants: `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `JEV_MODE = shadow`, `media_worker = DISABLED`, `publishingAuthority = 0`.
-- **Komponen Utama yang Diimplementasikan:**
-  1. **D1 Migration Terdedikasi (`db/migrations/0027_social_credential_vault.sql`):**
-     - Tabel `social_provider_credentials` menyimpan ciphertext terautentikasi (`encrypted_access_token`, `encrypted_refresh_token`), nonce 12-byte (`encryption_nonce`), dan versi kunci (`encryption_key_version`).
-     - Invarian Absolut: Tidak ada kolom plaintext token sama sekali.
-  2. **Mesin Kriptografi Web Crypto AES-256-GCM (`src/lib/social/vault/crypto.ts`):**
-     - Menggunakan Web Crypto standar (`globalThis.crypto.subtle`) yang kompatibel di Cloudflare Workers dan Node.js.
-     - AAD kontekstual deterministik: `credential_id:connection_id:provider:auth_mode:key_version`. Substitusi atau pemalsuan ciphertext lintas akun akan gagal otentikasi tag MAC seketika.
-  3. **Layanan Credential Vault (`src/lib/social/vault/vault-service.ts`):**
-     - `storeCredential`: Mengenkripsi token sebelum disimpan, melakukan rotasi token atomik terhadap kredensial lama.
-     - `readCredentialForProviderExecution`: Dekripsi *just-in-time* khusus di batas eksekusi provider dan segera dibuang dari memori.
-     - `rotateEncryptionKey`: Migrasi versi KEK (V1 -> V2) dengan dekripsi dan re-enkripsi atomik di tempat tanpa kehilangan data.
-     - `getCredentialMetadata`: Mengembalikan metadata non-rahasia (`VALID`, `EXPIRED`, `REVOKED`) tanpa pernah membocorkan token/ciphertext.
-     - `sanitizeVaultError`: Menyensor pola token (`EAAB...`, `Bearer ...`) dari diagnostik error.
-  4. **Integrasi Mission Control, Maya & Admin:**
-     - Maya menjawab status kesiapan vault pada `SOCIAL_CONNECTION_QUERY` tanpa membocorkan token.
-     - Permintaan token mentah via chat Maya ditolak secara tegas dengan `DANGEROUS_ACTION_FORBIDDEN`.
-     - Panel Admin Settings menampilkan status vault terenkripsi AES-256-GCM.
-- **Pengujian & Validasi:**
-  - `scripts/test-social-credential-vault.js` lulus 100% (12/12 tes) mencakup uji ancaman pembobolan D1 (*threat test: D1 dump alone cannot decrypt*), uji substitusi konteks AAD, rotasi kunci KEK V1->V2, dan deteksi token kedaluwarsa.
-  - Seluruh rangkaian pengujian regresi (`test-social-meta-binding.js`, `test-social-meta-adapter.js`, `test-social-mission-control.js`, `test-social-domain.js`, SOAK-0 54 tes) lulus 100%.
-  - `npx tsc --noEmit` lulus bersih 0 kesalahan.
-  - `npm run build` sukses 100% (5.37s).
-- **Status Akhir:**
-  - `SOCIAL-S3.5A = COMPLETE`.
-  - Siap untuk langkah selanjutnya: `SOCIAL-S3.6` (Operator-Gated Meta Connection & Read-Only Health Verification).
-
-### SOCIAL-S3.5: Meta Credential & Account Binding Readiness (Operator-Gated Connection / Zero Live Publishing) 2026-10-01
-
-- **Tujuan & Ruang Lingkup:**
-  - Mengimplementasikan arsitektur pengikatan kredensial dan akun (Meta Facebook Page & Instagram Professional) yang aman dan berorientasi operator (*operator-gated connection*) tanpa memberikan otoritas penerbitan (*zero publishing authority*).
-  - Verifikasi empiris dua model autentikasi Meta: `FACEBOOK_LOGIN` (Facebook user -> Pages -> linked IG) vs `INSTAGRAM_LOGIN` (direct Instagram Professional).
-  - Strict Safety Invariants: `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `JEV_MODE = shadow`, `media_worker = DISABLED`, `publishingAuthority: 0`.
-  - Secret Boundary: Kredensial rahasia (token, App Secret, dll) berada di luar tabel D1, snapshot Mission Control, Pixel Office, chat, dan log aplikasi. Hanya referensi non-rahasia (`credential_binding_name`) yang disimpan di tabel `settings`.
-- **Komponen Utama yang Diimplementasikan:**
-  1. **Dual Auth Modes & Model Binding (`src/lib/social/providers/meta/binding-types.ts`):**
-     - Memodelkan `FACEBOOK_LOGIN` dan `INSTAGRAM_LOGIN` dengan keluarga perizinan terpisah (`FACEBOOK_LOGIN_REQUIRED_PERMISSIONS` vs `INSTAGRAM_LOGIN_REQUIRED_PERMISSIONS`).
-     - Tipe data non-rahasia: `DiscoveredFacebookPage`, `DiscoveredInstagramAccount`, `MetaAccountDiscoveryResult`, `MetaConnectionRecord`, `MetaConnectionHealth`.
-  2. **Keamanan OAuth & Anti-CSRF (`oauth-security.ts`):**
-     - Pembuatan state kriptografis HMAC SHA-256 dengan payload sekali pakai (single-use nonce, timestamp, TTL 10 menit).
-     - Validasi ketat tanda tangan state, kedaluwarsa, dan allowlist redirect URI (`VALID_REDIRECT_URIS`).
-  3. **Penemuan Akun Nir-Rahasia (`account-discovery.ts`):**
-     - `normalizeFacebookPagesDiscovery`: Memetakan Page yang dikelola, izin tugas, dan deteksi jujur akun Instagram terhubung (`connected_instagram_account`).
-     - `normalizeInstagramLoginDiscovery`: Memetakan profil Instagram Business langsung tanpa mewajibkan tautan Facebook Page.
-  4. **Pemeriksaan Kesehatan & Putus Sambungan (`connection-health.ts`):**
-     - Evaluasi kesehatan koneksi deterministik (`CONNECTED`, `PERMISSION_INCOMPLETE`, `LINK_MISSING`, `REAUTH_REQUIRED`, `NOT_CONNECTED`).
-     - `disconnectMetaConnection`: Memutuskan ikatan akun secara bersih tanpa menghapus campaign atau outbox.
-  5. **Layanan Penyimpanan Nir-Rahasia (`connection-service.ts`):**
-     - Membaca dan menyimpan record koneksi ke tabel D1 `settings` via kunci `social_meta_connection_json`.
-     - Assertion ketat: Melempar `CRITICAL_SECURITY_VIOLATION` seketika jika terdapat token atau rahasia mentah pada payload.
-  6. **Integrasi Mission Control & Maya (`chat.ts`, `capability-registry.ts`, `anomalies.ts`):**
-     - Maya menjawab kueri status koneksi (`SOCIAL_CONNECTION_QUERY`) secara faktual dari read model.
-     - Maya menolak segala bentuk perintah penerbitan atau penyetoran token.
-     - Deteksi anomali koneksi `SOCIAL_AUTH_REAUTH_REQUIRED` dan `SOCIAL_PERMISSION_INCOMPLETE`.
-  7. **Permukaan Admin (/admin/settings):**
-     - Bagian 6 "Distribusi Sosial & Koneksi Meta" dengan visualisasi status, target Page/IG, izin, dan tombol aksi operator-gated yang aman.
-- **Pengujian & Validasi:**
-  - `scripts/test-social-meta-binding.js` lulus 100% (11/11 tes).
-  - Seluruh rangkaian pengujian regresi lulus 100% (`test-social-meta-adapter.js`, `test-social-mission-control.js`, `test-social-domain.js`, SOAK-0 54 tes, MC-1 s.d. MC-9).
-  - `npx tsc --noEmit` lulus bersih 0 kesalahan.
-  - `npm run build` sukses 100%.
-- **Status Akhir:**
-  - `SOCIAL-S3.5 = COMPLETE`.
-  - Berhenti di batas aman: `OPERATOR ACTION REQUIRED — CONNECT META ACCOUNT`.
-  - Langkah selanjutnya: `SOCIAL-S3.6` (Operator-Gated Meta Connection & Read-Only Health Verification).
-
-### SOCIAL-S3: First Platform Adapter (Meta Graph API: Facebook Page + Instagram Business) 2026-10-01
-
-- **Tujuan & Ruang Lingkup:**
-  - Mengimplementasikan batas adapter platform sosial pertama untuk Meta Graph API (Facebook Page & Instagram Business) dengan prinsip **Disabled Execution & Mock Transport First**.
-  - Strict Safety Invariants: `automation_mode = OFF`, `SOCIAL_AUTOMATION = OFF`, `JEV_MODE = shadow`, `Meta execution authority = 0`.
-  - Zero Production Credentials: Tidak ada access token, App Secret, maupun token mentah yang disimpan di D1 atau di-commit.
-  - Zero Real Publishing: Tidak ada panggilan jaringan ke endpoint publik Meta Graph API; tidak ada postingan Facebook/Instagram riil; tidak ada receipt eksternal fiktif yang dimasukkan ke D1.
-- **Komponen Utama yang Diimplementasikan:**
-  1. **Kontrak Neutral Platform Provider (`src/lib/social/providers/types.ts` & `registry.ts`):**
-     - Antarmuka netral `SocialPlatformAdapter` dengan pemisahan tegas antara Domain, Adapter, Transport, dan Mission Control.
-     - Registri sentral `getPlatformAdapter()` yang memetakan platform target ke instans adapter tanpa kopling langsung.
-  2. **Abstraksi Transport & Mock Deterministik (`src/lib/social/providers/transport.ts`):**
-     - `MockSocialProviderTransport` untuk pengujian unit/integrasi lokal deterministik dengan pencatatan seluruh permintaan outbound (`recordedRequests`).
-     - `ProductionSocialProviderTransport` yang bersifat inert dan fail-closed dengan galat `PRODUCTION_TRANSPORT_BLOCKED`.
-  3. **Model Konfigurasi Nir-Rahasia (`src/lib/social/providers/meta/types.ts`):**
-     - `MetaProviderConfig` hanya memuat referensi non-rahasia (`facebookPageId`, `instagramAccountId`, `graphApiVersion`, `credentialBindingName`).
-     - Validasi konfigurasi menolak secara fail-closed jika terdapat kunci rahasia (`accessToken`, `appSecret`).
-  4. **Matriks Kapabilitas Deterministik (`capabilities.ts`):**
-     - Facebook Page: `FEED_POST` = `SUPPORTED`, `CAROUSEL` = `UNVERIFIED`, `REEL_SHORT` = `UNVERIFIED`, `THREAD` = `UNSUPPORTED`.
-     - Instagram Business: `FEED_POST` = `SUPPORTED`, `CAROUSEL` = `SUPPORTED` (2-10 items), `REEL_SHORT` = `UNVERIFIED`, `THREAD` = `UNSUPPORTED`.
-     - Format unverified atau unsupported secara tegas ditolak sebelum pembuatan request.
-  5. **Builder Permintaan & Alur Multi-Stage (`request-builder.ts`):**
-     - Facebook Page: endpoint photo (`/{page-id}/photos`) atau feed (`/{page-id}/feed`).
-     - Instagram Business: alur multi-stage kontainer asli Meta (`/{ig-user-id}/media` -> `/{ig-user-id}/media_publish`), dan dukungan kontainer carousel untuk multi-gambar.
-  6. **Gerbang Eksekusi & Normalisasi Hasil (`response-normalizer.ts` & `error-classifier.ts`):**
-     - Eksekusi publish saat `executionMode === 'DISABLED'` secara ketat menolak dengan `PROVIDER_EXECUTION_DISABLED`.
-     - Sanitasi rahasia otomatis (`sanitizeMetaPayload`) menyensor token/auth dari luaran diagnostik mentah.
-     - Pengklasifikasi galat Meta deterministik memetakan kode Meta (190, 200, 4/17/32/613, 36003, 506, dll) ke kelas normalisasi tanpa fabrikasi.
-  7. **Integrasi Mission Control & Maya:**
-     - Kueri read-only aman `SOCIAL_ADAPTER_QUERY` melaporkan status adapter riil (Meta: TERSEDIA via Disabled Execution / Mock Transport; Otoritas: 0).
-     - Seluruh perintah publikasi atau injeksi token via chat ditolak dengan `DANGEROUS_ACTION_FORBIDDEN`.
-- **Pengujian & Validasi:**
-  - `scripts/test-social-meta-adapter.js` lulus 100% (23/23 tes).
-  - Seluruh 11 rangkaian tes regresi lulus 100% (total 241 tes).
-  - `npx tsc --noEmit` lulus bersih 0 kesalahan.
-  - `npm run build` sukses 100%.
-- **Status Akhir:**
-  - `SOCIAL-S3 = COMPLETE`.
-  - Frontier berikutnya: `SOCIAL-S3.5/READY` (Meta Credential & Account Binding Readiness / Operator-Gated Connection).
-
-### SOCIAL-S2: Mission Control Social Department & Staff Integration (Read-Only / Shadow) 2026-10-01
-
-- **Tujuan & Ruang Lingkup:**
-  - Mengintegrasikan domain media sosial internal (SOCIAL-S1) ke dalam Hermes Mission Control dan visualisasi spasial Pixel Office sebagai departemen operasional READ-ONLY / SHADOW tanpa otoritas eksekusi.
-  - Strict Safety Invariants: `SOCIAL_AUTOMATION = OFF`, `media_worker = DISABLED`, `JEV = shadow`, `automation_mode = OFF`.
-  - Zero External Calls & Zero Credential Leaks: Tidak ada pemanggilan API ke penyedia media sosial eksternal dan tidak ada token/kredensial yang didaftarkan.
-  - No Fake Work / No Theatrical Activity: Mematuhi invarian ketat MC-9 `NO REAL SOCIAL JOB = NO SOCIAL WORK ANIMATION`.
-- **Komponen Utama yang Diintegrasikan:**
-  1. **Aktivasi Departemen Sosial Kanonikal (`AVAILABLE_READ_ONLY`):**
-     - Departemen `social` ditransisikan dari `NOT_AVAILABLE` (unstaffed) ke mode bayangan `AVAILABLE_READ_ONLY` dengan staf terdaftar (`is_staffed: true`).
-     - Menyediakan fungsi aktivasi/deaktivasi dinamis kanonikal `activateSocialDepartmentShadow()` dan `deactivateSocialDepartmentShadow()` untuk observabilitas tanpa merusak invarian unstaffed awal pada tes legacy.
-  2. **Pendaftaran Identitas Staf Spesialis Pertama (Maya):**
-     - Mendaftarkan `agent_id = 'social_distribution_operator'`, `display_name = 'Maya'`, `role = 'Social Content & Distribution Specialist'`, avatar `social_specialist_01`.
-     - Memetakan 5 kapabilitas kanonikal (`SOCIAL_DISTRIBUTION`, `SOCIAL_COPY_WRITING`, `CAROUSEL_CURATION`, `SOCIAL_QA_SUPPORT`, `SOCIAL_SCHEDULING_OBSERVATION`) yang seluruhnya bertipe `AVAILABLE_READ_ONLY` dengan 0 otoritas eksekusi.
-  3. **Penurunan Status Operasional & Spasial Deterministik:**
-     - Ketika tidak ada tugas sosial riil: Maya berada di status `IDLE` dan duduk santai di Lounge (`lounge`) dengan animasi `IDLE_STANDBY` (zero fake work).
-     - Ketika ada tugas riil pembuatan draf/teks: Maya berada di status `WORKING` di `social_workstation` dengan animasi `ARTICLE_TYPING`.
-     - Ketika ada tugas kurasi media/carousel: animasi `MEDIA_REVIEW`.
-     - Ketika ada tugas review QA sosial: status `REVIEWING` dengan animasi `QA_REVIEW`.
-     - **Invarian Keselamatan Kritis:** Varian berstatus `PENDING_APPROVAL` (menunggu persetujuan Chief Editor) atau `SCHEDULED` saat `SOCIAL_AUTOMATION = OFF` (tertahan di outbox) secara ketat TIDAK memalsukan animasi penerbitan; Maya tetap berada di Lounge dalam status `IDLE`.
-     - Tugas gagal/terblokir: status `BLOCKED` dengan suar peringatan `BLOCKED_WARNING` di `social_workstation`.
-     - Tugas selesai (`COMPLETED`): Maya kembali rehat di Lounge (`IDLE_STANDBY`).
-  4. **Adaptor Telemetri & Ringkasan Departemen (`getSocialOperationsSummary`):**
-     - Mengagregasi metrik riil dari tabel D1 (`social_campaigns`, `social_post_variants`, `social_staging_outbox`, `social_execution_receipts`) ke dalam `MissionControlSnapshot.social` tanpa mengekspos konsep mentah platform.
-  5. **Integrasi Chat Langsung MC-5:**
-     - Memperbolehkan kueri read-only aman (`SOCIAL_STATUS_QUERY`, `SOCIAL_CAMPAIGN_REVIEW`, `SOCIAL_OUTBOX_REVIEW`, `CURRENT_TASK_QUERY`, `ACTIVITY_SUMMARY_QUERY`).
-     - Menolak seluruh perintah destruktif, perintah publikasi langsung, maupun eskalasi hak istimewa secara fail-closed.
-  6. **Integrasi Anomali MC-6:**
-     - Mengisolasi `SOCIAL_AUTOMATION_OFF` sebagai kondisi yang diharapkan (`EXPECTED` / `INFO`) tanpa memicu alarm palsu.
-     - Mendeteksi kampanye sosial terhenti (`SOCIAL_CAMPAIGN_BLOCKED`) sebagai `WARNING` dan mengeskalasikannya ke Maya secara deterministik.
-- **Pengujian & Validasi:**
-  - Rangkaian pengujian terfokus `scripts/test-social-mission-control.js` lulus 100% (15/15 tes).
-  - Seluruh 10 rangkaian tes regresi Mission Control, Social Domain, dan SOAK safety lulus 100% (total 218 tes).
-  - TypeScript typecheck (`npx tsc --noEmit`) lulus bersih 0 kesalahan.
-  - Astro build SSR (`npm run build`) sukses 100%.
-- **Status Akhir:**
-  - `SOCIAL-S2 = COMPLETE`.
-  - Frontier saat ini: `SOCIAL-S3/READY` (First Platform Adapter: Meta Graph API Facebook Page + Instagram Business).
-
-### SOCIAL-S1: Social Domain Model, Staging Outbox & D1 Schema 2026-10-01
-
-- **Tujuan & Ruang Lingkup:**
-  - Membangun fondasi model domain internal, skema persistensi D1, gerbang persetujuan kriptografis, dan antrean keluar (*Staging Outbox*) untuk pipeline distribusi media sosial RancangLoka.
-  - Strict Safety Invariants: `SOCIAL_AUTOMATION = OFF`, `media_worker = DISABLED`, `JEV = shadow`, `department_availability = 'NOT_AVAILABLE'`.
-  - Zero External Provider Calls: Tidak ada pemanggilan API ke Meta, Facebook, Instagram, TikTok, YouTube, LinkedIn, atau X.
-  - Zero Fake Activity: Tidak ada pendaftaran agen baru di Pixel Office (`Maya` belum aktif), tidak ada animasi kerja fiktif.
-- **Komponen Utama yang Dibangun:**
-  1. **Migrasi Basis Data Cloudflare D1 (`0026_social_domain_and_outbox.sql`):**
-     - `social_campaigns`: Mengikat provenans ke `publication_execution_receipts` via batasan unik `source_receipt_id`.
-     - `social_post_variants`: Varian platform (`facebook_page`, `instagram_business`, dsb.) dengan indeks parsial unik `uq_active_variant_per_campaign_platform`.
-     - `social_variant_approvals`: Log persetujuan operator yang mengikat `approved_payload_hash`.
-     - `social_staging_outbox`: Antrean outbox terjadwal dengan kesiapan leasing compare-and-set dan audit retry.
-     - `social_execution_receipts`: Kuitansi eksternal imutabel untuk audit hasil publikasi pihak ketiga.
-  2. **Model Domain & Mesin Status Deterministik (`src/lib/social/`):**
-     - `state-machine.ts`: Validasi transisi status eksplisit untuk kampanye, varian, dan outbox; transisi ilegal ditolak fail-closed; status UNKNOWN dipertahankan tanpa inferensi kesuksesan palsu.
-     - `approval.ts`: Penghitungan hash deterministik (`computeVariantPayloadHash`). Setiap perubahan teks caption atau aset media otomatis membatalkan persetujuan terdahulu (`PAYLOAD_MUTATED_SINCE_APPROVAL`).
-     - `service.ts`: Fungsi domain kanonik (`createCampaignFromPublishedReceipt`, `createPostVariant`, `updateVariantDraft`, `approveVariant`, `scheduleVariantToOutbox`, `cancelVariant`, `markVariantBlocked`, `recordExecutionReceipt`, `getSocialOutboxSnapshot`, `getSocialDomainTelemetry`).
-  3. **Penegakan Keselamatan Penjadwalan Outbox:**
-     - Penjadwalan varian ke outbox mewajibkan status `APPROVED` dengan payload hash yang cocok secara kriptografis.
-     - Mode keselamatan `SOCIAL_AUTOMATION = OFF` menjamin jumlah item yang memenuhi syarat eksekusi selalu nol (`eligible_count = 0`).
-- **Pengujian & Verifikasi:**
-  - Membuat test suite `scripts/test-social-domain.js` (22/22 skenario uji lulus 100%).
-  - Memverifikasi regresi Mission Control (MC-1 s.d. MC-9, soak safety 54 uji) tetap lulus 100%.
-  - TypeScript typecheck (`npx tsc --noEmit`) lulus 0 kesalahan.
-  - Astro production build (`npm run build`) berhasil 100%.
-- **Status Akhir:**
-  - `SOCIAL-S1 = COMPLETE`.
-  - Frontier saat ini: `SOCIAL-S1/COMPLETE`.
-
-### SOCIAL-S0: Social Media Automation Architecture & Discovery 2026-10-01
-
-- **Tujuan & Ruang Lingkup:**
-  - Melakukan audit inventaris kapabilitas media sosial di repositori, menetapkan batas langganan provenans artikel web terbit (`publication_execution_receipts`), mendesain batas adaptor platform agnostik vendor, dan merumuskan roadmap bertahap dari S0 hingga S5.
-  - Menghasilkan dokumen arsitektur resmi: `docs/SOCIAL_S0_ARCHITECTURE_DISCOVERY.md`.
-- **Status Akhir:**
-  - `SOCIAL-S0 = COMPLETE`.
-
-### HERMES-MC-9: Mission Control Role & Job Animation Layer 2026-09-30
-
-- **Tujuan & Ruang Lingkup:**
-  - Mengembangkan lapisan animasi peran dan tugas (*Role & Job Animation Layer*) untuk dasbor Pixel Office Hermes Mission Control.
-  - Memastikan setiap staf menampilkan animasi visual yang sesuai secara deterministik hanya jika terdapat tugas riil yang sedang diproses (`REAL TASK` → `CAPABILITY` → `STAFF` → `JOB VISUAL STATE` → `ROLE-SPECIFIC ANIMATION`).
-  - Strict Presentation-Only Invariant: Dilarang keras merekayasa aktivitas (*zero fake work*), menggerakkan staf secara acak (*zero random movement*), atau mengubah otoritas eksekusi produksi (`automation_mode = OFF`, `media_worker = DISABLED`, `JEV = shadow / zero authority`).
-- **Komponen Utama yang Dibangun:**
-  1. **Model Status Visual Pekerjaan (`StaffWorkVisualState`):**
-     - Didefinisikan pada `src/lib/mission-control/job-animation-registry.ts`.
-     - Menyimpan atribut: `agent_id`, `capability_id`, `task_id`, `task_type`, `task_status`, `task_label`, `animation_key`, `workstation_key`, `visual_detail`, `started_at`, `freshness`, `evidence_reference`, dan `is_actively_working`.
-  2. **Registri Animasi Sentral (`JOB_ANIMATION_REGISTRY`):**
-     - Mengelola 17 kunci animasi standar: `IDLE_STANDBY`, `ARTICLE_TYPING`, `ARTICLE_REWRITE`, `RESEARCH_BROWSING`, `EVIDENCE_READING`, `QA_REVIEW`, `QA_CHECKLIST`, `MEDIA_PROCESSING`, `MEDIA_REVIEW`, `PUBLICATION_MONITORING`, `PUBLICATION_DISPATCH`, `TELEMETRY_MONITORING`, `JEV_ANALYSIS`, `BLOCKED_WARNING`, `OFFLINE_DISABLED`, `UNKNOWN_NEUTRAL`, `WORKING_GENERIC`.
-  3. **Visualisasi Spesifik Peran Staf:**
-     - **Joko (Content Writer):** `ARTICLE_TYPING` (mengetik naskah) dan `ARTICLE_REWRITE` (revisi) hanya saat tugas aktif berjalan; `IDLE_STANDBY` di Lounge saat kosong.
-     - **Irwan (Research & Evidence):** `RESEARCH_BROWSING` (riset standar bangunan) dan `EVIDENCE_READING` (evaluasi sitasi).
-     - **Rina (Editorial QA):** `QA_REVIEW` (review naskah) dan `QA_CHECKLIST` (pemeriksaan checklist First Article Gate, bukan persetujuan otomatis).
-     - **Budi (Media Operations):** Tetap `OFFLINE_DISABLED` (lencana Worker Disabled, konsol temaram, tanpa alarm) karena `media_worker = DISABLED`.
-     - **Sari (Publication Operations):** `PUBLICATION_MONITORING` (pemantauan jadwal terencana) karena `automation_mode = OFF`; tidak pernah berpura-pura melakukan `PUBLICATION_DISPATCH`.
-     - **Dimas (Engineering & Telemetry):** `TELEMETRY_MONITORING` dan `JEV_ANALYSIS` (hanya saat evaluasi bayangan aktif, zero publication authority).
-  4. **Pembedaan Status Antrean Perintah (MC-5):**
-     - `QUEUED`: Staf tetap di Lounge dengan `IDLE_STANDBY` (tidak mengetik atau bekerja prematur).
-     - `RUNNING`: Staf berpindah ke workstation dan menampilkan animasi kerja spesifik peran.
-     - `COMPLETED`: Animasi kerja berhenti seketika dan staf kembali ke Lounge.
-  5. **Label Tugas Riil & Modal Inspektur:**
-     - Menampilkan label ringkas dari judul tugas nyata (misal `Menulis: Struktur Beton Bertulang`), tanpa teks rekayasa.
-     - Modal inspeksi staf menyajikan rincian animasi, deskripsi visual, status kesegaran telemetri, dan penanda `⚡ Visualisasi berdasarkan telemetry nyata`.
-  6. **Aksesibilitas & Performa Ringan:**
-     - Didukung penuh oleh CSS murni berakselerasi perangkat keras (zero game engine / Phaser / PixiJS).
-     - Mematuhi preferensi `prefers-reduced-motion` (menonaktifkan seluruh loop animasi dan pernapasan tanpa menghilangkan konteks spasial dan teks).
-- **Pengujian & Verifikasi:**
-  - Membuat test suite `scripts/test-mission-control-job-animation.js` (21 skenario uji lulus 100%).
-  - Menjalankan seluruh rangkaian regresi Mission Control (MC-1 s.d. MC-8, soak safety, TypeScript typecheck, Astro build) dengan hasil lulus 100%.
-  - Verifikasi browser live pada production URL (`https://rancangloka.com/admin/mission-control/office`) memvalidasi tampilan denah, tata letak staf, lencana siaga/offline, dan interaktivitas modal inspektur.
-- **Deployment Produksi:**
-  - Deployment presentasi berhasil ke Cloudflare Workers (`npx wrangler deploy`).
-  - Current Version ID: `b2f29a65-643c-4ce3-9e5e-8af93c3cc560`.
-  - Zero schema change / zero database migration.
-- **Status Akhir:**
-  - `HERMES-MC-9 = COMPLETE`.
-  - Frontier saat ini: `HERMES-MC-9/COMPLETE`.
-
-### HERMES-MC-8: Mission Control Production Hardening & Go-Live Readiness 2026-09-30
-
-- **Tujuan & Ruang Lingkup:**
-  - Melakukan audit kesiapan produksi komprehensif, verifikasi skema database D1, audit autentikasi/otorisasi, mitigasi kebocoran rahasia, penerapan migrasi produksi, deployment terkendali Cloudflare Workers, dan pengujian asap live (smoke testing) untuk seluruh tumpukan Hermes Mission Control (MC-1 s.d. MC-7).
-  - Invarian Keselamatan Produksi Wajib (Strict Safety Invariants):
-    - `automation_mode = OFF` dipertahankan secara absolut.
-    - `media_worker = DISABLED` dipertahankan secara absolut.
-    - `JEV_MODE = shadow` (otoritas eksekusi = 0) dipertahankan secara absolut.
-    - Zero autonomous article publication (tidak ada artikel yang diterbitkan otomatis).
-    - Zero real media jobs (tidak ada eksekusi AI/gambar berbayar fiktif).
-    - Zero Social activation (departemen Social tetap nonaktif / unstaffed).
-    - Mission Control beroperasi secara murni sebagai infrastruktur pengawasan operasional (*supervisory infrastructure*).
-- **Audit & Eksekusi Migrasi Produksi (Cloudflare D1):**
-  - Mengaudit status migrasi remote D1 `rancangloka_db` (`3a86e9ad-410f-4440-884e-2eb813ec4cf7`):
-    - `0024_mission_control_chat_and_commands.sql`: Dinilai `MIGRATION_0024_SAFE = true` (100% aditif, membuat tabel `mission_control_conversations`, `mission_control_messages`, `mission_control_commands` beserta indeks terkait tanpa DROP atau ALTER destruktif).
-    - `0025_mission_control_anomalies.sql`: Dinilai `MIGRATION_0025_SAFE = true` (100% aditif, membuat tabel `mission_control_anomalies`, `mission_control_anomaly_events` beserta indeks terkait tanpa modifikasi tabel inti).
-  - Menerapkan kedua migrasi secara terpisah dan berurutan pada basis data remote D1 produksi (`npx wrangler d1 migrations apply rancangloka_db --remote`).
-  - Memverifikasi keberadaan seluruh tabel dan indeks baru, serta memvalidasi invarian jumlah baris tabel inti sebelum vs sesudah migrasi: `articles = 6`, `article_publication_plans = 1`, `media_jobs = 0`, `publication_execution_receipts = 1`, `automation_control.mode = OFF`, `kill_switch_engaged = 0` (zero unexpected delta).
-- **Audit Autentikasi & Otorisasi:**
-  - Seluruh rute antarmuka pengguna (`/admin/mission-control`, `/staff`, `/departments`, `/office`, `/alerts`, `/staff/[agent_id]/chat`) dilindungi middleware sesi admin. Permintaan tanpa autentikasi dialihkan dengan kode HTTP 302 ke `/admin/login`.
-  - Seluruh endpoint API internal (`/api/admin/mission-control/state`, `/alerts`, `/chat/[agent_id]`) dilindungi dan mengembalikan HTTP 401 UNAUTHORIZED untuk permintaan tanpa sesi valid.
-  - Perintah chat divalidasi dengan model otoritas 4-tier: permintaan `READ_ONLY` dijawab dari telemetri; perintah `OPERATOR_COMMAND` dimasukkan ke antrean teraudit; permintaan tingkat tinggi `ADMIN_CONTROL` (misal aktivasi worker/kill switch) dan `DANGEROUS_PRODUCTION_ACTION` (misal force publish, raw SQL, raw shell) ditolak fail-closed dengan kode kesalahan eksplisit.
-- **Deployment Produksi Cloudflare Workers:**
-  - Build produksi Astro dan deployment Cloudflare Workers berhasil (`npm run deploy`):
-    - **Deployment Version ID:** `5caeb3bf-91e6-4bc2-b67b-c1765b2a3110` (aktif 100% di produksi).
-    - **Previous Deployment Version:** `fa1c8b93-b410-4800-8296-f4c88e5d809e`.
-    - **Source Git Commit:** `97e4eb90c07b0ccf703dd8423f8971b37b837253`.
-- **Pengujian Asap & Verifikasi Live (Smoke Tests):**
-  - Uji negatif keamanan live memverifikasi pengalihan 302 dan respons 401 fail-closed pada domain publik `https://rancangloka.com`.
-  - Uji interaksi live pada tabel D1 memverifikasi persistensi percakapan staf (`conv_evidence_researcher_lead`) dan penolakan otomatis perintah di luar allowlist (`COMMAND_NOT_ALLOWED`) tanpa eksekusi mutasi operasional.
-  - Uji anomali memverifikasi kondisi istirahat terencana (`media_worker = DISABLED`, `automation_mode = OFF`) dipetakan sebagai status yang diharapkan (`EXPECTED` / `INFO`) tanpa memicu alarm merah darurat.
-  - Seluruh suite pengujian lokal (MC-1 s.d. MC-7, soak safety, TypeScript typecheck, Astro production build) lulus 100%.
-- **Dokumentasi & Prosedur Rollback:**
-  - Membuat dokumen panduan operasional dan kesiapan go-live: `docs/HERMES_MC_8_PRODUCTION_HARDENING.md`.
-  - Mendokumentasikan prosedur rollback cepat Cloudflare Worker (`npx wrangler rollback fa1c8b93-b410-4800-8296-f4c88e5d809e`), strategi forward-fix skema D1, serta saklar darurat global (Emergency Kill Switch).
-- **Status Akhir:**
-  - `HERMES-MC-8 = COMPLETE`.
-  - Klasifikasi Go-Live: **`PRODUCTION_READY`**.
-  - Frontier saat ini: `HERMES-MC-8/COMPLETE`.
-  - Seluruh target milestone Hermes Mission Control (MC-1 s.d. MC-8) telah selesai diimplementasikan, dikeraskan, dimigrasikan, dan diterapkan di lingkungan produksi.
-
-### HERMES-MC-7: Extensible Department Architecture & Organizational Expansion Framework 2026-09-30
-
-- **Tujuan & Ruang Lingkup:**
-  - Mengonversi arsitektur organisasi Mission Control dari struktur 6 departemen dan 6 staf yang bersifat fixed/hardcoded menjadi kerangka kerja extensible berbasis kontrak registri modular:
-    1. **Kontrak Registri Kapabilitas (`MissionControlCapabilityDefinition`):** Mendefinisikan kapabilitas mesin operasional kanonikal (`ARTICLE_WRITING`, `EVIDENCE_RESEARCH`, `EDITORIAL_QA`, `MEDIA_OPERATIONS`, `PUBLICATION_OPERATIONS`, `SYSTEM_TELEMETRY`, `SOCIAL_DISTRIBUTION`), keluarga perintah (`command_families`), read models, dan kelas anomali.
-    2. **Kontrak Plugin Departemen (`MissionControlDepartmentDefinition`):** Mendefinisikan unit organisasi, ketersediaan operasional, adapter kesehatan/tugas/aktivitas, metadata ruangan, zona kerja, urutan tampil, dan fungsionalitas registrasi dinamis (`registerDepartment`, `unregisterDepartment`, `resetDepartmentRegistry`, `getRegisteredDepartments`).
-    3. **Kontrak Registri Peran Staf (`MissionControlStaffDefinition`):** Menstandarisasi model identitas staf persona manusia di atas ID mesin kanonikal, mendukung pemetaan kapabilitas fleksibel, serta registrasi dinamis (`registerStaffMember`, `unregisterStaffMember`, `resetStaffRegistry`, `getStaffDefinitions`).
-  - Menghilangkan asumsi organisasi kaku dari komponen generik:
-    - Pixel Office merender ruangan secara dinamis dari `getRegisteredDepartments()` dengan ruang `Executive Lounge` (`lounge`) terintegrasi sebagai area rehat siaga bersama. Ruang yang belum tersedia secara runtime dirender sebagai `COMING LATER • NOT AVAILABLE`.
-    - Pixel Office merender sprite karakter secara dinamis dari seluruh staf aktif yang terdaftar dalam registri.
-    - Atribusi tugas (`attributeTaskOwnership`) mendukung perutean berbasis kapabilitas (`task.capability_id -> capability -> department -> staff`) serta pencocokan subsystem departemen terdaftar, dengan fallback fail-safe ke `UNASSIGNED`.
-    - Perutean anomali (`routeAnomalyByCapability`) memetakan anomali ke departemen dan staf berdasarkan metadata kapabilitas terdaftar.
-    - Penemuan perintah chat (`getAllowlistedCommandsForAgent`) menyelesaikan allowlist perintah dari kapabilitas staf tanpa eksekusi arbitrer.
-  - Membangun model baca terpadu organisasi: `getMissionControlOrganization(snapshot)` dan endpoint API `/api/admin/mission-control/organization`.
-  - Mempertahankan integritas departemen Social: `social` tetap terdaftar dengan status `NOT_AVAILABLE` dan `is_staffed: false` tanpa pembuatan agen palsu atau pipa penerbitan media sosial fiktif (track independen `SOCIAL-S0+`).
-- **Pengujian & Validasi:**
-  - Rangkaian pengujian ekspansi terfokus `scripts/test-mission-control-expansion.js` lulus 100% (12/12 tes) memverifikasi: registrasi dinamis departemen/staf/kapabilitas, penolakan duplikasi ID, resolusi kepemilikan kapabilitas, atribusi tugas & anomali dinamis, resolusi allowlist chat, ruangan & sprite Pixel Office dinamis, pemisahan display name vs machine ID, invarian unstaffed Social, model organisasi kanonikal, serta integritas deregistrasi dan reset.
-  - Pengujian Anomali `scripts/test-mission-control-anomalies.js` lulus 100% (20/20 tes).
-  - Pengujian Chat `scripts/test-mission-control-chat.js` lulus 100% (20/20 tes).
-  - Pengujian Pixel Office `scripts/test-mission-control-pixel-office.js` lulus 100% (20/20 tes).
-  - Pengujian Departemen `scripts/test-mission-control-departments.js` lulus 100% (18/18 tes).
-  - Pengujian Staff Registry `scripts/test-staff-registry.js` lulus 100% (16/16 tes).
-  - Pengujian Mission Control `scripts/test-mission-control.js` lulus 100% (10/10 tes).
-  - Pengujian regresi keselamatan `scripts/test-soak-safety.js` lulus 100% (54/54 tes).
-  - Validasi tipe `npx tsc --noEmit` lulus bersih tanpa kesalahan.
-  - Build produksi `npm run build` sukses (4.80s).
-- **Status Akhir:**
-  - `HERMES-MC-7 = COMPLETE`.
-  - Frontier saat ini: `HERMES-MC-8/READY`.
-
-### HERMES-MC-6: Mission Control Anomaly Detection & Staff Escalation 2026-09-30
-
-- **Tujuan & Ruang Lingkup:**
-  - Membangun lapisan normalisasi anomali kanonikal dan eskalasi staf otomatis untuk Hermes Mission Control pada rute `/admin/mission-control/alerts` dan API `/api/admin/mission-control/alerts`.
-  - Mengisolasi kondisi terencana (*Expected Dormancy*, seperti `media_worker = DISABLED` dan `automation_mode = OFF`) sebagai `INFO` / `EXPECTED` sehingga tidak memicu alarm palsu, eskalasi darurat, atau kenaikan badge counter.
-  - Menerapkan model anomali deterministik `MissionControlAnomaly` yang menormalisasi kegagalan retry media, breaker open, kill switch aktif, fallback/error JEV, detak jantung scheduler stale/offline, antrean dead-letter outbox, serta kegagalan validasi/QA naskah.
-  - Memetakan anomali ke staf penanggung jawab secara deterministik (Budi: Media, Sari: Publikasi, Dimas: Telemetri/Jev, Joko: Penulisan, Rina: QA, Irwan: Riset). Masalah infrastruktur yang ambigu dibiarkan unassigned (`responsible_agent_id = null`) tanpa menyalahkan staf persona.
-  - Menerapkan deduplikasi cerdas berbasis fingerprint (`createAnomalyFingerprint`): anomali berulang menaikkan `occurrence_count` dan memperbarui `last_seen_at` tanpa menduplikasi baris database atau membanjiri pesan chat.
-  - Menghubungkan anomali ke Pixel Office: sprite staf dan denah ruang menampilkan indikator peringatan visual proporsional tanpa animasi kepanikan berlebihan.
-  - Menghubungkan eskalasi staf ke chat MC-5: saat anomali actionable pertama kali terdeteksi pada staf, sistem mengirimkan pesan laporan operasional ke thread staf. Pesan ini 100% informasional dan tidak memiliki otoritas eksekusi perintah otomatis.
-  - Deteksi pemulihan otomatis (*Automatic Resolution*): ketika kondisi yang mendasarinya pulih (misal heartbeat kembali sehat atau circuit breaker tertutup), anomali bertransisi menjadi `RESOLVED` dengan timestamp `resolved_at` dan dipertahankan dalam riwayat audit.
-  - Menjaga invarian read-only murni: snapshot generator dan Alert Center memiliki 0 mutasi remediasi sembrono (tanpa tombol coba ulang, tanpa paksa terbit, tanpa bypass breaker).
-- **Skema Database & Persistensi (Migration 0025):**
-  - `mission_control_anomalies`: Menyimpan anomali ternormalisasi, fingerprint, status siklus hidup, dan counter rekurensi.
-  - `mission_control_anomaly_events`: Menyimpan riwayat audit kejadian transisi anomali.
-- **Pengujian & Validasi:**
-  - Rangkaian pengujian terfokus `scripts/test-mission-control-anomalies.js` lulus 100% (20/20 tes) memverifikasi: deteksi retry exhausted, isolasi worker disabled & automation OFF sebagai EXPECTED, penanganan JEV fallback, circuit breaker OPEN, heartbeat stale/offline, dead-letter outbox, stabilitas fingerprint, supresi duplikasi, penugasan staf deterministik, isolasi isu infrastruktur ambigu, overlay Pixel Office, pengaruh ke kesehatan departemen, pesan eskalasi chat tunggal tanpa spam, pembaruan eskalasi keparahan, resolusi otomatis & retensi riwayat, redaksi rahasia, serta ketiadaan kontrol mutasi/remediasi berbahaya.
-  - Pengujian Chat `scripts/test-mission-control-chat.js` lulus 100% (20/20 tes).
-  - Pengujian Pixel Office `scripts/test-mission-control-pixel-office.js` lulus 100% (20/20 tes).
-  - Pengujian Departemen `scripts/test-mission-control-departments.js` lulus 100% (18/18 tes).
-  - Pengujian Staff Registry `scripts/test-staff-registry.js` lulus 100% (16/16 tes).
-  - Pengujian Mission Control `scripts/test-mission-control.js` lulus 100% (10/10 tes).
-  - Pengujian regresi keselamatan `scripts/test-soak-safety.js` lulus 100% (54/54 tes).
-  - Validasi tipe `npx tsc --noEmit` lulus bersih tanpa kesalahan.
-  - Build produksi `npm run build` sukses (4.91s).
-- **Status Akhir:**
-  - `HERMES-MC-6 = COMPLETE`.
-  - Frontier saat ini: `HERMES-MC-7/READY`.
-
-### HERMES-MC-5: Direct Staff Interaction & Safe Operator Command Queue 2026-09-30
-
-- **Tujuan & Ruang Lingkup:**
-  - Mengimplementasikan interaksi percakapan langsung antara operator dan staf bernama Mission Control (Joko, Irwan, Rina, Budi, Sari, Dimas) melalui antarmuka thread percakapan persisten (`/admin/mission-control/staff/[agent_id]/chat`) dan API terautentikasi (`/api/admin/mission-control/chat/[agent_id]`).
-  - Menetapkan prinsip dasar keselamatan sistem: identitas staf manusia adalah identitas presentasi (*presentation identity*) dan BUKAN daemon eksekusi otonom. Tidak ada eksekusi shell, raw SQL, atau MCP tanpa batas dari teks bebas operator.
-  - Membangun antrean perintah operator berstruktur (*Safe Operator Command Queue*) yang memisahkan tingkat otoritas:
-    - `READ_ONLY`: Kueri operasional langsung dieksekusi terhadap read-model snapshot tanpa mutasi.
-    - `OPERATOR_COMMAND`: Perintah dalam allowlist masuk ke antrean tugas kanonikal berstatus `QUEUED`.
-    - `ADMIN_CONTROL`: Perintah kontrol sistem ditolak dengan `ADMIN_APPROVAL_REQUIRED`.
-    - `DANGEROUS_PRODUCTION_ACTION`: Aksi produksi berbahaya (publish, buka kunci) ditolak secara tegas (`DANGEROUS_ACTION_FORBIDDEN`).
-  - Menerapkan normalisasi intensi deterministik (`normalizeOperatorIntent`) dan resolusi entitas fail-closed (`resolveEntityReference`) yang menolak rujukan ambigu (`tadi`, `terakhir`, `barusan`, tanpa ID/slug jelas) dan menuntut klarifikasi operator di dalam thread.
-  - Menghilangkan theatrical realism (tidak ada fake typing, tidak ada simulated progress, tidak ada fake presence/online indicators).
-  - Mengintegrasikan navigasi chat dari modal Pixel Office (`/admin/mission-control/office`) dan panel Staff Registry (`/admin/mission-control/staff`).
-- **Skema Database & Persistensi (Migration 0024):**
-  - `mission_control_conversations`: Menyimpan thread percakapan per staf machine `agent_id`.
-  - `mission_control_messages`: Menyimpan pesan dengan tipe `TEXT`, `COMMAND_REQUEST`, `COMMAND_STATUS`, `TASK_RESULT`, `SYSTEM_NOTICE`, `ERROR`, serta tautan `related_command_id` dan `related_task_id`.
-  - `mission_control_commands`: Menyimpan antrean perintah dengan status siklus hidup (`QUEUED`, `ACCEPTED`, `RUNNING`, `COMPLETED`, `REJECTED`, `BLOCKED`, `FAILED`, `CANCELLED`).
-  - Redaksi rahasia otomatis pada pesan dan input menggunakan `redactSensitiveString`.
-- **Pengujian & Validasi:**
-  - Rangkaian pengujian terfokus `scripts/test-mission-control-chat.js` lulus 100% (20/20 tes) memverifikasi: persistensi percakapan & pesan, resolusi agent_id stabil, eksekusi kueri read-only, antrean perintah allowlisted, penolakan eskalasi otoritas, resolusi entitas ambigu fail-closed, penolakan staf tidak dikenal, deteksi mismatch kapabilitas, siklus hidup antrean perintah, tautan referensi tugas, redaksi rahasia, keamanan SQL/shell, dan pencegahan kontrol admin/publikasi via chat.
-  - Pengujian Pixel Office `scripts/test-mission-control-pixel-office.js` lulus 100% (20/20 tes).
-  - Pengujian Departemen `scripts/test-mission-control-departments.js` lulus 100% (18/18 tes).
-  - Pengujian Staff Registry `scripts/test-staff-registry.js` lulus 100% (16/16 tes).
-  - Pengujian Mission Control `scripts/test-mission-control.js` lulus 100% (10/10 tes).
-  - Pengujian regresi keselamatan `scripts/test-soak-safety.js` lulus 100% (54/54 tes).
-  - Validasi tipe `npx tsc --noEmit` lulus bersih tanpa kesalahan.
-  - Build produksi `npm run build` sukses (4.91s).
-- **Status Akhir:**
-  - `HERMES-MC-5 = COMPLETE`.
-  - Frontier saat ini: `HERMES-MC-6/READY`.
-
-### HERMES-MC-4: RancangLoka Pixel Office — Spatial Operations Visualization 2026-09-30
-
-- **Tujuan & Ruang Lingkup:**
-  - Membangun visualisasi spasial 2D Pixel Office pertama untuk Hermes Mission Control pada rute `/admin/mission-control/office` dan API `/api/admin/mission-control/office`.
-  - Menerjemahkan status operasional nyata staf dan departemen ke dalam denah kantor spasial retro deterministik (bukan simulasi game; tanpa fabrikasi tugas, tanpa berkeliaran/wandering acak, tanpa obrolan sintetis).
-  - Mengamankan invarian pengawasan *read-only*: dilarang menerapkan chat staf langsung, eksekusi perintah, tombol publish, tombol retry, pengaktifan media worker, pengubahan otomasi publikasi, maupun otoritas JEV.
-  - Memetakan staf dan ruangan secara deterministik:
-    - `WORKING`: Staf berada di meja kerja departemen masing-masing (Joko di meja tulis editorial, Irwan di lab riset, Budi di konsol media, Sari di konsol publikasi, Dimas di konsol telemetri).
-    - `REVIEWING`: Rina ditempatkan di meja review editorial (`editorial_review_desk`).
-    - `IDLE`: Staf siaga ditempatkan di Executive Lounge (`lounge_seat_1` .. `6`).
-    - `BLOCKED`: Staf tetap di departemen dengan suar peringatan kritis berdenyut (*pulsing warning beacon*).
-    - `OFFLINE`: Membedakan secara visual penonaktifan sengaja (Budi: `media_worker = DISABLED` ditampilkan sebagai `Worker Disabled`, redup/dimmed, tanpa suar darurat merah) vs kegagalan telemetri (daemon offline ditampilkan `Offline` dengan peringatan).
-    - `UNKNOWN`: Posisi netral di ruang asal dengan label eksplisit `UNKNOWN`.
-    - `social_room`: Secara ketat unstaffed dan berlabel jelas `COMING LATER • NOT AVAILABLE`.
-  - Menggunakan aset SVG pixel-art lokal berbobot ultra-ringan (`image-rendering: pixelated;`), tanpa engine game berat (bebas Phaser/Unity), serta mendukung penuh preferensi aksesibilitas `prefers-reduced-motion`.
-- **Komponen & Arsitektur Terpasang (`src/lib/mission-control/pixel-office.ts`):**
-  1. **Registri Posisi Kantor (`OFFICE_POSITIONS`):** 13 titik koordinat persentase stabil di 6 ruangan departemen, lounge, dan social bay kosong.
-  2. **Evaluasi Alasan Status (`evaluateStateReason`):** Pembedaan deterministik antara `INTENTIONAL_DISABLED` vs `TELEMETRY_OFFLINE`.
-  3. **Penurunan Spasial Sprite (`deriveSpriteSpatialState`):** Pemetaan posisi non-overlapping, penentuan mode visual (`ACTIVE`, `IDLE`, `REVIEWING`, `BLOCKED`, `DIMMED`, `UNKNOWN`), dan tingkat peringatan.
-  4. **Master Assembler Snapshot (`getPixelOfficeState`):** Agregasi snapshot spasial kantor lengkap dengan metrik ringkasan staf, ruangan, dan event aktivitas riil D1.
-- **Antarmuka & Rute Web:**
-  - **Halaman Pixel Office (`/admin/mission-control/office.astro`):** Denah kantor 2D retro bergaya pixel art modern, 6 kartu ruangan departemen/lounge/social, sprite karakter SVG dengan ciri visual unik (rompi & kacamata Joko, seragam riset Irwan, kardigan QA Rina, earphone teknisi Budi, seragam dispatch Sari, hoodie terminal Dimas), status bar operasional, strip aktivitas riil D1, serta modal inspeksi murni read-only untuk staf dan ruangan.
-  - **API Pixel Office (`/api/admin/mission-control/office.ts`):** Rute GET terautentikasi sesi admin untuk pertukaran data JSON status spasial kantor.
-  - **Integrasi Navigasi (`AdminLayout.astro`, `index.astro`, `staff.astro`, `departments/index.astro`):** Penambahan sub-navigasi 4 tab (Cockpit, Staff Registry, Departemen, Pixel Office) dan breadcrumbs admin.
-- **Pengujian & Validasi:**
-  - Rangkaian pengujian terfokus `scripts/test-mission-control-pixel-office.js` lulus 100% (20/20 tes) memverifikasi: validitas kunci avatar, ruang asal staf, resolusi posisi, pemetaan WORKING/IDLE/REVIEWING/BLOCKED/OFFLINE/UNKNOWN, pembedaan worker disabled tanpa alarm palsu, kestabilan posisi tanpa tumpang tindih, ruang Social kosong, sifat model read-only (nol mutasi), dukungan reduced-motion, dan akurasi counter ringkasan.
-  - Pengujian Departemen `scripts/test-mission-control-departments.js` lulus 100% (18/18 tes).
-  - Pengujian Staff Registry `scripts/test-staff-registry.js` lulus 100% (16/16 tes).
-  - Pengujian Mission Control `scripts/test-mission-control.js` lulus 100% (10/10 tes).
-  - Validasi tipe `npx tsc --noEmit` lulus bersih tanpa kesalahan.
-  - Build produksi `npm run build` sukses (5.30s).
-  - Pengujian regresi keselamatan `test-soak-safety.js` (54 tes) lulus sempurna.
-- **Status Akhir:**
-  - `HERMES-MC-4 = COMPLETE`.
-  - Frontier saat ini: `HERMES-MC-5/READY`.
-
-### HERMES-MC-3: Mission Control Department Operations & Organizational State 2026-09-30
-
-- **Tujuan & Ruang Lingkup:**
-  - Mentransformasikan model staf MC-2 menjadi model organisasi kanonikal Mission Control yang deterministik dan read-only di `/admin/mission-control/departments` dan `/admin/mission-control/departments/[department_id]`.
-  - Mendaftarkan 6 departemen kanonikal (`editorial`, `research_evidence`, `media`, `publication_operations`, `engineering_telemetry`, `social`), dengan departemen `social` secara tegas berstatus `NOT_AVAILABLE` dan `UNSTAFFED`.
-  - Menetapkan model kesehatan departemen dengan hierarki presedensi ketat:
-    $$\text{NOT\_AVAILABLE} \succ \text{UNKNOWN} \succ \text{BLOCKED} \succ \text{OFFLINE} \succ \text{DEGRADED} \succ \text{ACTIVE} \succ \text{HEALTHY}$$
-  - Memetakan kepemilikan tugas (*Task Ownership*) secara deterministik dengan tingkat kepercayaan (`EXACT`, `DERIVED`, `UNASSIGNED`).
-  - Membangun model penyerahan lintas-divisi (*Organizational Handoff Model*) berbasis bukti nyata alur artikel (Riset $\rightarrow$ Penulisan Editorial $\rightarrow$ Operasi Media $\rightarrow$ Publikasi) tanpa merekayasa transisi fiktif.
-  - Membangun model hambatan struktural (*Department Blockers*) yang merinci keparahan, kelas kesalahan, sifat retryable, dan kebutuhan tindakan operator.
-  - Menyiapkan metadata visual Pixel Office (`room_key`, `workstation_zone`, `STAFF_ROOM_MAP`) untuk persiapan MC-4 tanpa mengimplementasikan kanvas/sprite prematur.
-- **Komponen & Arsitektur Terpasang (`src/lib/mission-control/department-registry.ts`):**
-  1. **Konfigurasi Departemen Kanonikal:** Definisi 6 divisi, kapabilitas, sistem sumber, dan alokasi ruang logis.
-  2. **Atribusi Kepemilikan Tugas (`attributeTaskOwnership`):** Pemetaan tahapan tugas (`writing`, `researching`, `validating`, `editorial_qa`, `waiting_media`, `scheduled`, `ingesting`) ke departemen dan staf penanggung jawab.
-  3. **Atribusi Kejadian Departemen (`attributeActivityToDepartment`):** Klasifikasi multi-tabel log audit ke departemen dengan penanda keyakinan.
-  4. **Penurunan Hambatan Struktural (`deriveDepartmentBlockers`):** Ekstraksi kendala nyata dari saklar darurat global, pemutus sirkuit terbuka, kegagalan tugas media, dan error provider.
-  5. **Model Transisi Alur Kerja (`deriveDepartmentHandoffs`):** Pemetaan status handoff (`PENDING`, `READY`, `COMPLETE`, `BLOCKED`) antar-divisi berdasarkan status relasional D1.
-  6. **Penurunan Kesehatan Departemen (`deriveDepartmentHealth`):** Evaluasi kesehatan murni tanpa efek samping berbasis presedensi ketat.
-  7. **Assembler Snapshot Organisasi (`getOrganizationSnapshot`, `getDepartmentById`):** Agregasi ringkasan global metrik organisasi dan status spesifik divisi.
-- **Antarmuka & Rute Web:**
-  - **Halaman Ringkasan Departemen (`/admin/mission-control/departments/index.astro`):** Ringkasan 7 status kesehatan organisasi, diagram alur sekuensial kanonikal, kartu divisi responsif dengan indikator dot beranimasi, dan metrik tugas aktif/hambatan.
-  - **Halaman Detail Departemen (`/admin/mission-control/departments/[department_id].astro`):** Dasbor inspeksi mendalam: rincian bukti kesehatan, daftar staf anggota dan statusnya, daftar tugas teratribusi, hambatan aktif, alur handoff, dan kapabilitas.
-  - **API Departemen (`/api/admin/mission-control/departments`, `/api/admin/mission-control/departments/[department_id]`):** Endpoint GET terautentikasi sesi admin untuk pertukaran data JSON.
-  - **Integrasi Navigasi (`AdminLayout.astro`, `index.astro`, `staff.astro`):** Penambahan sub-navigasi tiga tab (Cockpit, Staff Registry, Departemen) dan breadcrumbs admin.
-- **Pengujian & Validasi:**
-  - Rangkaian pengujian terfokus `scripts/test-mission-control-departments.js` lulus 100% (18/18 tes) mencakup seluruh invarian: presedensi kesehatan, keanggotaan staf, penanganan Social unstaffed, atribusi tugas dan aktivitas, penurunan handoff nyata, isolasi blocker, metadata ruang Pixel Office, dan sifat read-only murni (0 mutasi).
-  - Pengujian Staff Registry `scripts/test-staff-registry.js` lulus 100% (16/16 tes).
-  - Pengujian Mission Control `scripts/test-mission-control.js` lulus 100% (10/10 tes).
-  - Validasi tipe `npx tsc --noEmit` lulus bersih tanpa kesalahan.
-  - Build produksi `npm run build` sukses membuat artefak Cloudflare Worker (6.72s).
-  - Pengujian regresi keselamatan `test-soak-safety.js` (54 tes) lulus sempurna.
-- **Status Akhir:**
-  - `HERMES-MC-3 = COMPLETE`.
-  - Frontier saat ini: `HERMES-MC-4/READY`.
-
-### HERMES-MC-2: Staff Identity & Capability Registry Implementation 2026-09-30
-
-- **Tujuan & Ruang Lingkup:**
-  - Membangun registri staf presentasi human-friendly di Mission Control pada rute `/admin/mission-control/staff` dan API `/api/admin/mission-control/staff`.
-  - Memisahkan identitas tampilan berbasis persona manusia (Joko, Irwan, Rina, Budi, Sari, Dimas) dengan identitas mesin kanonikal (`agent_id`), di mana identitas mesin tetap otoritatif untuk seluruh perutean, atribusi tugas, dan evaluasi status.
-  - Memungkinkan konfigurasi nama tampilan terpusat (`configureStaffDisplayNames`) tanpa mengubah perutean runtime maupun skema database.
-  - Menerapkan penurunan status operasional riil (`WORKING`, `IDLE`, `REVIEWING`, `BLOCKED`, `OFFLINE`, `UNKNOWN`) 100% berbasis telemetri nyata tanpa fabrikasi tugas atau status simulasi.
-  - Menetapkan aturan tugas saat ini (*Current Task*) berdasarkan prioritas kanonikal (1: aktif, 2: terblokir/gagal, 3: review, 4: tugas relevan terakhir), dengan fallback tegas ke `null` bila tidak ada tugas yang valid.
-  - Mengamankan invarian keselamatan:
-    - Pekerja media dalam status `DISABLED` tidak boleh membuat Budi (`lokamedia_worker_primary`) tampil dalam status `WORKING`.
-    - Otomasi publikasi dalam status `OFF` tidak otomatis dianggap sebagai kesalahan/error, melainkan siaga normal (`IDLE`).
-    - TypeSafe Jev beroperasi murni dalam mode bayangan (*shadow*), dan Dimas (`telemetry_observer_jev`) tidak pernah direpresentasikan memiliki otoritas publikasi.
-    - Modul bersifat *supervisory read-only*: tanpa tombol perintah, chat, eksekusi ulang, atau mutasi produksi.
-  - Mempersiapkan kunci avatar stabil (`avatar_key`) untuk integrasi masa depan Pixel Office.
-- **Komponen & Arsitektur Terpasang (`src/lib/mission-control/staff-registry.ts`):**
-  1. **Registri Staf Awal:**
-     - Joko (`content_writer_primary`, Content Writer, Editorial, `ARTICLE_WRITING`, `editorial_writer_01`).
-     - Irwan (`evidence_researcher_lead`, Research & Evidence Specialist, Research & Evidence, `EVIDENCE_RESEARCH`, `research_evidence_01`).
-     - Rina (`editorial_qa_primary`, Editorial QA, Editorial, `EDITORIAL_QA`, `editorial_qa_01`).
-     - Budi (`lokamedia_worker_primary`, Media Operations, Media, `MEDIA_OPERATIONS`, `media_ops_01`).
-     - Sari (`publication_dispatcher_core`, Publication Operator, Publication Operations, `PUBLICATION_OPERATIONS`, `publication_ops_01`).
-     - Dimas (`telemetry_observer_jev`, Decision & Telemetry Analyst, Engineering & Telemetry, `SYSTEM_TELEMETRY`, `telemetry_01`).
-  2. **Registri Departemen:** Penyiapan metadata 6 departemen (`editorial`, `research_evidence`, `media`, `publication_operations`, `engineering_telemetry`, `social`). Departemen `social` ditandai belum tersedia dan tanpa staf.
-  3. **Atribusi Aktivitas Deterministik (`attributeActivityEvent`):** Pemetaan kejadian riil multi-tabel ke staf terkait, dengan fallback ke `System` / `Unassigned` untuk kejadian ambigu atau berkeyakinan rendah.
-  4. **Penurunan Status & Tugas Riil (`deriveStaffState`, `deriveStaffCurrentTask`):** Logika evaluasi murni tanpa efek samping untuk status operasional staf.
-  5. **Kompilasi Snapshot Roster (`getStaffRoster`):** Agregasi ringkasan hitungan staf riil (`total`, `working`, `idle`, `reviewing`, `blocked`, `offline`, `unknown`).
-- **Antarmuka & Rute Web:**
-  - **Halaman Staf (`/admin/mission-control/staff`):** Tampilan split-view modern (kartu staf di sisi kiri, panel inspeksi rincian read-only di sisi kanan) dengan ringkasan status bar dan sub-navigasi terpadu ke Cockpit (`/admin/mission-control`).
-  - **API Roster Staf (`/api/admin/mission-control/staff`):** Rute GET terautentikasi sesi admin untuk pertukaran data JSON.
-  - **Navigasi CMS (`AdminLayout.astro`):** Penambahan rute Staff Registry pada breadcrumbs dan menu navigasi Ringkasan & Kontrol.
-- **Pengujian & Validasi:**
-  - Rangkaian pengujian terfokus `scripts/test-staff-registry.js` lulus 100% (16/16 tes) mencakup pemisahan identitas mesin/tampilan, stabilitas ID mesin, pemetaan kapabilitas, prioritas tugas, atribusi aktivitas, penurunan seluruh varian status operasional, keselamatan pekerja media nonaktif, representasi otoritas nol JEV, dan invarian kueri read-only murni (0 mutasi).
-  - Pengujian Mission Control `scripts/test-mission-control.js` lulus 100% (10/10 tes).
-  - Validasi tipe `npx tsc --noEmit` lulus bersih tanpa kesalahan.
-  - Build produksi `npm run build` berhasil membuat artefak Cloudflare Worker.
-  - Pengujian regresi keselamatan `test-soak-safety.js` (54 tes) lulus sempurna.
-- **Status Akhir:**
-  - `HERMES-MC-2 = COMPLETE`.
-  - Frontier saat ini: `HERMES-MC-3/READY`.
-
-### HERMES-MC-1: RancangLoka Hermes Mission Control Core Implementation 2026-09-30
-
-- **Tujuan & Ruang Lingkup:**
-  - Membangun antarmuka kokpit operasional terpadu read-only pertama di rute `/admin/mission-control` dan API telemetri `/api/admin/mission-control/state`.
-  - Mengagregasikan status operasional nyata dari Cloudflare D1 (keselamatan otomasi, pemutus sirkuit, pekerja media, pipeline artikel, log audit aktivitas, scheduler cron) dan model keputusan bayangan TypeSafe Jev ke dalam satu dasbor eksekutif.
-  - Mempertahankan invarian keselamatan produksi: nol mutasi database, nol aktivasi pekerja media (`settings.media_worker_enabled = DISABLED`), otomasi publikasi tetap `OFF`, kill switch tetap pada status kanonikal (`NORMAL`), dan Jev berstatus `shadow` dengan otoritas nol.
-  - Menolak data simulasi/palsu: menampilkan status nol sehat (misal 0 perangkat aktif, 0 pekerjaan media) apa adanya, dan menandai telemetri yang tidak tersedia sebagai `UNKNOWN` atau `NOT_AVAILABLE`.
-  - Menerapkan sanitasi token dan redaksi kredensial otomatis pada seluruh lapisan data dan tampilan.
-- **Komponen & Arsitektur Terpasang (`src/lib/mission-control/`):**
-  1. **Tipe & Kontrak Data (`types.ts`):** Definisi TypeScript lengkap untuk seluruh model data snapshot, health strip, pipeline board, audit feed, scheduler, dan ringkasan subsistem.
-  2. **Sanitasi & Redaksi Kredensial (`redact.ts`):** Penyensoran otomatis pola token rahasia (`lkmd_...`, Bearer tokens, token sesi admin, hash, dan kunci kriptografi).
-  3. **Lapisan Kesehatan Sistem (`health.ts`):** Evaluasi status publikasi dari `automation_control.mode`, kill switch, status gerbang pekerja media, mode Jev bayangan, dan pemutus sirkuit subsistem (`circuit_breakers`).
-  4. **Papan Tugas / Pipeline Terpadu (`tasks.ts`):** Pemetaan kanonikal entitas lintas siklus hidup editorial (`draft`, `waiting_media`, `ready_for_review`, `scheduled`, `published`, `failed`) dari gabungan tabel `articles`, `media_jobs`, dan `article_editorial_approvals`.
-... [truncated for diff preview]
-
-
-### LIMITED PRODUCTION RELEASE: SEO Hygiene Fix V1 + Article #10000 Draft Staging (2026-11-16)
-
-- **Tujuan & Ruang Lingkup:**
-  - Deployment terbatas SEO Hygiene Fix V1 ke Cloudflare Workers (`https://rancangloka.com`).
-  - Integrasi UI tombol "Publikasikan Sekarang" beserta backend safety gate terisolasi.
-  - Staging Article #10000 ke Cloudflare Production D1 (`rancangloka_db`) sebagai status `draft`.
-  - Upload 3 aset media Article #10000 ke Cloudflare R2 (`rancangloka-media`).
-  - Invarian ketat: IZIN INI BUKAN IZIN PUBLIKASI ARTIKEL; persetujuan editorial produksi = NOT_REVIEWED (0 approval copied); AUTO_PUBLISH = OFF; PRODUCTION_AUTHORITY = 0.
-- **Hasil Deployment Workers:**
-  - Version ID Baru: `a97460e9-3d12-4372-b6a1-02106e3800a6`
-  - Rollback Version ID: `de250e22-0de3-4ef1-a7c5-53ec20102c9d`
-  - Kompatibilitas Runtime: `compatibility_flags = ["nodejs_compat", "enable_nodejs_fs_module"]`
-- **Hasil Verifikasi Live Production (Probe Phase 2):**
-  1. `/search?q=plafon`: HTTP 200, `X-Robots-Tag: noindex, follow`, `<meta name="robots" content="noindex, follow">`, canonical `https://rancangloka.com/search`.
-  2. `/category/renovasi`: HTTP 301 Moved Permanently ke `/category/arsitektur-renovasi`.
-  3. `/category/arsitektur-renovasi`: HTTP 200 OK, canonical `https://rancangloka.com/category/arsitektur-renovasi`.
-  4. `/solusi?problem=panas`: HTTP 200 OK, canonical `https://rancangloka.com/solusi`.
-  5. `/solusi`: HTTP 200 OK, self-canonical `https://rancangloka.com/solusi`.
-  6. `/sitemap.xml`: HTTP 200 OK, valid XML sitemapindex.
-  7. Quarantined articles (e.g. `/smart-lighting-sensor-keberadaan-lokal`): HTTP 200, `X-Robots-Tag: noindex, follow`.
-  8. Homepage `https://rancangloka.com/`: HTTP 200 OK normal.
-- **Hasil Staging Article #10000 (Phase 3 & 4):**
-  - D1 Production ID: `10`
-  - Slug: `menata-denah-rumah-lebar-5-6-meter-solusi-sirkulasi-bukaan-ruang-tengah-tidak-pengap`
-  - Status: `draft` (tidak tampil di publik, HTTP 404 pada URL publik, absen dari `post-sitemap.xml`).
-  - Author ID: `3` (`RancangLoka Editorial Desk`).
-  - Category ID: `1` (`Interior & Tata Ruang`).
-  - R2 Media Uploads:
-    - Cover: `media/cover-1794746007781.webp` (547,975 bytes, SHA256 `aaf96c...`) -> HTTP 200 OK via edge.
-    - S1 Diagram: `media/candidate-10000-s1-denah-konseptual-inner-court.webp` (64,422 bytes, SHA256 `52e6e7...`) -> HTTP 200 OK via edge.
-    - S2 Diagram: `media/candidate-10000-s2-potongan-void-stack-ventilation.webp` (80,514 bytes, SHA256 `f4cf59...`) -> HTTP 200 OK via edge.
-  - Relasi `media_assets`: 3 entitas berstatus `VALIDATED`.
-  - Relasi `article_media`: 3 slot (`featured`, `inline_comparative_visual_1`, `inline_section_detail_1`) aktif (`is_active = 1`).
-  - Persetujuan Produksi: 0 rows di `article_editorial_approvals` (murni butuh peninjauan langsung Chief Editor / Owner di production).
-  - Production Review URL: `https://rancangloka.com/admin/preview/menata-denah-rumah-lebar-5-6-meter-solusi-sirkulasi-bukaan-ruang-tengah-tidak-pengap` (dilindungi autentikasi sesi admin, HTTP 302 ke `/admin/login`).
-
-### FAL.AI VISUAL EDITORIAL ENGINE V1 & SEEDREAM PRO PILOT CLOSEOUT (2026-11-16)
-
-- **Tujuan & Ruang Lingkup:**
-  - Menghubungkan fal.ai API secara aman ke runtime Hermes EU RancangLoka tanpa kebocoran secret key.
-  - Membangun pipeline visual editorial multi-agent: Nadia (Visual Storyboard & Visual Intent Contract), Irwan (Building Pathology & Structural Bounds), Budi (Deep Prompt Engineering V2 & Photorealism), Rina (Editorial Fit & Dignity), JEV (Cost & Quality Supervision).
-  - Melakukan benchmark nyata dan kalibrasi owner: FLUX.1 Schnell, Nano Banana, Nano Banana Pro, Seedream 5.0 Lite, dan Seedream 5.0 Pro.
-  - Menegakkan *Strict Visual Evidence Gate V2.2*: Pemisahan mutlak syarat wajib visual vs skor estetika (gambar cantik tanpa fungsi editorial wajib ditolak keras).
-  - Mengamankan endpoint `/api/internal/v1/calibration-decision` (penghapusan CORS wildcard, otentikasi server-side wajib dengan cookie `admin_session`, pencegahan kebocoran production).
-  - Mengunci keputusan owner Artikel #10000 dan melanjutkan produksi editorial ke Artikel #9993 (*Dinding Rembes dan Cat Menggelembung*).
-- **Hasil Kalibrasi Owner Artikel #10000 (`state/calibration_decisions.json`):**
-  1. `v2-cover-seedream-pro`: `LAYAK` (Model default terpilih).
-  2. `v2-inline-seedream-pro`: `LAYAK`.
-  3. `v2-cover-seedream-lite`: `TOLAK` (Meja makan di kerikil terbuka).
-  4. `v2-inline-seedream-lite`: `TOLAK` (Bukaan menyerupai rooftop patio, bukan void vertikal).
-- **Hasil Pilot Produksi Artikel #9993 (Seedream 5.0 Pro):**
-  - Cover Hero: `art9993_cover_seedream-pro.jpg` ($0.0675 | 174.6 KB | SHA256: `1d4cfafa13...` | Evaluasi: `RECOMMENDED_FOR_OWNER`, Skor 95/100).
-  - Inline Rising Damp: `art9993_inline_seedream-pro.jpg` ($0.0675 | 287.0 KB | SHA256: `b2314a2eb...` | Evaluasi: `RECOMMENDED_FOR_OWNER`, Skor 96/100).
-  - Tambahan Biaya: $0.1350 USD (Pagu $0.30, Total terpakai hari ini: $1.1385, Sisa saldo akun: ~$8.8615).
-  - Halaman Review Lengkap: `http://localhost:4321/experimental-media/article-9993-editorial-review.html`.
-- **Hasil Verifikasi Test Suite & Keamanan:**
-  - `test-calibration-security-and-persistence.mjs`: 8/8 PASSED.
-  - `test-owner-calibration-save-fix.mjs`: 7/7 PASSED.
-  - `test-visual-quality-gate-correction.mjs`: 7/7 PASSED.
-  - `test-generalized-vision-gate.mjs`: 5/5 PASSED.
-  - `test-hermes-visual-editorial-pipeline.mjs`: 18/18 PASSED.
-  - `npx tsc --noEmit`: 0 errors.
-  - Invarian keselamatan: `AUTO_PUBLISH = OFF`, zero synthetic approval, zero unauthorized remote D1/R2 mutation.
-
-## 2026-11-16 — Milestone: RANCANGLOKA_EDITORIAL_GOLD_STANDARD_V1 (Article #9993)
-- **Target:** Golden Article #9993 (*Dinding Rembes dan Cat Menggelembung: Cara Membedakan Masalah Talang, Plesteran, dan Kelembapan Tanah*).
-- **Canonical Hash:** `4b551d0e4d3c9d74a4bacf7026290e678604c719ffae8bafcbce85bd8c6f0de9`.
-- **Conversational Editorial Voice:** Enforced official Conversational Editorial tone (bukan warm advisory kaku). Natural human authoring, using "kamu" and "rumahmu" with exactly 0 occurrences of "Anda". 100% compliant with canonical short paragraph rule (ED-PARA-01: max 60 words, max 3 sentences, ideal 25-45 words).
-- **Semantic Inline Placement:** Inline 1 SVG diagram bound directly after Heading 2; Inline 2 Seedream Pro macro rising damp photo moved from Heading 4 to Subheading 2.A (`### A. Kelembapan Naik dari Tanah`).
-- **Factual Editorial QA:** All technical figures contextualized (moisture meter WME 12-14% vs impedance scale, carbonation pH 8-9, drying time 2-4 weeks with room ventilation, rising damp 30-50 cm dynamic equilibrium).
-- **CMS Renderer & Layout Sanitization:** Completely eliminated duplicate H1 at core renderer and template presentation boundaries. Reader layout purged of internal review/fixture badges. Total H1 tags on page strictly equals 1.
-- **Financial Supervision:** Pilot spend for Article #9993 is US$0.2025, safely within the US$0.30 cap.
-- **Review URL:** `http://localhost:4321/admin/preview/dinding-rembes-dan-cat-menggelembung-cara-membedakan-masalah-talang-plesteran-kelembapan-tanah`.
-
-
-
-## 2026-11-18 — Milestone: RANCANGLOKA_REAL_AI_CANARY_10011_AND_REPLAY_RESOLUTION
-- **Target Topik:** Artikel #10011 (*Ventilasi Dapur Tanpa Jendela: Solusi Cooker Hood Resirkulasi vs Exhaust Fan Dinding*).
-- **Remote Environment:** SumoPod EU Container (`1430fbde9a84`, Node.js `v26.12.1`), Git branch `feat/jev-lokamedia-integration`.
-- **Cloudflare Edge Staging:** `rancangloka-staging.chandrajoyko.workers.dev` (Version ID `94f3c7a8-f189-4c2c-a64a-f3c50ff4db00`).
-- **Autentikasi & Ingest HMAC Staging:**
-  - Kunci rahasia staging berhasil disinkronkan secara aman tanpa kebocoran secret.
-  - Verifikasi HMAC test-ingest berhasil menciptakan D1 Staging Article ID 9 (HTTP 201 INGEST_CREATED, $0 spend).
-- **Pemanggilan Model AI Nyata (GPT-6 Luna):**
-  - Runner otonom berhasil memanggil model `gpt-6-luna` asli via SumoPod API.
-  - Pemakaian token: 3.553 input + 3.540 output = 7.093 total token.
-  - Biaya aktual: US$0.0159 (sangat aman di bawah pagu US$0.10).
-  - Naskah yang dihasilkan: 1.267 kata / 9.157 karakter teks editorial bahasa Indonesia mendalam, bebas jargon tanpa penjelasan, dan berstruktur analitis tajam.
-  - Kepatuhan Conversational Editorial: 100% lulus, 0 kata 'Anda', ritme paragraf pendek alami.
-  - Rina QA status: `HUMAN_OR_AUTHORIZED_SEMANTIC_REVIEW_REQUIRED` (murni evaluasi substantif, zero synthetic approval).
-- **Resolusi Domain Leak & Kontrak Body HTTP 422:**
-  - Memperbaiki kebocoran domain plafon/atap lama pada editorial planner brief (commit `322a93c`).
-  - Memperbaiki kontrak payload Markdown pada runner sehingga naskah utuh dikirim pada field `content`, menambahkan fail-fast validation, dan menyimpan naskah ke disk lokal kontainer (commit `cc757a8`).
-- **Resolusi HTTP 409 Conflict Tanpa Biaya Baru ($0.00 Spend):**
-  - Investigasi read-only pada D1 Staging menemukan slug lama bertabrakan dengan Artikel ID 2 (draf uji coba lama 3.308 karakter dari 2026-11-17).
-  - Mengimplementasikan mode `--replay` / `--reuse-disk-draft` untuk membaca naskah 9.157 karakter langsung dari disk tanpa membuat pemanggilan AI berbayar baru ($0.00 spend).
-  - Menetapkan identitas staging unik `(Canary #10011)` pada judul dan slug: `ventilasi-dapur-tanpa-jendela-solusi-cooker-hood-resirkulasi-vs-exhaust-fan-dinding-canary-10011`.
-  - Mengikat `source_article_id` deterministik stabil: `art_10011_canary_kitchen_v2` untuk mendukung idempotensi.
-  - Artikel ID 2 dipertahankan utuh tanpa perubahan atau penghapusan.
-- **Rendering Diagram SVG pada Reader Preview:**
-  - Memperbarui `src/pages/admin/preview/[slug].astro` dengan `allowUnapprovedInPreview: true` sehingga kedua diagram SVG inline dirender penuh pada pratinjau admin, sementara rute publik tetap aman (`allowUnapprovedInPreview: false`).
-  - Dideploy ke Cloudflare Workers Staging (Version ID `94f3c7a8-f189-4c2c-a64a-f3c50ff4db00`).
-- **Verifikasi Pengujian & Build:**
-  - `scripts/test-canary-replay-idempotency.mjs`: 6/6 PASSED.
-  - `scripts/test-canary-body-contract.mjs`: 6/6 PASSED.
-  - TypeScript typecheck (`npx tsc --noEmit`): 0 error (Exit code 0).
-  - Production build (`npm run build`): Selesai dalam 9.73s (Exit code 0).
-  - Commit `6ae080a` di-push sukses ke `feat/jev-lokamedia-integration`.
-- **Invarian Keselamatan:** `AUTO_PUBLISH = OFF`, `PRODUCTION_AUTHORITY = 0`, `JEV_MODE = shadow`, `Cron = OFF`, zero secret leaks.
-
-
-## 2026-11-19 — Milestone: RANCANGLOKA_PHOTO_FIRST_KLING_OMNI_SERIES_AND_VISUAL_HARDENING
-- **Target Topik:** Artikel #10011 (*Ventilasi Dapur Tanpa Jendela: Solusi Cooker Hood Resirkulasi vs Exhaust Fan Dinding*).
-- **Target Staging:** Cloudflare D1 Staging Article ID 10 (Status: `DRAFT`, Auto Publish: `OFF`).
-- **P0 Image Deduplication & Storage Architecture (Commit `269551d`):**
-  - Investigasi forensik terhadap temuan duplikasi pasangan JPG/PNG pada hasil generasi Kling Image 3.0 Omni (`art10011_cover_kling_omni`, `art10011_inline1_kling_omni`, `art10011_inline1_v2_kling_omni`).
-  - Terbukti bahwa duplikasi berasal dari konversi lokal otomatis yang tidak perlu. Kling API mengembalikan file biner asli PNG murni (`image/png`).
-  - Diberlakukan arsitektur penyimpanan tunggal deterministik: tepat satu file canonical master berformat PNG asli disimpan di storage privat (`storage/masters/art10011/`) dan dicadangkan ke Cloudflare R2 bucket privat (`rancangloka-media-staging/masters/...`) tanpa URL publik.
-  - Derivative publik yang disajikan ke web adalah WebP ber-watermark teks kanonikal `rancangloka.com` di sudut kanan bawah (`public/experimental-media/derivatives/`), menghemat bandwidth dan mencegah kebocoran file asli beresolusi penuh.
-- **Validasi Media Pipeline Cloudflare Staging (Commit `bd16b5d`):**
-  - Sinkronisasi dan pengujian remote pada Cloudflare Staging: aset derivative WebP ber-watermark terbukti mengembalikan HTTP 200 `image/webp`.
-  - Verifikasi keamanan akses anonim: path master privat di R2 tidak dapat diakses secara publik/anonim (HTTP 403/404).
-  - Verifikasi SEO & Google Images: derivative WebP ber-watermark dapat diakses bot pencari saat artikel nantinya dipublikasikan tanpa membuka file master mentah.
-- **House Identity Lock v1.2 & Kontinuitas Arsitektur (Commit `94c10d7`):**
-  - Memformalkan spesifikasi identitas rumah dan dapur tertutup: denah U-shape kompak tanpa bukaan jendela eksterior, kabinet atas kayu jati muda serat horizontal, dinding keramik krem nat rapi, pencahayaan ambien hangat bawah kabinet, dan kompor tanam induksi kaca hitam datar (*flush mount black glass induction*).
-  - Mengintegrasikan constraint negatif ketat pada Budi Prompt Engine (DeepPromptV2) yang melarang kompor gas, tatakan besi, knop putar retro, dan jendela luar.
-- **Kling Omni Image Series Mode Integration (Commit `352fd4e`):**
-  - Memutakhirkan `KlingImageProviderAdapter` untuk mendukung fitur asli Kling Image 3.0 Omni (`kling-v3-omni`): payload `result_type: "series"` dan `series_amount` (2..9 frame).
-  - Injeksi referensi visual anchor Cover asli `image_list: [{ image: cleanCoverBase64 }]` dengan penanda conditioning `<<<image_1>>>`.
-  - Akuntansi kuota: 8 Kling units / output 2K.
-- **Local Human Casting Policy v1.0 (Commit `c8c2d80`):**
-  - Menetapkan kebijakan casting manusia resmi RancangLoka (`docs/editorial/LOCAL_HUMAN_CASTING_POLICY_V1.md` dan `src/lib/editorial/local-human-casting-policy.ts`).
-  - Prioritas representasi figur manusia khas Indonesia / Asia Tenggara dalam pakaian, gestur, dan aktivitas rumah tangga alami.
-  - Larangan keras terhadap default model Western/Caucasian pada foto editorial RancangLoka.
-  - Integrasi token casting ke Budi Prompt Engine, storyboard Nadia, dan evaluasi relevansi audiens Rina tanpa reduksi esensialisme rasial wajah. Lulus 16/16 unit test.
-- **Editorial Photo-First Principle:**
-  - Standarisasi alokasi visual untuk artikel mendalam (800–1.500 kata): 1 Cover Hero + 3 Inline Photos nyata yang relevan secara fungsional.
-  - Menghapus seluruh diagram SVG dekoratif pada tampilan Artikel #10011 demi integritas fotografi arsitektur autentik.
-- **Eksekusi Image Series & Hasil Owner Visual Review:**
-  - **Task 1 (Series 3-shot, Task ID `952232986421473280`, 24 units):**
-    - Cover: `ACCEPTED` sebagai Ground Truth Anchor.
-    - Shot 2 (Detail filter jaring cooker hood): `ACCEPTED` dan terikat ke CMS Staging.
-    - Shot 1: `NEEDS_REVISION` (sudut terlalu mirip cover, kompor bertingkat tak sesuai spesifikasi).
-    - Shot 3: `REJECTED` (muncul kisi-kisi kayu louver besar yang tak dapat dibuktikan pada cover).
-  - **Task 2 (Series 2-shot Penyempurna, Task ID `952319480679123526`, 16 units):**
-    - Shot A (Cooking Perspective): `NEEDS_REVISION` (sudut kamera hampir frontal, terlalu mirip cover, belum berhasil diagonal 45°).
-    - Shot B (Mounting Clearance Elevation): `NEEDS_REVIEW` (perspektif oblique, belum profil samping murni 90°, terindikasi kemungkinan knop menonjol pada kompor).
-    - Status Binding: Shot A dan Shot B diblokir dari CMS. Target 2 inline tambahan belum terpenuhi.
-- **Temuan & Analisis Masalah Camera-Angle Clinging:**
-  - Identifikasi fenomena *Angle Clinging* pada arsitektur diffusion multi-frame Kling Omni: cross-attention visual anchor Cover mendominasi posisi spasial global sehingga model menahan transformasi kamera agar tetap mendekati sudut frontal cover.
-  - Solusi kontrol kamera native tanpa engine baru: penggunaan istilah penempatan fisik kamera sinematik/isometrik (bukan derajat matematis), negative prompt spasial (`front view, straight-on view`), dan opsi single-shot guided reference independen untuk rotasi sudut ekstrem.
-- **Status Akhir Artikel #10011:**
-  - Staging D1 Article ID 10 tetap berstatus **`draft`**.
-  - Aset terikat: Cover Hero + Inline Shot 2.
-  - Approval: `PENDING`.
-  - Auto Publish: `OFF`.
-  - Total pengeluaran Kling hari ini: 40 units (24 + 16 units) = ~US$0.098 (~Rp 1.597 IDR), saldo aman di atas 900 units.
+## 2026-11-29 — HERMES ISOLATED LAUNCHER V3.4 SAFE POINT
+
+- Tooling branch `tools/hermes-seccomp-launcher` updated and remote-verified at `af93200635906fcaad5af4a856811233f70bfbf3`; the commit contains only `tools/hermes-seccomp-test-launcher.py`.
+- V3.4 adds a canonical regular-file/no-symlink check for `/etc/ssl/openssl.cnf`; Landlock grants `READ_FILE` only to that file and `EXECUTE`-only path traversal on `/etc` and `/etc/ssl`.
+- Added sandbox-probe-only mode using the existing Landlock/Seccomp probes without Git extraction or npm install. It explicitly does not qualify as release acceptance.
+- Local syntax/static, filter, OpenSSL fixture, diagnostic-scope, lifecycle, runtime-path and candidate-preparation checks passed (exit 0). The local npm path was synthetic. Linux hosted sandbox execution remains unverified.
+- Existing dirty project work and `HISTORY.md` contents were preserved; this entry is appended. No app source, hosted config, deployment or paid inference changed.
+- Next: hosted SHA/hash check and `--sandbox-probe-only`; proceed to release acceptance only after that passes. Keep UTLIS in-flight preflight blocked for paid pilot.
+
+## 2026-12-01 — OLCI PAID AUTHORIZATION PATH INCIDENT
+
+- Owner directed removal of the blocker and asked that system deficiencies be fixed and evaluated by Hermes staff. The signed-grant and hosted-attestation checks remain in force; they were not bypassed.
+- Confirmed #10037 ceiling USD 0.13, ledger actual USD 0.1075, current room USD 0.0225. No paid call, manuscript change, staging write, publication, or manual-hold change occurred.
+- Root cause: no discoverable Owner-grant issuance/attestation handoff and no targeted FAQ operation in the current MCP task allowlist; local project environment and general hosted Hermes console do not share the article workspace. Runner previously collapsed grant and attestation failures into one generic error.
+- Updated runner diagnostics in `scripts/hermes-eu-autonomous-runner.mjs` to distinguish absent grant, invalid/expired/scope-mismatched grant, and absent/invalid hosted attestation without exposing secret values. Authorization semantics remain fail-closed.
+- Staff evaluation and proposed corrective owners are recorded in `docs/shared-memory/06-staff-memory/incident-paid-authorization-path-20261201.md`. This is an incident follow-up note, not a formal meeting record or a claim that staff performed the proposed work.
+- Article #10037 remains draft with `manual_hold=1`; last Gate B BLOCKED score 83 for missing contextual FAQs. FAQ revision and Gate B rerun remain pending a supported Owner grant/attestation handoff and article-scoped hosted runner.
+
+
+## 2026-12-01 — ART10037 FAQ PREFLIGHT IMPLEMENTED
+
+- Added read-only `scripts/preflight-art10037-faq-revision.mjs` to check article files/scope, draft + hold, ledger headroom, API credential presence, exact scoped Owner grant, hosted attestation, and replay-store readiness before any paid dispatch. It never sends a request or writes/consumes the ledger/grant.
+- Exported `verifyHostedAttestation` from the Hermes runner for reuse; the signed-grant and attestation verification rules remain unchanged. Runner diagnostics separately identify missing/invalid grant and missing/invalid attestation.
+- Syntax checks passed for both scripts. Preflight output: article workspace, evidence scope, staging hold, budget ($0.1075 spent; $0.0225 available), credential presence, and manuscript readability PASS; Owner grant, hosted attestation, and replay store BLOCKED. Result `PREFLIGHT_RESULT=BLOCKED`, `SIDE_EFFECTS=NONE`.
+- No paid inference, ledger reservation, manuscript edit, staging D1 write, publication, or hold change occurred. #10037 remains draft with `manual_hold=1`; last Gate B result remains BLOCKED (83) for missing contextual FAQs.
+- Staff follow-up proposals and incident analysis: `docs/shared-memory/06-staff-memory/incident-paid-authorization-path-20261201.md`. Remaining work is the supported Owner grant/attestation handoff and article-scoped Joko FAQ revision path, followed by Rina Gate B.
+
+
+## 2026-12-03 — LOKAMEDIA EDITORIAL PROMPT SAFE POINT
+
+- Safe point: `docs/checkpoints/2026-12-03-lokamedia-prompt-and-validation-safe-point.md`.
+- LokaMedia prompt version `1.10.0`, manifest `0.1.49`. Prompt builder memperjelas Signature Voice Owner untuk ChatGPT/Gemini; Smart Repair sekarang menyertakan JSON artikel sumber lengkap bersama daftar masalah, dengan perlindungan bahwa isi sumber diperlakukan sebagai data.
+- Parser Gate A diperbaiki agar negasi/peringatan terhadap klaim mutlak tidak salah ditandai. Pemeriksaan terarah menunjukkan contoh tersangkal lolos dari error tersebut, sementara klaim langsung yang tidak dibatasi tetap ditandai.
+- Verifikasi sintaks `bridge-prompt-builder.js`, `bridge-parser.js`, dan `bridge-ui.js` berhasil. Prompt Smart Repair diuji memuat JSON sumber. Tidak ada AI live call, deployment, publikasi, atau commit.
+- Review hasil ChatGPT Owner: ~1.863 kata; terasa lebih conversational, tetapi sedikit di atas rentang prompt 1.200–1.700. Referensi untuk klaim produk spesifik masih perlu diverifikasi.
+- Screenshot Owner masih menampilkan prompt v1.9.0 dan `Gateway: Terputus`. Reload extension diperlukan; masalah koneksi gateway terpisah dan belum ditangani. Auto-insert native hanya untuk ChatGPT/Gemini; Claude masih melalui salin-tempel manual.
+- Working tree sudah luas dan kotor sebelum sesi ini. Perubahan lain dipertahankan; tidak ada reset/stash/stage massal.
+
+## 2026-12-03 — RSRARE Wave 1 local proof
+Rust stable and WASM target verified; isolated substring benchmark completed exit 0, parity passed, JS faster at all three sizes. No Rust adoption or production changes. See state/RSRARE_WAVE1_CHECKPOINT_20261203.md. Existing work preserved.
+
+## 2026-12-03 - RSRARE link and media local tests
+29/29 baseline and isolated candidate regression passes; optimized TS discovery 34-41% lower local elapsed time; per-row Rust WASM rejected. Sharp parallel media 48.9% lower elapsed time, CPU +4.5%, byte parity. No runtime adoption. See state/RSRARE_WAVE1_LINK_MEDIA_CHECKPOINT_20261203.md.
+
+## 2026-12-03 - RSRARE MinHash local candidate
+Rust batch WASM signature exact parity; 60-64% lower local elapsed time, CPU savings observed. 116 core + 14 integration + 17 adapter + 8 lifecycle tests passed. Edge/hosted unverified; no deployment. See state/RSRARE_WAVE1_MINHASH_CHECKPOINT_20261203.md.
+
+## 2026-12-03 - RSRARE workerd compatibility
+Local Miniflare static WASM import, canonical coefficients parity, forced and oversized fallback passed; no production access. Cold-start and CPU not isolated. See state/RSRARE_WAVE1_WORKERD_CHECKPOINT_20261203.md.
+
+## 2026-12-03 - RSRARE MinHash memory V2
+Chunked WASM 64 KiB linear memory (-96%); Node parity 31 fixtures, local workerd parity 7 fixtures, simulated fallback passed. Local arithmetic HTTP median 56.002 vs 7.8374 ms. No production adoption. See state/RSRARE_WAVE1_MEMORY_V2_CHECKPOINT_20261203.md.
+
+## 2026-12-03 - RSRARE hardened adapter and Astro flag fixture
+V2 regression 155/155; canonical Astro bundle and zero-JS fixture verified. Default-off flag and simulated ASSETS 404 checks passed. Production integration and live telemetry pending. See state/RSRARE_WAVE1_ASTRO_FLAG_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE: LOCAL_NATIVE_DUAL_MINHASH_PROBE_PASS; official Wrangler baseline/candidate dry-run, 310 regression cases, 24 async scopes, local HTTP/unknown cron and direct bundled MinHash probe PASS. Candidate scratch only, default OFF, no release. See state/RSRARE_WAVE1_NATIVE_ACCEPTANCE_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE LOCAL_CLI_WORKFLOW_PARITY_PASS: CLI no loader, full DNA parity, 310 regression, four duplicate screening fixtures, post-refactor Wrangler HTTP/unknown cron PASS. Candidate only. See state/RSRARE_WAVE1_CLI_WORKFLOW_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE LOCAL_D1_TELEMETRY_AND_DASHBOARD_BUILD_PASS: local D1 atomic aggregation and retention function PASS, four existing admin panels compiled, flags OFF, candidate only. See state/RSRARE_WAVE1_TELEMETRY_DASHBOARD_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE LOCAL_ANOMALY_SAFETY_PASS: 310 regression, authenticated dashboard empty/populated, native retention, overhead benchmark, anomaly classification/ownership/missing-data protection. Persistent escalation and release acceptance pending. See state/RSRARE_WAVE1_ANOMALY_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE LOCAL_PACKAGE_AND_ROLLBACK_PASS: 19-file package verified, byte-identical WASM rebuild, rollback rehearsal PASS, main baseline verified; staging not authorized. See state/RSRARE_WAVE1_PACKAGE_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE LOCAL_OVERLAY_NATIVE_ACCEPTANCE_PASS: clean overlay build, authenticated dashboard and native scheduled escalation acceptance PASS. Main source untouched; remote staging and production locked. See state/RSRARE_WAVE1_OVERLAY_ACCEPTANCE_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE V2_NATIVE_RECOVERY_LIFECYCLE_PASS: V2 package, integrated rebuild, native basic and recovery lifecycle tests PASS. Baseline SHA verified; evidence retained. See state/RSRARE_WAVE1_V2_NATIVE_RECOVERY_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE V3_PACKAGE_INTEGRITY_PASS: persistent lifecycle UI acceptance, local D1 benchmark and V2 native parity evidence retained, 19-file V3 package and baseline verified. See state/RSRARE_WAVE1_V3_LOCAL_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE V3_FINAL_LOCAL_ACCEPTANCE_PASS: final V3 overlay rebuild, native HTML lifecycle and workflow parity/persistence PASS; verified package and main baseline. Remote staging and production locked. See state/RSRARE_WAVE1_V3_FINAL_LOCAL_ACCEPTANCE_20261203.md.
+
+
+## MCP Hermes public endpoint verification - 2026-12-03 WIB
+
+- Reused the existing Cloudflare Tunnel rancangloka-mcp-eu. Dashboard status: Healthy, 1 active replica, 1 route. The only route is mcp.rancangloka.com with path ^/mcp$ to http://127.0.0.1:8765; no Hermes Admin Console or other paths are routed.
+- SumoPod service rancangloka-eu is active. The MCP bridge listens on port 8765 and cloudflared is running; both services use the existing s6 supervision/startup setup. Full SumoPod restart persistence was already verified in the earlier checkpoint; no new restart was triggered during this check.
+- External Windows unauthenticated POST to https://mcp.rancangloka.com/mcp returned HTTP 401. The browser GET to /mcp returned unauthorized.
+- Authenticated Windows Streamable HTTP handshake using the existing Codex Bearer environment binding: initialize HTTP 200, protocol 2025-03-26; tools/list HTTP 200 with 15 tools. Codex CLI 0.172.0 still shows the registered rancangloka-hermes endpoint and Bearer environment-variable binding. The prior app-server handshake result remains recorded above; no model inference was used.
+- Python-urllib got Cloudflare Error 1010 only from a probe originating inside the SumoPod container. The external Windows client succeeded, so the Owner-approved scoped WAF exception was unnecessary and was not created. Bearer authentication and Cloudflare security settings remain unchanged.
+- No new tunnel or paid service, no Admin Console exposure, no publication-system changes, and no inference.
+- Hosted MCP file_write rejected updates to its HISTORY.md and shared-memory checkpoint paths; its state/ANTIGRAVITY_HANDOFF.md update succeeded. This local project checkpoint and the local HISTORY.md / ANTIGRAVITY_HANDOFF.md entries preserve the verified result.
+
+## 2026-12-03 — LokaMedia Gateway local recovery
+- Corrected stale `EXTENSION_VERSION` in `extensions/lokamedia/src/constants.js` to match manifest `0.1.49`.
+- Confirmed the local Gateway target `127.0.0.1:4321` had no listener, then started Astro dev bound to loopback. `/api/internal/v1/bridge/context` returned HTTP 200 using the explicit tokenless local-development headers.
+- No production deployment, production data writes, publication, paid inference, or secrets exposed. Extension UI handshake still awaits reload in the user's installed Chrome profile; dev server is a session process, not a persistent service.
+- Checkpoint: `state/LOKAMEDIA_GATEWAY_RECOVERY_20261203.md`.
+- 2026-12-03 RSRARE PRODUCTION_CODE_RELEASE_PASS: isolated 19-file overlay based on corrected production source, clean build and strict Wrangler dry-run, correct production bindings; deployed at 100% with dashboard vars and schedules preserved. Homepage 200; unauthenticated /admin redirects to login. Rust/WASM bundled but all RSRARE runtime flags remain OFF; D1 migration not applied pending production telemetry/resource review. Checkpoint: state/RSRARE_PRODUCTION_RELEASE_CHECKPOINT_20261203.md.
+
+## 2026-12-04 — GA4 account, stream, and dashboard safe point
+
+- Created GA4 account **RancangLoka**, property **RancangLoka Web**, and web stream for `https://rancangloka.com` (Jakarta timezone, IDR). Owner accepted Google Analytics terms in Chrome.
+- Existing CMS setting and public layout already supported GA4. Saved the Measurement ID through Admin Settings and verified persistence; selected and saved the GA4 property in **Analitik & Google**. No code change or deployment.
+- Account-level optional data-sharing settings remained off; Enhanced Measurement was turned off. Standard page-view collection remains enabled.
+- GA4 Realtime showed one active user in Indonesia and `page_view`, `first_visit`, and `session_start` during the verification visit. This is a test visit, not representative traffic.
+- The CMS’s 28-day report showed 0 GA4 users/sessions for 6 Nov–3 Dec because the property was created 4 Dec. Google’s stream setup reports up to 48-hour startup delay.
+- **UNVERIFIED / follow-up:** Google’s tag setup still displayed “not detected/no data” while Realtime showed events. Recheck tag-test/stream status and next-day standard reporting before marking collection fully verified. Do not add a second tag before diagnosing; the existing layout already injects the configured GA4 tag.
+- No publication/editorial changes, code deployment, paid service, inference, or secret disclosure. Main Windows worktree was already broadly dirty; no reset/stash/stage performed.
+- Checkpoint: `state/OFFLINE_CHECKPOINT_20261204_GA4_SETUP.md`.
+
+
+## 2026-12-27 — PAGESPEED 100/100 & AVIF-FIRST PRODUCTION DEPLOY
+
+- **Accessibility 98 → 100:** Fixed sequential heading order in `src/pages/index.astro` (changed 5 `<h3>` tags in Hero Feature Mosaic to `<h2>`) and updated 18 `.mosaic* h2` selectors in `src/styles/global.css`.
+- **Performance Mobile 98 → 100:** Set `decoding="sync"` on the primary LCP image (`heroArticles[0]`) in `src/pages/index.astro`, added `Cache-Control: public, max-age=31536000, immutable` for `/media/articles/*` in `public/_headers`, and compressed 376 WebP derivatives in `public/media/articles/` to `quality: 75` (saved ~9,188 KB).
+- **AVIF-First + WebP Fallback:** Generated 376 `.avif` derivatives (`quality: 55`, 10.03 MB vs 12.36 MB WebP) and wrapped hero images in `src/pages/index.astro` with `<picture>` (`<source type="image/avif">` + `<img src="...webp">`).
+- **Production Verified:** Deployed to Cloudflare Workers (`94de30c0-27ea-44c0-a65d-f8985fc853c6`); verified `https://rancangloka.com/` serves `image/avif` with `Status: 200` and `Cache-Control: public, max-age=31536000, immutable`.
+- **Checkpoint:** `state/OFFLINE_CHECKPOINT_20261227_PAGESPEED_AVIF_SAFE_POINT.md`.

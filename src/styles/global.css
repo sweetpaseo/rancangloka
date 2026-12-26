@@ -146,6 +146,138 @@
   overflow-x: auto;
 }
 
+/* ==========================================================================
+   Editorial Auto-Format Tables (Clean, Responsive & Architectural Card Style)
+   ========================================================================== */
+.prose-magazine table,
+.article-table-wrapper table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 1.75rem;
+  margin-bottom: 2.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  border: 1px solid rgba(226, 232, 240, 0.9); /* slate-200 */
+  border-radius: 1rem; /* rounded-2xl / 16px */
+  overflow: hidden;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+  background-color: #ffffff;
+}
+
+.dark .prose-magazine table,
+.dark .article-table-wrapper table {
+  border-color: rgba(51, 65, 85, 0.7);
+  background-color: #0f172a;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.prose-magazine thead,
+.article-table-wrapper thead {
+  background-color: #f8fafc; /* slate-50 */
+  border-bottom: 2px solid rgba(226, 232, 240, 0.9);
+}
+
+.dark .prose-magazine thead,
+.dark .article-table-wrapper thead {
+  background-color: rgba(30, 41, 59, 0.7);
+  border-bottom-color: rgba(51, 65, 85, 0.8);
+}
+
+.prose-magazine th,
+.article-table-wrapper th {
+  padding: 0.875rem 1.125rem;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: #1e293b; /* slate-800 */
+  text-align: left;
+  vertical-align: bottom;
+  border-bottom: 2px solid rgba(226, 232, 240, 0.9);
+  border-right: 1px solid rgba(226, 232, 240, 0.6);
+  background-color: #f8fafc;
+}
+
+.prose-magazine th:last-child,
+.article-table-wrapper th:last-child {
+  border-right: none;
+}
+
+.dark .prose-magazine th,
+.dark .article-table-wrapper th {
+  color: #f1f5f9;
+  border-bottom-color: rgba(51, 65, 85, 0.8);
+  border-right-color: rgba(51, 65, 85, 0.6);
+  background-color: rgba(30, 41, 59, 0.7);
+}
+
+.prose-magazine td,
+.article-table-wrapper td {
+  padding: 0.875rem 1.125rem;
+  color: #334155; /* slate-700 */
+  border-top: 1px solid rgba(241, 245, 249, 1); /* slate-100 */
+  border-right: 1px solid rgba(241, 245, 249, 1);
+  vertical-align: top;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.prose-magazine td:last-child,
+.article-table-wrapper td:last-child {
+  border-right: none;
+}
+
+.dark .prose-magazine td,
+.dark .article-table-wrapper td {
+  color: #cbd5e1;
+  border-top-color: rgba(30, 41, 59, 0.8);
+  border-right-color: rgba(30, 41, 59, 0.8);
+}
+
+.prose-magazine tbody tr:hover,
+.article-table-wrapper tbody tr:hover {
+  background-color: rgba(248, 250, 252, 0.7);
+}
+
+.dark .prose-magazine tbody tr:hover,
+.dark .article-table-wrapper tbody tr:hover {
+  background-color: rgba(30, 41, 59, 0.4);
+}
+
+.prose-magazine td strong,
+.prose-magazine td b,
+.article-table-wrapper td strong,
+.article-table-wrapper td b {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.dark .prose-magazine td strong,
+.dark .prose-magazine td b,
+.dark .article-table-wrapper td strong,
+.dark .article-table-wrapper td b {
+  color: #f8fafc;
+}
+
+/* Responsive Table Wrapper */
+.article-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 2rem;
+  margin-bottom: 2.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+}
+
+.article-table-wrapper table {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  min-width: 680px;
+}
+
 .prose-magazine strong {
   font-weight: 700;
   color: #111827;
@@ -472,10 +604,12 @@ figure.rl-media-slot figcaption {
    Complete Theme Atlas V2 (Lemon Linen RL-LIVING-LEMON-2.0) Core Utilities
    ========================================================================== */
 
-.editorial-container {
-  max-width: var(--max, 1180px);
-  margin-inline: auto;
-  padding-inline: clamp(16px, 4vw, 24px);
+@layer components {
+  .editorial-container {
+    max-width: var(--max, 1180px);
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 24px);
+  }
 }
 
 .eyebrow {
@@ -564,7 +698,7 @@ figure.rl-media-slot figcaption {
 .mosaic > a.has-no-image span {
   color: var(--primary);
 }
-.mosaic > a.has-no-image h3 {
+.mosaic > a.has-no-image h2 {
   color: var(--ink);
 }
 .mosaic > a > div {
@@ -583,7 +717,7 @@ figure.rl-media-slot figcaption {
   color: #F9E7A7;
   text-transform: uppercase;
 }
-.mosaic > a h3 {
+.mosaic > a h2 {
   font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
   font-weight: 700;
   font-size: clamp(1.25rem, 1.6vw, 1.55rem);
@@ -592,7 +726,7 @@ figure.rl-media-slot figcaption {
   margin: 6px 0 0;
   color: white;
 }
-.mosaic .mosaic-large h3 {
+.mosaic .mosaic-large h2 {
   font-size: clamp(1.65rem, 2.3vw, 2.25rem);
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -644,7 +778,7 @@ figure.rl-media-slot figcaption {
   color: #F9E7A7;
   text-transform: uppercase;
 }
-.mosaic-two > a h3 {
+.mosaic-two > a h2 {
   font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
   font-weight: 700;
   font-size: clamp(1.35rem, 1.8vw, 1.65rem);
@@ -695,7 +829,7 @@ figure.rl-media-slot figcaption {
   color: #F9E7A7;
   text-transform: uppercase;
 }
-.mosaic-single > a h3 {
+.mosaic-single > a h2 {
   font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
   font-weight: 700;
   font-size: clamp(1.65rem, 2.5vw, 2.25rem);
@@ -955,7 +1089,7 @@ figure.rl-media-slot figcaption {
   .mosaic {
     grid-template-rows: 280px 160px;
   }
-  .mosaic > a h3 {
+  .mosaic > a h2 {
     font-size: 1.25rem;
   }
 }
@@ -1025,9 +1159,9 @@ html[data-typography="fresh"] .lead h1,
   letter-spacing: -0.035em;
 }
 
-html[data-typography="fresh"] .mosaic > a h3,
-[data-typography="fresh"] .mosaic > a h3,
-.typography-fresh .mosaic > a h3 {
+html[data-typography="fresh"] .mosaic > a h2,
+[data-typography="fresh"] .mosaic > a h2,
+.typography-fresh .mosaic > a h2 {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
   font-weight: 700;
   font-size: clamp(1.25rem, 1.6vw, 1.55rem);
@@ -1035,9 +1169,9 @@ html[data-typography="fresh"] .mosaic > a h3,
   letter-spacing: -0.025em;
 }
 
-html[data-typography="fresh"] .mosaic .mosaic-large h3,
-[data-typography="fresh"] .mosaic .mosaic-large h3,
-.typography-fresh .mosaic .mosaic-large h3 {
+html[data-typography="fresh"] .mosaic .mosaic-large h2,
+[data-typography="fresh"] .mosaic .mosaic-large h2,
+.typography-fresh .mosaic .mosaic-large h2 {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
   font-weight: 800;
   font-size: clamp(1.65rem, 2.3vw, 2.25rem);
@@ -1121,9 +1255,9 @@ html[data-typography="lifestyle"] .lead h1,
   letter-spacing: -0.02em;
 }
 
-html[data-typography="lifestyle"] .mosaic > a h3,
-[data-typography="lifestyle"] .mosaic > a h3,
-.typography-lifestyle .mosaic > a h3 {
+html[data-typography="lifestyle"] .mosaic > a h2,
+[data-typography="lifestyle"] .mosaic > a h2,
+.typography-lifestyle .mosaic > a h2 {
   font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
   font-weight: 600;
   font-size: clamp(1.35rem, 1.8vw, 1.65rem);
@@ -1131,9 +1265,9 @@ html[data-typography="lifestyle"] .mosaic > a h3,
   letter-spacing: -0.015em;
 }
 
-html[data-typography="lifestyle"] .mosaic .mosaic-large h3,
-[data-typography="lifestyle"] .mosaic .mosaic-large h3,
-.typography-lifestyle .mosaic .mosaic-large h3 {
+html[data-typography="lifestyle"] .mosaic .mosaic-large h2,
+[data-typography="lifestyle"] .mosaic .mosaic-large h2,
+.typography-lifestyle .mosaic .mosaic-large h2 {
   font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
   font-weight: 700;
   font-size: clamp(1.75rem, 2.4vw, 2.35rem);
