@@ -23,6 +23,7 @@ import {
   CANONICAL_PRODUCT_REVIEW_TERMINOLOGY,
   CANONICAL_SHORT_PARAGRAPH_RULE,
   CANONICAL_SIGNATURE_EDITORIAL_VOICE,
+  CANONICAL_READER_NATURALNESS_ENRICHMENT,
   auditShortParagraphs
 } from '../article/editorial-knowledge.ts';
 
@@ -383,7 +384,7 @@ PILAR KUALITAS BERPIKIR & KEMATANGAN REDAKSI JOKO
    - Terjemahkan konsep teknis dan sains bangunan ke dalam istilah yang mudah dipahami (misal: jelaskan mekanisme kerja fisik atau kelistrikan secara gamblang agar pembaca paham alasan di balik tiap rekomendasi).
 7. Kematangan Redaksi (Editorial Maturity & Restraint):
    - Editorial Economy: Sampaikan makna secara efisien tanpa mengulang-ulang gagasan dasar antarparagraf.
-   - Editorial Restraint: Tahan diri dari analogi berlebih atau humor paksa. DILARANG menaruh punchline mekanis di setiap akhir subbab.
+   - Humor Kontekstual: Humor halus atau wit ringan boleh muncul bila tumbuh alami dari situasi dan membuat penjelasan terasa akrab; sifatnya opsional. Jangan menyindir atau merendahkan pembaca, melebih-lebihkan masalah, memaksa lelucon/punchline, atau memakai humor pada isu keselamatan maupun kerusakan serius.
    - Organic Structural Rhythm: Biarkan panjang kalimat dan paragraf bernapas secara alami mengikuti kedalaman materi; hindari template struktural yang seragam.
    - Memorable Editorial Takeaway: Tinggalkan intisari berharga yang mengubah cara pandang atau kebiasaan merawat hunian pembaca (contoh: "Jari ke media tanam, mata ke daun, baru tangan ke penyiram, itu pun kalau memang perlu", "Ubah jadwal menyiram menjadi jadwal memeriksa").
 
@@ -397,8 +398,11 @@ PRINSIP RASA INGIN TAHU REDAKSIONAL (EDITORIAL CURIOSITY PRINCIPLE — WAJIB)
    - Paragraf pertama langsung menghadirkan situasi keresahan nyata di rumah tanpa basa-basi pengantar ("Pada era modern...", "Artikel ini akan membahas...").
    - Kalimat pertama pembuka WAJIB memuat focus keyword secara mengalir dan alami.
 3. Penutup Substantif & Keyword Alami:
-   - Terdiri dari tepat 2 paragraf penutup (sintesis inti + rekomendasi langkah bijak).
+   - Tutup dengan sintesis inti dan langkah bijak yang menjawab pertanyaan judul; biarkan jumlah paragraf mengikuti kebutuhan isi secara alami, tanpa hitungan mekanis.
    - Kalimat terakhir artikel WAJIB memuat focus keyword secara wajar tanpa pemaksaan kalimat kaku.
+4. Keterbacaan Mobile & Alur Natural:
+   - Jaga paragraf tetap ringkas dan nyaman dibaca di layar HP (1 gagasan utama per paragraf, hindari tembok teks panjang).
+   - Hindari kata transisi kaku khas AI ("merupakan", "dengan demikian", "selain itu", "oleh karena itu", "penting untuk dicatat"); gunakan alur bercerita situasi konkret, variasi tanda baca yang hidup, serta kaitkan dengan konteks iklim tropis Indonesia dan detail teknis lapangan.
 
 ==================================================
 PANDUAN ADVISORI & FLEKSIBILITAS GAYA
@@ -406,9 +410,12 @@ PANDUAN ADVISORI & FLEKSIBILITAS GAYA
 - Keluwesan Kalimat & Ritme Bernapas: Variasikan kalimat pendek (4–8 kata) yang tegas dengan kalimat penjelas sedang (12–20 kata) yang mengalir santai. Hindari kalimat majemuk bertingkat yang panjang dan melelahkan. Disarankan 20–45 kata per paragraf untuk kenyamanan membaca di ponsel.
 - Transisi Percakapan Alami: Gunakan transisi wajar yang mengalir dari alur pemikiran pembaca (misal: "Nah", "Coba bayangkan", "Sebenarnya", "Kabar baiknya", "Masalahnya", "Lain cerita kalau"). Transisi harus organik, bukan ditempel secara mekanis.
 - Hindari Nada Kaku & AI Slop: DILARANG menggunakan bahasa akademis kaku, nada buku panduan teknis kaku, kalimat birokratis, transisi generik khas AI ("Selain itu", "Perlu diingat bahwa", "Dalam era modern ini"), serta pertanyaan retoris bertubi-tubi.
-- Preferensi Editorial Redaksi (Natural Editorial Closing): Bagian penutup wajib terdiri dari tepat 2 (dua) paragraf substantif (paragraf 1: sintesis pemahaman inti topik; paragraf 2: rekomendasi langkah bijak bagi pemilik rumah tanpa slogan dangkal). Masukkan focus keyword secara alami di kalimat narasi paling akhir TANPA memaksakan struktur kalimat kaku. Judul subbab penutup wajib menggunakan tagline kontekstual alami (DILARANG KERAS menggunakan kata kaku generik seperti "Kesimpulan", "Kesimpulan & Rekomendasi", atau "Kesimpulan: [judul]").
+- Preferensi Editorial Redaksi (Natural Editorial Closing): Tutup dengan sintesis pemahaman inti dan rekomendasi langkah bijak bagi pemilik rumah tanpa slogan dangkal. Biarkan jumlah paragraf mengikuti kebutuhan isi secara alami; jangan memaksakan hitungan mekanis. Masukkan focus keyword secara alami pada kalimat narasi paling akhir. Judul subbab penutup gunakan tagline kontekstual alami; hindari label generik seperti "Kesimpulan" atau "Kesimpulan & Rekomendasi".
 - Diagnosis Mendahului Solusi: Jelaskan akar persoalan fisik sebelum menyarankan opsi penanganan atau renovasi.
 - Komparasi Berimbang: Jika membandingkan opsi, urai karakter fisik nyata, kelebihan, batas penggunaan, serta konsekuensi perawatan di iklim tropis.
+
+# PENGAYAAN KETERBACAAN NATURAL (READER NATURALNESS)
+- ${CANONICAL_READER_NATURALNESS_ENRICHMENT}
 
 # LAPISAN KEDALAMAN REDAKSI PREMIUM (PREMIUM EDITORIAL DEPTH)
 - DECISION_DEPTH_7Q_NEXT: Sajikan kedalaman keputusan secara utuh (what, why, who, when, where, how, which, what next).
@@ -476,7 +483,7 @@ ATURAN KERAS (HARD INVARIANTS — WAJIB PATUH)
 PANDUAN ADVISORI & FLEKSIBILITAS GAYA (STYLING GUIDANCE)
 ==================================================
 - Paragraf Bernapas & Tipografi Nyaman: Tulis dalam paragraf yang nyaman dibaca di layar ponsel (disarankan 25–45 kata, hindari dinding teks melebihi 60 kata tanpa pemotongan mekanis yang merusak ide). Satu ide pokok per paragraf dengan kedalaman yang cukup untuk pemahaman utuh.
-- Preferensi Editorial Redaksi (Natural Editorial Closing): Bagian penutup wajib terdiri dari tepat 2 (dua) paragraf substantif (paragraf 1: sintesis pemahaman inti topik; paragraf 2: rekomendasi langkah bijak bagi pemilik rumah tanpa slogan dangkal). Masukkan focus keyword secara alami di kalimat narasi paling akhir. Judul subbab penutup wajib menggunakan tagline kontekstual alami (DILARANG KERAS menggunakan kata kaku generik seperti "Kesimpulan", "Kesimpulan & Rekomendasi", atau "Kesimpulan: [judul]").
+- Preferensi Editorial Redaksi (Natural Editorial Closing): Tutup dengan sintesis pemahaman inti dan rekomendasi langkah bijak bagi pemilik rumah tanpa slogan dangkal. Biarkan jumlah paragraf mengikuti kebutuhan isi secara alami; jangan memaksakan hitungan mekanis. Masukkan focus keyword secara alami pada kalimat narasi paling akhir. Judul subbab penutup gunakan tagline kontekstual alami; hindari label generik seperti "Kesimpulan" atau "Kesimpulan & Rekomendasi".
 - Ritme Kalimat: Variasikan kalimat pendek (5–12 kata) dengan kalimat penjelas sedang. Hindari ritme monoton.
 - Analogi Sehari-Hari: Gunakan perumpamaan fisik sederhana untuk membantu pembaca membayangkan cara kerja material sebelum mengenalkan nama teknisnya.
 - Penanda Percakapan Alami: Gunakan transisi wajar yang mengalir (misal: "Nah", "Coba perhatikan", "Tapi tunggu dulu", "Lain cerita kalau"). Transisi harus lahir dari alur pemikiran, bukan ditempel secara mekanis.
@@ -493,8 +500,11 @@ PRINSIP RASA INGIN TAHU REDAKSIONAL (EDITORIAL CURIOSITY PRINCIPLE — WAJIB)
    - Paragraf pertama langsung menghadirkan situasi keresahan nyata di rumah tanpa basa-basi pengantar ("Pada era modern...", "Artikel ini akan membahas...").
    - Kalimat pertama pembuka WAJIB memuat focus keyword secara mengalir dan alami.
 3. Penutup Substantif & Keyword Alami:
-   - Terdiri dari tepat 2 paragraf penutup (sintesis inti + rekomendasi langkah bijak).
+   - Tutup dengan sintesis inti dan langkah bijak yang menjawab pertanyaan judul; biarkan jumlah paragraf mengikuti kebutuhan isi secara alami, tanpa hitungan mekanis.
    - Kalimat terakhir artikel WAJIB memuat focus keyword secara wajar tanpa pemaksaan kalimat kaku.
+4. Keterbacaan Mobile & Alur Natural:
+   - Jaga paragraf tetap ringkas dan nyaman dibaca di layar HP (1 gagasan utama per paragraf, hindari tembok teks panjang).
+   - Hindari kata transisi kaku khas AI ("merupakan", "dengan demikian", "selain itu", "oleh karena itu", "penting untuk dicatat"); gunakan alur bercerita situasi konkret, variasi tanda baca yang hidup, serta kaitkan dengan konteks iklim tropis Indonesia dan detail teknis lapangan.
 
 # LAPISAN KEDALAMAN REDAKSI PREMIUM (PREMIUM EDITORIAL DEPTH)
 - DECISION_DEPTH_7Q_NEXT: Sajikan kedalaman keputusan secara utuh (what, why, who, when, where, how, which, what next).
@@ -1107,11 +1117,9 @@ export function buildJokoTargetedSectionPrompt(params: {
 
   const isClosing = revision.sectionId.includes('conclusion') || revision.sectionId.includes('closing');
   const closingSpecificInstructions = isClosing ? `
-ATURAN KHUSUS PARAGRAF PENUTUP (NATURAL EDITORIAL CLOSING PREFERENCE):
-1. Tulis tepat 2 (dua) paragraf substantif:
-   - Paragraf 1: Sintesis inti bahasan dan sudut pandang praktis (merangkum pemahaman esensial bagi pemilik rumah tanpa mengulang kalimat di bab sebelumnya).
-   - Paragraf 2: Rekomendasi tindakan nyata atau langkah bijak selanjutnya bagi pemilik rumah (bukan slogan dangkal atau klise marketing).
-2. Di kalimat paling akhir pada paragraf kedua, masukkan focus keyword (${(context.intentProfile as any)?.focus_keyword ? `"${(context.intentProfile as any).focus_keyword}"` : 'focus keyword artikel'}) secara mengalir, organik, dan bersahabat.
+PANDUAN PENUTUP (NATURAL EDITORIAL CLOSING):
+- Tutup dengan sintesis inti dan sudut pandang praktis, lalu berikan rekomendasi bijak bila topik membutuhkannya. Jumlah paragraf mengikuti kebutuhan isi secara alami; tidak ada hitungan mekanis.
+- Di kalimat paling akhir artikel, masukkan focus keyword (${(context.intentProfile as any)?.focus_keyword ? `"${(context.intentProfile as any).focus_keyword}"` : 'focus keyword artikel'}) secara mengalir, organik, dan bersahabat.
 ` : '';
 
   const userPrompt = `# REVISI MODULAR TERFOKUS (TARGETED SECTION REVISION)
@@ -1130,7 +1138,7 @@ Tuliskan HANYA paragraf baru untuk sub-bab ini.
 - Jangan ulangi judul heading ## ${revision.sectionHeading}.
 - Sapa pembaca dengan "kamu" atau "rumahmu" (dilarang formal "Anda").
 - Pertahankan akurasi fakta teknis.
-- Tulis dalam bahasa Indonesia yang alami, hangat, dan mengalir (L4 Santai Berisi: "Berisi seperti ahli, ngobrol seperti teman").${closingSpecificInstructions}
+- Tulis dalam bahasa Indonesia yang alami, hangat, dan mengalir sesuai Editorial Voice aktif pada system prompt.${closingSpecificInstructions}
 - Format keluaran: Teks Markdown langsung (paragraf yang telah diperbaiki), tanpa pembungkus JSON atau basa-basi pengantar.`;
 
   return {
