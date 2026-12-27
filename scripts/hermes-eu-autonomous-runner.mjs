@@ -1523,6 +1523,9 @@ Gunakan cat dasar tahan alkali dan cat akhir khusus area basah yang mengandung f
     }
     resolvedEvidencePack = researchResult.evidencePack;
     const { executeEditorialDraftJob } = await import('../src/lib/editorial/editorial-runtime.ts');
+    const { EditorialSpendingLedger } = await import('../src/lib/editorial/spending-ledger.ts');
+    const maxCapUsd = Number(process.env.EDITORIAL_MAX_CAP_USD || 0.05);
+    const spendingLedger = new EditorialSpendingLedger(maxCapUsd);
 
     const draftInput = {
       taskId: `task_${slug}_${crypto.randomBytes(4).toString('hex')}`,
@@ -1541,6 +1544,7 @@ Gunakan cat dasar tahan alkali dan cat akhir khusus area basah yang mengandung f
 
     const draftOptions = {
       allowPaidExecution: true,
+      spendingLedger,
       paidAuthorizationToken,
       allowTestAdapter: runtimeOptions?.allowTestAdapter,
       testAdapter: runtimeOptions?.testAdapter,
