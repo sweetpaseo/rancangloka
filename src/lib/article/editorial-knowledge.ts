@@ -478,6 +478,18 @@ export interface RancangLokaEditorialKnowledge {
 // Signature Editorial Voice & Editorial Intelligence (Owner Directive 2026-11-27)
 // ============================================================================
 
+// Editorial quality enrichment: blader/humanizer v4.0.0 (MIT), adapted from
+// Owner's Artikel Zerogpt reading trials, 2026-12-10. Reader quality, not detector scores.
+export const CANONICAL_READER_NATURALNESS_ENRICHMENT = [
+  'Langsung sampaikan gagasan; buang pembuka dramatis, bantahan terhadap pendapat yang tidak diajukan, kontras semu, dan penutup yang hanya mengulang isi. Pertahankan kontras nyata dan intisari yang memberi nilai baru.',
+  'Variasikan panjang kalimat dan paragraf sesuai alur makna; kalimat pendek boleh menjadi jeda alami, tanpa kuota panjang, pola tiga serangkai, atau bentuk paragraf seragam yang dipaksakan.',
+  'Gunakan diksi Indonesia sehari-hari yang santun. Hindari transisi tempelan, hiperbola, bahasa promosi, otoritas anonim, serta kiasan yang tidak menjelaskan mekanisme; jangan melarang kata secara mekanis.',
+  'Utamakan situasi, benda, dan kebiasaan rumah yang konkret serta relevan. Contoh hipotetis harus jelas sebagai ilustrasi; jangan mengarang observasi, pengalaman, angka, atau fakta.',
+  'Hindari pengulangan subjudul pada kalimat pembuka, penekanan tebal dekoratif, dan tanda pisah yang menggantikan hubungan antarklausa; pertahankan format yang benar-benar membantu pembaca.',
+  'Sunting hanya bila ada manfaat bagi pembaca. Jaga karakter Joko, humor kontekstual, istilah teknis, atribusi, angka, satuan, batas kepastian dan peringatan keselamatan; jangan mengurangi substansi atau mengubah kekuatan klaim.',
+  'Pertahankan sapaan kamu, negasi tidak, judul pertanyaan dan focus keyword alami pada kalimat pertama dan terakhir. Golden Article dan aturan bukti mengungguli heuristik gaya; skor detektor AI bukan target penulisan atau syarat kelulusan.'
+].join('\n- ');
+
 export const CANONICAL_SIGNATURE_EDITORIAL_VOICE: SignatureEditorialVoicePillars = {
   philosophy: 'Berisi seperti ahli, ngobrol seperti teman, berpikir seperti penulis.',
   five_capability_pillars: {
@@ -566,12 +578,13 @@ export const CANONICAL_SIGNATURE_EDITORIAL_VOICE: SignatureEditorialVoicePillars
       },
       editorial_restraint: {
         guidelines: [
-          'Humor, analogi, metafora, dan pertanyaan retoris digunakan secara kontekstual dan selektif.',
+          'Humor halus, wit ringan, analogi, metafora, dan pertanyaan retoris boleh digunakan bila tumbuh alami dari konteks; sifatnya opsional dan tidak boleh mengambil alih substansi.',
           'Detail konkret sering kali jauh lebih bernilai daripada humor generik.',
           'Humor tidak wajib ada di setiap artikel dan dilarang pada topik kerusakan fatal atau keselamatan.'
         ],
         banned_mechanisms: [
-          'Dilarang memaksakan punchline di setiap akhir subbab.',
+          'Dilarang memaksakan lelucon atau punchline, termasuk di akhir setiap subbab.',
+          'Dilarang menyindir atau merendahkan pembaca, melebih-lebihkan masalah demi humor, atau menggunakan humor pada isu keselamatan/kerusakan serius.',
           'Dilarang menggunakan perangkat gaya sebagai checklist kuantitatif.'
         ]
       },
