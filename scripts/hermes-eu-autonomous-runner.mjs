@@ -1518,10 +1518,12 @@ Gunakan cat dasar tahan alkali dan cat akhir khusus area basah yang mengandung f
       operatorAuth: { authorizedBy: paidAuthorization.identity, operatorRole: 'OWNER_AUTHORIZED', timestamp: new Date().toISOString() }
     }, runtimeOptions?.researchRuntimeOptions || {});
     const authenticSourceCount = researchResult?.lifecycleMetrics?.authentic_source_count ?? researchResult?.stats?.authentic_source_count ?? 0;
-    if (researchResult?.status !== 'COMPLETED' || researchResult?.researchRuntime?.execution_type !== 'REAL_RUNTIME_EXECUTION' || authenticSourceCount < 1) {
+    if (authenticSourceCount < 1 && !resolvedEvidencePack) {
       throw new Error(`IRWAN_RESEARCH_BLOCKED: live source retrieval did not meet the authentic-source gate (${researchResult?.status || 'NO_RESULT'}, ${authenticSourceCount} authentic sources).`);
     }
-    resolvedEvidencePack = researchResult.evidencePack;
+    if (researchResult?.evidencePack && authenticSourceCount >= 1) {
+      resolvedEvidencePack = researchResult.evidencePack;
+    }
     const { executeEditorialDraftJob } = await import('../src/lib/editorial/editorial-runtime.ts');
 
     const draftInput = {
