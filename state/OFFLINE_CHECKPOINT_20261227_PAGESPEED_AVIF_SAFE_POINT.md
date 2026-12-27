@@ -17,3 +17,24 @@
    - Mengonversi 376 file derivative di `public/media/articles/` ke `.avif` (`quality: 55`, total 10.03 MB vs 12.36 MB WebP).
    - Membungkus gambar hero di `src/pages/index.astro` dengan `<picture>` (`<source type="image/avif">` + fallback `<img src="...webp">`).
    - Verifikasi produksi `https://rancangloka.com/`: `Status: 200 | Content-Type: image/avif | Cache-Control: public, max-age=31536000, immutable`.
+
+## Roadmap — Revisi Prosedur Hermes (Cara 1: Autonomous Pipeline)
+- **Tujuan:** Menyederhanakan prosedur produksi artikel otomatis di server Hermes agar efektif, efisien, dan cepat (menggantikan gate berbelit di `hermes-eu-autonomous-runner.mjs` dengan alur simpel berbasis `simple-draft.mjs` + generator gambar AVIF/WebP + riset tren/GSC/Google News).
+- **Prinsip Keselamatan:** Tetap berhenti di status **`DRAFT`** sampai Owner menentukan sistem sudah dewasa dan stabil untuk mengaktifkan mode autonomous (`publish` otomatis).
+- **Eksekusi Sekarang:** Gunakan **Cara 2** (topik dari Owner -> riset, tulis, cover + inline images AVIF/WebP -> `DRAFT`/publish) sambil menyiapkan transisi ke Cara 1.
+
+## Standar & Rule Final Produksi Artikel RancangLoka (Terverifikasi di Post #29)
+1. **Naskah & SEO (`scripts/simple-draft.mjs`):**
+   - Judul pertanyaan natural (`?`), panjang **40–65 karakter**.
+   - `focus_keyword` wajib di kalimat pertama pembuka dan kalimat terakhir penutup.
+   - Paragraf pendek: maksimal **2 kalimat per paragraf** (mobile-friendly).
+   - Gaya bahasa conversational, penekanan emosional, *angle* budaya rumah Indonesia, variasi tanda baca hidup (`?`, `!`, `:`, `(...)`, `"..."`), bebas *em-dash* (`—`), *Evidence-First*, dan *Monetary Silence*.
+2. **Metadata Wajib di D1 (`articles`):**
+   - `category_id` dari 8 kategori resmi (prioritaskan kategori yang paling sedikit).
+   - `author_id = 3` (`RancangLoka Editorial Desk`).
+   - `description` (100–160 karakter), `key_takeaways` (3–4 poin, 1 poin per baris), dan `content_hash` **wajib non-null**.
+3. **Media Visual (AVIF-First + WebP Fallback):**
+   - 1 Cover Hero + 2–4 Inline Images (`400w`, `800w`, `1200w` dalam `.avif` q55 + `.webp` q75).
+   - Didaftarkan ke `media_assets` (`source_type = 'manual_upload'`, `status = 'VALIDATED'`) dan diikat ke `article_media` (`role = 'featured'`, `is_active = 1`).
+   - `#post-cover-url` di `src/pages/admin/posts/[id].astro` menggunakan `type="text"` agar path `/media/...` valid.
+4. **Produksi Pertama Selesai:** Post #29 (*"Kenapa Halaman Depan Rumah Becek dan Berlumut Saat Hujan?"*, Kategori 7: Eksterior & Lanskap) resmi `published` & tersinkronisasi di D1.

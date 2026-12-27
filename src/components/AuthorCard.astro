@@ -9,8 +9,11 @@ interface Props {
 }
 
 const { author, authorName, authorAvatar, authorRole } = Astro.props;
-const name = author?.name || authorName || 'Redaksi Utama';
-const avatar = author?.avatar || authorAvatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
+const name = author?.name || authorName || 'RancangLoka';
+const rawAvatar = author?.avatar || authorAvatar;
+const avatar = (rawAvatar && !rawAvatar.includes('images.unsplash.com'))
+  ? rawAvatar
+  : '/media/editorial/rancangloka-editorial-desk.svg';
 const role = author?.role || authorRole || 'Senior Editor';
 const bio = author?.bio || 'Jurnalis dan analis konten arsitektur yang berdedikasi menyajikan kurasi desain akurat, mendalam, dan terpercaya.';
 

@@ -178,3 +178,19 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
 * **Graph View:** Tekan `Ctrl + G` untuk melihat jaring hubungan seluruh dokumen di atas secara visual.
 * **Pencarian Cepat:** Tekan `Ctrl + O` lalu ketik judul atau topik.
 * **Membuat Tautan Baru:** Ketik `[[` di dalam teks untuk memanggil dokumen lain secara instan.
+
+
+---
+
+## 📂 Daftar Kategori Resmi (Production D1 `rancangloka_db`)
+
+| ID | Nama Kategori | Slug |
+| :--- | :--- | :--- |
+| 1 | Interior & Tata Ruang | `interior-design` |
+| 2 | Smart Home & Otomasi | `smart-home` |
+| 3 | Arsitektur & Renovasi | `arsitektur-renovasi` |
+| 4 | Gaya Hidup & Hunian | `lifestyle-hunian` |
+| 5 | Material & Finishing | `material-finishing` |
+| 6 | Kenyamanan Rumah | `kenyamanan-rumah` |
+| 7 | Eksterior & Lanskap | `eksterior-lanskap` |
+| 8 | Sistem & Konstruksi Rumah | `sistem-konstruksi-rumah` |

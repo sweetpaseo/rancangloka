@@ -1,6 +1,9 @@
 ---
 import AdminLayout from '../../../layouts/AdminLayout.astro';
 import { getDb, getArticleById, getAllCategories, getAllAuthors } from '../../../lib/db';
+import { loadArticleVisualManifest } from '../../../lib/media/manifest-loader.ts';
+import { extractHeadingsFromMarkdown } from '../../../lib/media/manifest-synchronizer.ts';
+import { normalizeAnchorText } from '../../../lib/media/anchor-resolver.ts';
 
 const { id } = Astro.params;
 const articleId = Number.parseInt(id || '', 10);
@@ -19,6 +22,14 @@ const [article, categories, authors] = await Promise.all([
 if (!article) {
   return new Response('Artikel tidak ditemukan.', { status: 404 });
 }
+
+const visualManifest = await loadArticleVisualManifest({
+  db,
+  articleId: article.id,
+  slug: article.slug
+});
+
+const detectedHeadings = extractHeadingsFromMarkdown(article.content_md || '');
 
 let keyTakeawaysList: string[] = [];
 if (article.key_takeaways) {
@@ -149,9 +160,192 @@ if (article.key_takeaways) {
           <!-- Live HTML Preview Container -->
           <div id="preview-pane" class="hidden p-6 max-h-[600px] overflow-y-auto bg-white prose-magazine">
             <div id="preview-html-content" class="text-slate-800 leading-relaxed">
-              <!-- Rendered dynamically via Marked JS -->
+              <!-- Rendered dynamically via Marked JS + Visual Manifest Placements -->
             </div>
           </div>
+        </div>
+
+        <input type="hidden" id="post-initial-hash" value={article.content_hash || ''} />
+
+        <!-- 🖼️ Visual Magazine & Inline Editorial Media Panel (5 Slots Kanonikal) -->
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-2">
+            <div>
+              <h3 class="text-sm font-black text-slate-900 tracking-tight flex items-center gap-2">
+                <span>🖼️</span> Visual Magazine & Media Registry (5 Slots)
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Manajemen aset gambar cover dan 4 gambar inline editorial. Setiap gambar inline terikat secara deterministik ke heading target di dalam Markdown.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                🔒 Provenance & R2 Enforced
+              </span>
+            </div>
+          </div>
+
+          {visualManifest && visualManifest.visual_items && visualManifest.visual_items.length > 0 ? (
+            <div class="space-y-4" id="visual-magazine-slots-container">
+              {/* Slot 1: Cover Hero */}
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-extrabold uppercase">
+                      Slot #1 • Cover Hero
+                    </span>
+                    <span class="text-xs font-bold text-slate-800 truncate">
+                      Header Utama Artikel (16:9)
+                    </span>
+                  </div>
+                  <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    ✅ Terpasang
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+                  <div class="md:col-span-3">
+                    <div class="aspect-[16/9] rounded-lg overflow-hidden bg-slate-200 border border-slate-200 shadow-inner">
+                      <img
+                        id="vm-cover-thumb"
+                        src={article.featured_image || visualManifest.featured?.src || '/placeholder-image.webp'}
+                        alt={article.image_alt || ''}
+                        class="h-full w-full object-cover"
+                      />
+                    </div>
+                  </div>
+                  <div class="md:col-span-9 space-y-2 text-xs">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Caption Cover</label>
+                      <input
+                        type="text"
+                        id="post-cover-caption"
+                        name="cover_caption"
+                        value={visualManifest.featured?.caption || article.image_caption || ''}
+                        placeholder="Keterangan foto cover hero..."
+                        class="w-full rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-primary"
+                      />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Alt Text Cover (Aksesibilitas & SEO)</label>
+                      <input
+                        type="text"
+                        id="post-cover-alt"
+                        name="cover_alt"
+                        value={visualManifest.featured?.alt || article.image_alt || article.title}
+                        class="w-full rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-primary"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Slots 2 to 5: Inline Editorial Items */}
+              {visualManifest.visual_items.map((item, idx) => {
+                const cleanTarget = normalizeAnchorText(item.placement.target_heading_text);
+                const isAnchorMatched = detectedHeadings.some(h => h.cleanText === cleanTarget);
+
+                return (
+                  <div class={`p-4 rounded-xl border ${isAnchorMatched ? 'border-slate-200 bg-white' : 'border-amber-300 bg-amber-50/30'} space-y-3 shadow-sm inline-slot-card`} data-slot-key={item.slot_key}>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800 text-[10px] font-extrabold uppercase font-mono">
+                          Slot #{idx + 2} • {item.slot_key}
+                        </span>
+                        <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-semibold capitalize">
+                          {item.media_type.replace('_', ' ')}
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span class={`anchor-status-badge text-[10px] font-bold px-2 py-0.5 rounded border ${isAnchorMatched ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : 'text-amber-800 bg-amber-100 border-amber-300'}`}>
+                          {isAnchorMatched ? '✅ Terikat ke Heading' : '⚠️ HEADING TARGET TIDAK DITEMUKAN'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+                      {/* Thumbnail Preview */}
+                      <div class="md:col-span-3">
+                        <div class="aspect-[16/9] rounded-lg overflow-hidden bg-slate-100 border border-slate-200 shadow-inner">
+                          <img
+                            src={item.storage_key || `/media/articles/${article.id}/derivatives/art${article.id}_${item.slot_key}_1200w.webp`}
+                            alt={item.alt_text}
+                            class="h-full w-full object-cover"
+                            onerror="this.src='/placeholder-image.webp'"
+                          />
+                        </div>
+                        <div class="text-[10px] text-slate-400 mt-1 truncate font-mono">
+                          {item.storage_key || item.asset_id || 'Canonical R2 Asset'}
+                        </div>
+                      </div>
+
+                      {/* Heading Anchor & Controls */}
+                      <div class="md:col-span-9 space-y-2 text-xs">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                          <div class="sm:col-span-8">
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">
+                              Target Heading Anchor (Markdown)
+                            </label>
+                            <select
+                              class="slot-heading-select w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-primary focus:bg-white font-mono"
+                              data-slot-key={item.slot_key}
+                            >
+                              <option value={item.placement.target_heading_text} selected>
+                                [Saat Ini] {item.placement.target_heading_text}
+                              </option>
+                              {detectedHeadings.map(h => {
+                                if (normalizeAnchorText(h.text) === cleanTarget) return null;
+                                return (
+                                  <option value={h.text}>
+                                    H{h.level}: {h.text}
+                                  </option>
+                                );
+                              })}
+                            </select>
+                          </div>
+                          <div class="sm:col-span-4">
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">
+                              Posisi Penempatan
+                            </label>
+                            <select
+                              class="slot-position-select w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-primary focus:bg-white font-mono"
+                              data-slot-key={item.slot_key}
+                            >
+                              <option value="after_heading" selected={item.placement.position === 'after_heading'}>Setelah Heading</option>
+                              <option value="before_heading" selected={item.placement.position === 'before_heading'}>Sebelum Heading</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Caption Gambar</label>
+                          <textarea
+                            rows="2"
+                            class="slot-caption-input w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-primary focus:bg-white leading-relaxed"
+                            data-slot-key={item.slot_key}
+                          >{item.caption}</textarea>
+                        </div>
+
+                        <div>
+                          <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Alt Text (Aksesibilitas)</label>
+                          <input
+                            type="text"
+                            class="slot-alt-input w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-primary focus:bg-white"
+                            data-slot-key={item.slot_key}
+                            value={item.alt_text}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div class="py-6 text-center text-xs text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+              Artikel ini belum memiliki Visual Placement Manifest terdaftar. Gambar inline dapat ditambahkan melalui antarmuka LokaMedia / pipeline editorial.
+            </div>
+          )}
         </div>
 
         <!-- Key Takeaways (Poin Kunci) -->
@@ -259,7 +453,7 @@ if (article.key_takeaways) {
           <div class="space-y-1">
             <label class="block text-[11px] text-slate-500">Atau Edit URL Gambar Langsung</label>
             <input
-              type="url"
+              type="text"
               id="post-cover-url"
               name="featured_image"
               value={article.featured_image}
@@ -370,6 +564,133 @@ if (article.key_takeaways) {
     const fileInput = document.getElementById('cover-file-input') as HTMLInputElement;
     const uploadOverlay = document.getElementById('cover-uploading');
     const statusBadge = document.getElementById('upload-status-badge');
+    const keywordInput = document.getElementById('post-keyword') as HTMLInputElement;
+    const takeawaysInput = document.getElementById('post-key-takeaways') as HTMLTextAreaElement;
+    const scoreBadge = document.getElementById('seo-score-badge');
+
+    // Word Count calculation
+    function updateWordCount() {
+      const words = contentMd?.value.trim().split(/\s+/).filter(Boolean).length || 0;
+      if (wordCount) wordCount.innerText = String(words);
+      return words;
+    }
+
+    // --- Realtime Live SEO 2026 Scorecard Engine ---
+    function updateSeoScore() {
+      let score = 0;
+      const title = titleInput?.value.trim() || '';
+      const keyword = keywordInput?.value.trim() || '';
+      const desc = descInput?.value.trim() || '';
+      const cover = coverUrlInput?.value.trim() || '';
+      const content = contentMd?.value.trim() || '';
+      const takeaways = takeawaysInput?.value.trim() || '';
+
+      // 1. Title Length Check (40-65 chars)
+      const chkTitle = document.getElementById('chk-title');
+      if (title.length >= 40 && title.length <= 65) {
+        score += 20;
+        if (chkTitle) {
+          chkTitle.className = 'flex items-center gap-2 text-emerald-600 font-semibold';
+          chkTitle.querySelector('.chk-icon')!.textContent = '✅';
+        }
+      } else {
+        if (chkTitle) {
+          chkTitle.className = 'flex items-center gap-2 text-slate-400';
+          chkTitle.querySelector('.chk-icon')!.textContent = '⚪';
+        }
+      }
+
+      // 2. Focus Keyword
+      const chkKeyword = document.getElementById('chk-keyword');
+      if (keyword.length > 2) {
+        score += 20;
+        if (chkKeyword) {
+          chkKeyword.className = 'flex items-center gap-2 text-emerald-600 font-semibold';
+          chkKeyword.querySelector('.chk-icon')!.textContent = '✅';
+        }
+      } else {
+        if (chkKeyword) {
+          chkKeyword.className = 'flex items-center gap-2 text-slate-400';
+          chkKeyword.querySelector('.chk-icon')!.textContent = '⚪';
+        }
+      }
+
+      // 3. Meta Description (100-160 chars)
+      const chkDesc = document.getElementById('chk-desc');
+      if (desc.length >= 100 && desc.length <= 160) {
+        score += 20;
+        if (chkDesc) {
+          chkDesc.className = 'flex items-center gap-2 text-emerald-600 font-semibold';
+          chkDesc.querySelector('.chk-icon')!.textContent = '✅';
+        }
+      } else {
+        if (chkDesc) {
+          chkDesc.className = 'flex items-center gap-2 text-slate-400';
+          chkDesc.querySelector('.chk-icon')!.textContent = '⚪';
+        }
+      }
+
+      // 4. Cover Image
+      const chkCover = document.getElementById('chk-cover');
+      if (cover.length > 5) {
+        score += 15;
+        if (chkCover) {
+          chkCover.className = 'flex items-center gap-2 text-emerald-600 font-semibold';
+          chkCover.querySelector('.chk-icon')!.textContent = '✅';
+        }
+      } else {
+        if (chkCover) {
+          chkCover.className = 'flex items-center gap-2 text-slate-400';
+          chkCover.querySelector('.chk-icon')!.textContent = '⚪';
+        }
+      }
+
+      // 5. Word Count (>= 300 words)
+      const words = content.split(/\s+/).filter(Boolean).length;
+      const chkContent = document.getElementById('chk-content');
+      if (words >= 300) {
+        score += 15;
+        if (chkContent) {
+          chkContent.className = 'flex items-center gap-2 text-emerald-600 font-semibold';
+          chkContent.querySelector('.chk-icon')!.textContent = '✅';
+        }
+      } else {
+        if (chkContent) {
+          chkContent.className = 'flex items-center gap-2 text-slate-400';
+          chkContent.querySelector('.chk-icon')!.textContent = '⚪';
+        }
+      }
+
+      // 6. Key Takeaways
+      const chkTakeaways = document.getElementById('chk-takeaways');
+      if (takeaways.length > 10) {
+        score += 10;
+        if (chkTakeaways) {
+          chkTakeaways.className = 'flex items-center gap-2 text-emerald-600 font-semibold';
+          chkTakeaways.querySelector('.chk-icon')!.textContent = '✅';
+        }
+      } else {
+        if (chkTakeaways) {
+          chkTakeaways.className = 'flex items-center gap-2 text-slate-400';
+          chkTakeaways.querySelector('.chk-icon')!.textContent = '⚪';
+        }
+      }
+
+      if (scoreBadge) {
+        scoreBadge.textContent = `${score}%`;
+        if (score >= 80) {
+          scoreBadge.className = 'px-2 py-0.5 text-xs font-extrabold rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+        } else if (score >= 50) {
+          scoreBadge.className = 'px-2 py-0.5 text-xs font-extrabold rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+        } else {
+          scoreBadge.className = 'px-2 py-0.5 text-xs font-extrabold rounded-full bg-slate-100 text-slate-700';
+        }
+      }
+    }
+
+    [titleInput, descInput, keywordInput, takeawaysInput].forEach(el => {
+      el?.addEventListener('input', updateSeoScore);
+    });
 
     // Title sync with SERP
     titleInput?.addEventListener('input', () => {
@@ -389,13 +710,6 @@ if (article.key_takeaways) {
       const desc = descInput.value;
       if (serpDesc) serpDesc.innerText = desc || 'Deskripsi ringkas meta description...';
       if (descCharCount) descCharCount.innerText = String(desc.length);
-      updateSeoScore();
-    });
-
-    // Word Count calculation
-    contentMd?.addEventListener('input', () => {
-      const words = contentMd.value.trim().split(/\s+/).filter(Boolean).length;
-      if (wordCount) wordCount.innerText = String(words);
       updateSeoScore();
     });
 
@@ -548,13 +862,103 @@ if (article.key_takeaways) {
     const previewPane = document.getElementById('preview-pane');
     const previewHtmlContent = document.getElementById('preview-html-content');
 
+    // Live Heading Auditor: Verifies inline image anchors against active markdown headings
+    function auditLiveHeadings() {
+      const rawText = contentMd?.value || '';
+      const lines = rawText.split('\n');
+      const activeHeadings: string[] = [];
+      for (const line of lines) {
+        const m = line.trim().match(/^(#{1,6})\s+(.+)$/);
+        if (m) {
+          activeHeadings.push(m[2].trim().replace(/[*_#`~]/g, '').replace(/\s+/g, ' ').toLowerCase());
+        }
+      }
+
+      const slotCards = document.querySelectorAll('.inline-slot-card');
+      slotCards.forEach((card: any) => {
+        const headingSelect = card.querySelector('.slot-heading-select') as HTMLSelectElement;
+        const statusBadge = card.querySelector('.anchor-status-badge');
+        const selectedHeading = headingSelect?.value.trim().replace(/[*_#`~]/g, '').replace(/\s+/g, ' ').toLowerCase() || '';
+
+        const isFound = activeHeadings.includes(selectedHeading);
+        if (isFound) {
+          card.classList.remove('border-amber-300', 'bg-amber-50/30', 'border-rose-300', 'bg-rose-50/30');
+          card.classList.add('border-slate-200', 'bg-white');
+          if (statusBadge) {
+            statusBadge.className = 'anchor-status-badge text-[10px] font-bold px-2 py-0.5 rounded border text-emerald-700 bg-emerald-50 border-emerald-200';
+            statusBadge.textContent = '✅ Terikat ke Heading';
+          }
+        } else {
+          card.classList.remove('border-slate-200', 'bg-white');
+          card.classList.add('border-amber-300', 'bg-amber-50/30');
+          if (statusBadge) {
+            statusBadge.className = 'anchor-status-badge text-[10px] font-bold px-2 py-0.5 rounded border text-amber-800 bg-amber-100 border-amber-300';
+            statusBadge.textContent = '⚠️ HEADING TARGET TIDAK DITEMUKAN';
+          }
+        }
+      });
+    }
+
+    contentMd?.addEventListener('input', () => {
+      updateWordCount();
+      updateSeoScore();
+      auditLiveHeadings();
+    });
+
+    // Also audit when heading dropdown selection changes
+    document.querySelectorAll('.slot-heading-select').forEach(sel => {
+      sel.addEventListener('change', auditLiveHeadings);
+    });
+
+    // Initialize counters, SEO scorecard, and audits on page load
+    updateWordCount();
+    updateSeoScore();
+    auditLiveHeadings();
+    syncCoverState();
+    if (descInput && descCharCount) {
+      descCharCount.innerText = String(descInput.value.length);
+    }
+
     tabPrev?.addEventListener('click', async () => {
       tabPrev.className = 'rounded-lg bg-white border border-slate-200 px-3 py-1 text-xs font-bold text-slate-900 shadow-sm transition';
       tabMd!.className = 'rounded-lg px-3 py-1 text-xs font-medium text-slate-500 hover:text-slate-900 transition';
       editorPane?.classList.add('hidden');
       previewPane?.classList.remove('hidden');
+
       if (previewHtmlContent && contentMd) {
-        previewHtmlContent.innerHTML = await marked.parse(contentMd.value || '*Belum ada konten.*');
+        let renderedHtml = await marked.parse(contentMd.value || '*Belum ada konten.*');
+
+        // Inject live inline figures for preview
+        const slotCards = document.querySelectorAll('.inline-slot-card');
+        slotCards.forEach((card: any) => {
+          const slotKey = card.dataset.slotKey;
+          const img = card.querySelector('img');
+          const imgSrc = img?.src || '';
+          const caption = (card.querySelector('.slot-caption-input') as HTMLTextAreaElement)?.value || '';
+          const alt = (card.querySelector('.slot-alt-input') as HTMLInputElement)?.value || '';
+          const heading = (card.querySelector('.slot-heading-select') as HTMLSelectElement)?.value || '';
+
+          if (imgSrc && heading) {
+            const cleanTarget = heading.replace(/<[^>]+>/g, '').replace(/[*_#`~]/g, '').trim();
+            const figureHtml = `
+              <figure class="my-6 rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
+                <img src="${imgSrc}" alt="${alt}" class="w-full h-auto object-cover max-h-[420px]" />
+                <figcaption class="p-3 text-xs text-slate-500 italic bg-white border-t border-slate-100">
+                  📷 [${slotKey}] ${caption}
+                </figcaption>
+              </figure>
+            `;
+
+            // Regex find heading in rendered HTML
+            const escapedH = cleanTarget.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const hRegex = new RegExp(`(<h[1-6][^>]*>[\\s\\S]*?${escapedH}[\\s\\S]*?<\\/h[1-6]>)`, 'i');
+            if (hRegex.test(renderedHtml)) {
+              renderedHtml = renderedHtml.replace(hRegex, `$1\n${figureHtml}`);
+            }
+          }
+        });
+
+        previewHtmlContent.innerHTML = renderedHtml;
       }
     });
 
@@ -565,104 +969,41 @@ if (article.key_takeaways) {
       previewPane?.classList.add('hidden');
     });
 
-    // --- Realtime Live SEO 2026 Scorecard Engine ---
-    const keywordInput = document.getElementById('post-keyword') as HTMLInputElement;
-    const takeawaysInput = document.getElementById('post-key-takeaways') as HTMLTextAreaElement;
-    const scoreBadge = document.getElementById('seo-score-badge');
-
-    function updateSeoScore() {
-      let score = 0;
-      const title = titleInput?.value.trim() || '';
-      const keyword = keywordInput?.value.trim() || '';
-      const desc = descInput?.value.trim() || '';
-      const cover = coverUrlInput?.value.trim() || '';
-      const content = contentMd?.value.trim() || '';
-      const takeaways = takeawaysInput?.value.trim() || '';
-
-      // 1. Title Length Check (40-65 chars)
-      const chkTitle = document.getElementById('chk-title');
-      if (title.length >= 40 && title.length <= 65) {
-        score += 20;
-        if (chkTitle) { chkTitle.className = 'flex items-center gap-2 text-emerald-600 font-semibold'; chkTitle.querySelector('.chk-icon')!.textContent = '✅'; }
-      } else {
-        if (chkTitle) { chkTitle.className = 'flex items-center gap-2 text-slate-400'; chkTitle.querySelector('.chk-icon')!.textContent = '⚪'; }
-      }
-
-      // 2. Focus Keyword
-      const chkKeyword = document.getElementById('chk-keyword');
-      if (keyword.length > 2) {
-        score += 20;
-        if (chkKeyword) { chkKeyword.className = 'flex items-center gap-2 text-emerald-600 font-semibold'; chkKeyword.querySelector('.chk-icon')!.textContent = '✅'; }
-      } else {
-        if (chkKeyword) { chkKeyword.className = 'flex items-center gap-2 text-slate-400'; chkKeyword.querySelector('.chk-icon')!.textContent = '⚪'; }
-      }
-
-      // 3. Meta Description (100-160 chars)
-      const chkDesc = document.getElementById('chk-desc');
-      if (desc.length >= 100 && desc.length <= 160) {
-        score += 20;
-        if (chkDesc) { chkDesc.className = 'flex items-center gap-2 text-emerald-600 font-semibold'; chkDesc.querySelector('.chk-icon')!.textContent = '✅'; }
-      } else {
-        if (chkDesc) { chkDesc.className = 'flex items-center gap-2 text-slate-400'; chkDesc.querySelector('.chk-icon')!.textContent = '⚪'; }
-      }
-
-      // 4. Cover Image
-      const chkCover = document.getElementById('chk-cover');
-      if (cover.length > 5) {
-        score += 15;
-        if (chkCover) { chkCover.className = 'flex items-center gap-2 text-emerald-600 font-semibold'; chkCover.querySelector('.chk-icon')!.textContent = '✅'; }
-      } else {
-        if (chkCover) { chkCover.className = 'flex items-center gap-2 text-slate-400'; chkCover.querySelector('.chk-icon')!.textContent = '⚪'; }
-      }
-
-      // 5. Content Depth (300+ words)
-      const words = content.split(/\s+/).filter(Boolean).length;
-      const chkContent = document.getElementById('chk-content');
-      if (words >= 300) {
-        score += 15;
-        if (chkContent) { chkContent.className = 'flex items-center gap-2 text-emerald-600 font-semibold'; chkContent.querySelector('.chk-icon')!.textContent = '✅'; }
-      } else {
-        if (chkContent) { chkContent.className = 'flex items-center gap-2 text-slate-400'; chkContent.querySelector('.chk-icon')!.textContent = '⚪'; }
-      }
-
-      // 6. Key Takeaways
-      const chkTakeaways = document.getElementById('chk-takeaways');
-      if (takeaways.length > 15) {
-        score += 10;
-        if (chkTakeaways) { chkTakeaways.className = 'flex items-center gap-2 text-emerald-600 font-semibold'; chkTakeaways.querySelector('.chk-icon')!.textContent = '✅'; }
-      } else {
-        if (chkTakeaways) { chkTakeaways.className = 'flex items-center gap-2 text-slate-400'; chkTakeaways.querySelector('.chk-icon')!.textContent = '⚪'; }
-      }
-
-      // Update Badge
-      if (scoreBadge) {
-        scoreBadge.textContent = `${score}%`;
-        if (score >= 80) {
-          scoreBadge.className = 'px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-emerald-100 text-emerald-800';
-        } else if (score >= 50) {
-          scoreBadge.className = 'px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-amber-100 text-amber-800';
-        } else {
-          scoreBadge.className = 'px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-slate-100 text-slate-600';
-        }
-      }
-    }
-
-    // Initial trigger
-    const initialWords = contentMd?.value.trim().split(/\s+/).filter(Boolean).length || 0;
-    if (wordCount) wordCount.innerText = String(initialWords);
-    updateSeoScore();
-
-    // Helper function to submit update
+    // Helper function to submit update with Visual Manifest synchronization
     async function submitUpdate(targetStatus: 'published' | 'draft') {
       const btnPublish = document.getElementById('btn-publish') as HTMLButtonElement;
       const btnDraft = document.getElementById('btn-save-draft') as HTMLButtonElement;
       
       btnPublish.disabled = true;
       btnDraft.disabled = true;
-      btnPublish.innerText = 'Menyimpan ke D1...';
+      btnPublish.innerText = 'Menyimpan & Menyinkronkan Manifest...';
 
       const takeawaysRaw = takeawaysInput?.value || '';
       const takeaways = takeawaysRaw.split('\n').map(s => s.replace(/^[•\-\*]\s*/, '').trim()).filter(Boolean);
+
+      // Collect user-edited inline visual manifest items
+      const slotCards = document.querySelectorAll('.inline-slot-card');
+      const visualManifestItems = Array.from(slotCards).map((card: any) => {
+        const slotKey = card.dataset.slotKey;
+        const headingSelect = card.querySelector('.slot-heading-select') as HTMLSelectElement;
+        const posSelect = card.querySelector('.slot-position-select') as HTMLSelectElement;
+        const captionInput = card.querySelector('.slot-caption-input') as HTMLTextAreaElement;
+        const altInput = card.querySelector('.slot-alt-input') as HTMLInputElement;
+
+        return {
+          slot_key: slotKey,
+          target_heading_text: headingSelect?.value.trim(),
+          position: posSelect?.value || 'after_heading',
+          caption: captionInput?.value.trim(),
+          alt_text: altInput?.value.trim()
+        };
+      });
+
+      const initialHashInput = document.getElementById('post-initial-hash') as HTMLInputElement;
+      const initialHash = initialHashInput?.value || '';
+
+      const coverAltInput = document.getElementById('post-cover-alt') as HTMLInputElement;
+      const coverCaptionInput = document.getElementById('post-cover-caption') as HTMLInputElement;
 
       const payload = {
         id: articleId,
@@ -671,12 +1012,15 @@ if (article.key_takeaways) {
         description: descInput.value,
         content_md: contentMd.value,
         featured_image: coverUrlInput.value || '',
-        image_alt: (document.getElementById('post-image-alt') as HTMLInputElement)?.value || titleInput.value,
+        image_alt: coverAltInput?.value || titleInput.value,
+        image_caption: coverCaptionInput?.value || '',
         category_id: parseInt((document.getElementById('post-category') as HTMLSelectElement)?.value || '1', 10),
         author_id: parseInt((document.getElementById('post-author') as HTMLSelectElement)?.value || '1', 10),
         key_takeaways: JSON.stringify(takeaways),
         focus_keyword: keywordInput?.value || '',
-        status: targetStatus
+        status: targetStatus,
+        expected_content_hash: initialHash,
+        visual_manifest_items: visualManifestItems
       };
 
       try {
@@ -686,11 +1030,30 @@ if (article.key_takeaways) {
           body: JSON.stringify(payload)
         });
 
+        const data = await res.json();
+
         if (res.ok) {
-          alert('🎉 Perubahan artikel berhasil disimpan ke Cloudflare D1!');
+          alert('🎉 Perubahan artikel dan Visual Placement Manifest berhasil disinkronkan ke Cloudflare D1!');
           window.location.href = '/admin/posts';
+        } else if (res.status === 422) {
+          // Explicit validation failure for broken image anchors
+          let alertMsg = `⚠️ VALIDASI VISUAL MANIFEST GAGAL:\n${data.message || 'Heading target gambar tidak ditemukan.'}`;
+          if (data.unplacedItems && Array.isArray(data.unplacedItems)) {
+            alertMsg += '\n\nDetail:';
+            data.unplacedItems.forEach((u: any) => {
+              alertMsg += `\n• Slot [${u.slot_key}]: "${u.target_heading_text}"`;
+            });
+          }
+          alert(alertMsg);
+          btnPublish.disabled = false;
+          btnDraft.disabled = false;
+          btnPublish.innerText = '💾 Simpan Perubahan';
+        } else if (res.status === 409) {
+          alert(`⚠️ KONFLIK PENGEDITAN (409 Conflict):\n${data.message || 'Artikel telah diubah oleh sesi lain.'}`);
+          btnPublish.disabled = false;
+          btnDraft.disabled = false;
+          btnPublish.innerText = '💾 Simpan Perubahan';
         } else {
-          const data = await res.json();
           alert(`Gagal menyimpan artikel: ${data.message || 'Cek koneksi database.'}`);
           btnPublish.disabled = false;
           btnDraft.disabled = false;
