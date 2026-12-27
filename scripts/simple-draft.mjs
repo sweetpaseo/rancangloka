@@ -1,0 +1,96 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+
+function getArg(flag, fallback = '') {
+  const idx = process.argv.indexOf(flag);
+  if (idx !== -1 && process.argv[idx + 1]) return process.argv[idx + 1];
+  return fallback;
+}
+
+function loadEnvFile(filePath) {
+  if (!fs.existsSync(filePath)) return;
+  const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
+  for (const line of lines) {
+    const s = line.trim();
+    if (!s || s.startsWith('#') || !s.includes('=')) continue;
+    const eq = s.indexOf('=');
+    const k = s.slice(0, eq).trim();
+    let v = s.slice(eq + 1).trim();
+    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+      v = v.slice(1, -1);
+    }
+    if (!process.env[k]) process.env[k] = v;
+  }
+}
+
+loadEnvFile('/opt/data/rancangloka-runner/.env.staging');
+loadEnvFile('/opt/data/rancangloka-runner/.env');
+loadEnvFile('/opt/data/.env');
+loadEnvFile(path.resolve('.env'));
+
+const topic = getArg('--topic', 'Kenapa Dapur Tetap Pengap dan Bau Masakan Menyebar ke Ruang Tamu Meski Sudah Pakai Cooker Hood?');
+const focusKeyword = getArg('--focus-keyword', 'ventilasi dapur rumah');
+const outFile = getArg('--out', `/opt/data/cache/scratch/draft_${Date.now()}.md`);
+
+const apiKey = process.env.SUMOPOD_API_KEY;
+const baseUrl = (process.env.SUMOPOD_BASE_URL || 'https://ai.sumopod.com/v1').replace(/\/+$/, '');
+const model = process.env.EDITORIAL_MODEL || 'gpt-6-luna';
+
+if (!apiKey) {
+  console.error('❌ SUMOPOD_API_KEY tidak ditemukan di env atau .env.staging.');
+  process.exit(1);
+}
+
+const systemPrompt = `Kamu adalah Joko, penulis editorial utama RancangLoka ("Berisi seperti ahli, ngobrol seperti teman").
+Aturan penulisan:
+1. Bahasa Indonesia sehari-hari yang alami, lugas, memakai sapaan "kamu" dan kata "tidak" (bukan "nggak").
+2. Judul WAJIB berupa pertanyaan natural dan diakhiri tanda tanya (?).
+3. Paragraf ringkas (1 gagasan utama per paragraf, maksimal 2-3 kalimat agar nyaman dibaca di layar HP).
+4. Hindari kata transisi kaku AI ("merupakan", "dengan demikian", "selain itu", "oleh karena itu", "penting untuk dicatat").
+5. Gunakan alur storytelling situasi konkret, variasi tanda baca yang hidup (?, !, :, (...), "..."), konteks iklim tropis Indonesia, dan detail teknis lapangan.
+6. Evidence-First & Monetary Silence: JANGAN mengarang angka statistik/uji lab fiktif dan JANGAN menyebut estimasi harga atau biaya.
+7. Kalimat pertama pembuka dan kalimat terakhir penutup memuat focus keyword secara alami.`;
+
+const userPrompt = `Tulis 1 artikel lengkap (sekitar 900-1200 kata) dalam format Markdown.
+Topik: ${topic}
+Focus Keyword: ${focusKeyword}`;
+
+console.log(`✍️ [Simple Draft] Menulis artikel via ${model}...`);
+console.log(`   Topik: ${topic}`);
+
+const res = await fetch(`${baseUrl}/chat/completions`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${apiKey}`
+  },
+  body: JSON.stringify({
+    model,
+    temperature: 0.7,
+    messages: [
+      { role: 'system', content: systemPrompt },
+      { role: 'user', content: userPrompt }
+    ]
+  })
+});
+
+if (!res.ok) {
+  const errText = await res.text();
+  console.error(`❌ API Error (${res.status}): ${errText}`);
+  process.exit(1);
+}
+
+const data = await res.json();
+const content = data?.choices?.[0]?.message?.content?.trim();
+if (!content) {
+  console.error('❌ Response kosong dari model.');
+  process.exit(1);
+}
+
+fs.mkdirSync(path.dirname(outFile), { recursive: true });
+fs.writeFileSync(outFile, content, 'utf8');
+
+const words = content.split(/\s+/).filter(Boolean).length;
+console.log(`✅ Selesai! (${words} kata)`);
+console.log(`📄 Disimpan ke: ${outFile}`);
