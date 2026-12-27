@@ -1521,7 +1521,7 @@ Gunakan cat dasar tahan alkali dan cat akhir khusus area basah yang mengandung f
     if (authenticSourceCount < 1 && !resolvedEvidencePack) {
       throw new Error(`IRWAN_RESEARCH_BLOCKED: live source retrieval did not meet the authentic-source gate (${researchResult?.status || 'NO_RESULT'}, ${authenticSourceCount} authentic sources).`);
     }
-    if (researchResult?.evidencePack && authenticSourceCount >= 1) {
+    if (researchResult?.status === 'COMPLETED' && researchResult?.evidencePack && authenticSourceCount >= 1) {
       resolvedEvidencePack = researchResult.evidencePack;
     }
     const { executeEditorialDraftJob } = await import('../src/lib/editorial/editorial-runtime.ts');
