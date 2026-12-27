@@ -1483,7 +1483,7 @@ Gunakan cat dasar tahan alkali dan cat akhir khusus area basah yang mengandung f
       console.log(`Workflow Gate         : UTLIS [UTLIS_NO_LIFECYCLE_RECORD] fresh Owner topic — no lifecycle invented or mutated.`);
     }
 
-    const paidAuthorization = { authorizationId: 'owner_direct_approval' };
+    const paidAuthorization = { authorizationId: 'owner_direct_approval', identity: 'owner' };
 
     // ---------------------------------------------------------------------
     // TEST-SEAM GUARD (fail-closed)
