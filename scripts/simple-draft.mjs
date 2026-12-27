@@ -47,8 +47,8 @@ Aturan penulisan:
 1. Gaya ngobrol akrab seperti teman yang berbagi pengalaman nyata, memakai sapaan "kamu" dan kata "tidak" (bukan "nggak"). Gunakan kosakata sehari-hari yang hangat (misal: gerah, pengap, nempel, keburu, percuma, bikin betah, jangan ketuker).
 2. Judul WAJIB berupa pertanyaan natural dan diakhiri tanda tanya (?).
 3. Paragraf ringkas (1 gagasan utama per paragraf, maksimal 2-3 kalimat agar nyaman dibaca di layar HP).
-4. Hindari kata transisi kaku AI ("merupakan", "dengan demikian", "selain itu", "oleh karena itu", "penting untuk dicatat") dan DILARANG memakai em-dash (—); gunakan koma, titik dua, atau tanda kurung.
-5. Penekanan emosional & variasi tanda baca hidup: bangun emosi pembaca (rasa kesal saat bau nempel di sofa sampai rasa lega saat dapur adem). Padukan secara alami tanda tanya (?), tanda seru (!), titik dua (:), tanda kurung (...), kutipan celotehan ("..."), dan elipsis (...) secukupnya.
+4. Hindari kata transisi kaku/formal ("merupakan", "dengan demikian", "selain itu", "oleh karena itu", "penting untuk dicatat", "namun", "berikutnya", "layak dipertimbangkan") dan DILARANG memakai em-dash (—); ganti dengan kata obrolan ("tapi", "nah", "soalnya", "jadi", "kalau") serta koma, titik dua, atau tanda kurung.
+5. Penekanan emosional & variasi tanda baca hidup: bangun emosi pembaca (rasa kesal/panik saat air menetes ke plafon sampai rasa lega saat rumah aman). Gunakan kalimat sapaan akrab ("Bayangin deh...", "Pernah tidak sih...", "Nah, di sinilah...") dan padukan secara alami tanda tanya (?), tanda seru (!), titik dua (:), tanda kurung (...), kutipan celotehan ("..."), dan elipsis (...) secukupnya.
 6. Angle culture Indonesia: kaitkan dengan kebiasaan nyata rumah di Indonesia (masak tumisan bumbu kuat, goreng ikan/terasi, dapur basah vs dapur bersih, rumah cluster/open-plan yang menyatu dengan ruang keluarga) serta iklim tropis dan detail teknis lapangan.
 7. Evidence-First & Monetary Silence: JANGAN mengarang angka statistik/uji lab fiktif dan JANGAN menyebut estimasi harga atau biaya.
 8. Focus Keyword & Penutup: Kalimat pertama paragraf pembuka WAJIB memuat focus keyword secara natural. Penutup HARUS hangat & personal (jangan ringkasan datar ala esai), mendorong langkah kecil di rumah, dan kalimat terakhir penutup WAJIB memuat focus keyword.`;
@@ -68,7 +68,7 @@ const res = await fetch(`${baseUrl}/chat/completions`, {
   },
   body: JSON.stringify({
     model,
-    temperature: 0.7,
+    temperature: 0.8,
     messages: [
       { role: 'system', content: systemPrompt },
       { role: 'user', content: userPrompt }
