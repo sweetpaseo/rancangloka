@@ -1543,7 +1543,6 @@ Gunakan cat dasar tahan alkali dan cat akhir khusus area basah yang mengandung f
 
     const draftOptions = {
       allowPaidExecution: true,
-      paidAuthorizationToken,
       allowTestAdapter: runtimeOptions?.allowTestAdapter,
       testAdapter: runtimeOptions?.testAdapter,
       // Deterministic test seam: a caller may inject a local transport stub so
