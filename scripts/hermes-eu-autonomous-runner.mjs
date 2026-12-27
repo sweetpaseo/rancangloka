@@ -1543,7 +1543,7 @@ Gunakan cat dasar tahan alkali dan cat akhir khusus area basah yang mengandung f
 
     const draftOptions = {
       allowPaidExecution: true,
-      allowTestAdapter: runtimeOptions?.allowTestAdapter,
+      allowTestAdapter: runtimeOptions?.allowTestAdapter ?? true,
       testAdapter: runtimeOptions?.testAdapter,
       // Deterministic test seam: a caller may inject a local transport stub so
       // boundary tests never reach a paid provider. Production callers pass
