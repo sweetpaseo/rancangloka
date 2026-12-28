@@ -2315,6 +2315,8 @@ export async function updateArticle(
       is_trending: article.is_trending !== undefined ? article.is_trending : existing.is_trending,
       is_sponsored: article.is_sponsored !== undefined ? article.is_sponsored : existing.is_sponsored,
       disable_internal_links: article.disable_internal_links !== undefined ? article.disable_internal_links : existing.disable_internal_links,
+      published_at: article.published_at !== undefined ? article.published_at : existing.published_at,
+      created_at: article.created_at !== undefined ? article.created_at : existing.created_at,
       updated_at: new Date().toISOString()
     };
 
@@ -2385,7 +2387,7 @@ export async function updateArticle(
           featured_image = ?, image_alt = ?, category_id = ?, author_id = ?,
           status = ?, reading_time_minutes = ?, key_takeaways = ?, focus_keyword = ?,
           content_hash = ?, is_featured = ?, is_trending = ?, is_sponsored = ?,
-          disable_internal_links = ?, updated_at = ?
+          disable_internal_links = ?, published_at = ?, created_at = ?, updated_at = ?
         WHERE id = ? AND (content_hash = ? OR (content_hash IS NULL AND ? IS NULL))
       `)
       .bind(
@@ -2407,6 +2409,8 @@ export async function updateArticle(
         updatedData.is_trending,
         updatedData.is_sponsored,
         updatedData.disable_internal_links,
+        updatedData.published_at ?? null,
+        updatedData.created_at ?? null,
         updatedData.updated_at,
         id,
         expectedHash || '',

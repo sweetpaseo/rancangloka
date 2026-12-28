@@ -4896,3 +4896,9 @@ V2 regression 155/155; canonical Astro bundle and zero-JS fixture verified. Defa
 - **Production Verified:** Deployed to Cloudflare Workers (`94de30c0-27ea-44c0-a65d-f8985fc853c6`); verified `https://rancangloka.com/` serves `image/avif` with `Status: 200` and `Cache-Control: public, max-age=31536000, immutable`.
 - **Checkpoint:** `state/OFFLINE_CHECKPOINT_20261227_PAGESPEED_AVIF_SAFE_POINT.md`.
 - **Article Production Rule & Post #29:** Updated `src/components/AuthorCard.astro` fallback to `RancangLoka`, fixed `#post-cover-url` (`type="text"`) in `src/pages/admin/posts/[id].astro`, documented 8 official D1 categories in `docs/HOME.md`, and published Post #29 (`Eksterior & Lanskap`, 1116 words, AVIF+WebP derivatives, canonical `media_assets`/`article_media` binding) at `https://rancangloka.com/kenapa-halaman-depan-rumah-mudah-becek-saat-musim-hujan`.
+
+## 2026-12-28 — ADMIN PUBLISH DATE FIX, CHEERFUL VOICE & BATCH ARTICLES (#30–#34)
+
+- **Admin CMS:** Added `Tanggal Publish` field (`#post-published-at`), header `Publish` button next to `+ Buat Artikel`, renamed buttons to `Simpan Draft` / `Publish`, and fixed `updateArticle` in `src/lib/db.ts` + `src/pages/api/admin/posts.ts` to persist `published_at` and `created_at`.
+- **Editorial Voice:** Upgraded `scripts/simple-draft.mjs` with cheerful/optimistic persona, concrete Indonesian spoken examples, and anti-translationese rules.
+- **Articles & Media:** Produced Posts #30–#34 with AVIF+WebP derivatives (`public/media/articles/20002`–`20006`) and canonical `media_assets`/`article_media` bindings.

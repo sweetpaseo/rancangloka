@@ -209,6 +209,10 @@ export const PUT: APIRoute = async ({ request, locals }) => {
     if (body.image_alt !== undefined) updates.image_alt = body.image_alt;
     if (body.category_id !== undefined) updates.category_id = parseInt(body.category_id, 10);
     if (body.author_id !== undefined) updates.author_id = parseInt(body.author_id, 10);
+    if (body.published_at) {
+      updates.published_at = String(body.published_at);
+      updates.created_at = String(body.published_at);
+    }
     if (body.status !== undefined) updates.status = body.status;
     if (body.key_takeaways !== undefined) updates.key_takeaways = body.key_takeaways;
     if (body.focus_keyword !== undefined) updates.focus_keyword = body.focus_keyword;

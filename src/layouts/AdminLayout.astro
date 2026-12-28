@@ -69,14 +69,18 @@ const breadcrumbMap: Record<string, string[]> = {
   '/admin/mission-control/staff': ['Hermes Mission Control', 'Staff Registry'],
   '/admin/mission-control/departments': ['Hermes Mission Control', 'Departemen'],
   '/admin/mission-control/office': ['Hermes Mission Control', 'Pixel Office'],
+  '/admin/mission-control/meetings': ['Hermes Mission Control', 'Notulen Rapat & Keputusan'],
   '/admin/posts': ['Artikel & Jurnal'],
   '/admin/posts/new': ['Artikel & Jurnal', 'Artikel Baru'],
+  '/admin/content-strategy': ['Konten', 'Strategi Konten & Audiens'],
   '/admin/import': ['Import Markdown'],
   '/admin/pages': ['Halaman Situs'],
   '/admin/pages/new': ['Halaman Situs', 'Halaman Baru'],
   '/admin/categories': ['Kategori Topik'],
   '/admin/authors': ['Penulis & Editor'],
   '/admin/media': ['Media Library'],
+  '/admin/media-devices': ['LokaMedia Device Token'],
+  '/admin/image-lab': ['Tools', 'Image Lab'],
   '/admin/media/comparison-batch1': ['Media Library', 'Komparasi Visual Batch 1'],
   '/admin/media/usage-monitor': ['Media Library', 'Neurons Usage Monitor'],
   '/admin/watermark': ['Media Settings', 'Watermark'],
@@ -105,12 +109,14 @@ const groups = [
       { href: '/admin/mission-control/staff', label: 'Staff Registry', icon: 'people' },
       { href: '/admin/mission-control/departments', label: 'Departemen', icon: 'page' },
       { href: '/admin/mission-control/office', label: 'Pixel Office', icon: 'monitor' },
+      { href: '/admin/mission-control/meetings', label: 'Notulen Rapat', icon: 'posts' },
       { href: '/admin/mission-control/alerts', label: 'Alert Center', icon: 'chart' }
     ]
   },
   {
     label: 'KONTEN',
     items: [
+      { href: '/admin/content-strategy', label: 'Strategi Konten', icon: 'command' },
       { href: '/admin/posts', label: 'Artikel & Jurnal', icon: 'posts' },
       { href: '/admin/pages', label: 'Halaman Situs', icon: 'page' },
       { href: '/admin/categories', label: 'Kategori Topik', icon: 'tag' },
@@ -120,8 +126,11 @@ const groups = [
   {
     label: 'TOOLS',
     items: [
+      { href: '/admin/image-lab', label: 'Image Lab', icon: 'image' },
+      { href: '/admin/reference-intake', label: 'Reference URL Intake', icon: 'posts' },
       { href: '/admin/import', label: 'Import Markdown', icon: 'upload' },
       { href: '/admin/media', label: 'Media Library', icon: 'image' },
+      { href: '/admin/media-devices', label: 'LokaMedia Device Token', icon: 'settings' },
       { href: '/admin/media/comparison-batch1', label: 'Komparasi Batch 1', icon: 'image' },
       { href: '/admin/media/usage-monitor', label: 'Neurons Monitor', icon: 'chart' },
       { href: '/admin/watermark', label: 'Watermark Media', icon: 'image' }
@@ -437,6 +446,7 @@ const iconPath = (icon: string) => {
           >
             <span>+ Buat Artikel</span>
           </a>
+          <slot name="header-actions" />
         </div>
       </header>
 

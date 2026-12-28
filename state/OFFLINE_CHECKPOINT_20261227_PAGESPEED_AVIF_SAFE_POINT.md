@@ -38,3 +38,17 @@
    - Didaftarkan ke `media_assets` (`source_type = 'manual_upload'`, `status = 'VALIDATED'`) dan diikat ke `article_media` (`role = 'featured'`, `is_active = 1`).
    - `#post-cover-url` di `src/pages/admin/posts/[id].astro` menggunakan `type="text"` agar path `/media/...` valid.
 4. **Produksi Pertama Selesai:** Post #29 (*"Kenapa Halaman Depan Rumah Becek dan Berlumut Saat Hujan?"*, Kategori 7: Eksterior & Lanskap) resmi `published` & tersinkronisasi di D1.
+- **Bahasa Lisan Indonesia Alami & Anti-Translationese (`20d7040`):** Wajib memakai bahasa Indonesia lisan sehari-hari orang Indonesia (bukan bahasa terjemahan Inggris yang kaku seperti *"dalam beberapa kasus"*, *"memastikan bahwa"*, *"membuat kamu merasa"*). Gunakan partikel & kosakata akrab (*sih, nih, deh, lho, kok, bikin, keburu, percuma, mending, asal-asalan, nempel, keteteran*) sambil tetap memakai sapaan *"kamu"* dan *"tidak"*.
+
+## Update Checkpoint — 2026-12-28 08:36 WIB
+- **Admin CMS Fixes (`29191a49`):**
+  - Menambahkan field `Tanggal Publish` (`#post-published-at`) di atas card Kategori/Penulis pada `src/pages/admin/posts/[id].astro`.
+  - Menambahkan tombol `Publish` di sebelah kanan `+ Buat Artikel` pada header atas (`AdminLayout.astro` + `[id].astro`), serta mengubah label tombol menjadi `Simpan Draft` dan `Publish`.
+  - Memperbaiki `updateArticle` di `src/lib/db.ts` dan `src/pages/api/admin/posts.ts` agar `published_at` dan `created_at` ikut tersimpan ke D1.
+- **Editorial (`7980a94`):** Memperbarui `scripts/simple-draft.mjs` dengan persona periang & optimis, contoh *Salah vs Benar*, dan anti-*translationese*.
+- **Produksi Artikel:**
+  - Post #30 (`Gaya Hidup & Hunian`, 2026-11-26): *Kenapa Rumah Cluster Terasa Sempit Saat Kumpul Keluarga?*
+  - Post #31 (`Sistem & Konstruksi Rumah`, 2026-11-28): *Atap Rumah Bocor Saat Hujan Deras: Tambal atau Ganti?*
+  - Post #32 (`Gaya Hidup & Hunian`, 2026-11-30): *Mimpi Atap Rumah Bocor? Cek 5 Titik Asli Ini Saat Bangun!*
+  - Post #33 (`Material & Finishing`, 2026-12-02): *Lakban Anti Bocor Atap: Efektif Tahan Hujan atau Sementara?*
+  - Post #34 (`Material & Finishing`, 2026-12-03): *Cat Anti Bocor Dinding & Dak: Ampuh Tahan Hujan atau Gagal?* (draft siap publish, `3b9f0f0d-96f2-43e2-ab10-915ab522c75b`).
