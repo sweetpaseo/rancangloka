@@ -7,15 +7,15 @@ tags:
 updated: 2026-12-30
 total_input_urls: 103
 total_unique_urls: 97
-done_urls: 35
+done_urls: 41
 ---
 
 # 📋 Quora Topic Backlog — RancangLoka Editorial Queue
 
 > [!info] Ringkasan Progres & Audit `rancangloka_db`
-> - **Progres Saat Ini:** `35 / 97` URL unik selesai (`#295`–`#320` · **Klaster 3, 5, & 8 tuntas 100%; Klaster 1 sisa 1 (`/unanswered/`)**)
+> - **Progres Saat Ini:** `41 / 97` URL unik selesai (`#295`–`#325` · **Klaster 3, 5, 8, & 9 tuntas 100%; Klaster 4 sisa 2 URL (1 artikel peran teknik sipil vs arsitek)**)
 > - **Audit Input Batch 1 + Tambahan (`2026-12-30 16:54 WIB`):** `45 + 58 = 103` tautan masukan → `6` duplikat dilebur (`2` di Batch 1, `4` di Batch Tambahan) → **`97` URL unik**
-> - **Sisa Kandidat:** `62` URL belum dieksekusi (`8` di antaranya status `/unanswered/` & `8` ditandai `#off-niche` untuk pertimbangan lewati/skip).
+> - **Sisa Kandidat:** `56` URL belum dieksekusi (`8` di antaranya status `/unanswered/` & `8` ditandai `#off-niche` untuk pertimbangan lewati/skip).
 > - **Kembali ke Indeks:** [[HOME|🏛️ RancangLoka Knowledge Hub]]
 
 ---
@@ -34,7 +34,7 @@ done_urls: 35
 
 ---
 
-## ✅ Sudah Selesai Diproduksi (`35 URL → 26 Artikel`)
+## ✅ Sudah Selesai Diproduksi (`41 URL → 31 Artikel`)
 
 - [x] [Apakah ada cara lain untuk membuat dinding tertutupi tanpa harus diplester?](https://id.quora.com/Apakah-ada-cara-lain-untuk-membuat-dinding-tertutupi-tanpa-harus-diplester) — **#295:** *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!* (`scheduled` `2027-01-08 12:15 WIB`, Kategori 5)
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) — **#296:** *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (`scheduled` `2027-01-11 14:15 WIB`, Kategori 8)
@@ -71,6 +71,12 @@ done_urls: 35
 - [x] [Bagaimana teknik pemasangan genting pada atap yang memiliki sudut sangat curam?](https://id.quora.com/Bagaimana-teknik-pemasangan-genting-pada-atap-yang-memiliki-sudut-sangat-curam) — **#318:** *Pasang Genting di Atap Curam Biar Tak Melorot? Ini Caranya!* (`scheduled` `2027-02-01 20:07 WIB`, Kategori 8)
 - [x] [Adakah yang membuat rumah dengan konsep rumah tumbuh?](https://id.quora.com/Adakah-disini-yang-membuat-rumah-dengan-konsep-rumah-tumbuh) — **#319:** *Membangun Rumah Tumbuh Bertahap Anti Boros: Mulai Dari Mana?* (`scheduled` `2027-02-03 11:06 WIB`, Kategori 3)
 - [x] [Manakah yang lebih baik: rumah 1 lantai atau 2 lantai?](https://id.quora.com/Manakah-yang-lebih-baik-rumah-1-lantai-atau-2-lantai) — **#320:** *Rumah 1 Lantai vs 2 Lantai: Mana Paling Nyaman Jangka Panjang?* (`scheduled` `2027-02-04 14:13 WIB`, Kategori 3)
+- [x] [Apakah sebuah rumah harus memiliki tandon air?](https://id.quora.com/Apakah-sebuah-rumah-harus-memiliki-tandon) — **#323:** *Rumah Harus Punya Tandon Air? Cek Dulu Kondisi PDAM & Pompamu!* (`scheduled` `2027-02-05 15:11 WIB`, Kategori 8)
+- [x] [Apa kelebihan rumah model panggung dibanding rumah biasa?](https://id.quora.com/Apa-kelebihan-rumah-model-panggung-dengan-rumah-biasa) — **#324:** *Rumah Model Panggung vs Rumah Biasa: Kenapa Adem & Anti Banjir?* (`scheduled` `2027-02-06 08:19 WIB`, Kategori 3)
+- [x] [Apa yang mengakibatkan konstruksi sebuah bangunan bisa ambruk?](https://id.quora.com/Apa-yang-mengakibatkan-konstruksi-sebuah-bangunan-bisa-ambruk) — **#321:** *Kenapa Bangunan Rumah Bisa Ambruk? Ini 6 Biang Kerok Teknisnya!* (`scheduled` `2027-02-07 16:38 WIB`, Kategori 8)
+- [x] [Apa fungsi dari denah cetak biru (blueprint) sebuah gedung atau bangunan?](https://id.quora.com/Apa-fungsi-dari-denah-cetak-biru-sebuah-gedung-atau-bangunan) — **#322:** *Fungsi Denah Cetak Biru Rumah: Senjata Wajib Saat Renovasi!* (`scheduled` `2027-02-08 09:33 WIB`, Kategori 3)
+- [x] [Mengapa batu bata dalam konstruksi bangunan tidak disusun secara sejajar?](https://id.quora.com/Mengapa-batu-bata-dalam-konstruksi-bangunan-tidak-disusun-secara-sejajar) — **#325 (Gabung 2 URL):** *Kenapa Bata Disusun Selang-Seling & Direndam Air? Cek Sainsnya!* (`scheduled` `2027-02-09 13:25 WIB`, Kategori 5)
+- [x] [Mengapa batu bata disiram air bahkan direndam sebelum dipasang?](https://id.quora.com/Mengapa-batu-bata-disiram-air-bahkan-kadang-direndam-sebelum-dipasang-di-bangunan) — **#325 (Gabung 2 URL)**
 
 ---
 
@@ -98,7 +104,7 @@ done_urls: 35
 
 ---
 
-## 🧱 Klaster 2: Material Dinding — Bata, Hebel, Batako, Kayu, Gypsum & Beton (`14` · `3` Selesai)
+## 🧱 Klaster 2: Material Dinding — Bata, Hebel, Batako, Kayu, Gypsum & Beton (`14` · `5` Selesai)
 
 ### Paket A — Bata Ringan (Hebel) vs Bata Merah vs Batako
 - [x] [Apa saja kekurangan rumah dengan bata ringan?](https://id.quora.com/Apa-saja-kekurangan-rumah-dengan-bata-ringan) ✅ **#303** (`2027-01-18 15:15 WIB`)
@@ -112,12 +118,11 @@ done_urls: 35
   - *Artikel Terbit/Terjadwal:* *Bata Merah vs Batako: Mana yang Lebih Kuat untuk Rumah?* (Kategori 5).
 
 ### Paket B — Teknik Tukang Pasang Bata & Material Alternatif
-- [ ] [Mengapa batu bata dalam konstruksi bangunan tidak disusun secara sejajar?](https://id.quora.com/Mengapa-batu-bata-dalam-konstruksi-bangunan-tidak-disusun-secara-sejajar)
-  - *Sudut edukasi:* Mengapa bata harus disusun selang-seling (*running bond*) agar dinding tidak mudah retak/belah.
+- [x] [Mengapa batu bata dalam konstruksi bangunan tidak disusun secara sejajar?](https://id.quora.com/Mengapa-batu-bata-dalam-konstruksi-bangunan-tidak-disusun-secara-sejajar) ✅ **#325 (Gabung 2 URL)** (`2027-02-09 13:25 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Kenapa Bata Disusun Selang-Seling & Direndam Air? Cek Sainsnya!* (Kategori 5).
 - [ ] [Mengapa batu bata merah buatan Indonesia tidak rata seperti bata ekspos di luar negeri?](https://id.quora.com/Mengapa-batu-bata-merah-buatan-Indonesia-tidak-rata-seperti-bata-ekspos-sementara-di-luar-negeri-biasanya-rapi-dan-bagus)
   - *Sudut:* Fakta pembakaran & cetakan tradisional Indonesia vs *extruded brick* pabrik luar negeri.
-- [ ] [Mengapa batu bata disiram air bahkan direndam sebelum dipasang?](https://id.quora.com/Mengapa-batu-bata-disiram-air-bahkan-kadang-direndam-sebelum-dipasang-di-bangunan)
-  - *Sudut lapangan:* Alasan teknis merendam bata sebelum pasang agar air adukan semen tidak tersedot habis dan rapuh.
+- [x] [Mengapa batu bata disiram air bahkan direndam sebelum dipasang?](https://id.quora.com/Mengapa-batu-bata-disiram-air-bahkan-kadang-direndam-sebelum-dipasang-di-bangunan) ✅ **#325 (Gabung 2 URL)**
 - [x] [Mengapa rumah di Indonesia tidak terbuat dari kayu seperti di luar negeri?](https://id.quora.com/Mengapa-rumah-di-Indonesia-tidak-terbuat-dari-kayu-seperti-di-luar-negeri) ✅ **#315** (`2027-01-30 14:46 WIB`)
   - *Artikel Terbit/Terjadwal:* *Kenapa Rumah Indonesia Jarang Pakai Kayu Seperti Luar Negeri?* (Kategori 5).
 - [ ] [Apa bahan pengganti batu bata untuk dinding rumah di negara lain?](https://id.quora.com/Apa-bahan-pengganti-batu-bata-untuk-dinding-rumah-di-negara-lain)
@@ -149,7 +154,7 @@ done_urls: 35
 
 ---
 
-## 🏠 Klaster 4: Konsep Bangunan, Renovasi Bertingkat, Loteng & Ilmu Struktur (`10` · `5` Selesai)
+## 🏠 Klaster 4: Konsep Bangunan, Renovasi Bertingkat, Loteng & Ilmu Struktur (`10` · `8` Selesai)
 
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) ✅ **#296** (`2027-01-11 14:15 WIB`)
   - *Artikel Terbit/Terjadwal:* *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (Kategori 8).
@@ -159,17 +164,17 @@ done_urls: 35
   - *Artikel Terbit/Terjadwal:* *Kenapa Rumah Indonesia Jarang Pakai Basement? Ini Sebabnya* (Kategori 3).
 - [x] [Adakah yang membuat rumah dengan konsep rumah tumbuh?](https://id.quora.com/Adakah-disini-yang-membuat-rumah-dengan-konsep-rumah-tumbuh) ✅ **#319** (`2027-02-03 11:06 WIB`)
   - *Artikel Terbit/Terjadwal:* *Membangun Rumah Tumbuh Bertahap Anti Boros: Mulai Dari Mana?* (Kategori 3).
-- [ ] [Apa kelebihan rumah model panggung dibanding rumah biasa?](https://id.quora.com/Apa-kelebihan-rumah-model-panggung-dengan-rumah-biasa)
-  - *Sudut:* Kelebihan & kekurangan **rumah panggung** di iklim lembap/rawan banjir modern vs rumah tapak.
+- [x] [Apa kelebihan rumah model panggung dibanding rumah biasa?](https://id.quora.com/Apa-kelebihan-rumah-model-panggung-dengan-rumah-biasa) ✅ **#324** (`2027-02-06 08:19 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Rumah Model Panggung vs Rumah Biasa: Kenapa Adem & Anti Banjir?* (Kategori 3).
 - [x] [Manakah yang lebih baik: rumah 1 lantai atau 2 lantai?](https://id.quora.com/Manakah-yang-lebih-baik-rumah-1-lantai-atau-2-lantai) ✅ **#320** (`2027-02-04 14:13 WIB`)
   - *Artikel Terbit/Terjadwal:* *Rumah 1 Lantai vs 2 Lantai: Mana Paling Nyaman Jangka Panjang?* (Kategori 3).
-- [ ] [Apa yang mengakibatkan konstruksi sebuah bangunan bisa ambruk?](https://id.quora.com/Apa-yang-mengakibatkan-konstruksi-sebuah-bangunan-bisa-ambruk)
-  - *Sudut:* Penyebab umum kegagalan struktur bangunan (pengurangan ukuran besi, salah pondasi, cor terlalu cepat dibuka).
+- [x] [Apa yang mengakibatkan konstruksi sebuah bangunan bisa ambruk?](https://id.quora.com/Apa-yang-mengakibatkan-konstruksi-sebuah-bangunan-bisa-ambruk) ✅ **#321** (`2027-02-07 16:38 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Kenapa Bangunan Rumah Bisa Ambruk? Ini 6 Biang Kerok Teknisnya!* (Kategori 8).
 - [ ] [Apa perbedaan struktur konstruksi dan arsitektur di dalam sebuah bangunan?](https://id.quora.com/Apa-perbedaan-struktur-konstruksi-dan-arsitektur-di-dalam-sebuah-bangunan)
   - *Gabung dengan URL di bawah ini:* Edukasi pemula mengenal peran arsitek, teknik sipil, struktur, dan arsitektur sebelum bangun rumah.
 - [ ] [Apa perbedaan antara teknik sipil dan arsitektur?](https://id.quora.com/Apa-perbedaan-antara-teknik-sipil-dan-arsitektur) *(Pasangan penggabungan edukasi peran tim proyek)*
-- [ ] [Apa fungsi dari denah cetak biru (blueprint) sebuah gedung atau bangunan?](https://id.quora.com/Apa-fungsi-dari-denah-cetak-biru-sebuah-gedung-atau-bangunan)
-  - *Sudut:* Mengapa gambar kerja (*blueprint / DED*) wajib dipegang pemilik rumah agar renovasi & perbaikan pipa tidak menebak-nebak.
+- [x] [Apa fungsi dari denah cetak biru (blueprint) sebuah gedung atau bangunan?](https://id.quora.com/Apa-fungsi-dari-denah-cetak-biru-sebuah-gedung-atau-bangunan) ✅ **#322** (`2027-02-08 09:33 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Fungsi Denah Cetak Biru Rumah: Senjata Wajib Saat Renovasi!* (Kategori 3).
 
 ---
 
@@ -280,12 +285,12 @@ done_urls: 35
 
 ---
 
-## 🏗️ Klaster 9: Konstruksi Ekonomis & Utilitas Tandon Air (`2` · `1` Selesai)
+## 🏗️ Klaster 9: Konstruksi Ekonomis & Utilitas Tandon Air (`2` · `2` Selesai ✅ TUNTAS!)
 
 - [x] [Apa saja tips untuk membangun rumah yang ekonomis?](https://id.quora.com/Apa-saja-tips-untuk-membangun-rumah-yang-ekononomis) ✅ **#314** (`2027-01-29 07:40 WIB`) `#prioritas`
   - *Artikel Terbit/Terjadwal:* *Bangun Rumah Ekonomis Tanpa Terlihat Murahan? Ini Triknya!* (Kategori 3).
-- [ ] [Apakah sebuah rumah harus memiliki tandon air?](https://id.quora.com/Apakah-sebuah-rumah-harus-memiliki-tandon) `#cek-d1`
-  - *Catatan D1:* Wajib dibedakan dari `#278` (*ukuran toren hadapi El Niño*) -> fokus ke pertanyaan "wajib atau tidak bila memakai PDAM vs sumur, di mana posisi aman agar struktur & pompa awet".
+- [x] [Apakah sebuah rumah harus memiliki tandon air?](https://id.quora.com/Apakah-sebuah-rumah-harus-memiliki-tandon) ✅ **#323** (`2027-02-05 15:11 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Rumah Harus Punya Tandon Air? Cek Dulu Kondisi PDAM & Pompamu!* (Kategori 8).
 
 ---
 

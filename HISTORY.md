@@ -2,6 +2,15 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-30 (23:42 WIB) — BATCH ARTIKEL QUORA `#321–#325` (`41/97` URL UNIK)
+- **Status Selesai:** 5 artikel riset Quora-First (`6` URL digabung jadi `5` artikel: `#321–#325`) berhasil lolos validasi Gravy (`>= 1.000` kata, `<= 2` kalimat/paragraf, bebas em-dash/`Anda`/harga nominal), generasi Digen hemat kredit (`krea-2` ~29 detik/gambar tanpa step edit `15` kredit), inspeksi visual manual **25/25** gambar (`Local Human Casting Policy` terverifikasi pada pekerja sipil, insinyur, kontraktor, dan tukang bata Indonesia), upload R2 `1280x720` AVIF + watermark transparan, insert ke `rancangloka_db` (`status='scheduled'`, `author_id=3`), dan auto-linking (`INTERNAL-LINK-ENGINE-1`):
+  - **#323** (`2027-02-05 15:11 WIB`, Cat 8): *Rumah Harus Punya Tandon Air? Cek Dulu Kondisi PDAM & Pompamu!* (`apakah-rumah-harus-memiliki-tandon-air`, `1.125` kata, `+5` tautan — **Menuntaskan Klaster 9 100%**)
+  - **#324** (`2027-02-06 08:19 WIB`, Cat 3): *Rumah Model Panggung vs Rumah Biasa: Kenapa Adem & Anti Banjir?* (`kelebihan-rumah-model-panggung-dibanding-rumah-biasa`, `1.081` kata, `+6` tautan)
+  - **#321** (`2027-02-07 16:38 WIB`, Cat 8): *Kenapa Bangunan Rumah Bisa Ambruk? Ini 6 Biang Kerok Teknisnya!* (`penyebab-konstruksi-bangunan-rumah-bisa-ambruk`, `1.049` kata)
+  - **#322** (`2027-02-08 09:33 WIB`, Cat 3): *Fungsi Denah Cetak Biru Rumah: Senjata Wajib Saat Renovasi!* (`fungsi-denah-cetak-biru-dan-as-built-drawing-rumah`, `1.062` kata, `+6` tautan)
+  - **#325** (`2027-02-09 13:25 WIB`, Cat 5 — Gabung 2 URL): *Kenapa Bata Disusun Selang-Seling & Direndam Air? Cek Sainsnya!* (`cara-pasang-bata-merah-selang-seling-dan-direndam-air`, `1.007` kata, `+6` tautan)
+- **Verifikasi Produksi:** `25/25` URL R2 AVIF mengembalikan `HTTP 200 image/avif` (`R2_FAIL_COUNT=0`), audit HTML D1 (`has_h2=1, fig_cnt=4, has_defect=0`), total artikel aktif naik menjadi **`318` artikel** (`78 published`, `240 scheduled`) dan **`1.173` tautan internal `ACTIVE`**.
+
 ## 2026-12-30 (23:20 WIB) — PERBAIKAN REAL VIEWS TABEL `pages` D1 & PENGHEMAT KREDIT DIGEN (`-1` vs `-16`)
 - **Perbaikan Kolom Views `/admin/pages` (`db.ts`, `[slug].astro`, `0043_static_pages_table.sql`):**
   - **Akar Masalah:** Tabel `pages` sebelumnya belum dibuat di `rancangloka_db` produksi (`no such table: pages`), sehingga `getAllPages(db)` selalu jatuh ke cadangan `inMemoryPages` yang mem-hardcode angka dummy (`tentang-kami: 850`, `kontak: 420`, `pedoman-media-siber: 290`, `kebijakan-privasi: 310`).
