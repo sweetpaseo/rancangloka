@@ -7,15 +7,15 @@ tags:
 updated: 2026-12-30
 total_input_urls: 103
 total_unique_urls: 97
-done_urls: 16
+done_urls: 24
 ---
 
 # 📋 Quora Topic Backlog — RancangLoka Editorial Queue
 
 > [!info] Ringkasan Progres & Audit `rancangloka_db`
-> - **Progres Saat Ini:** `16 / 97` URL unik selesai (`#295`–`#305` · **Klaster 5 tuntas 100%!**)
+> - **Progres Saat Ini:** `24 / 97` URL unik selesai (`#295`–`#310` · **Klaster 5 tuntas 100%, Klaster 1 sisa 2, Klaster 8 sisa 1**)
 > - **Audit Input Batch 1 + Tambahan (`2026-12-30 16:54 WIB`):** `45 + 58 = 103` tautan masukan → `6` duplikat dilebur (`2` di Batch 1, `4` di Batch Tambahan) → **`97` URL unik**
-> - **Sisa Kandidat:** `81` URL belum dieksekusi (`27` dari Batch 1 + `54` dari Batch Tambahan; `8` di antaranya status `/unanswered/` & `8` ditandai `#off-niche` untuk pertimbangan lewati/skip).
+> - **Sisa Kandidat:** `73` URL belum dieksekusi (`8` di antaranya status `/unanswered/` & `8` ditandai `#off-niche` untuk pertimbangan lewati/skip).
 > - **Kembali ke Indeks:** [[HOME|🏛️ RancangLoka Knowledge Hub]]
 
 ---
@@ -27,14 +27,14 @@ done_urls: 16
 3. ~~**Meredam Bunyi Pompa Air Berisik**~~ ✅ **#298** (`2027-01-13 18:15 WIB`)
 4. ~~**Anti-Tipu Tukang & Pemborong (2 URL Gabung)**~~ ✅ **#299** (`2027-01-14 15:30 WIB`)
 5. ~~**Solusi Dinding Rembes Hujan (2 URL Gabung)** & **Kamar Lembap Berjamur**~~ ✅ **#300 & #301** (`2027-01-15`–`16`)
-6. **Lampu LED Rumah Cepat Mati 6–12 Bulan Padahal Klaim 10 Tahun (2 URL Gabung)** `#prioritas` `#viral` `#affiliate` → *(lihat Klaster 8)*
-7. **Bangunan Besar vs Taman Kecil** & **Taman Depan vs Belakang Rumah** `#prioritas` `#viral` → *(lihat Klaster 6)*
+6. ~~**Lampu LED Rumah Cepat Mati 6–12 Bulan Padahal Klaim 10 Tahun (2 URL Gabung)**~~ ✅ **#306** (`2027-01-21 14:19 WIB`) `#prioritas` `#viral` `#affiliate`
+7. ~~**Bangunan Besar vs Taman Kecil** & **Taman Depan vs Belakang Rumah**~~ ✅ **#309 & #310** (`2027-01-24`–`25`)
 8. **Taman Atap Anti Banjir Meski Hujan Terus** & **Kenapa Banyak yang Ogah Tanam Pohon Buah di Halaman** `#prioritas` → *(lihat Klaster 6)*
-9. **Kenapa Jarang Bangun Rumah Basement di Indonesia** & **Tembok Hebel Ganda Tembus Suara Tetangga** `#prioritas` → *(lihat Klaster 1 & 4)*
+9. ~~**Kenapa Jarang Bangun Rumah Basement di Indonesia** & **Tembok Hebel Ganda Tembus Suara Tetangga (3 URL Gabung)**~~ ✅ **#307 & #308** (`2027-01-22`–`23`)
 
 ---
 
-## ✅ Sudah Selesai Diproduksi (`16 URL → 11 Artikel`)
+## ✅ Sudah Selesai Diproduksi (`24 URL → 16 Artikel`)
 
 - [x] [Apakah ada cara lain untuk membuat dinding tertutupi tanpa harus diplester?](https://id.quora.com/Apakah-ada-cara-lain-untuk-membuat-dinding-tertutupi-tanpa-harus-diplester) — **#295:** *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!* (`scheduled` `2027-01-08 12:15 WIB`, Kategori 5)
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) — **#296:** *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (`scheduled` `2027-01-11 14:15 WIB`, Kategori 8)
@@ -52,10 +52,18 @@ done_urls: 16
 - [x] [Apa saja kekurangan rumah dengan bata ringan?](https://id.quora.com/Apa-saja-kekurangan-rumah-dengan-bata-ringan) — **#303:** *Jujur Soal Kekurangan Rumah Bata Ringan Hebel: Wajib Tahu!* (`scheduled` `2027-01-18 15:15 WIB`, Kategori 5)
 - [x] [Manakah yang lebih kuat struktur bangunan: bata merah atau batako?](https://id.quora.com/Manakah-yang-lebih-kuat-struktur-bangunan-yang-menggunakan-bata-merah-atau-batako) — **#304:** *Bata Merah vs Batako: Mana yang Lebih Kuat untuk Rumah?* (`scheduled` `2027-01-19 10:15 WIB`, Kategori 5)
 - [x] [Mengapa rumah di Indonesia tidak memanfaatkan loteng sebagai ruangan padahal plafon 2,4 m?](https://id.quora.com/Mengapa-rumah-di-Indonesia-tidak-memanfaatkan-loteng-sebagai-ruangan-Bukankah-itu-menghemat-biaya-untuk-orang-yang-ingin-memiliki-rumah-2-lantai-dengan-uang-yang-pas-pasan-Apalagi-jika-tinggi-plafonnya-hanya-2-4-m) — **#305:** *Kenapa Rumah Indonesia Jarang Pakai Loteng Seperti Barat?* (`scheduled` `2027-01-20 11:30 WIB`, Kategori 3)
+- [x] [Lampu LED cepat mati (6–12 bulan) padahal klaim 10 tahun: penyebab & faktor listrik?](https://id.quora.com/Saya-mengganti-lampu-seluruh-rumah-saya-dengan-lampu-LED-dan-ternyata-hanya-bertahan-6-12-bulan-saja-Padahal-klaim-pabrik-bisa-hingga-10-tahun-Apa-penyebab-umur-LED-sangat-pendek-Apa-karena-kualitas-listrik-di) — **#306 (Gabung 2 URL):** *Lampu LED Mati Sebelum Setahun? Ini Biang Kerok & Obatnya!* (`scheduled` `2027-01-21 14:19 WIB`, Kategori 8)
+- [x] [Apakah kekurangan penggunaan lampu LED sebagai penerangan?](https://id.quora.com/Apakah-kekurangan-penggunaan-lampu-LED-sebagai-penerangan) — **#306 (Gabung 2 URL)**
+- [x] [Mengapa tidak banyak yang membuat bangunan bertingkat ke bawah tanah (basement)?](https://id.quora.com/Mengapa-tidak-banyak-yang-membuat-bangunan-bertingkat-ke-bawah-tanah-Bukankah-lebih-hemat) — **#307:** *Kenapa Rumah Indonesia Jarang Pakai Basement? Ini Sebabnya* (`scheduled` `2027-01-22 07:28 WIB`, Kategori 3)
+- [x] [Apakah suara bisa menembus ke rumah sebelah yang dibatasi tembok hebel ganda?](https://id.quora.com/Apakah-suara-bisa-menembus-ke-rumah-sebelah-yang-dibatasi-tembok-hebel-ganda) — **#308 (Gabung 3 URL):** *Suara Tetangga Tembus Tembok Hebel Ganda? Ini Cara Redamnya* (`scheduled` `2027-01-23 14:07 WIB`, Kategori 6)
+- [x] [Bagaimana cara meredam suara dari luar rumah karena suara tetangga sering tembus masuk?](https://id.quora.com/Bagaimana-cara-meredam-suara-dari-luar-rumah-Karena-suara-tetangga-sering-tembus-masuk-ke-dalam-rumah) — **#308 (Gabung 3 URL)**
+- [x] [Berapa ketebalan yang dibutuhkan oleh dinding agar suara dari ruangan tidak terdengar keluar?](https://id.quora.com/Berapa-ketebalan-yang-dibutuhkan-oleh-dinding-agar-suara-dari-ruangan-tidak-terdengar-keluar) — **#308 (Gabung 3 URL)**
+- [x] [Apakah lebih baik rumah dengan bangunan besar tapi taman kecil, atau sebaliknya?](https://id.quora.com/Apakah-lebih-baik-punya-rumah-dengan-luas-bangunan-besar-tetapi-luas-taman-kecil-atau-sebaliknya) — **#309:** *Bangunan Besar Taman Kecil atau Sebaliknya? Cek Plus Minusnya!* (`scheduled` `2027-01-24 13:10 WIB`, Kategori 3)
+- [x] [Manakah yang jauh lebih baik: taman di depan rumah atau di belakang rumah?](https://id.quora.com/Manakah-yang-jauh-lebih-baik-taman-di-depan-rumah-atau-taman-di-belakang-rumah) — **#310:** *Taman Depan vs Taman Belakang Rumah: Mana Paling Nyaman?* (`scheduled` `2027-01-25 06:02 WIB`, Kategori 9)
 
 ---
 
-## 🔊 Klaster 1: Akustik, Kebisingan & Suara Aneh Malam Hari (`9` · `4` Selesai)
+## 🔊 Klaster 1: Akustik, Kebisingan & Suara Aneh Malam Hari (`9` · `7` Selesai)
 
 ### Paket A — *Myth-Busting* Fisika Bangunan: Suara Aneh Malam Hari ✅ `#297`
 > Gabungan 3 pertanyaan di bawah sudah diproduksi menjadi **#297** (*Sering Dengar Suara Aneh di Plafon Malam Hari? Cek Sebabnya!* — `2027-01-12 10:15 WIB`):
@@ -64,12 +72,10 @@ done_urls: 16
 - [x] [Ada yang pernah ngerasain suara berisik di genteng seperti orang jalan sekitar jam 11 malam ke atas?](https://id.quora.com/Ada-yang-pernah-ngerasain-ga-tersengar-suara-berisik-digenteng-rumah-seperti-ada-orang-jalan-atau-melakukan-aktivitas-tpi-terdengar-saat-malam-hari-sekitar-jam-11-keatas)
 
 ### Paket B — Kedap Suara Tetangga, Hebel & Getaran
-- [ ] [Apakah suara bisa menembus ke rumah sebelah yang dibatasi tembok hebel ganda?](https://id.quora.com/Apakah-suara-bisa-menembus-ke-rumah-sebelah-yang-dibatasi-tembok-hebel-ganda)
-  - *Catatan D1:* Fokus ke sifat akustik hebel ganda & celah sambungan mortar; bedakan dari `#19` (drywall), `#98` (ruang kerja), dan `#224` (akustik umum).
-- [ ] [Bagaimana cara meredam suara dari luar rumah karena suara tetangga sering tembus masuk?](https://id.quora.com/Bagaimana-cara-meredam-suara-dari-luar-rumah-Karena-suara-tetangga-sering-tembus-masuk-ke-dalam-rumah)
-  - *Opsi:* Bisa digabung dengan tembok hebel ganda atau dibuat panduan langkah pemasangan peredam suara tetangga.
-- [ ] [Berapa ketebalan yang dibutuhkan oleh dinding agar suara dari ruangan tidak terdengar keluar?](https://id.quora.com/Berapa-ketebalan-yang-dibutuhkan-oleh-dinding-agar-suara-dari-ruangan-tidak-terdengar-keluar)
-  - *Sudut:* Panduan teknis ketebalan & massa dinding kedap suara (*bata merah vs hebel vs drywall*).
+- [x] [Apakah suara bisa menembus ke rumah sebelah yang dibatasi tembok hebel ganda?](https://id.quora.com/Apakah-suara-bisa-menembus-ke-rumah-sebelah-yang-dibatasi-tembok-hebel-ganda) ✅ **#308 (Gabung 3 URL)** (`2027-01-23 14:07 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Suara Tetangga Tembus Tembok Hebel Ganda? Ini Cara Redamnya* (Kategori 6).
+- [x] [Bagaimana cara meredam suara dari luar rumah karena suara tetangga sering tembus masuk?](https://id.quora.com/Bagaimana-cara-meredam-suara-dari-luar-rumah-Karena-suara-tetangga-sering-tembus-masuk-ke-dalam-rumah) ✅ **#308 (Gabung 3 URL)**
+- [x] [Berapa ketebalan yang dibutuhkan oleh dinding agar suara dari ruangan tidak terdengar keluar?](https://id.quora.com/Berapa-ketebalan-yang-dibutuhkan-oleh-dinding-agar-suara-dari-ruangan-tidak-terdengar-keluar) ✅ **#308 (Gabung 3 URL)**
 - [ ] [Mengapa dinding rumah dan kaca bisa bergetar karena suara bass?](https://id.quora.com/Mengapa-dinding-rumah-dan-kaca-bisa-bergetar-karena-suara-bass)
   - *Sudut unik:* Resonansi frekuensi rendah (*bass*), kaca bergetar, dan cara meredam getarannya.
 
@@ -132,14 +138,14 @@ done_urls: 16
 
 ---
 
-## 🏠 Klaster 4: Konsep Bangunan, Renovasi Bertingkat, Loteng & Ilmu Struktur (`10` · `2` Selesai)
+## 🏠 Klaster 4: Konsep Bangunan, Renovasi Bertingkat, Loteng & Ilmu Struktur (`10` · `3` Selesai)
 
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) ✅ **#296** (`2027-01-11 14:15 WIB`)
   - *Artikel Terbit/Terjadwal:* *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (Kategori 8).
 - [x] [Mengapa rumah di Indonesia tidak memanfaatkan loteng sebagai ruangan padahal plafon 2,4 m?](https://id.quora.com/Mengapa-rumah-di-Indonesia-tidak-memanfaatkan-loteng-sebagai-ruangan-Bukankah-itu-menghemat-biaya-untuk-orang-yang-ingin-memiliki-rumah-2-lantai-dengan-uang-yang-pas-pasan-Apalagi-jika-tinggi-plafonnya-hanya-2-4-m) ✅ **#305** (`2027-01-20 11:30 WIB`)
   - *Artikel Terbit/Terjadwal:* *Kenapa Rumah Indonesia Jarang Pakai Loteng Seperti Barat?* (Kategori 3).
-- [ ] [Mengapa tidak banyak yang membuat bangunan bertingkat ke bawah tanah (basement)?](https://id.quora.com/Mengapa-tidak-banyak-yang-membuat-bangunan-bertingkat-ke-bawah-tanah-Bukankah-lebih-hemat)
-  - *Sudut:* Realitas bangun *basement* di Indonesia: muka air tanah tinggi, banjir, pompa, & risiko rembesan.
+- [x] [Mengapa tidak banyak yang membuat bangunan bertingkat ke bawah tanah (basement)?](https://id.quora.com/Mengapa-tidak-banyak-yang-membuat-bangunan-bertingkat-ke-bawah-tanah-Bukankah-lebih-hemat) ✅ **#307** (`2027-01-22 07:28 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Kenapa Rumah Indonesia Jarang Pakai Basement? Ini Sebabnya* (Kategori 3).
 - [ ] [Adakah yang membuat rumah dengan konsep rumah tumbuh?](https://id.quora.com/Adakah-disini-yang-membuat-rumah-dengan-konsep-rumah-tumbuh)
   - *Sudut:* Pengalaman nyata membangun **rumah tumbuh** bertahap tanpa bongkar-pasang boros.
 - [ ] [Apa kelebihan rumah model panggung dibanding rumah biasa?](https://id.quora.com/Apa-kelebihan-rumah-model-panggung-dengan-rumah-biasa)
@@ -170,7 +176,7 @@ done_urls: 16
 
 ---
 
-## 🌿 Klaster 6: Taman Rumah, *Indoor Garden*, Taman Vertikal, *Rooftop* & Pohon (`19`)
+## 🌿 Klaster 6: Taman Rumah, *Indoor Garden*, Taman Vertikal, *Rooftop* & Pohon (`19` · `2` Selesai)
 
 ### Paket A — *Indoor Garden*, Rumput & Pohon Dalam Rumah
 - [ ] [Jenis rumput apa yang cocok untuk taman indoor?](https://id.quora.com/Jenis-rumput-apa-yang-cocok-untuk-taman-indoor) `#taman-indoor`
@@ -182,10 +188,10 @@ done_urls: 16
   - *Catatan D1:* Cek ulang status jawaban nanti atau fokus ke aspek teknis *skylight*, *waterproofing* bak taman, dan anti-nyamuk *(bedakan dari `#64` taman samping kaca)*.
 
 ### Paket B — Tata Letak Taman: Depan vs Belakang & Rumah Besar vs Taman Kecil
-- [ ] [Apakah lebih baik rumah dengan bangunan besar tapi taman kecil, atau sebaliknya?](https://id.quora.com/Apakah-lebih-baik-punya-rumah-dengan-luas-bangunan-besar-tetapi-luas-taman-kecil-atau-sebaliknya) `#prioritas` `#viral`
-  - *Sudut kuat:* Dilema paling sering dialami keluarga Indonesia (aliran udara, cahaya alami, perawatan vs kebutuhan kamar/garasi).
-- [ ] [Manakah yang jauh lebih baik: taman di depan rumah atau di belakang rumah?](https://id.quora.com/Manakah-yang-jauh-lebih-baik-taman-di-depan-rumah-atau-taman-di-belakang-rumah) `#prioritas`
-  - *Catatan D1:* Lengkapi `#261` (*taman belakang*) dengan perbandingan langsung privasi, debu jalanan, & pengawasan anak.
+- [x] [Apakah lebih baik rumah dengan bangunan besar tapi taman kecil, atau sebaliknya?](https://id.quora.com/Apakah-lebih-baik-punya-rumah-dengan-luas-bangunan-besar-tetapi-luas-taman-kecil-atau-sebaliknya) ✅ **#309** (`2027-01-24 13:10 WIB`) `#prioritas` `#viral`
+  - *Artikel Terbit/Terjadwal:* *Bangunan Besar Taman Kecil atau Sebaliknya? Cek Plus Minusnya!* (Kategori 3).
+- [x] [Manakah yang jauh lebih baik: taman di depan rumah atau di belakang rumah?](https://id.quora.com/Manakah-yang-jauh-lebih-baik-taman-di-depan-rumah-atau-taman-di-belakang-rumah) ✅ **#310** (`2027-01-25 06:02 WIB`) `#prioritas`
+  - *Artikel Terbit/Terjadwal:* *Taman Depan vs Taman Belakang Rumah: Mana Paling Nyaman?* (Kategori 9).
 - [ ] [Apa tumbuhan terbaik untuk taman kecil?](https://id.quora.com/Apa-tumbuhan-terbaik-untuk-taman-kecil)
   - *Opsi:* Gabung 2 URL pemilihan tanaman taman mungil agar tidak tumpang tindih dengan `#222` (*taman minimalis low budget*).
 - [ ] [Bagaimana memilih jenis tanaman dan bunga untuk ditanam di taman?](https://id.quora.com/Bagaimana-Anda-memilih-jenis-tanaman-dan-bunga-yang-akan-ditanam-di-taman-tersebut)
@@ -253,11 +259,11 @@ done_urls: 16
 
 ---
 
-## 💡 Klaster 8: Pencahayaan LED Rumah & Lampu Taman (`3`)
+## 💡 Klaster 8: Pencahayaan LED Rumah & Lampu Taman (`3` · `2` Selesai)
 
-- [ ] [Lampu LED cepat mati (6–12 bulan) padahal klaim 10 tahun: penyebab & faktor listrik?](https://id.quora.com/Saya-mengganti-lampu-seluruh-rumah-saya-dengan-lampu-LED-dan-ternyata-hanya-bertahan-6-12-bulan-saja-Padahal-klaim-pabrik-bisa-hingga-10-tahun-Apa-penyebab-umur-LED-sangat-pendek-Apa-karena-kualitas-listrik-di) `#prioritas` `#viral` `#affiliate`
-  - *Gabung dengan URL di bawah:* Topik kelas atas! Bedah *thermal throttling* pada kap *downlight* tertutup, lonjakan tegangan listrik, kualitas *driver* LED, serta kekurangan lampu LED *(siap produk lampu berheatsink bagus & stabilizer)*.
-- [ ] [Apakah kekurangan penggunaan lampu LED sebagai penerangan?](https://id.quora.com/Apakah-kekurangan-penggunaan-lampu-LED-sebagai-penerangan)
+- [x] [Lampu LED cepat mati (6–12 bulan) padahal klaim 10 tahun: penyebab & faktor listrik?](https://id.quora.com/Saya-mengganti-lampu-seluruh-rumah-saya-dengan-lampu-LED-dan-ternyata-hanya-bertahan-6-12-bulan-saja-Padahal-klaim-pabrik-bisa-hingga-10-tahun-Apa-penyebab-umur-LED-sangat-pendek-Apa-karena-kualitas-listrik-di) ✅ **#306 (Gabung 2 URL)** (`2027-01-21 14:19 WIB`) `#prioritas` `#viral` `#affiliate`
+  - *Artikel Terbit/Terjadwal:* *Lampu LED Mati Sebelum Setahun? Ini Biang Kerok & Obatnya!* (Kategori 8).
+- [x] [Apakah kekurangan penggunaan lampu LED sebagai penerangan?](https://id.quora.com/Apakah-kekurangan-penggunaan-lampu-LED-sebagai-penerangan) ✅ **#306 (Gabung 2 URL)**
 - [ ] [Apa manfaat lampu taman LED di teras rumah?](https://id.quora.com/Apa-manfaat-lampu-taman-LED-di-teras-rumah) `#affiliate`
   - *Catatan D1:* Lengkapi `#67` (*lampu taman samping*) dengan fokus keamanan teras, efisiensi daya, dan sensor cahaya.
 

@@ -253,7 +253,7 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
 ## 📌 Antrean Riset Quora Indonesia (`QUORA-FIRST` — Disimpan `2026-12-30 15:29 WIB`)
 
 * **Daftar Backlog Lengkap (`97` URL Unik Teraudit D1 — Batch Awal `43` + Tambahan `54`):** [[QUORA_TOPIC_BACKLOG|📋 Quora Topic Backlog (`docs/editorial/QUORA_TOPIC_BACKLOG.md`)]]
-* **Sudah Selesai dari Backlog Ini (`16 / 97` URL → `11` Artikel):**
+* **Sudah Selesai dari Backlog Ini (`24 / 97` URL → `16` Artikel):**
   * `#295` (`2027-01-08 12:15 WIB`): *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!*
   * `#296` (`2027-01-11 14:15 WIB`): *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?*
   * `#297` (`2027-01-12 10:15 WIB`, gabung 3 URL): *Sering Dengar Suara Aneh di Plafon Malam Hari? Cek Sebabnya!*
@@ -265,4 +265,9 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
   * `#303` (`2027-01-18 15:15 WIB`): *Jujur Soal Kekurangan Rumah Bata Ringan Hebel: Wajib Tahu!*
   * `#304` (`2027-01-19 10:15 WIB`): *Bata Merah vs Batako: Mana yang Lebih Kuat untuk Rumah?*
   * `#305` (`2027-01-20 11:30 WIB`): *Kenapa Rumah Indonesia Jarang Pakai Loteng Seperti Barat?*
-* **Total Artikel Produksi Aktif:** `298` artikel (`77 published`, `221 scheduled` termasuk batch `#286–#305`).
+  * `#306` (`2027-01-21 14:19 WIB`, gabung 2 URL): *Lampu LED Mati Sebelum Setahun? Ini Biang Kerok & Obatnya!*
+  * `#307` (`2027-01-22 07:28 WIB`): *Kenapa Rumah Indonesia Jarang Pakai Basement? Ini Sebabnya*
+  * `#308` (`2027-01-23 14:07 WIB`, gabung 3 URL): *Suara Tetangga Tembus Tembok Hebel Ganda? Ini Cara Redamnya*
+  * `#309` (`2027-01-24 13:10 WIB`): *Bangunan Besar Taman Kecil atau Sebaliknya? Cek Plus Minusnya!*
+  * `#310` (`2027-01-25 06:02 WIB`): *Taman Depan vs Taman Belakang Rumah: Mana Paling Nyaman?*
+* **Total Artikel Produksi Aktif:** `303` artikel (`78 published`, `225 scheduled`, `1.090` tautan internal `ACTIVE`).

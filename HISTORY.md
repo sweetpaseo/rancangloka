@@ -2,6 +2,17 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-30 (21:40 WIB) — BATCH 5 ARTIKEL QUORA PRIORITAS `#306–#310` (`24/97` URL UNIK)
+
+- **Status Database Produksi (`rancangloka_db`):** **`303` artikel aktif** (`78 published`, `225 scheduled`), **`1.090` tautan internal `ACTIVE`** (`PLANE_A_DYNAMIC`).
+- **Produksi Batch `#306–#310` (`5` artikel, `8` URL Quora terverifikasi lewat browser tab tunggal `Jawaban (...)`, `25` aset `.avif` `1280×720` R2 terverifikasi `HTTP 200 image/avif`, seluruhnya lolos `validateArticle`, `has_h2=1, fig_cnt=4, has_defect=0`):**
+  - `#306` (`2027-01-21 14:19 WIB`, gabung 2 URL Klaster 8): *Lampu LED Mati Sebelum Setahun? Ini Biang Kerok & Obatnya!* (`cat 8`, `1.135` kata)
+  - `#307` (`2027-01-22 07:28 WIB`, Klaster 4): *Kenapa Rumah Indonesia Jarang Pakai Basement? Ini Sebabnya* (`cat 3`, `1.107` kata)
+  - `#308` (`2027-01-23 14:07 WIB`, gabung 3 URL Klaster 1): *Suara Tetangga Tembus Tembok Hebel Ganda? Ini Cara Redamnya* (`cat 6`, `1.050` kata, `+3` tautan `PLANE_A`)
+  - `#309` (`2027-01-24 13:10 WIB`, Klaster 6): *Bangunan Besar Taman Kecil atau Sebaliknya? Cek Plus Minusnya!* (`cat 3`, `1.079` kata, `+6` tautan `PLANE_A`)
+  - `#310` (`2027-01-25 06:02 WIB`, Klaster 6): *Taman Depan vs Taman Belakang Rumah: Mana Paling Nyaman?* (`cat 9`, `1.078` kata, `+6` tautan `PLANE_A`)
+- **Obsidian Vault:** `docs/editorial/QUORA_TOPIC_BACKLOG.md` & `docs/HOME.md` dimutakhirkan ke **`24 / 97` URL unik selesai** (tersisa `73` kandidat `[ ]`).
+
 ## 2026-12-30 (19:49 WIB) — UPGRADE CMS UPLOADER KE AUTO AVIF (WASM) + TRANSPARENT WATERMARK
 
 - **Akar Masalah:** Seluruh uploader gambar di panel CMS Web (`/admin/posts/new`, `/admin/posts/[id]`, `/admin/pages/new`, `/admin/pages/[id]`, dan `/admin/media`) masih menggunakan `canvas.toBlob('image/webp', 0.82)` tanpa watermark serta terduplikasi di 5 halaman, sementara pemrosesan native C++ (`sharp`) tidak didukung oleh runtime Cloudflare Workers.
