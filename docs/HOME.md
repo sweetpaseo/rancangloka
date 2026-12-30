@@ -247,3 +247,11 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
   * `#255` (`2027-06-21`): *Desain Universal di Rumah & Bangunan: Aman dari Balita ke Lansia* (`Fasilitas Publik & Sosial`, `id=13`)
   * `#256` (`2027-06-22`): *Gaya Masjid & Mushola Modern: Sejuk, Terang & Bikin Khusyuk!* (`Fasilitas Publik & Sosial`, `id=13`)
 * **Posisi Antrean `arsitekhijau-sitemap-todo.csv`:** Baris 1–52 selesai (termasuk skip duplikat/non-relevan terverifikasi: #39, #40, #44, #46, #47, #48, #50). **Baris berikutnya (belum dianalisis): Baris ke-53** (`https://arsitekhijau.com/memilih-ukuran-tanah-lahan-rumah/`, tersisa 167 URL).
+
+---
+
+## 📌 Antrean Riset Quora Indonesia (`QUORA-FIRST` — Disimpan `2026-12-30 15:29 WIB`)
+
+* **Daftar Backlog Lengkap (43 URL Unik Teraudit D1):** [[QUORA_TOPIC_BACKLOG|📋 Quora Topic Backlog (`docs/editorial/QUORA_TOPIC_BACKLOG.md`)]]
+* **Sudah Selesai dari Backlog Ini:** `#295` (*Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!* — `2027-01-08 12:15 WIB`).
+* **Total Artikel Produksi Aktif:** `288` artikel (`77 published`, `211 scheduled` termasuk batch `#286–#295`).
