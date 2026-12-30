@@ -2,6 +2,15 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-30 (22:05 WIB) — ARTIKEL QUORA PRIORITAS `#311–#312` (`27/97` URL UNIK) & PAUSE BOT-CHECK QUORA
+
+- **Status Database Produksi (`rancangloka_db`):** **`305` artikel aktif** (`78 published`, `227 scheduled`), **`1.102` tautan internal `ACTIVE`** (`PLANE_A_DYNAMIC`).
+- **Produksi `#311–#312` (`2` artikel, `3` URL Quora langsung lewat filter `Jawaban (...)`, `10` aset `.avif` `1280×720` R2 terverifikasi `HTTP 200 image/avif`, seluruhnya lolos `validateArticle`, `has_h2=1, fig_cnt=4, has_defect=0`):**
+  - `#311` (`2027-01-26 02:27 WIB`, gabung 2 URL Klaster 6D): *Taman Atap Tidak Banjir Saat Hujan Deras? Ini Rahasianya!* (`cat 9`, `1.152` kata, `+6` tautan `PLANE_A`)
+  - `#312` (`2027-01-27 12:36 WIB`, Klaster 6E): *Banyak yang Ogah Tanam Pohon Buah di Halaman? Ini Alasannya!* (`cat 9`, `1.051` kata, `+6` tautan `PLANE_A`)
+- **Obsidian Vault:** `docs/editorial/QUORA_TOPIC_BACKLOG.md` & `docs/HOME.md` dimutakhirkan ke **`27 / 97` URL unik selesai** (tersisa `70` kandidat `[ ]`).
+- **Kendala Browser (`Cloudflare Verification`):** Saat beralih ke URL *Mengapa dinding bangunan khususnya rumah mudah retak*, `id.quora.com` menampilkan gerbang verifikasi keamanan Cloudflare (`HTTP 403 Just a moment...`, Ray ID `a721d99b0e90ea7a`) sehingga sesi baca dihentikan sesuai inkuiri keamanan tanpa bypass.
+
 ## 2026-12-30 (21:40 WIB) — BATCH 5 ARTIKEL QUORA PRIORITAS `#306–#310` (`24/97` URL UNIK)
 
 - **Status Database Produksi (`rancangloka_db`):** **`303` artikel aktif** (`78 published`, `225 scheduled`), **`1.090` tautan internal `ACTIVE`** (`PLANE_A_DYNAMIC`).

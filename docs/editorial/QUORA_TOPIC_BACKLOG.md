@@ -7,15 +7,15 @@ tags:
 updated: 2026-12-30
 total_input_urls: 103
 total_unique_urls: 97
-done_urls: 24
+done_urls: 27
 ---
 
 # 📋 Quora Topic Backlog — RancangLoka Editorial Queue
 
 > [!info] Ringkasan Progres & Audit `rancangloka_db`
-> - **Progres Saat Ini:** `24 / 97` URL unik selesai (`#295`–`#310` · **Klaster 5 tuntas 100%, Klaster 1 sisa 2, Klaster 8 sisa 1**)
+> - **Progres Saat Ini:** `27 / 97` URL unik selesai (`#295`–`#312` · **Klaster 5 tuntas 100%, Klaster 1 sisa 2, Klaster 8 sisa 1**)
 > - **Audit Input Batch 1 + Tambahan (`2026-12-30 16:54 WIB`):** `45 + 58 = 103` tautan masukan → `6` duplikat dilebur (`2` di Batch 1, `4` di Batch Tambahan) → **`97` URL unik**
-> - **Sisa Kandidat:** `73` URL belum dieksekusi (`8` di antaranya status `/unanswered/` & `8` ditandai `#off-niche` untuk pertimbangan lewati/skip).
+> - **Sisa Kandidat:** `70` URL belum dieksekusi (`8` di antaranya status `/unanswered/` & `8` ditandai `#off-niche` untuk pertimbangan lewati/skip).
 > - **Kembali ke Indeks:** [[HOME|🏛️ RancangLoka Knowledge Hub]]
 
 ---
@@ -29,12 +29,12 @@ done_urls: 24
 5. ~~**Solusi Dinding Rembes Hujan (2 URL Gabung)** & **Kamar Lembap Berjamur**~~ ✅ **#300 & #301** (`2027-01-15`–`16`)
 6. ~~**Lampu LED Rumah Cepat Mati 6–12 Bulan Padahal Klaim 10 Tahun (2 URL Gabung)**~~ ✅ **#306** (`2027-01-21 14:19 WIB`) `#prioritas` `#viral` `#affiliate`
 7. ~~**Bangunan Besar vs Taman Kecil** & **Taman Depan vs Belakang Rumah**~~ ✅ **#309 & #310** (`2027-01-24`–`25`)
-8. **Taman Atap Anti Banjir Meski Hujan Terus** & **Kenapa Banyak yang Ogah Tanam Pohon Buah di Halaman** `#prioritas` → *(lihat Klaster 6)*
+8. ~~**Taman Atap Anti Banjir Meski Hujan Terus (2 URL Gabung)** & **Kenapa Banyak yang Ogah Tanam Pohon Buah di Halaman**~~ ✅ **#311 & #312** (`2027-01-26`–`27`)
 9. ~~**Kenapa Jarang Bangun Rumah Basement di Indonesia** & **Tembok Hebel Ganda Tembus Suara Tetangga (3 URL Gabung)**~~ ✅ **#307 & #308** (`2027-01-22`–`23`)
 
 ---
 
-## ✅ Sudah Selesai Diproduksi (`24 URL → 16 Artikel`)
+## ✅ Sudah Selesai Diproduksi (`27 URL → 18 Artikel`)
 
 - [x] [Apakah ada cara lain untuk membuat dinding tertutupi tanpa harus diplester?](https://id.quora.com/Apakah-ada-cara-lain-untuk-membuat-dinding-tertutupi-tanpa-harus-diplester) — **#295:** *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!* (`scheduled` `2027-01-08 12:15 WIB`, Kategori 5)
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) — **#296:** *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (`scheduled` `2027-01-11 14:15 WIB`, Kategori 8)
@@ -60,6 +60,9 @@ done_urls: 24
 - [x] [Berapa ketebalan yang dibutuhkan oleh dinding agar suara dari ruangan tidak terdengar keluar?](https://id.quora.com/Berapa-ketebalan-yang-dibutuhkan-oleh-dinding-agar-suara-dari-ruangan-tidak-terdengar-keluar) — **#308 (Gabung 3 URL)**
 - [x] [Apakah lebih baik rumah dengan bangunan besar tapi taman kecil, atau sebaliknya?](https://id.quora.com/Apakah-lebih-baik-punya-rumah-dengan-luas-bangunan-besar-tetapi-luas-taman-kecil-atau-sebaliknya) — **#309:** *Bangunan Besar Taman Kecil atau Sebaliknya? Cek Plus Minusnya!* (`scheduled` `2027-01-24 13:10 WIB`, Kategori 3)
 - [x] [Manakah yang jauh lebih baik: taman di depan rumah atau di belakang rumah?](https://id.quora.com/Manakah-yang-jauh-lebih-baik-taman-di-depan-rumah-atau-taman-di-belakang-rumah) — **#310:** *Taman Depan vs Taman Belakang Rumah: Mana Paling Nyaman?* (`scheduled` `2027-01-25 06:02 WIB`, Kategori 9)
+- [x] [Bagaimana taman di atas gedung bisa tidak banjir padahal hujan terus?](https://id.quora.com/Bagaimana-taman-di-atas-gedung-bisa-tidak-banjir-padahal-hujan-terus) — **#311 (Gabung 2 URL):** *Taman Atap Tidak Banjir Saat Hujan Deras? Ini Rahasianya!* (`scheduled` `2027-01-26 02:27 WIB`, Kategori 9)
+- [x] [Kiat terperinci dalam membangun taman atap?](https://id.quora.com/Apakah-Anda-memiliki-kiat-terperinci-dalam-membangun-taman-atap) — **#311 (Gabung 2 URL)**
+- [x] [Mengapa kamu tidak mau menanam pohon buah di halaman?](https://id.quora.com/Mengapa-kamu-tidak-mau-menanam-pohon-buah-di-halaman) — **#312:** *Banyak yang Ogah Tanam Pohon Buah di Halaman? Ini Alasannya!* (`scheduled` `2027-01-27 12:36 WIB`, Kategori 9)
 
 ---
 
@@ -176,7 +179,7 @@ done_urls: 24
 
 ---
 
-## 🌿 Klaster 6: Taman Rumah, *Indoor Garden*, Taman Vertikal, *Rooftop* & Pohon (`19` · `2` Selesai)
+## 🌿 Klaster 6: Taman Rumah, *Indoor Garden*, Taman Vertikal, *Rooftop* & Pohon (`19` · `5` Selesai)
 
 ### Paket A — *Indoor Garden*, Rumput & Pohon Dalam Rumah
 - [ ] [Jenis rumput apa yang cocok untuk taman indoor?](https://id.quora.com/Jenis-rumput-apa-yang-cocok-untuk-taman-indoor) `#taman-indoor`
@@ -206,14 +209,14 @@ done_urls: 24
 - [ ] [Jenis tanaman apa yang bagus dan cantik ketika digantung?](https://id.quora.com/unanswered/Jenis-tanaman-apa-yang-bagus-cantik-ketika-digantung) `#unanswered`
 
 ### Paket D — Taman Atap (*Rooftop Garden*) Anti Banjir & Bocor
-- [ ] [Bagaimana taman di atas gedung bisa tidak banjir padahal hujan terus?](https://id.quora.com/Bagaimana-taman-di-atas-gedung-bisa-tidak-banjir-padahal-hujan-terus) `#prioritas`
-  - *Catatan D1:* Bedakan dari `#180` (*rooftop garden umum*) dengan membahas detail lapisan *drainage cell*, *geotextile*, kemiringan screed, dan lubang avoor.
-- [ ] [Kiat terperinci dalam membangun taman atap?](https://id.quora.com/Apakah-Anda-memiliki-kiat-terperinci-dalam-membangun-taman-atap)
+- [x] [Bagaimana taman di atas gedung bisa tidak banjir padahal hujan terus?](https://id.quora.com/Bagaimana-taman-di-atas-gedung-bisa-tidak-banjir-padahal-hujan-terus) ✅ **#311 (Gabung 2 URL)** (`2027-01-26 02:27 WIB`) `#prioritas`
+  - *Artikel Terbit/Terjadwal:* *Taman Atap Tidak Banjir Saat Hujan Deras? Ini Rahasianya!* (Kategori 9).
+- [x] [Kiat terperinci dalam membangun taman atap?](https://id.quora.com/Apakah-Anda-memiliki-kiat-terperinci-dalam-membangun-taman-atap) ✅ **#311 (Gabung 2 URL)**
 - [ ] [Bagaimana cara membangun taman di atap?](https://id.quora.com/unanswered/Bagaimana-Anda-membangun-taman-di-atap) `#unanswered`
 
 ### Paket E — Pohon Halaman Rumah & Keluhan Pohon Buah Dekat Rumah
-- [ ] [Mengapa kamu tidak mau menanam pohon buah di halaman?](https://id.quora.com/Mengapa-kamu-tidak-mau-menanam-pohon-buah-di-halaman) `#prioritas`
-  - *Sudut nyata warga:* Dilema kelelawar, semut/ulat bulu, guguran daun menutup talang, buah menimpa genteng/mobil, hingga risiko konflik dengan tetangga!
+- [x] [Mengapa kamu tidak mau menanam pohon buah di halaman?](https://id.quora.com/Mengapa-kamu-tidak-mau-menanam-pohon-buah-di-halaman) ✅ **#312** (`2027-01-27 12:36 WIB`) `#prioritas`
+  - *Artikel Terbit/Terjadwal:* *Banyak yang Ogah Tanam Pohon Buah di Halaman? Ini Alasannya!* (Kategori 9).
 - [ ] [Jenis tumbuhan pohon apa yang bagus ditanam di halaman rumah?](https://id.quora.com/Jenis-tumbuhan-pohon-apa-yang-bagus-ditanam-di-halaman-rumah)
   - *Sudut:* Rekomendasi pohon peneduh berukuran terkendali untuk halaman rumah tapak *(tautkan ke `#275`)*.
 - [ ] [Pohon dan tanaman apa yang tidak boleh ditanam dekat dengan rumah?](https://id.quora.com/unanswered/Pohon-dan-tanaman-apa-yang-tidak-boleh-ditanam-dekat-dengan-rumah) `#unanswered` `#cek-d1`
