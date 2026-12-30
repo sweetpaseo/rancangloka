@@ -2,6 +2,21 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-30 (15:08 WIB) — BATCH 9 ARTIKEL QUORA-FIRST (`#286–#294`) & SAFE POINT (`c54d918`)
+
+- **Status Database Produksi (`rancangloka_db`):** **`287` artikel aktif** (`77 published`, `210 scheduled`), **`1.018` tautan internal `ACTIVE`** (`PLANE_A_DYNAMIC`) + `1 STALE`.
+- **Produksi & Penjadwalan Seri Riset Quora Nyata (`#286–#294`, 45 aset AVIF `1280×720` R2 `HTTP 200` + `+54` tautan `INTERNAL-LINK-ENGINE-1` baru):**
+  - `#286` (*LIVE `published`*): *Pikir Lagi! Fakta Pahit Manis Rumah Industrial Ekspos!* (`cat 3`, terverifikasi live `HTTP 200`)
+  - `#287` (`2026-12-31 10:15 WIB`): *Desain Rumah Tengah Sawah: Indah di Foto, Ini Realitanya!* (`cat 3`)
+  - `#288` (`2027-01-01 10:00 WIB`): *Jangan Tiru Desain Barat! Ini Rumah Pas di Alam Indonesia* (`cat 3`)
+  - `#289` (`2027-01-02 10:00 WIB`): *Tampak Biasa, Dalam Mewah? Rahasia Desain Rumah Anti Maling* (`cat 3`)
+  - `#290` (`2027-01-03 15:30 WIB`): *Rumah Jendela Besar Aman dari Maling? Ini Trik Tanpa Teralis!* (`cat 3`)
+  - `#291` (`2027-01-04 15:30 WIB`): *Bangun Rumah Anti Maling? Awas Jangan Jadi Jebakan Api!* (`cat 8`)
+  - `#292` (`2027-01-05 14:30 WIB`): *Teralis Besi Jendela: Perlu Dipasang atau Bikin Sumpek?* (`cat 5`)
+  - `#293` (`2027-01-06 10:00 WIB`): *Maling Jemuran Meresahkan? Begini Desain Area Jemur Aman!* (`cat 6`)
+  - `#294` (`2027-01-07 10:15 WIB`): *Dinding Luar Rumah Tak Diplester? Ini 5 Risiko Fatalnya!* (`cat 5`)
+- **Safe Point:** `state/OFFLINE_CHECKPOINT_20261230_QUORA_BATCH_SAFE_POINT.md`.
+
 ## 2026-12-30 (12:40 WIB) — UPGRADE GRAVY PIPELINE, QUORA/MARKETPLACE DISCOVERY & OTOMASI `INTERNAL-LINK-ENGINE-1` (`bdab71b8`)
 
 - **Deployment Produksi:** `npx astro build && npx wrangler deploy` sukses ke Cloudflare Workers (`https://rancangloka.chandrajoyko.workers.dev`, Version ID: `bdab71b8-0a28-406f-9673-0635f22a4bb7`).
