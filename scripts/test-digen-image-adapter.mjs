@@ -230,4 +230,66 @@ await test('DigenImageAdapter exchanges s3:// uri + asset_id + providers via /as
   assert.equal(res.mime_type, 'image/png');
 });
 
+await test('DigenImageAdapter auto-resolves known skillName from skillId alone and sums multi-block credits accurately', async () => {
+  let capturedChatBody = null;
+  const mockFetch = async (url, init = {}) => {
+    const u = String(url);
+    if (u.endsWith('/conversations?workflow=skill_agent')) {
+      return new Response(JSON.stringify({ conversation_id: 'conv_pin_1', status: 'pending' }), { status: 201 });
+    }
+    if (u.endsWith('/chat')) {
+      capturedChatBody = JSON.parse(init.body);
+      return new Response('event: done\ndata: {"sequence":1,"type":"done","done":true}\n\n', {
+        status: 200,
+        headers: { 'Content-Type': 'text/event-stream', 'X-Task-Id': 'task_pin_1' }
+      });
+    }
+    if (u.includes('/conversations/conv_pin_1/messages')) {
+      return new Response(
+        JSON.stringify({
+          conversation_id: 'conv_pin_1',
+          messages: [
+            {
+              role: 'assistant',
+              blocks: [
+                { type: 'image', image_url: 'https://cdn.example.com/step1.png', asset_id: 'img_1', credits_consumed: '1' },
+                { type: 'image', image_url: 'https://cdn.example.com/step2.png', asset_id: 'img_2', credits_consumed: '15' }
+              ]
+            }
+          ]
+        }),
+        { status: 200 }
+      );
+    }
+    if (u.endsWith('/tasks/task_pin_1')) {
+      return new Response(JSON.stringify({ task_id: 'task_pin_1', status: 'completed' }), { status: 200 });
+    }
+    if (u.startsWith('https://cdn.example.com/')) {
+      return new Response(TINY_PNG, { status: 200, headers: { 'Content-Type': 'image/png' } });
+    }
+    throw new Error('Unexpected URL: ' + u);
+  };
+
+  // Only skillId is provided, no skillName!
+  const adapter = new DigenImageAdapter({
+    apiKey: 'digen_mock_pin_key',
+    skillId: 125601,
+    fetchFn: mockFetch
+  });
+
+  const res = await adapter.generate({
+    request_id: 'req-pin',
+    prompt: 'Teras rumah tropis Indonesia',
+    aspect_ratio: '16:9',
+    purpose: 'unit_test'
+  });
+
+  const skillBlock = capturedChatBody.blocks.find((b) => b.type === 'skill');
+  assert.deepEqual(skillBlock, { type: 'skill', skill_id: 125601, name: 'krea-2' });
+  const textBlock = capturedChatBody.blocks.find((b) => b.type === 'text');
+  assert.match(textBlock.content, /single-pass text-to-image/i);
+  assert.equal(res.model, 'krea-2');
+  assert.equal(res.cost_metadata?.billed_units, 16);
+});
+
 console.log(`\nALL ${passed} DIGEN ADAPTER TESTS PASSED!`);

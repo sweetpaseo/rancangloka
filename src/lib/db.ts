@@ -832,7 +832,7 @@ let inMemoryPages: Page[] = [
     featured_image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&auto=format&fit=crop&q=80',
     template: 'default',
     status: 'published',
-    views: 850,
+    views: 0,
     created_at: new Date(Date.now() - 3600000 * 48).toISOString(),
     updated_at: new Date(Date.now() - 3600000 * 48).toISOString()
   },
@@ -846,7 +846,7 @@ let inMemoryPages: Page[] = [
     featured_image: '',
     template: 'contact',
     status: 'published',
-    views: 420,
+    views: 0,
     created_at: new Date(Date.now() - 3600000 * 48).toISOString(),
     updated_at: new Date(Date.now() - 3600000 * 48).toISOString()
   },
@@ -860,7 +860,7 @@ let inMemoryPages: Page[] = [
     featured_image: '',
     template: 'default',
     status: 'published',
-    views: 290,
+    views: 0,
     created_at: new Date(Date.now() - 3600000 * 48).toISOString(),
     updated_at: new Date(Date.now() - 3600000 * 48).toISOString()
   },
@@ -874,7 +874,7 @@ let inMemoryPages: Page[] = [
     featured_image: '',
     template: 'default',
     status: 'published',
-    views: 310,
+    views: 0,
     created_at: new Date(Date.now() - 3600000 * 48).toISOString(),
     updated_at: new Date(Date.now() - 3600000 * 48).toISOString()
   }
@@ -2600,12 +2600,12 @@ export async function getAllPages(db: any, status?: 'published' | 'draft'): Prom
       if (status) {
         query = 'SELECT * FROM pages WHERE status = ? ORDER BY created_at DESC';
         const res = await db.prepare(query).bind(status).all();
-        if (res?.results && res.results.length > 0) {
+        if (res?.results) {
           return res.results as Page[];
         }
       } else {
         const res = await db.prepare(query).all();
-        if (res?.results && res.results.length > 0) {
+        if (res?.results) {
           return res.results as Page[];
         }
       }
@@ -2620,15 +2620,26 @@ export async function getAllPages(db: any, status?: 'published' | 'draft'): Prom
   return inMemoryPages;
 }
 
-export async function getPageBySlug(db: any, slug: string): Promise<Page | null> {
+const LIKELY_BOT_UA_RE = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse|headless|uptime|curl|wget|python-requests/i;
+
+export async function getPageBySlug(
+  db: any,
+  slug: string,
+  options?: { trackView?: boolean; userAgent?: string | null }
+): Promise<Page | null> {
+  const shouldTrack = options?.trackView !== false && !LIKELY_BOT_UA_RE.test(options?.userAgent || '');
+
   if (db) {
     try {
       const page = await db.prepare('SELECT * FROM pages WHERE slug = ? LIMIT 1').bind(slug).first();
       if (page) {
-        // Increment views
-        db.prepare('UPDATE pages SET views = views + 1 WHERE slug = ?').bind(slug).run().catch(() => {});
+        if (shouldTrack) {
+          await db.prepare('UPDATE pages SET views = COALESCE(views, 0) + 1 WHERE slug = ?').bind(slug).run().catch(() => {});
+          return sanitizePage({ ...(page as Page), views: Number((page as any).views || 0) + 1 });
+        }
         return sanitizePage(page as Page);
       }
+      return null;
     } catch (e) {
       console.warn('D1 getPageBySlug fallback to in-memory:', e);
     }
@@ -2636,7 +2647,9 @@ export async function getPageBySlug(db: any, slug: string): Promise<Page | null>
 
   const found = inMemoryPages.find(p => p.slug === slug);
   if (found) {
-    found.views += 1;
+    if (shouldTrack) {
+      found.views = Number(found.views || 0) + 1;
+    }
     return sanitizePage(found);
   }
   return null;

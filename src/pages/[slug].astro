@@ -29,17 +29,17 @@ if (quarantineRedirect) {
 }
 
 const db = await getDb(Astro.locals);
-
-let [article, page, categories, siteSettings] = await Promise.all([
-  getPublishedArticleBySlug(db, slug || ''),
-  getPageBySlug(db, slug || ''),
-  getAllCategories(db),
-  getSiteSettings(db)
-]);
-
 const sessionCookie = Astro.cookies.get('admin_session');
 const queryPreviewToken = Astro.url.searchParams.get('preview_token') || Astro.url.searchParams.get('token');
 const env = (Astro.locals as any)?.runtime?.env || (import.meta as any).env || {};
+const userAgent = Astro.request.headers.get('user-agent') || '';
+
+let [article, page, categories, siteSettings] = await Promise.all([
+  getPublishedArticleBySlug(db, slug || ''),
+  getPageBySlug(db, slug || '', { trackView: !sessionCookie?.value && !queryPreviewToken, userAgent }),
+  getAllCategories(db),
+  getSiteSettings(db)
+]);
 
 let isAuthorizedDraftPreview = false;
 if (sessionCookie?.value && await isValidAdminSession(sessionCookie, env)) {

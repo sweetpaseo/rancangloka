@@ -25,6 +25,19 @@ export const DIGEN_API_BASE = 'https://api.digen.ai/v2/gateway/agent/openapi/v1'
 export const DIGEN_DEFAULT_WORKFLOW = 'skill_agent';
 export const DIGEN_DEFAULT_TIMEOUT_MS = 180000;
 
+/**
+ * Canonical skill ID -> name map so CLI/programmatic callers passing only `skillId`
+ * still pin the exact Digen image skill instead of falling back to `image_edit`.
+ */
+export const DIGEN_KNOWN_SKILLS: Record<number, string> = {
+  102876: 'flux-3-image-klein',
+  125601: 'krea-2',
+  108055: 'moss-image',
+  129832: 'minimax-h3-image',
+  125864: 'gpt-image',
+  34888: 'image_edit'
+};
+
 export interface DigenAdapterOptions {
   apiKey?: string;
   baseUrl?: string;
@@ -98,7 +111,7 @@ function extractImageCandidatesFromValue(
   node: any,
   urls: string[],
   assetItems: DigenPresignAssetItem[],
-  creditsList: number[],
+  creditEntries: Array<{ key: string; credits: number }>,
   seen = new Set<any>()
 ): void {
   if (!node || typeof node !== 'object') {
@@ -119,7 +132,7 @@ function extractImageCandidatesFromValue(
   seen.add(node);
 
   if (Array.isArray(node)) {
-    for (const item of node) extractImageCandidatesFromValue(item, urls, assetItems, creditsList, seen);
+    for (const item of node) extractImageCandidatesFromValue(item, urls, assetItems, creditEntries, seen);
     return;
   }
 
@@ -137,7 +150,10 @@ function extractImageCandidatesFromValue(
     }
     const rawCredits = node.credits_consumed ?? node.credits;
     if (rawCredits !== undefined && rawCredits !== null && !Number.isNaN(Number(rawCredits))) {
-      creditsList.push(Number(rawCredits));
+      const dedupKey = String(node.asset_id || node.uri || node.key || creditEntries.length);
+      if (!creditEntries.some((entry) => entry.key === dedupKey)) {
+        creditEntries.push({ key: dedupKey, credits: Number(rawCredits) });
+      }
     }
     if (typeof node.uri === 'string' && node.uri.startsWith('s3://') && typeof node.asset_id === 'string' && node.asset_id.trim()) {
       const providers = Array.isArray(node.providers) && node.providers.length > 0 ? node.providers : ['wasabi', 'aws'];
@@ -152,7 +168,7 @@ function extractImageCandidatesFromValue(
   }
 
   for (const val of Object.values(node)) {
-    extractImageCandidatesFromValue(val, urls, assetItems, creditsList, seen);
+    extractImageCandidatesFromValue(val, urls, assetItems, creditEntries, seen);
   }
 }
 
@@ -164,14 +180,18 @@ export function extractGeneratedImagesFromPayload(payload: any): {
 } {
   const urls: string[] = [];
   const assetItems: DigenPresignAssetItem[] = [];
-  const creditsList: number[] = [];
-  extractImageCandidatesFromValue(payload, urls, assetItems, creditsList);
+  const creditEntries: Array<{ key: string; credits: number }> = [];
+  extractImageCandidatesFromValue(payload, urls, assetItems, creditEntries);
   const assetKeys = assetItems.map((a) => a.key || a.uri || a.asset_id || '').filter(Boolean);
+  const totalCredits =
+    creditEntries.length > 0
+      ? creditEntries.reduce((sum, entry) => sum + entry.credits, 0)
+      : undefined;
   return {
     urls,
     assetKeys,
     assetItems,
-    creditsConsumed: creditsList.length > 0 ? creditsList[0] : undefined
+    creditsConsumed: totalCredits
   };
 }
 
@@ -232,7 +252,7 @@ export class DigenImageAdapter implements ImageProviderAdapter {
     this.baseUrl = (options.baseUrl || DIGEN_API_BASE).replace(/\/$/, '');
     this.workflow = options.workflow || DIGEN_DEFAULT_WORKFLOW;
     this.skillId = options.skillId;
-    this.skillName = options.skillName;
+    this.skillName = options.skillName || (options.skillId ? DIGEN_KNOWN_SKILLS[options.skillId] : undefined);
     this.autoConfirm = options.autoConfirm ?? true;
     this.timeoutMs = options.timeoutMs ?? DIGEN_DEFAULT_TIMEOUT_MS;
     this.fetchFn = options.fetchFn || fetch;
@@ -436,13 +456,27 @@ export class DigenImageAdapter implements ImageProviderAdapter {
       });
     }
 
-    // 2. Build prompt & optional skill blocks
+    // 2. Build prompt & pinned skill block (auto-resolve skillName if only skillId was given)
+    let resolvedSkillName = this.skillName;
+    if (this.skillId && !resolvedSkillName) {
+      try {
+        const skills = await this.listSkills();
+        const allSkills = [...(skills?.builtin || []), ...(skills?.space || [])];
+        const match = allSkills.find((s: any) => Number(s.id ?? s.skill_id) === Number(this.skillId));
+        if (match) {
+          resolvedSkillName = String(match.name || match.display_name || '').trim() || undefined;
+        }
+      } catch {
+        // Non-fatal: proceed without skill lookup if listing fails
+      }
+    }
+
     const blocks: any[] = [];
-    if (this.skillId && this.skillName) {
-      blocks.push({ type: 'skill', skill_id: this.skillId, name: this.skillName });
+    if (this.skillId && resolvedSkillName) {
+      blocks.push({ type: 'skill', skill_id: this.skillId, name: resolvedSkillName });
     }
     const aspectHint = request.aspect_ratio ? `Aspect ratio ${request.aspect_ratio}` : 'Aspect ratio 16:9 landscape';
-    const fullPrompt = `${request.prompt}\n\nRequirement: Generate a single still image only (not a video). ${aspectHint}. Photorealistic, zero text, zero watermark.`;
+    const fullPrompt = `${request.prompt}\n\nRequirement: Generate one still image only (not a video). ${aspectHint}. Photorealistic, clean natural framing with no text overlay. Execute ONE single-pass text-to-image generation and finish immediately; do NOT run any follow-up image edit, upscale, or second-pass refinement tool.`;
     blocks.push({ type: 'text', content: fullPrompt });
 
     // 3. Send turn and consume SSE stream (with resume on premature disconnect)
@@ -617,7 +651,7 @@ export class DigenImageAdapter implements ImageProviderAdapter {
 
     return {
       provider: this.providerName,
-      model: this.skillName || this.workflow,
+      model: resolvedSkillName || this.workflow,
       provider_request_id: state.taskId || conversationId,
       created_at: new Date().toISOString(),
       latency_ms: Date.now() - startMs,

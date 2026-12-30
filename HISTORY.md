@@ -2,6 +2,14 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-30 (23:20 WIB) — PERBAIKAN REAL VIEWS TABEL `pages` D1 & PENGHEMAT KREDIT DIGEN (`-1` vs `-16`)
+- **Perbaikan Kolom Views `/admin/pages` (`db.ts`, `[slug].astro`, `0043_static_pages_table.sql`):**
+  - **Akar Masalah:** Tabel `pages` sebelumnya belum dibuat di `rancangloka_db` produksi (`no such table: pages`), sehingga `getAllPages(db)` selalu jatuh ke cadangan `inMemoryPages` yang mem-hardcode angka dummy (`tentang-kami: 850`, `kontak: 420`, `pedoman-media-siber: 290`, `kebijakan-privasi: 310`).
+  - **Solusi:** Nol-kan angka dummy `views: 0` di `inMemoryPages`, terapkan migrasi `db/migrations/0043_static_pages_table.sql` ke `rancangloka_db --remote` (`4` halaman resmi `views = 0`), perbaiki `getAllPages(db)` agar memprioritaskan hasil D1 secara penuh, dan lengkapi `getPageBySlug(db, slug, { trackView, userAgent })` dengan *await* query `UPDATE pages SET views = COALESCE(views, 0) + 1` sambil mengecualikan bot/crawler dan sesi admin agar angka view di `/admin/pages` murni kunjungan manusia nyata.
+- **Perbaikan Penghemat Kredit Digen AI (`digen-image-adapter.ts` & `test-digen-image-adapter.mjs`):**
+  - **Akar Masalah:** CLI `--skill-id` tanpa `--skill-name` menyebabkan syarat `if (this.skillId && this.skillName)` gagal mengunci skill, sehingga Digen jatuh ke agen default `image_edit` yang kerap menjalankan langkah ke-2 `edited_images` (`+15` kredit di atas `1` kredit awal = `-16`), sementara `extractGeneratedImagesFromPayload` hanya membaca elemen pertama (`creditsList[0]`).
+  - **Solusi:** Tambahkan peta `DIGEN_KNOWN_SKILLS` + fallback lookup `listSkills()` di `DigenImageAdapter` agar `skillId` selalu mengunci nama skill (`flux-3-image-klein`, `krea-2`, `gpt-image`, dll.), tambahkan instruksi *single-pass generation* untuk mencegah step `edited_images` (+15 kredit), serta jumlahkan seluruh `credits_consumed` unik (`6/6` tes unit Digen lulus).
+
 ## 2026-12-30 (23:08 WIB) — BATCH ARTIKEL QUORA `#316–#320` (`35/97` URL UNIK)
 - **Status Selesai:** 5 artikel riset Quora-First (`#316–#320`) berhasil melewati validasi Gravy (`>= 1000` kata, `<= 2` kalimat/paragraf, bebas em-dash/`Anda`/harga nominal), inspeksi visual manual **25/25** gambar Digen (`Local Human Casting Policy` terverifikasi pada pekerja atap `#318` dan figur lansia Indonesia `#320`), upload R2 `1280x720` AVIF + watermark transparan, insert ke `rancangloka_db` (`status='scheduled'`, `author_id=3`), dan penautan internal otomatis (`INTERNAL-LINK-ENGINE-1`):
   - **#316** (`2027-01-31 15:10 WIB`, Cat 7): *Manfaat Lampu Taman LED di Teras: Hemat Listrik & Bikin Aman!* (`manfaat-lampu-taman-led-di-teras-rumah-tropis`, `1030` kata, `+6` tautan — **Menuntaskan Klaster 8 100%**)
