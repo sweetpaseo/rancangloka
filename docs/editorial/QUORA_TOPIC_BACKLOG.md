@@ -7,15 +7,15 @@ tags:
 updated: 2026-12-30
 total_input_urls: 103
 total_unique_urls: 97
-done_urls: 27
+done_urls: 30
 ---
 
 # 📋 Quora Topic Backlog — RancangLoka Editorial Queue
 
 > [!info] Ringkasan Progres & Audit `rancangloka_db`
-> - **Progres Saat Ini:** `27 / 97` URL unik selesai (`#295`–`#312` · **Klaster 5 tuntas 100%, Klaster 1 sisa 2, Klaster 8 sisa 1**)
+> - **Progres Saat Ini:** `30 / 97` URL unik selesai (`#295`–`#315` · **Klaster 5 tuntas 100%, Klaster 3 & Klaster 8 masing-masing sisa 1, Klaster 1 sisa 2**)
 > - **Audit Input Batch 1 + Tambahan (`2026-12-30 16:54 WIB`):** `45 + 58 = 103` tautan masukan → `6` duplikat dilebur (`2` di Batch 1, `4` di Batch Tambahan) → **`97` URL unik**
-> - **Sisa Kandidat:** `70` URL belum dieksekusi (`8` di antaranya status `/unanswered/` & `8` ditandai `#off-niche` untuk pertimbangan lewati/skip).
+> - **Sisa Kandidat:** `67` URL belum dieksekusi (`8` di antaranya status `/unanswered/` & `8` ditandai `#off-niche` untuk pertimbangan lewati/skip).
 > - **Kembali ke Indeks:** [[HOME|🏛️ RancangLoka Knowledge Hub]]
 
 ---
@@ -34,7 +34,7 @@ done_urls: 27
 
 ---
 
-## ✅ Sudah Selesai Diproduksi (`27 URL → 18 Artikel`)
+## ✅ Sudah Selesai Diproduksi (`30 URL → 21 Artikel`)
 
 - [x] [Apakah ada cara lain untuk membuat dinding tertutupi tanpa harus diplester?](https://id.quora.com/Apakah-ada-cara-lain-untuk-membuat-dinding-tertutupi-tanpa-harus-diplester) — **#295:** *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!* (`scheduled` `2027-01-08 12:15 WIB`, Kategori 5)
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) — **#296:** *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (`scheduled` `2027-01-11 14:15 WIB`, Kategori 8)
@@ -63,6 +63,9 @@ done_urls: 27
 - [x] [Bagaimana taman di atas gedung bisa tidak banjir padahal hujan terus?](https://id.quora.com/Bagaimana-taman-di-atas-gedung-bisa-tidak-banjir-padahal-hujan-terus) — **#311 (Gabung 2 URL):** *Taman Atap Tidak Banjir Saat Hujan Deras? Ini Rahasianya!* (`scheduled` `2027-01-26 02:27 WIB`, Kategori 9)
 - [x] [Kiat terperinci dalam membangun taman atap?](https://id.quora.com/Apakah-Anda-memiliki-kiat-terperinci-dalam-membangun-taman-atap) — **#311 (Gabung 2 URL)**
 - [x] [Mengapa kamu tidak mau menanam pohon buah di halaman?](https://id.quora.com/Mengapa-kamu-tidak-mau-menanam-pohon-buah-di-halaman) — **#312:** *Banyak yang Ogah Tanam Pohon Buah di Halaman? Ini Alasannya!* (`scheduled` `2027-01-27 12:36 WIB`, Kategori 9)
+- [x] [Mengapa dinding bangunan khususnya rumah mudah retak?](https://id.quora.com/Mengapa-dinding-bangunan-khususnya-rumah-mudah-retak) — **#313:** *Dinding Rumah Cepat Retak? Ini Beda Retak Aman dan Bahaya!* (`scheduled` `2027-01-28 02:31 WIB`, Kategori 8)
+- [x] [Apa saja tips untuk membangun rumah yang ekonomis?](https://id.quora.com/Apa-saja-tips-untuk-membangun-rumah-yang-ekononomis) — **#314:** *Bangun Rumah Ekonomis Tanpa Terlihat Murahan? Ini Triknya!* (`scheduled` `2027-01-29 07:40 WIB`, Kategori 3)
+- [x] [Mengapa rumah di Indonesia tidak terbuat dari kayu seperti di luar negeri?](https://id.quora.com/Mengapa-rumah-di-Indonesia-tidak-terbuat-dari-kayu-seperti-di-luar-negeri) — **#315:** *Kenapa Rumah Indonesia Jarang Pakai Kayu Seperti Luar Negeri?* (`scheduled` `2027-01-30 14:46 WIB`, Kategori 5)
 
 ---
 
@@ -90,7 +93,7 @@ done_urls: 27
 
 ---
 
-## 🧱 Klaster 2: Material Dinding — Bata, Hebel, Batako, Kayu, Gypsum & Beton (`14` · `2` Selesai)
+## 🧱 Klaster 2: Material Dinding — Bata, Hebel, Batako, Kayu, Gypsum & Beton (`14` · `3` Selesai)
 
 ### Paket A — Bata Ringan (Hebel) vs Bata Merah vs Batako
 - [x] [Apa saja kekurangan rumah dengan bata ringan?](https://id.quora.com/Apa-saja-kekurangan-rumah-dengan-bata-ringan) ✅ **#303** (`2027-01-18 15:15 WIB`)
@@ -110,8 +113,8 @@ done_urls: 27
   - *Sudut:* Fakta pembakaran & cetakan tradisional Indonesia vs *extruded brick* pabrik luar negeri.
 - [ ] [Mengapa batu bata disiram air bahkan direndam sebelum dipasang?](https://id.quora.com/Mengapa-batu-bata-disiram-air-bahkan-kadang-direndam-sebelum-dipasang-di-bangunan)
   - *Sudut lapangan:* Alasan teknis merendam bata sebelum pasang agar air adukan semen tidak tersedot habis dan rapuh.
-- [ ] [Mengapa rumah di Indonesia tidak terbuat dari kayu seperti di luar negeri?](https://id.quora.com/Mengapa-rumah-di-Indonesia-tidak-terbuat-dari-kayu-seperti-di-luar-negeri)
-  - *Sudut:* Rumah tropis bata/beton vs rumah kayu 4 musim (rayap, kelembapan tinggi, pasokan kayu bangunan, gempa).
+- [x] [Mengapa rumah di Indonesia tidak terbuat dari kayu seperti di luar negeri?](https://id.quora.com/Mengapa-rumah-di-Indonesia-tidak-terbuat-dari-kayu-seperti-di-luar-negeri) ✅ **#315** (`2027-01-30 14:46 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Kenapa Rumah Indonesia Jarang Pakai Kayu Seperti Luar Negeri?* (Kategori 5).
 - [ ] [Apa bahan pengganti batu bata untuk dinding rumah di negara lain?](https://id.quora.com/Apa-bahan-pengganti-batu-bata-untuk-dinding-rumah-di-negara-lain)
   - *Sudut:* Mengenal alternatif dinding modern (*wood frame*, *drywall*, *precast*, *ICF*) dan kecocokannya di Indonesia.
 
@@ -127,15 +130,15 @@ done_urls: 27
 
 ---
 
-## 💧 Klaster 3: Dinding Rembes, Ruangan Berjamur, Retak & Atap Curam (`5` · `3` Selesai)
+## 💧 Klaster 3: Dinding Rembes, Ruangan Berjamur, Retak & Atap Curam (`5` · `4` Selesai)
 
 - [x] [Bagaimana solusi dinding yang rembes akibat hujan & kriteria plesteran/acian yang baik?](https://id.quora.com/Bagaimana-solusi-dinding-yang-rembes-akibat-hujan-Apa-kriteria-plesteran-dan-acian-yang-baik-sehingga-dinding-tidak-mengalami-rembesan) ✅ **#300 (Gabung 2 URL)** (`2027-01-15 10:15 WIB`)
   - *Artikel Terbit/Terjadwal:* *Dinding Rembes Hujan Terus? Ini Kriteria Plester & Solusinya!* (Kategori 5).
 - [x] [Bagaimana cara menanggulangi air yang merembes dari dinding rumah?](https://id.quora.com/Bagaimana-cara-menanggulangi-air-yang-merembes-dari-dinding-rumah) ✅ **#300 (Gabung 2 URL)**
 - [x] [Bagaimana cara mengatasi ruangan yang sangat lembab sehingga membuat dinding serta barang berjamur?](https://id.quora.com/Bagaimana-cara-mengatasi-ruangan-yang-sangat-lembab-sehingga-membuat-dinding-serta-barang-barang-di-ruangan-tersebut-berjamur) ✅ **#301** (`2027-01-16 18:15 WIB`)
   - *Artikel Terbit/Terjadwal:* *Kamar Lembap Bikin Dinding & Barang Berjamur? Atasi Sekarang!* (Kategori 6).
-- [ ] [Mengapa dinding bangunan khususnya rumah mudah retak?](https://id.quora.com/Mengapa-dinding-bangunan-khususnya-rumah-mudah-retak)
-  - *Catatan D1:* Fokus membedakan retak rambut acian (*non-struktural*) vs retak miring berbahaya (*bedakan sudut dari `#248` & `#276`*).
+- [x] [Mengapa dinding bangunan khususnya rumah mudah retak?](https://id.quora.com/Mengapa-dinding-bangunan-khususnya-rumah-mudah-retak) ✅ **#313** (`2027-01-28 02:31 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Dinding Rumah Cepat Retak? Ini Beda Retak Aman dan Bahaya!* (Kategori 8).
 - [ ] [Bagaimana teknik pemasangan genting pada atap yang memiliki sudut sangat curam?](https://id.quora.com/Bagaimana-teknik-pemasangan-genting-pada-atap-yang-memiliki-sudut-sangat-curam)
   - *Sudut:* Teknik mengikat/mengait genteng agar tidak merosot saat pasang atap curam & tahan angin.
 
@@ -272,10 +275,10 @@ done_urls: 27
 
 ---
 
-## 🏗️ Klaster 9: Konstruksi Ekonomis & Utilitas Tandon Air (`2`)
+## 🏗️ Klaster 9: Konstruksi Ekonomis & Utilitas Tandon Air (`2` · `1` Selesai)
 
-- [ ] [Apa saja tips untuk membangun rumah yang ekonomis?](https://id.quora.com/Apa-saja-tips-untuk-membangun-rumah-yang-ekononomis) `#prioritas`
-  - *Sudut:* Efisiensi desain (modul bentangan, tata ruang tanpa koridor mati, atap sederhana) — tetap patuh *Monetary Silence*!
+- [x] [Apa saja tips untuk membangun rumah yang ekonomis?](https://id.quora.com/Apa-saja-tips-untuk-membangun-rumah-yang-ekononomis) ✅ **#314** (`2027-01-29 07:40 WIB`) `#prioritas`
+  - *Artikel Terbit/Terjadwal:* *Bangun Rumah Ekonomis Tanpa Terlihat Murahan? Ini Triknya!* (Kategori 3).
 - [ ] [Apakah sebuah rumah harus memiliki tandon air?](https://id.quora.com/Apakah-sebuah-rumah-harus-memiliki-tandon) `#cek-d1`
   - *Catatan D1:* Wajib dibedakan dari `#278` (*ukuran toren hadapi El Niño*) -> fokus ke pertanyaan "wajib atau tidak bila memakai PDAM vs sumur, di mana posisi aman agar struktur & pompa awet".
 

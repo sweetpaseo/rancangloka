@@ -2,6 +2,15 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-30 (22:28 WIB) — BATCH ARTIKEL QUORA `#313–#315` (`30/97` URL UNIK)
+
+- **Status Database Produksi (`rancangloka_db`):** **`308` artikel aktif** (`78 published`, `230 scheduled`), **`1.120` tautan internal `ACTIVE`** (`PLANE_A_DYNAMIC`).
+- **Produksi Batch `#313–#315` (`3` artikel, seluruh `3` URL Quora Indonesia terbaca penuh lewat filter `Jawaban (...)`, `15` aset `.avif` `1280×720` R2 terverifikasi `HTTP 200 image/avif`, seluruhnya lolos `validateArticle`, `has_h2=1, fig_cnt=4, has_defect=0`):**
+  - `#313` (`2027-01-28 02:31 WIB`, Klaster 3): *Dinding Rumah Cepat Retak? Ini Beda Retak Aman dan Bahaya!* (`cat 8`, `1.050` kata, `+6` tautan `PLANE_A`)
+  - `#314` (`2027-01-29 07:40 WIB`, Klaster 9): *Bangun Rumah Ekonomis Tanpa Terlihat Murahan? Ini Triknya!* (`cat 3`, `1.091` kata, `+6` tautan `PLANE_A`)
+  - `#315` (`2027-01-30 14:46 WIB`, Klaster 2B): *Kenapa Rumah Indonesia Jarang Pakai Kayu Seperti Luar Negeri?* (`cat 5`, `1.016` kata, `+6` tautan `PLANE_A`)
+- **Obsidian Vault:** `docs/editorial/QUORA_TOPIC_BACKLOG.md` & `docs/HOME.md` dimutakhirkan ke **`30 / 97` URL unik selesai** (`21` artikel selesai; tersisa `67` kandidat `[ ]`).
+
 ## 2026-12-30 (22:05 WIB) — ARTIKEL QUORA PRIORITAS `#311–#312` (`27/97` URL UNIK) & PAUSE BOT-CHECK QUORA
 
 - **Status Database Produksi (`rancangloka_db`):** **`305` artikel aktif** (`78 published`, `227 scheduled`), **`1.102` tautan internal `ACTIVE`** (`PLANE_A_DYNAMIC`).
