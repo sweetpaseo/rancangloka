@@ -5,17 +5,17 @@ tags:
   - quora-backlog
   - gravy-pipeline
 updated: 2026-12-30
-total_input_urls: 45
-total_unique_urls: 43
+total_input_urls: 103
+total_unique_urls: 97
 done_urls: 16
 ---
 
 # 📋 Quora Topic Backlog — RancangLoka Editorial Queue
 
 > [!info] Ringkasan Progres & Audit `rancangloka_db`
-> - **Progres Saat Ini:** `16 / 43` URL unik selesai (`#295`–`#305` · **Klaster 5 tuntas 100%!**)
-> - **Pembersihan Input Awal:** `45` tautan masukan → `2` duplikat persis dilebur → **`43` URL unik**
-> - **Sisa Kandidat:** `27` URL belum dieksekusi (`26` siap riset Quora + `1` status `/unanswered/`), dipetakan menjadi **~22–24 artikel** bebas kanibalisasi.
+> - **Progres Saat Ini:** `16 / 97` URL unik selesai (`#295`–`#305` · **Klaster 5 tuntas 100%!**)
+> - **Audit Input Batch 1 + Tambahan (`2026-12-30 16:54 WIB`):** `45 + 58 = 103` tautan masukan → `6` duplikat dilebur (`2` di Batch 1, `4` di Batch Tambahan) → **`97` URL unik**
+> - **Sisa Kandidat:** `81` URL belum dieksekusi (`27` dari Batch 1 + `54` dari Batch Tambahan; `8` di antaranya status `/unanswered/` & `8` ditandai `#off-niche` untuk pertimbangan lewati/skip).
 > - **Kembali ke Indeks:** [[HOME|🏛️ RancangLoka Knowledge Hub]]
 
 ---
@@ -27,6 +27,10 @@ done_urls: 16
 3. ~~**Meredam Bunyi Pompa Air Berisik**~~ ✅ **#298** (`2027-01-13 18:15 WIB`)
 4. ~~**Anti-Tipu Tukang & Pemborong (2 URL Gabung)**~~ ✅ **#299** (`2027-01-14 15:30 WIB`)
 5. ~~**Solusi Dinding Rembes Hujan (2 URL Gabung)** & **Kamar Lembap Berjamur**~~ ✅ **#300 & #301** (`2027-01-15`–`16`)
+6. **Lampu LED Rumah Cepat Mati 6–12 Bulan Padahal Klaim 10 Tahun (2 URL Gabung)** `#prioritas` `#viral` `#affiliate` → *(lihat Klaster 8)*
+7. **Bangunan Besar vs Taman Kecil** & **Taman Depan vs Belakang Rumah** `#prioritas` `#viral` → *(lihat Klaster 6)*
+8. **Taman Atap Anti Banjir Meski Hujan Terus** & **Kenapa Banyak yang Ogah Tanam Pohon Buah di Halaman** `#prioritas` → *(lihat Klaster 6)*
+9. **Kenapa Jarang Bangun Rumah Basement di Indonesia** & **Tembok Hebel Ganda Tembus Suara Tetangga** `#prioritas` → *(lihat Klaster 1 & 4)*
 
 ---
 
@@ -166,8 +170,127 @@ done_urls: 16
 
 ---
 
-## 🧹 Catatan Pembersihan Duplikat Input Awal (`2`)
+## 🌿 Klaster 6: Taman Rumah, *Indoor Garden*, Taman Vertikal, *Rooftop* & Pohon (`19`)
 
-Dua URL berikut muncul dua kali di daftar masukan awal dan sudah dirapikan menjadi satu entri masing-masing pada **Klaster 3**:
-1. `https://id.quora.com/Bagaimana-solusi-dinding-yang-rembes-akibat-hujan-Apa-kriteria-plesteran-dan-acian-yang-baik-sehingga-dinding-tidak-mengalami-rembesan`
-2. `https://id.quora.com/Mengapa-dinding-bangunan-khususnya-rumah-mudah-retak`
+### Paket A — *Indoor Garden*, Rumput & Pohon Dalam Rumah
+- [ ] [Jenis rumput apa yang cocok untuk taman indoor?](https://id.quora.com/Jenis-rumput-apa-yang-cocok-untuk-taman-indoor) `#taman-indoor`
+  - *Catatan D1:* Fokus pemeliharaan rumput hidup di area semi-teduh vs sintetis + drainase dalam rumah *(bedakan dari `#186` rumput taman luar)*.
+- [ ] [Pohon apa yang cocok ditanam di taman dalam rumah?](https://id.quora.com/Pohon-apa-yang-cocok-ditanam-di-taman-dalam-rumah) `#taman-indoor`
+  - *Opsi:* Bisa digabung sudutnya dengan rekomendasi tanaman *indoor* di bawah *(bedakan dari `#201` tanaman pot tahan AC)*.
+- [ ] [Rekomendasi tanaman apa untuk taman indoor?](https://id.quora.com/Rekomendasi-tanaman-apa-menurut-anda-untuk-taman-indoor)
+- [ ] [Apa yang harus diperhatikan untuk membuat taman di dalam rumah?](https://id.quora.com/unanswered/Apa-yang-harus-diperhatikan-untuk-membuat-taman-di-dalam-rumah) `#unanswered`
+  - *Catatan D1:* Cek ulang status jawaban nanti atau fokus ke aspek teknis *skylight*, *waterproofing* bak taman, dan anti-nyamuk *(bedakan dari `#64` taman samping kaca)*.
+
+### Paket B — Tata Letak Taman: Depan vs Belakang & Rumah Besar vs Taman Kecil
+- [ ] [Apakah lebih baik rumah dengan bangunan besar tapi taman kecil, atau sebaliknya?](https://id.quora.com/Apakah-lebih-baik-punya-rumah-dengan-luas-bangunan-besar-tetapi-luas-taman-kecil-atau-sebaliknya) `#prioritas` `#viral`
+  - *Sudut kuat:* Dilema paling sering dialami keluarga Indonesia (aliran udara, cahaya alami, perawatan vs kebutuhan kamar/garasi).
+- [ ] [Manakah yang jauh lebih baik: taman di depan rumah atau di belakang rumah?](https://id.quora.com/Manakah-yang-jauh-lebih-baik-taman-di-depan-rumah-atau-taman-di-belakang-rumah) `#prioritas`
+  - *Catatan D1:* Lengkapi `#261` (*taman belakang*) dengan perbandingan langsung privasi, debu jalanan, & pengawasan anak.
+- [ ] [Apa tumbuhan terbaik untuk taman kecil?](https://id.quora.com/Apa-tumbuhan-terbaik-untuk-taman-kecil)
+  - *Opsi:* Gabung 2 URL pemilihan tanaman taman mungil agar tidak tumpang tindih dengan `#222` (*taman minimalis low budget*).
+- [ ] [Bagaimana memilih jenis tanaman dan bunga untuk ditanam di taman?](https://id.quora.com/Bagaimana-Anda-memilih-jenis-tanaman-dan-bunga-yang-akan-ditanam-di-taman-tersebut)
+- [ ] [Jenis bunga apa yang cocok ditanam di tempat teduh?](https://id.quora.com/Jenis-bunga-yang-bagaimana-yang-cocok-ditanam-di-tempat-teduh)
+  - *Catatan D1:* Lengkapi `#63` (*7 tanaman teduh*) dengan fokus tanaman **berbunga** tahan minim matahari.
+
+### Paket C — Taman Vertikal (*Vertical Garden*) & Tanaman Gantung
+- [ ] [Apa saja jenis tanaman yang cocok untuk kebun vertikal?](https://id.quora.com/Apa-saja-jenis-tanaman-yang-cocok-untuk-kebun-vertikal)
+  - *Gabung 3–4 URL:* Bedakan dari `#62` (*vertical garden lorong <1 m*) dengan fokus daftar spesies tahan panas/angin + cara bikin rangka ekonomis + tanaman gantung cantik.
+- [ ] [Apa saja tanaman yang biasa dibuat untuk taman vertikal?](https://id.quora.com/Apa-saja-tanaman-yang-biasa-dibuat-untuk-taman-vertikal)
+- [ ] [Bagaimana cara membuat taman vertikal yang paling mudah dan murah?](https://id.quora.com/unanswered/Bagaimana-cara-membuat-taman-vertikal-yang-paling-mudah-dan-murah) `#unanswered`
+- [ ] [Jenis tanaman apa yang bagus dan cantik ketika digantung?](https://id.quora.com/unanswered/Jenis-tanaman-apa-yang-bagus-cantik-ketika-digantung) `#unanswered`
+
+### Paket D — Taman Atap (*Rooftop Garden*) Anti Banjir & Bocor
+- [ ] [Bagaimana taman di atas gedung bisa tidak banjir padahal hujan terus?](https://id.quora.com/Bagaimana-taman-di-atas-gedung-bisa-tidak-banjir-padahal-hujan-terus) `#prioritas`
+  - *Catatan D1:* Bedakan dari `#180` (*rooftop garden umum*) dengan membahas detail lapisan *drainage cell*, *geotextile*, kemiringan screed, dan lubang avoor.
+- [ ] [Kiat terperinci dalam membangun taman atap?](https://id.quora.com/Apakah-Anda-memiliki-kiat-terperinci-dalam-membangun-taman-atap)
+- [ ] [Bagaimana cara membangun taman di atap?](https://id.quora.com/unanswered/Bagaimana-Anda-membangun-taman-di-atap) `#unanswered`
+
+### Paket E — Pohon Halaman Rumah & Keluhan Pohon Buah Dekat Rumah
+- [ ] [Mengapa kamu tidak mau menanam pohon buah di halaman?](https://id.quora.com/Mengapa-kamu-tidak-mau-menanam-pohon-buah-di-halaman) `#prioritas`
+  - *Sudut nyata warga:* Dilema kelelawar, semut/ulat bulu, guguran daun menutup talang, buah menimpa genteng/mobil, hingga risiko konflik dengan tetangga!
+- [ ] [Jenis tumbuhan pohon apa yang bagus ditanam di halaman rumah?](https://id.quora.com/Jenis-tumbuhan-pohon-apa-yang-bagus-ditanam-di-halaman-rumah)
+  - *Sudut:* Rekomendasi pohon peneduh berukuran terkendali untuk halaman rumah tapak *(tautkan ke `#275`)*.
+- [ ] [Pohon dan tanaman apa yang tidak boleh ditanam dekat dengan rumah?](https://id.quora.com/unanswered/Pohon-dan-tanaman-apa-yang-tidak-boleh-ditanam-dekat-dengan-rumah) `#unanswered` `#cek-d1`
+  - *Catatan D1:* Punya irisan erat dengan `#275` (*Awas Rusak Pondasi!*); cek ulang saat dibuka apakah ada sudut unik akar vs ranting/getah sebelum dijadikan artikel baru atau dilebur jadi perluasan riset.
+
+---
+
+## 🥬 Klaster 7: *Urban Farming*, Sayur Rumahan, Hidroponik & Hama Taman (`22`)
+
+### Paket A — Sayuran Mudah Ditanam di Rumah, Pot & Halaman Sempit
+- [ ] [Seberapa sulitkah menumbuhkan sayur-sayuran di taman rumah?](https://id.quora.com/Seberapa-sulitkah-untuk-menumbuhkan-sayur-sayuran-di-taman-rumah)
+- [ ] [Apa tanaman sayur yang dapat dengan mudah dibudidayakan di rumah?](https://id.quora.com/Apa-tanaman-sayur-yang-dapat-dengan-mudah-di-budidayakan-di-rumah)
+  - *Opsi:* Gabung 4–5 URL sayur rumah/pot/lahan sempit di kelompok ini menjadi panduan *urban farming* lengkap *(bedakan dari `#116` lahan sempit)*.
+- [ ] [Apa jenis sayuran yang mudah ditanam di dalam pot?](https://id.quora.com/Apa-jenis-sayuran-yang-mudah-ditanam-di-dalam-pot)
+- [ ] [Tanaman apa yang cocok untuk urban farming pemula?](https://id.quora.com/Tanaman-apa-yang-cocok-untuk-urban-farming-pemula)
+- [ ] [Bagaimana teknik menanam di halaman yang sempit?](https://id.quora.com/Bagaimana-teknik-menanam-di-halaman-yang-sempit)
+- [ ] [Apakah selada bisa tumbuh baik di dataran rendah bersuhu 31°C & tips menanamnya?](https://id.quora.com/Apakah-menanam-tanaman-selada-di-daerah-rendah-dengan-suhu-31-C-bisa-tumbuh-dengan-baik-Adakah-tips-untuk-menanam-selada-di-daerah-panas)
+  - *Sudut spesifik:* Tantangan khas penghuni kota panas tropis Indonesia (paranet, nutrisi adem, varietas tahan panas).
+- [ ] [Apa saja tumbuhan di taman yang bisa dimakan (*edible garden*)?](https://id.quora.com/Apa-saja-tumbuhan-di-taman-yang-bisa-dimakan)
+
+### Paket B — Hidroponik vs Organik/Tradisional & Memulai Kebun Rumah
+- [ ] [Apa perbedaan mendasar tanaman hidroponik dan tanaman tradisional?](https://id.quora.com/Apa-perbedaan-mendasar-antara-tanaman-hidroponik-dan-tanaman-tradisional)
+  - *Opsi:* Gabung 2 URL perbandingan hidroponik vs organik/tradisional *(bedakan dari `#117` kangkung hidroponik)*.
+- [ ] [Apa perbedaan tanaman hidroponik dengan tanaman organik?](https://id.quora.com/Apa-perbedaan-tanaman-hidroponik-dengan-tanaman-organik)
+- [ ] [Apakah bunga bisa ditanam dengan sistem hidroponik?](https://id.quora.com/Apa-bunga-bisa-ditanam-dengan-sistem-hidroponik)
+- [ ] [Apa saja jenis tanaman hias yang cocok untuk pemula?](https://id.quora.com/Apa-saja-jenis-tanaman-hias-yang-cocok-untuk-pemula)
+- [ ] [Tips dan trik berkebun di halaman rumah bagi pemula?](https://id.quora.com/Apakah-tips-berkebun-di-halaman-rumah)
+  - *Opsi:* Gabung 4–6 URL hobi & tips berkebun pemula di bawah menjadi panduan *starter pack* kebun halaman rumah yang hangat.
+- [ ] [Apa trik dan tips untuk memulai berkebun di rumah?](https://id.quora.com/Apa-trik-dan-tips-yang-ingin-kamu-bagikan-untuk-memulai-berkebun-di-rumah)
+- [ ] [Apa saja tanaman yang ada di kebun taman rumahmu?](https://id.quora.com/Apa-saja-tanaman-yang-ada-di-kebun-di-taman-rumahmu)
+- [ ] [Apa saja yang kamu tanam di halaman rumahmu?](https://id.quora.com/Apa-saja-yang-kamu-tanam-di-halaman-rumahmu)
+- [ ] [Apakah kamu suka kegiatan berkebun di taman rumah?](https://id.quora.com/Apakah-kamu-suka-melakukan-kegiatan-berkebun-di-taman-rumah)
+- [ ] [Apakah suka berkebun dan jenis bunga apa saja yang disukai?](https://id.quora.com/Apakah-Anda-suka-berkebun-Jenis-bunga-apa-saja-yang-Anda-suka)
+- [ ] [Apa hal terbaik yang pernah ditanam di kebun rumah?](https://id.quora.com/unanswered/Apa-hal-terbaik-yang-kamu-tanam-di-kebunmu) `#unanswered`
+
+### Paket C — Hama Taman, Bekicot, Daun Menguning & Terong Layu
+- [ ] [Mengapa di taman ada hewan bekicot & cara mengendalikannya?](https://id.quora.com/Mengapa-di-taman-ada-hewan-bekicot)
+  - *Opsi:* Gabung 2 URL masalah hama taman & bekicot di musim lembap/hujan.
+- [ ] [Bagaimana cara mengatasi masalah hama atau penyakit tanaman yang mengganggu taman?](https://id.quora.com/Bagaimana-cara-mengatasi-masalah-seperti-hama-atau-penyakit-tanaman-yang-dapat-mengganggu-taman)
+- [ ] [Bagaimana cara paling efektif menangani daun tanaman yang menguning?](https://id.quora.com/Bagaimana-cara-paling-efektif-menangani-daun-tanaman-yang-menguning) `#prioritas`
+  - *Sudut praktis:* Bedakan kuning karena *overwatering*, kurang nitrogen/besi, atau terbakar matahari.
+- [ ] [Bagaimana cara mengatasi tanaman terong yang daunnya layu perlahan hingga mati?](https://id.quora.com/unanswered/Bagaimana-cara-mengatasi-tanaman-terong-layu-daunnya-secara-perlahan-dan-pada-akhirnya-mati) `#unanswered`
+
+---
+
+## 💡 Klaster 8: Pencahayaan LED Rumah & Lampu Taman (`3`)
+
+- [ ] [Lampu LED cepat mati (6–12 bulan) padahal klaim 10 tahun: penyebab & faktor listrik?](https://id.quora.com/Saya-mengganti-lampu-seluruh-rumah-saya-dengan-lampu-LED-dan-ternyata-hanya-bertahan-6-12-bulan-saja-Padahal-klaim-pabrik-bisa-hingga-10-tahun-Apa-penyebab-umur-LED-sangat-pendek-Apa-karena-kualitas-listrik-di) `#prioritas` `#viral` `#affiliate`
+  - *Gabung dengan URL di bawah:* Topik kelas atas! Bedah *thermal throttling* pada kap *downlight* tertutup, lonjakan tegangan listrik, kualitas *driver* LED, serta kekurangan lampu LED *(siap produk lampu berheatsink bagus & stabilizer)*.
+- [ ] [Apakah kekurangan penggunaan lampu LED sebagai penerangan?](https://id.quora.com/Apakah-kekurangan-penggunaan-lampu-LED-sebagai-penerangan)
+- [ ] [Apa manfaat lampu taman LED di teras rumah?](https://id.quora.com/Apa-manfaat-lampu-taman-LED-di-teras-rumah) `#affiliate`
+  - *Catatan D1:* Lengkapi `#67` (*lampu taman samping*) dengan fokus keamanan teras, efisiensi daya, dan sensor cahaya.
+
+---
+
+## 🏗️ Klaster 9: Konstruksi Ekonomis & Utilitas Tandon Air (`2`)
+
+- [ ] [Apa saja tips untuk membangun rumah yang ekonomis?](https://id.quora.com/Apa-saja-tips-untuk-membangun-rumah-yang-ekononomis) `#prioritas`
+  - *Sudut:* Efisiensi desain (modul bentangan, tata ruang tanpa koridor mati, atap sederhana) — tetap patuh *Monetary Silence*!
+- [ ] [Apakah sebuah rumah harus memiliki tandon air?](https://id.quora.com/Apakah-sebuah-rumah-harus-memiliki-tandon) `#cek-d1`
+  - *Catatan D1:* Wajib dibedakan dari `#278` (*ukuran toren hadapi El Niño*) -> fokus ke pertanyaan "wajib atau tidak bila memakai PDAM vs sumur, di mana posisi aman agar struktur & pompa awet".
+
+---
+
+## 🧭 Klaster 10: Perlu Keputusan (`Off-Niche` / Bahasa / Kuliner — `8`)
+
+> Delapan URL dari tambahan `16:54 WIB` berikut berada di luar fokus utama arsitektur, desain hunian, & perawatan rumah. Tandai `[x]` atau hapus nanti bila Bos memutuskan untuk dilewati (`skip`), kecuali ingin diambil sedikit sisipannya:
+- [ ] [Apa saja sayur-sayuran yang tahan di suhu ruang tanpa kulkas?](https://id.quora.com/Apa-saja-sayur-sayuran-yang-tahan-di-suhu-ruang-tanpa-disimpan-di-kulkas) `#off-niche` *(penyimpanan bahan dapur)*
+- [ ] [Apa saja makanan yang bisa dibuat dari singkong?](https://id.quora.com/Apa-saja-makanan-yang-bisa-dibuat-dari-singkong) `#off-niche` *(kuliner / resep)*
+- [ ] [Bunga jenis apa saja yang bisa dan aman dikonsumsi?](https://id.quora.com/Bunga-jenis-apa-saja-yang-bisa-dan-aman-dikonsumsi) `#off-niche` *(bisa masuk sisipan edible garden atau skip)*
+- [ ] [Apa manfaat menanam tebu di taman rumah?](https://id.quora.com/Apa-manfaat-menanam-tebu-di-taman-rumah) `#off-niche` *(spesifik budidaya tebu)*
+- [ ] [Tanaman jenis apa yang paling menguntungkan untuk bisnis tanaman?](https://id.quora.com/Tanaman-jenis-apa-yang-paling-menguntungkan-untuk-bisnis-tanaman) `#off-niche` *(peluang usaha pembibitan)*
+- [ ] [Apa bedanya tumbuhan dan tanaman?](https://id.quora.com/Apa-bedanya-tumbuhan-dan-tanaman) `#off-niche` *(kosakata umum)*
+- [ ] [Apa perbedaan kata kebun dan taman?](https://id.quora.com/Apa-perbedaan-kata-kebun-dan-taman) `#off-niche` *(kosakata umum)*
+- [ ] [Apa perbedaan Park dan Garden karena keduanya bermakna Taman?](https://id.quora.com/Apa-perbedaan-Park-dan-Garden-karena-keduanya-sama-sama-bermakna-Taman) `#off-niche` *(terjemahan bahasa Inggris)*
+
+---
+
+## 🧹 Catatan Pembersihan Duplikat Input Awal & Tambahan (`6`)
+
+* **Batch Awal (`2` duplikat):** `solusi dinding rembes akibat hujan` & `dinding mudah retak` (sudah dilebur di **Klaster 3**).
+* **Batch Tambahan `30-12-2026 16:54` (`4` duplikat & `1` baris tersambung dipisah):**
+  1. `Jenis-rumput-apa-yang-cocok-untuk-taman-indoor` (muncul dengan `?topAns=132193973` dan tersambung pada baris yang sama dengan `unanswered/Pohon-dan-tanaman-apa-yang-tidak-boleh-ditanam-dekat-dengan-rumah` — sudah dipisah & dilebur bersih).
+  2. `Apakah-tips-berkebun-di-halaman-rumah` (muncul 2 kali).
+  3. `Apa-saja-tanaman-yang-ada-di-kebun-di-taman-rumahmu` (muncul polos dan dengan `?topAns=1477743819361665`).
+  4. `Apa-tumbuhan-terbaik-untuk-taman-kecil` (muncul polos dan dengan `?topAns=349981191`).

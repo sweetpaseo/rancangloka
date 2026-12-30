@@ -252,8 +252,8 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
 
 ## 📌 Antrean Riset Quora Indonesia (`QUORA-FIRST` — Disimpan `2026-12-30 15:29 WIB`)
 
-* **Daftar Backlog Lengkap (43 URL Unik Teraudit D1):** [[QUORA_TOPIC_BACKLOG|📋 Quora Topic Backlog (`docs/editorial/QUORA_TOPIC_BACKLOG.md`)]]
-* **Sudah Selesai dari Backlog Ini (`16 / 43` URL → `11` Artikel):**
+* **Daftar Backlog Lengkap (`97` URL Unik Teraudit D1 — Batch Awal `43` + Tambahan `54`):** [[QUORA_TOPIC_BACKLOG|📋 Quora Topic Backlog (`docs/editorial/QUORA_TOPIC_BACKLOG.md`)]]
+* **Sudah Selesai dari Backlog Ini (`16 / 97` URL → `11` Artikel):**
   * `#295` (`2027-01-08 12:15 WIB`): *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!*
   * `#296` (`2027-01-11 14:15 WIB`): *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?*
   * `#297` (`2027-01-12 10:15 WIB`, gabung 3 URL): *Sering Dengar Suara Aneh di Plafon Malam Hari? Cek Sebabnya!*
