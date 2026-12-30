@@ -10,7 +10,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
       return new Response(JSON.stringify({ status: 'error', message: 'Tidak ada file gambar yang diunggah' }), { status: 400 });
     }
 
-    const filename = (formData.get('filename') as string) || `cover-${Date.now()}.webp`;
+    const defaultExt = file.type === 'image/avif' ? 'avif' : 'webp';
+    const filename = (formData.get('filename') as string) || `cover-${Date.now()}.${defaultExt}`;
     const arrayBuffer = await file.arrayBuffer();
 
     // 1. Get Cloudflare R2 Bucket Binding

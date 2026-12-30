@@ -66,7 +66,7 @@ export function extractCanonicalFilename(pathOrUrl: string): string {
  */
 export function computeThumbnailR2Key(pathOrUrl: string): string {
   const filename = extractCanonicalFilename(pathOrUrl);
-  const webpFilename = filename.replace(/\.(jpe?g|png|webp)$/i, '') + '.webp';
+  const webpFilename = filename.replace(/\.(jpe?g|png|webp|avif)$/i, '') + '.webp';
   return `${THUMBNAIL_R2_NAMESPACE}/${webpFilename}`;
 }
 

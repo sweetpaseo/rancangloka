@@ -83,7 +83,7 @@ const mediaList = Array.from(mediaMap.values()).sort((a, b) =>
           <span>Media Library</span>
         </h1>
         <p class="text-xs text-slate-500 mt-1">
-          Pusat penyimpanan gambar teroptimasi WebP di Cloudflare R2 Bucket (<code class="text-primary font-bold">rancangloka-media</code>).
+          Pusat penyimpanan gambar teroptimasi AVIF & WebP di Cloudflare R2 Bucket (<code class="text-primary font-bold">rancangloka-media</code>).
         </p>
       </div>
 
@@ -109,7 +109,7 @@ const mediaList = Array.from(mediaMap.values()).sort((a, b) =>
     <!-- Quick Drag & Drop Uploader Box -->
     <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm space-y-4">
       <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
-        <span>⚡</span> Unggah Gambar Baru (Auto WebP Converter)
+        <span>⚡</span> Unggah Gambar Baru (Auto AVIF Converter + Watermark)
       </h2>
 
       <div
@@ -125,14 +125,14 @@ const mediaList = Array.from(mediaMap.values()).sort((a, b) =>
             Tarik & Lepas Foto ke Sini untuk Upload Cepat
           </span>
           <span class="text-xs text-slate-500">
-            JPG, PNG, atau WebP ukuran apa pun • Otomatis dikompresi ke format WebP ringan & diunggah ke R2
+            JPG, PNG, WebP, atau AVIF ukuran apa pun • Otomatis dikompresi ke format AVIF ringan + watermark & diunggah ke R2
           </span>
         </div>
 
         <!-- Uploading overlay -->
         <div id="media-uploading" class="hidden absolute inset-0 bg-white/90 backdrop-blur-sm flex flex-col items-center justify-center gap-2">
           <div class="h-8 w-8 animate-spin rounded-full border-3 border-primary border-t-transparent"></div>
-          <span class="text-xs font-bold text-slate-800">Mengonversi ke WebP & Mengunggah ke Cloudflare R2...</span>
+          <span class="text-xs font-bold text-slate-800">Mengonversi ke AVIF & Mengunggah ke Cloudflare R2...</span>
         </div>
       </div>
     </div>
@@ -166,7 +166,7 @@ const mediaList = Array.from(mediaMap.values()).sort((a, b) =>
               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&auto=format&fit=crop&q=80'"
             />
             <span class="absolute top-2 right-2 rounded-md bg-slate-950/70 backdrop-blur-md px-1.5 py-0.5 text-[9px] font-mono text-white">
-              {item.key.endsWith('.webp') ? 'WEBP' : 'IMG'}
+              {item.key.endsWith('.avif') ? 'AVIF' : item.key.endsWith('.webp') ? 'WEBP' : item.key.endsWith('.png') ? 'PNG' : 'IMG'}
             </span>
           </div>
 
@@ -236,6 +236,8 @@ const mediaList = Array.from(mediaMap.values()).sort((a, b) =>
   </div>
 
   <script>
+    import { optimizeAndUploadImageToR2 } from '../../lib/media/browser-image-optimizer';
+
     const dropzone = document.getElementById('media-dropzone');
     const fileInput = document.getElementById('media-file-input') as HTMLInputElement;
     const uploadOverlay = document.getElementById('media-uploading');
@@ -359,53 +361,11 @@ const mediaList = Array.from(mediaMap.values()).sort((a, b) =>
         if (!file.type.startsWith('image/')) continue;
 
         try {
-          const imageBitmap = await createImageBitmap(file);
-          const maxDimension = 1200;
-          let width = imageBitmap.width;
-          let height = imageBitmap.height;
-
-          if (width > maxDimension || height > maxDimension) {
-            if (width > height) {
-              height = Math.round((height * maxDimension) / width);
-              width = maxDimension;
-            } else {
-              width = Math.round((width * maxDimension) / height);
-              height = maxDimension;
-            }
-          }
-
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx?.drawImage(imageBitmap, 0, 0, width, height);
-
-          await new Promise<void>((resolve, reject) => {
-            canvas.toBlob(async (blob) => {
-              if (!blob) { reject(new Error('Gagal kompresi')); return; }
-              const rawName = file.name.replace(/\.[^/.]+$/, '').toLowerCase().replace(/[^a-z0-9]/g, '-');
-              const filename = `media-${rawName}-${Date.now().toString().slice(-4)}.webp`;
-
-              const formData = new FormData();
-              formData.append('file', blob, filename);
-              formData.append('filename', filename);
-
-              try {
-                const res = await fetch('/api/admin/upload', {
-                  method: 'POST',
-                  body: formData
-                });
-                if (res.ok) {
-                  successCount++;
-                  resolve();
-                } else {
-                  reject(new Error('Upload error'));
-                }
-              } catch (e) {
-                reject(e);
-              }
-            }, 'image/webp', 0.82);
+          const rawName = file.name.replace(/\.[^/.]+$/, '').toLowerCase().replace(/[^a-z0-9]/g, '-');
+          await optimizeAndUploadImageToR2(file, {
+            filenamePrefix: `media-${rawName}`
           });
+          successCount++;
         } catch (err) {
           console.error(err);
         }

@@ -138,9 +138,10 @@ export const GET: APIRoute = async ({ params, locals, request }) => {
     let isThumbnailFallback = false;
     if (!object && (exactKey.startsWith('thumbnails/') || exactKey.startsWith('media/thumbnails/'))) {
       const originalSubpath = exactKey.replace(/^(media\/)?thumbnails\//, '');
-      const rawBase = originalSubpath.replace(/\.(jpe?g|png|webp)$/i, '');
+      const rawBase = originalSubpath.replace(/\.(jpe?g|png|webp|avif)$/i, '');
       const candidateNames = Array.from(new Set([
         originalSubpath,
+        `${rawBase}.avif`,
         `${rawBase}.webp`,
         `${rawBase}.jpg`,
         `${rawBase}.jpeg`,
@@ -168,10 +169,12 @@ export const GET: APIRoute = async ({ params, locals, request }) => {
     }
 
     // Graceful fallback for responsive width derivatives: if specific *-480.webp, *-640.webp, *-960.webp
-    // is requested on R2 but not yet present, fall back to the canonical full-size .webp image.
+    // (or .avif equivalent) is requested on R2 but not yet present, fall back to canonical asset.
     let isDerivativeFallback = false;
-    if (!object && /-(?:480|640|960)\.webp$/i.test(exactKey)) {
-      const canonicalKey = exactKey.replace(/-(?:480|640|960)\.webp$/i, '.webp');
+    if (!object && /-(?:480|640|960)\.(webp|avif)$/i.test(exactKey)) {
+      const extMatch = exactKey.match(/\.(webp|avif)$/i);
+      const canonicalExt = extMatch ? `.${extMatch[1].toLowerCase()}` : '.webp';
+      const canonicalKey = exactKey.replace(/-(?:480|640|960)\.(webp|avif)$/i, canonicalExt);
       object = await bucket.get(canonicalKey);
       if (object) {
         exactKey = canonicalKey;
@@ -217,7 +220,9 @@ export const GET: APIRoute = async ({ params, locals, request }) => {
     let contentType = object.httpMetadata?.contentType;
     if (!contentType) {
       const lower = exactKey.toLowerCase();
-      if (lower.endsWith('.png')) {
+      if (lower.endsWith('.avif')) {
+        contentType = 'image/avif';
+      } else if (lower.endsWith('.png')) {
         contentType = 'image/png';
       } else if (lower.endsWith('.webp')) {
         contentType = 'image/webp';

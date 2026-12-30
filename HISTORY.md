@@ -2,6 +2,15 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-30 (19:49 WIB) — UPGRADE CMS UPLOADER KE AUTO AVIF (WASM) + TRANSPARENT WATERMARK
+
+- **Akar Masalah:** Seluruh uploader gambar di panel CMS Web (`/admin/posts/new`, `/admin/posts/[id]`, `/admin/pages/new`, `/admin/pages/[id]`, dan `/admin/media`) masih menggunakan `canvas.toBlob('image/webp', 0.82)` tanpa watermark serta terduplikasi di 5 halaman, sementara pemrosesan native C++ (`sharp`) tidak didukung oleh runtime Cloudflare Workers.
+- **Perbaikan (`src/lib/media/browser-image-optimizer.ts`, `src/lib/media/thumbnail-derivative.ts`, `src/pages/media/[...key].ts`, `src/pages/api/admin/upload.ts`, `astro.config.mjs`, & 5 halaman CMS):**
+  - Menambahkan modul bersama `optimizeAndUploadImageToR2` berbasis WebAssembly browser-side (`@jsquash/avif/codec/enc/avif_enc.js` + `avif_enc.wasm?url`) dengan skala maksimal `1280px` dan **watermark transparan `rancangloka.com`** (teks putih tebal + bayangan halus di pojok kanan bawah).
+  - Menjaga ketahanan encoder dengan *fallback chain* aman (`WASM AVIF` -> native `toBlob('image/avif')` terverifikasi `blob.type` -> eksplisit `image/webp` `0.82`, tanpa risiko fallback diam-diam ke PNG).
+  - Memperbarui rute `/media/[...key]` (`Content-Type: image/avif` + fallback turunan/thumbnail `.avif`) serta `computeThumbnailR2Key` untuk ekstensi `.avif`.
+- **Verifikasi:** Smoke test `@jsquash/avif` WASM (`ftypavif`, 489 bytes), `npx astro build` (`dist/assets/avif_enc.wasm` + `browser-image-optimizer.js`), `test-gravy-pipeline.mjs` (4/4), `test-content-quarantine.js` (19/19), dan `test-article-render-integrity.js` (6/6) lulus; di-deploy ke Cloudflare Workers.
+
 ## 2026-12-30 (18:44 WIB) — PERBAIKAN DASHBOARD ADMIN `/admin` & `/admin/seo-audit` (`55374839`)
 
 - **Akar Masalah:** `getAllArticles()` di `src/lib/db.ts` mengosongkan kolom teks (`'' as content_md`) demi efisiensi row-read D1, sementara `/admin` (`LIMIT 100`) dan `/admin/seo-audit` menghitung panjang kata dari field kosong tersebut sehingga muncul angka macet `100 (+0 pub)` dan `0% siap konten`, ditambah 2 kartu mati (`Newsletter Readers` yang belum ada tabel `subscribers`-nya dan `Pageviews Tersimpan` yang memang tidak dicatat ke D1).

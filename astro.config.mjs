@@ -45,6 +45,9 @@ export default defineConfig({
     purgeExperimentalMediaIntegration()
   ],
   vite: {
+    optimizeDeps: {
+      exclude: ['@jsquash/avif']
+    },
     ssr: {
       external: [
         'node:zlib', 'zlib',
