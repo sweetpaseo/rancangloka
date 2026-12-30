@@ -2,6 +2,15 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-31 (01:00 WIB) — BATCH ARTIKEL QUORA `#336–#340` (`67/97` URL UNIK · KLASTER 1 & 6 TUNTAS!)
+- **Status Selesai:** 5 artikel riset Quora-First (`10` URL diselesaikan menjadi `5` artikel + deduplikasi `#275`/`#311`: `#336–#340`) berhasil lolos validasi Gravy, generasi Digen (`9` kredit/artikel), inspeksi visual **25/25** gambar, upload R2 `1280x720` AVIF, insert D1 (`status='scheduled'`, `author_id=3`), dan auto-linking (`INTERNAL-LINK-ENGINE-1`):
+  - **#336** (`2027-02-20 09:42 WIB`, Cat 6): *Kamar Tidur Kedap Suara Tanpa Bongkar Tembok: 7 Trik Ampuh!* (`cara-membuat-kamar-tidur-kedap-suara-tanpa-bongkar`, `1.040` kata, `+6` tautan — **Klaster 1 Tuntas 100%!**)
+  - **#338** (`2027-02-21 15:18 WIB`, Cat 9): *Mau Bikin Taman di Dalam Rumah? Cek 6 Syarat Penting Ini!* (`hal-yang-harus-diperhatikan-membuat-taman-dalam-rumah`, `1.015` kata, `+6` tautan)
+  - **#340** (`2027-02-22 10:25 WIB`, Cat 9): *Salah Pilih Tanaman Bikin Taman Layu? Ini Panduan Mudahnya!* (`cara-memilih-tanaman-dan-bunga-untuk-taman-rumah`, `1.027` kata, `+6` tautan)
+  - **#337** (`2027-02-23 18:14 WIB`, Cat 9 — Gabung 4 URL): *Taman Vertikal & Tanaman Gantung Murah: Anti Layu & Rapi!* (`taman-vertikal-dan-tanaman-gantung-mudah-murah`, `1.034` kata, `+6` tautan)
+  - **#339** (`2027-02-24 08:36 WIB`, Cat 9 — + Dedup #275 & #311): *Pohon Peneduh Halaman Rumah: Pilih Palem, Kamboja, atau Mangga?* (`jenis-pohon-bagus-ditanam-di-halaman-rumah`, `1.031` kata, `+6` tautan — **Klaster 6 Tuntas 100%!**)
+- **Verifikasi Produksi:** `25/25` URL R2 AVIF `HTTP 200 image/avif` (`R2_FAIL_COUNT=0`), audit HTML D1 (`has_h2=1, fig_cnt=4, has_defect=0`), total artikel aktif naik menjadi **`333` artikel** (`78 published`, `255 scheduled`), **`1.257` tautan internal `ACTIVE`**, dan progres Quora backlog mencapai **`67 / 97` URL (`46` artikel)** dengan Klaster **1, 2, 3, 4, 5, 6, 8, & 9** tuntas `100%`.
+
 ## 2026-12-31 (00:40 WIB) — BATCH ARTIKEL QUORA `#331–#335` (`57/97` URL UNIK · KLASTER 2 TUNTAS!)
 - **Status Selesai:** 5 artikel riset Quora-First (`9` URL digabung jadi `5` artikel: `#331–#335`) berhasil lolos validasi Gravy (`>= 1.000` kata, `<= 2` kalimat/paragraf, bebas em-dash/`Anda`/harga nominal), generasi Digen hemat kredit (`9` kredit/artikel: `flux-3-image-klein` `-5` + 4× `krea-2` `-1`), inspeksi visual manual **25/25** gambar (`331_inline3` digenerate ulang karena mencantumkan teks merek; seluruh tangan/pekerja mengikuti `Local Human Casting Policy`), upload R2 `1280x720` AVIF + watermark transparan, insert ke `rancangloka_db` (`status='scheduled'`, `author_id=3`), dan auto-linking (`INTERNAL-LINK-ENGINE-1`):
   - **#333** (`2027-02-15 09:27 WIB`, Cat 5 — Gabung 3 URL): *Dinding Bata Merah atau Hebel? Cek Pengalaman Penghuni & Triknya!* (`pilihan-penghuni-bata-merah-vs-hebel-strategi-hibrida`, `1.092` kata, `+6` tautan)

@@ -7,15 +7,15 @@ tags:
 updated: 2026-12-30
 total_input_urls: 103
 total_unique_urls: 97
-done_urls: 57
+done_urls: 67
 ---
 
 # 📋 Quora Topic Backlog — RancangLoka Editorial Queue
 
 > [!info] Ringkasan Progres & Audit `rancangloka_db`
-> - **Progres Saat Ini:** `57 / 97` URL unik selesai (`#295`–`#335` · **Klaster 2, 3, 4, 5, 8, & 9 tuntas 100%!**)
+> - **Progres Saat Ini:** `67 / 97` URL unik selesai (`#295`–`#340` · **Klaster 1, 2, 3, 4, 5, 6, 8, & 9 tuntas 100%!**)
 > - **Audit Input Batch 1 + Tambahan (`2026-12-30 16:54 WIB`):** `45 + 58 = 103` tautan masukan → `6` duplikat dilebur (`2` di Batch 1, `4` di Batch Tambahan) → **`97` URL unik**
-> - **Sisa Kandidat:** `40` URL belum dieksekusi (`8` di antaranya status `/unanswered/` & `8` ditandai `#off-niche` untuk pertimbangan lewati/skip).
+> - **Sisa Kandidat:** `30` URL belum dieksekusi (`1` di `/unanswered/` Klaster 7 & `8` `#off-niche` di Klaster 10 — siap dirampungkan di Klaster 7).
 > - **Kembali ke Indeks:** [[HOME|🏛️ RancangLoka Knowledge Hub]]
 
 ---
@@ -34,7 +34,7 @@ done_urls: 57
 
 ---
 
-## ✅ Sudah Selesai Diproduksi (`57 URL → 41 Artikel`)
+## ✅ Sudah Selesai Diproduksi (`67 URL → 46 Artikel`)
 
 - [x] [Apakah ada cara lain untuk membuat dinding tertutupi tanpa harus diplester?](https://id.quora.com/Apakah-ada-cara-lain-untuk-membuat-dinding-tertutupi-tanpa-harus-diplester) — **#295:** *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!* (`scheduled` `2027-01-08 12:15 WIB`, Kategori 5)
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) — **#296:** *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (`scheduled` `2027-01-11 14:15 WIB`, Kategori 8)
@@ -93,10 +93,20 @@ done_urls: 57
 - [x] [Rekomendasi tanaman apa untuk taman indoor?](https://id.quora.com/Rekomendasi-tanaman-apa-menurut-anda-untuk-taman-indoor) — **#335 (Gabung 2 URL)**
 - [x] [Apa tumbuhan terbaik untuk taman kecil?](https://id.quora.com/Apa-tumbuhan-terbaik-untuk-taman-kecil) — **#334 (Gabung 2 URL):** *Taman Kecil Minim Sinar: 8 Tumbuhan & Bunga Tahan Teduh!* (`scheduled` `2027-02-19 16:12 WIB`, Kategori 9)
 - [x] [Jenis bunga apa yang cocok ditanam di tempat teduh?](https://id.quora.com/Jenis-bunga-yang-bagaimana-yang-cocok-ditanam-di-tempat-teduh) — **#334 (Gabung 2 URL)**
+- [x] [Bagaimana cara membuat kamar tidur kedap suara?](https://id.quora.com/unanswered/Bagaimana-cara-membuat-kamar-tidur-kedap-suara) — **#336:** *Kamar Tidur Kedap Suara Tanpa Bongkar Tembok: 7 Trik Ampuh!* (`scheduled` `2027-02-20 09:42 WIB`, Kategori 6 — **Klaster 1 Tuntas 100%**)
+- [x] [Apa yang harus diperhatikan untuk membuat taman di dalam rumah?](https://id.quora.com/unanswered/Apa-yang-harus-diperhatikan-untuk-membuat-taman-di-dalam-rumah) — **#338:** *Mau Bikin Taman di Dalam Rumah? Cek 6 Syarat Penting Ini!* (`scheduled` `2027-02-21 15:18 WIB`, Kategori 9)
+- [x] [Bagaimana memilih jenis tanaman dan bunga untuk ditanam di taman?](https://id.quora.com/Bagaimana-Anda-memilih-jenis-tanaman-dan-bunga-yang-akan-ditanam-di-taman-tersebut) — **#340:** *Salah Pilih Tanaman Bikin Taman Layu? Ini Panduan Mudahnya!* (`scheduled` `2027-02-22 10:25 WIB`, Kategori 9)
+- [x] [Apa saja jenis tanaman yang cocok untuk kebun vertikal?](https://id.quora.com/Apa-saja-jenis-tanaman-yang-cocok-untuk-kebun-vertikal) — **#337 (Gabung 4 URL):** *Taman Vertikal & Tanaman Gantung Murah: Anti Layu & Rapi!* (`scheduled` `2027-02-23 18:14 WIB`, Kategori 9)
+- [x] [Apa saja tanaman yang biasa dibuat untuk taman vertikal?](https://id.quora.com/Apa-saja-tanaman-yang-biasa-dibuat-untuk-taman-vertikal) — **#337 (Gabung 4 URL)**
+- [x] [Bagaimana cara membuat taman vertikal yang paling mudah dan murah?](https://id.quora.com/unanswered/Bagaimana-cara-membuat-taman-vertikal-yang-paling-mudah-dan-murah) — **#337 (Gabung 4 URL)**
+- [x] [Jenis tanaman apa yang bagus dan cantik ketika digantung?](https://id.quora.com/unanswered/Jenis-tanaman-apa-yang-bagus-cantik-ketika-digantung) — **#337 (Gabung 4 URL)**
+- [x] [Bagaimana cara membangun taman di atap?](https://id.quora.com/unanswered/Bagaimana-Anda-membangun-taman-di-atap) — **Dilebur & Tercakup di #311** *(topik & rujukan teknis yang sama)*
+- [x] [Jenis tumbuhan pohon apa yang bagus ditanam di halaman rumah?](https://id.quora.com/Jenis-tumbuhan-pohon-apa-yang-bagus-ditanam-di-halaman-rumah) — **#339 (+ Dedup #275):** *Pohon Peneduh Halaman Rumah: Pilih Palem, Kamboja, atau Mangga?* (`scheduled` `2027-02-24 08:36 WIB`, Kategori 9 — **Klaster 6 Tuntas 100%**)
+- [x] [Pohon dan tanaman apa yang tidak boleh ditanam dekat dengan rumah?](https://id.quora.com/unanswered/Pohon-dan-tanaman-apa-yang-tidak-boleh-ditanam-dekat-dengan-rumah) — **Dilebur & Tercakup di #275** *(Awas Rusak Pondasi)*
 
 ---
 
-## 🔊 Klaster 1: Akustik, Kebisingan & Suara Aneh Malam Hari (`9` · `8` Selesai)
+## 🔊 Klaster 1: Akustik, Kebisingan & Suara Aneh Malam Hari (`9` · `9` Selesai ✅ TUNTAS!)
 
 ### Paket A — *Myth-Busting* Fisika Bangunan: Suara Aneh Malam Hari ✅ `#297`
 > Gabungan 3 pertanyaan di bawah sudah diproduksi menjadi **#297** (*Sering Dengar Suara Aneh di Plafon Malam Hari? Cek Sebabnya!* — `2027-01-12 10:15 WIB`):
@@ -115,8 +125,8 @@ done_urls: 57
 ### Paket C — Peredaman Alat & Kamar Tidur
 - [x] [Bagaimana cara meredam bunyi pompa air yang berisik?](https://id.quora.com/Bagaimana-cara-meredam-bunyi-pompa-air-yang-berisik) ✅ **#298** (`2027-01-13 18:15 WIB`)
   - *Artikel Terbit/Terjadwal:* *Pompa Air Berisik Bikin Susah Tidur? Ini Trik Meredamnya!* (Kategori 6).
-- [ ] [Bagaimana cara membuat kamar tidur kedap suara?](https://id.quora.com/unanswered/Bagaimana-cara-membuat-kamar-tidur-kedap-suara) `#unanswered`
-  - *Catatan:* Status Quora masih `/unanswered/` saat diaudit; cek ulang jawaban baru saat dieksekusi, atau padukan Google PAA + komentar peredam suara marketplace (hindari duplikasi `#19`).
+- [x] [Bagaimana cara membuat kamar tidur kedap suara?](https://id.quora.com/unanswered/Bagaimana-cara-membuat-kamar-tidur-kedap-suara) ✅ **#336** (`2027-02-20 09:42 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Kamar Tidur Kedap Suara Tanpa Bongkar Tembok: 7 Trik Ampuh!* (Kategori 6).
 
 ---
 
@@ -206,7 +216,7 @@ done_urls: 57
 
 ---
 
-## 🌿 Klaster 6: Taman Rumah, *Indoor Garden*, Taman Vertikal, *Rooftop* & Pohon (`19` · `10` Selesai)
+## 🌿 Klaster 6: Taman Rumah, *Indoor Garden*, Taman Vertikal, *Rooftop* & Pohon (`19` · `19` Selesai ✅ TUNTAS!)
 
 ### Paket A — *Indoor Garden*, Rumput & Pohon Dalam Rumah
 - [x] [Jenis rumput apa yang cocok untuk taman indoor?](https://id.quora.com/Jenis-rumput-apa-yang-cocok-untuk-taman-indoor) ✅ **#331** (`2027-02-17 10:37 WIB`)
@@ -214,8 +224,8 @@ done_urls: 57
 - [x] [Pohon apa yang cocok ditanam di taman dalam rumah?](https://id.quora.com/Pohon-apa-yang-cocok-ditanam-di-taman-dalam-rumah) ✅ **#335 (Gabung 2 URL)** (`2027-02-18 12:28 WIB`)
   - *Artikel Terbit/Terjadwal:* *Pohon & Tanaman Taman Dalam Rumah: Pilih yang Aman bagi Dinding!* (Kategori 9).
 - [x] [Rekomendasi tanaman apa untuk taman indoor?](https://id.quora.com/Rekomendasi-tanaman-apa-menurut-anda-untuk-taman-indoor) ✅ **#335 (Gabung 2 URL)**
-- [ ] [Apa yang harus diperhatikan untuk membuat taman di dalam rumah?](https://id.quora.com/unanswered/Apa-yang-harus-diperhatikan-untuk-membuat-taman-di-dalam-rumah) `#unanswered`
-  - *Catatan D1:* Cek ulang status jawaban nanti atau fokus ke aspek teknis *skylight*, *waterproofing* bak taman, dan anti-nyamuk *(bedakan dari `#64` taman samping kaca)*.
+- [x] [Apa yang harus diperhatikan untuk membuat taman di dalam rumah?](https://id.quora.com/unanswered/Apa-yang-harus-diperhatikan-untuk-membuat-taman-di-dalam-rumah) ✅ **#338** (`2027-02-21 15:18 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Mau Bikin Taman di Dalam Rumah? Cek 6 Syarat Penting Ini!* (Kategori 9).
 
 ### Paket B — Tata Letak Taman: Depan vs Belakang & Rumah Besar vs Taman Kecil
 - [x] [Apakah lebih baik rumah dengan bangunan besar tapi taman kecil, atau sebaliknya?](https://id.quora.com/Apakah-lebih-baik-punya-rumah-dengan-luas-bangunan-besar-tetapi-luas-taman-kecil-atau-sebaliknya) ✅ **#309** (`2027-01-24 13:10 WIB`) `#prioritas` `#viral`
@@ -224,29 +234,29 @@ done_urls: 57
   - *Artikel Terbit/Terjadwal:* *Taman Depan vs Taman Belakang Rumah: Mana Paling Nyaman?* (Kategori 9).
 - [x] [Apa tumbuhan terbaik untuk taman kecil?](https://id.quora.com/Apa-tumbuhan-terbaik-untuk-taman-kecil) ✅ **#334 (Gabung 2 URL)** (`2027-02-19 16:12 WIB`)
   - *Artikel Terbit/Terjadwal:* *Taman Kecil Minim Sinar: 8 Tumbuhan & Bunga Tahan Teduh!* (Kategori 9).
-- [ ] [Bagaimana memilih jenis tanaman dan bunga untuk ditanam di taman?](https://id.quora.com/Bagaimana-Anda-memilih-jenis-tanaman-dan-bunga-yang-akan-ditanam-di-taman-tersebut)
+- [x] [Bagaimana memilih jenis tanaman dan bunga untuk ditanam di taman?](https://id.quora.com/Bagaimana-Anda-memilih-jenis-tanaman-dan-bunga-yang-akan-ditanam-di-taman-tersebut) ✅ **#340** (`2027-02-22 10:25 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Salah Pilih Tanaman Bikin Taman Layu? Ini Panduan Mudahnya!* (Kategori 9).
 - [x] [Jenis bunga apa yang cocok ditanam di tempat teduh?](https://id.quora.com/Jenis-bunga-yang-bagaimana-yang-cocok-ditanam-di-tempat-teduh) ✅ **#334 (Gabung 2 URL)**
 
 ### Paket C — Taman Vertikal (*Vertical Garden*) & Tanaman Gantung
-- [ ] [Apa saja jenis tanaman yang cocok untuk kebun vertikal?](https://id.quora.com/Apa-saja-jenis-tanaman-yang-cocok-untuk-kebun-vertikal)
-  - *Gabung 3–4 URL:* Bedakan dari `#62` (*vertical garden lorong <1 m*) dengan fokus daftar spesies tahan panas/angin + cara bikin rangka ekonomis + tanaman gantung cantik.
-- [ ] [Apa saja tanaman yang biasa dibuat untuk taman vertikal?](https://id.quora.com/Apa-saja-tanaman-yang-biasa-dibuat-untuk-taman-vertikal)
-- [ ] [Bagaimana cara membuat taman vertikal yang paling mudah dan murah?](https://id.quora.com/unanswered/Bagaimana-cara-membuat-taman-vertikal-yang-paling-mudah-dan-murah) `#unanswered`
-- [ ] [Jenis tanaman apa yang bagus dan cantik ketika digantung?](https://id.quora.com/unanswered/Jenis-tanaman-apa-yang-bagus-cantik-ketika-digantung) `#unanswered`
+- [x] [Apa saja jenis tanaman yang cocok untuk kebun vertikal?](https://id.quora.com/Apa-saja-jenis-tanaman-yang-cocok-untuk-kebun-vertikal) ✅ **#337 (Gabung 4 URL)** (`2027-02-23 18:14 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Taman Vertikal & Tanaman Gantung Murah: Anti Layu & Rapi!* (Kategori 9).
+- [x] [Apa saja tanaman yang biasa dibuat untuk taman vertikal?](https://id.quora.com/Apa-saja-tanaman-yang-biasa-dibuat-untuk-taman-vertikal) ✅ **#337 (Gabung 4 URL)**
+- [x] [Bagaimana cara membuat taman vertikal yang paling mudah dan murah?](https://id.quora.com/unanswered/Bagaimana-cara-membuat-taman-vertikal-yang-paling-mudah-dan-murah) ✅ **#337 (Gabung 4 URL)**
+- [x] [Jenis tanaman apa yang bagus dan cantik ketika digantung?](https://id.quora.com/unanswered/Jenis-tanaman-apa-yang-bagus-cantik-ketika-digantung) ✅ **#337 (Gabung 4 URL)**
 
 ### Paket D — Taman Atap (*Rooftop Garden*) Anti Banjir & Bocor
 - [x] [Bagaimana taman di atas gedung bisa tidak banjir padahal hujan terus?](https://id.quora.com/Bagaimana-taman-di-atas-gedung-bisa-tidak-banjir-padahal-hujan-terus) ✅ **#311 (Gabung 2 URL)** (`2027-01-26 02:27 WIB`) `#prioritas`
   - *Artikel Terbit/Terjadwal:* *Taman Atap Tidak Banjir Saat Hujan Deras? Ini Rahasianya!* (Kategori 9).
 - [x] [Kiat terperinci dalam membangun taman atap?](https://id.quora.com/Apakah-Anda-memiliki-kiat-terperinci-dalam-membangun-taman-atap) ✅ **#311 (Gabung 2 URL)**
-- [ ] [Bagaimana cara membangun taman di atap?](https://id.quora.com/unanswered/Bagaimana-Anda-membangun-taman-di-atap) `#unanswered`
+- [x] [Bagaimana cara membangun taman di atap?](https://id.quora.com/unanswered/Bagaimana-Anda-membangun-taman-di-atap) ✅ **Dilebur ke #311** *(sumber jawaban & aspek teknis drainase terwakili penuh di `#311`)*
 
 ### Paket E — Pohon Halaman Rumah & Keluhan Pohon Buah Dekat Rumah
 - [x] [Mengapa kamu tidak mau menanam pohon buah di halaman?](https://id.quora.com/Mengapa-kamu-tidak-mau-menanam-pohon-buah-di-halaman) ✅ **#312** (`2027-01-27 12:36 WIB`) `#prioritas`
   - *Artikel Terbit/Terjadwal:* *Banyak yang Ogah Tanam Pohon Buah di Halaman? Ini Alasannya!* (Kategori 9).
-- [ ] [Jenis tumbuhan pohon apa yang bagus ditanam di halaman rumah?](https://id.quora.com/Jenis-tumbuhan-pohon-apa-yang-bagus-ditanam-di-halaman-rumah)
-  - *Sudut:* Rekomendasi pohon peneduh berukuran terkendali untuk halaman rumah tapak *(tautkan ke `#275`)*.
-- [ ] [Pohon dan tanaman apa yang tidak boleh ditanam dekat dengan rumah?](https://id.quora.com/unanswered/Pohon-dan-tanaman-apa-yang-tidak-boleh-ditanam-dekat-dengan-rumah) `#unanswered` `#cek-d1`
-  - *Catatan D1:* Punya irisan erat dengan `#275` (*Awas Rusak Pondasi!*); cek ulang saat dibuka apakah ada sudut unik akar vs ranting/getah sebelum dijadikan artikel baru atau dilebur jadi perluasan riset.
+- [x] [Jenis tumbuhan pohon apa yang bagus ditanam di halaman rumah?](https://id.quora.com/Jenis-tumbuhan-pohon-apa-yang-bagus-ditanam-di-halaman-rumah) ✅ **#339 (+ Dedup #275)** (`2027-02-24 08:36 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Pohon Peneduh Halaman Rumah: Pilih Palem, Kamboja, atau Mangga?* (Kategori 9).
+- [x] [Pohon dan tanaman apa yang tidak boleh ditanam dekat dengan rumah?](https://id.quora.com/unanswered/Pohon-dan-tanaman-apa-yang-tidak-boleh-ditanam-dekat-dengan-rumah) ✅ **Tercakup di #275** *(Awas Rusak Pondasi — 0 jawaban Quora, topik sudah tuntas di D1 `#275`)*
 
 ---
 
