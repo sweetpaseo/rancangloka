@@ -2,6 +2,27 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-30 (16:56 WIB) — QUORA BACKLOG OBSIDIAN INTERAKTIF & BATCH `#295–#305` (`16/43` URL UNIK)
+
+- **Status Database Produksi (`rancangloka_db`):** **`298` artikel aktif** (`77 published`, `221 scheduled`), **`1.075` tautan internal `ACTIVE`** (`PLANE_A_DYNAMIC`) + `1 STALE`.
+- **Manajemen Backlog Obsidian (`docs/editorial/QUORA_TOPIC_BACKLOG.md` & `docs/HOME.md`):**
+  - Mengaudit dan membersihkan `45` URL masukan Quora menjadi **`43` URL unik** (`2` duplikat persis dilebur) lalu mengubahnya menjadi format *task checklist* interaktif asli Obsidian (`- [x]` / `- [ ]`) per klaster.
+  - Memverifikasi kesiapan buka vault lokal di aplikasi **Obsidian** (`docs/.obsidian/`).
+- **Produksi Batch `#295–#305` (`11` artikel, `55` aset `.avif` `1280×720` R2 terverifikasi `HTTP 200`, seluruhnya lolos validasi `has_h2=1, fig_cnt=4, has_defect=0`):**
+  - `#295` (`2027-01-08 12:15 WIB`): *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!* (`cat 5`, `+6` tautan)
+  - `#296` (`2027-01-11 14:15 WIB`): *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (`cat 8`, `+6` tautan)
+  - `#297` (`2027-01-12 10:15 WIB`, gabung 3 URL): *Sering Dengar Suara Aneh di Plafon Malam Hari? Cek Sebabnya!* (`cat 6`, `+6` tautan)
+  - `#298` (`2027-01-13 18:15 WIB`): *Pompa Air Berisik Bikin Susah Tidur? Ini Trik Meredamnya!* (`cat 6`, `+3` tautan)
+  - `#299` (`2027-01-14 15:30 WIB`, gabung 2 URL): *Renovasi Rumah Aman! Jurus Anti-Tipu Tukang & Pemborong* (`cat 3`, `+6` tautan)
+  - `#300` (`2027-01-15 10:15 WIB`, gabung 2 URL): *Dinding Rembes Hujan Terus? Ini Kriteria Plester & Solusinya!* (`cat 5`, `+6` tautan)
+  - `#301` (`2027-01-16 18:15 WIB`): *Kamar Lembap Bikin Dinding & Barang Berjamur? Atasi Sekarang!* (`cat 6`, `+6` tautan)
+  - `#302` (`2027-01-17 16:30 WIB`, gabung 2 URL): *Cara Cek Kualitas Tukang Bangunan: Tes Hari Pertama Anti Zonk!* (`cat 3`, *Klaster 5 tuntas 100%*)
+  - `#303` (`2027-01-18 15:15 WIB`): *Jujur Soal Kekurangan Rumah Bata Ringan Hebel: Wajib Tahu!* (`cat 5`, `+6` tautan)
+  - `#304` (`2027-01-19 10:15 WIB`): *Bata Merah vs Batako: Mana yang Lebih Kuat untuk Rumah?* (`cat 5`, `+6` tautan)
+  - `#305` (`2027-01-20 11:30 WIB`): *Kenapa Rumah Indonesia Jarang Pakai Loteng Seperti Barat?* (`cat 3`, `+6` tautan)
+- **Progres Quora Backlog:** **`16 / 43` URL unik selesai**; tersisa **`27` kandidat `[ ]`** (`26` siap riset + `1` `/unanswered/`).
+- **Safe Point:** `state/OFFLINE_CHECKPOINT_20261230_QUORA_BACKLOG_295_305.md`.
+
 ## 2026-12-30 (15:08 WIB) — BATCH 9 ARTIKEL QUORA-FIRST (`#286–#294`) & SAFE POINT (`c54d918`)
 
 - **Status Database Produksi (`rancangloka_db`):** **`287` artikel aktif** (`77 published`, `210 scheduled`), **`1.018` tautan internal `ACTIVE`** (`PLANE_A_DYNAMIC`) + `1 STALE`.
