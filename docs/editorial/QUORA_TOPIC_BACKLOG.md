@@ -7,42 +7,46 @@ tags:
 updated: 2026-12-30
 total_input_urls: 45
 total_unique_urls: 43
-done_urls: 1
+done_urls: 5
 ---
 
 # 📋 Quora Topic Backlog — RancangLoka Editorial Queue
 
 > [!info] Ringkasan Progres & Audit `rancangloka_db`
-> - **Progres Saat Ini:** `1 / 43` URL unik selesai (`#295`)
+> - **Progres Saat Ini:** `5 / 43` URL unik selesai (`#295`, `#296`, `#297`)
 > - **Pembersihan Input Awal:** `45` tautan masukan → `2` duplikat persis dilebur → **`43` URL unik**
-> - **Sisa Kandidat:** `42` URL belum dieksekusi (`41` siap riset Quora + `1` status `/unanswered/`), dipetakan menjadi **~32–34 artikel** bebas kanibalisasi.
+> - **Sisa Kandidat:** `38` URL belum dieksekusi (`37` siap riset Quora + `1` status `/unanswered/`), dipetakan menjadi **~30–32 artikel** bebas kanibalisasi.
 > - **Kembali ke Indeks:** [[HOME|🏛️ RancangLoka Knowledge Hub]]
 
 ---
 
 ## 🎯 Antrean Prioritas Tinggi (Rekomendasi Eksekusi Terdekat)
 
-1. **Rumah Subsidi/Murah Ditingkat 2 Lantai** `#prioritas` `#viral` → *(lihat Klaster 4)*
-2. **Suara Aneh Malam Hari di Plafon & Genteng (3 URL Gabung)** `#prioritas` `#discover` → *(lihat Klaster 1)*
+1. ~~**Rumah Subsidi/Murah Ditingkat 2 Lantai**~~ ✅ **#296** (`2027-01-11 14:15 WIB`)
+2. ~~**Suara Aneh Malam Hari di Plafon & Genteng (3 URL Gabung)**~~ ✅ **#297** (`2027-01-12 10:15 WIB`)
 3. **Meredam Bunyi Pompa Air Berisik** `#prioritas` `#affiliate` → *(lihat Klaster 1)*
 4. **Anti-Tipu Tukang & Pemborong (2 URL Gabung)** `#prioritas` `#checklist` → *(lihat Klaster 5)*
 5. **Solusi Dinding Rembes Hujan (2 URL Gabung)** & **Kamar Lembap Berjamur** `#prioritas` → *(lihat Klaster 3)*
 
 ---
 
-## ✅ Sudah Selesai Diproduksi (`1`)
+## ✅ Sudah Selesai Diproduksi (`5 URL → 3 Artikel`)
 
 - [x] [Apakah ada cara lain untuk membuat dinding tertutupi tanpa harus diplester?](https://id.quora.com/Apakah-ada-cara-lain-untuk-membuat-dinding-tertutupi-tanpa-harus-diplester) — **#295:** *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!* (`scheduled` `2027-01-08 12:15 WIB`, Kategori 5)
+- [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) — **#296:** *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (`scheduled` `2027-01-11 14:15 WIB`, Kategori 8)
+- [x] [Mengapa terkadang di malam hari ada suara ketokan palu ke kayu seolah-olah ada konstruksi?](https://id.quora.com/Mengapa-terkadang-di-malam-hari-ada-suara-ketokan-palu-ke-kayu-seolah-olah-ada-konstruksi) — **#297 (Gabung 3 URL):** *Sering Dengar Suara Aneh di Plafon Malam Hari? Cek Sebabnya!* (`scheduled` `2027-01-12 10:15 WIB`, Kategori 6)
+- [x] [Mengapa ada suara seperti dilempar batu yang sangat keras di plafon rumah bahkan sampai dua kali saat malam hari?](https://id.quora.com/Mengapa-ada-suara-seperti-dilempar-batu-yang-sangat-keras-di-plafon-rumah-bahkan-sampai-dua-kali-saat-malam-hari) — **#297 (Gabung 3 URL)**
+- [x] [Ada yang pernah ngerasain suara berisik di genteng seperti orang jalan sekitar jam 11 malam ke atas?](https://id.quora.com/Ada-yang-pernah-ngerasain-ga-tersengar-suara-berisik-digenteng-rumah-seperti-ada-orang-jalan-atau-melakukan-aktivitas-tpi-terdengar-saat-malam-hari-sekitar-jam-11-keatas) — **#297 (Gabung 3 URL)**
 
 ---
 
-## 🔊 Klaster 1: Akustik, Kebisingan & Suara Aneh Malam Hari (`9`)
+## 🔊 Klaster 1: Akustik, Kebisingan & Suara Aneh Malam Hari (`9` · `3` Selesai)
 
-### Paket A — *Myth-Busting* Fisika Bangunan: Suara Aneh Malam Hari `#prioritas` `#discover`
-> Gabung 3 pertanyaan berikut menjadi 1–2 artikel kuat (pemuaian termal rangka atap/plafon/beton saat suhu turun malam hari, *water hammer* pipa, serta jejak hewan di rongga atap):
-- [ ] [Mengapa terkadang di malam hari ada suara ketokan palu ke kayu seolah-olah ada konstruksi?](https://id.quora.com/Mengapa-terkadang-di-malam-hari-ada-suara-ketokan-palu-ke-kayu-seolah-olah-ada-konstruksi)
-- [ ] [Mengapa ada suara seperti dilempar batu yang sangat keras di plafon rumah bahkan sampai dua kali saat malam hari?](https://id.quora.com/Mengapa-ada-suara-seperti-dilempar-batu-yang-sangat-keras-di-plafon-rumah-bahkan-sampai-dua-kali-saat-malam-hari)
-- [ ] [Ada yang pernah ngerasain suara berisik di genteng seperti orang jalan sekitar jam 11 malam ke atas?](https://id.quora.com/Ada-yang-pernah-ngerasain-ga-tersengar-suara-berisik-digenteng-rumah-seperti-ada-orang-jalan-atau-melakukan-aktivitas-tpi-terdengar-saat-malam-hari-sekitar-jam-11-keatas)
+### Paket A — *Myth-Busting* Fisika Bangunan: Suara Aneh Malam Hari ✅ `#297`
+> Gabungan 3 pertanyaan di bawah sudah diproduksi menjadi **#297** (*Sering Dengar Suara Aneh di Plafon Malam Hari? Cek Sebabnya!* — `2027-01-12 10:15 WIB`):
+- [x] [Mengapa terkadang di malam hari ada suara ketokan palu ke kayu seolah-olah ada konstruksi?](https://id.quora.com/Mengapa-terkadang-di-malam-hari-ada-suara-ketokan-palu-ke-kayu-seolah-olah-ada-konstruksi)
+- [x] [Mengapa ada suara seperti dilempar batu yang sangat keras di plafon rumah bahkan sampai dua kali saat malam hari?](https://id.quora.com/Mengapa-ada-suara-seperti-dilempar-batu-yang-sangat-keras-di-plafon-rumah-bahkan-sampai-dua-kali-saat-malam-hari)
+- [x] [Ada yang pernah ngerasain suara berisik di genteng seperti orang jalan sekitar jam 11 malam ke atas?](https://id.quora.com/Ada-yang-pernah-ngerasain-ga-tersengar-suara-berisik-digenteng-rumah-seperti-ada-orang-jalan-atau-melakukan-aktivitas-tpi-terdengar-saat-malam-hari-sekitar-jam-11-keatas)
 
 ### Paket B — Kedap Suara Tetangga, Hebel & Getaran
 - [ ] [Apakah suara bisa menembus ke rumah sebelah yang dibatasi tembok hebel ganda?](https://id.quora.com/Apakah-suara-bisa-menembus-ke-rumah-sebelah-yang-dibatasi-tembok-hebel-ganda)
@@ -113,10 +117,10 @@ done_urls: 1
 
 ---
 
-## 🏠 Klaster 4: Konsep Bangunan, Renovasi Bertingkat, Loteng & Ilmu Struktur (`10`)
+## 🏠 Klaster 4: Konsep Bangunan, Renovasi Bertingkat, Loteng & Ilmu Struktur (`10` · `1` Selesai)
 
-- [ ] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) `#prioritas` `#viral`
-  - *Sudut:* Realitas struktur rumah subsidi/murah saat mau ditingkat jadi 2 lantai (haruskah suntik pondasi & tambah kolom?).
+- [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) ✅ **#296** (`2027-01-11 14:15 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (Kategori 8).
 - [ ] [Mengapa rumah di Indonesia tidak memanfaatkan loteng sebagai ruangan padahal plafon 2,4 m?](https://id.quora.com/Mengapa-rumah-di-Indonesia-tidak-memanfaatkan-loteng-sebagai-ruangan-Bukankah-itu-menghemat-biaya-untuk-orang-yang-ingin-memiliki-rumah-2-lantai-dengan-uang-yang-pas-pasan-Apalagi-jika-tinggi-plafonnya-hanya-2-4-m)
   - *Sudut:* Beda loteng negara 4 musim vs plafon rendah 2,4 m & panas atap tropis (kapan *mezzanine* layak dibuat?).
 - [ ] [Mengapa tidak banyak yang membuat bangunan bertingkat ke bawah tanah (basement)?](https://id.quora.com/Mengapa-tidak-banyak-yang-membuat-bangunan-bertingkat-ke-bawah-tanah-Bukankah-lebih-hemat)
