@@ -4,7 +4,8 @@ import {
   getAdminSessionFromRequest,
   getSafeAdminRedirect,
   verifySameOrigin,
-  isCronServiceAuthenticated
+  isCronServiceAuthenticated,
+  verifyReaderPreviewToken
 } from './lib/auth.ts';
 
 export const onRequest: MiddlewareHandler = async (context, next) => {
@@ -14,21 +15,41 @@ export const onRequest: MiddlewareHandler = async (context, next) => {
 
   // 1. Admin UI Protection & Stealth Route Guard
   if (pathname.startsWith('/admin') && pathname !== '/admin/login' && pathname !== '/admin/logout') {
-    const sessionCookie = cookies.get('admin_session');
-    const isAuthed = await isValidAdminSession(sessionCookie, env);
-    if (!isAuthed) {
-      const safeRedirect = getSafeAdminRedirect(pathname);
-      const redirectTarget = `/admin/login?redirect=${encodeURIComponent(safeRedirect)}`;
-      if (typeof context.redirect === 'function') {
-        return context.redirect(redirectTarget, 302);
-      }
-      return new Response(null, {
-        status: 302,
-        headers: {
-          'Location': redirectTarget,
-          'Cache-Control': 'no-store, private'
+    // A. Dedicated Scoped Reader Preview Access Guard (/admin/preview/:slug)
+    // Allows READ-ONLY access to the specific preview slug if a valid signed preview token is provided.
+    // Invariant: NEVER sets an admin_session cookie and NEVER grants access to any other admin route.
+    let isReaderPreviewAuthorized = false;
+    if (pathname.startsWith('/admin/preview/')) {
+      const previewSlug = pathname.replace(/^\/admin\/preview\//, '').split('?')[0].split('/')[0];
+      const previewToken = url.searchParams.get('preview_token') || url.searchParams.get('token');
+      if (previewToken && previewSlug) {
+        const previewCheck = await verifyReaderPreviewToken(previewToken, previewSlug, env);
+        if (previewCheck.valid) {
+          isReaderPreviewAuthorized = true;
+          (locals as any).isReaderPreviewAuthorized = true;
+          (locals as any).readerPreviewSlug = previewSlug;
         }
-      });
+      }
+    }
+
+    if (!isReaderPreviewAuthorized) {
+      const sessionCookie = cookies.get('admin_session');
+      const isAuthed = await isValidAdminSession(sessionCookie, env);
+      if (!isAuthed) {
+        const fullAdminUrl = url.pathname + (url.search || '');
+        const safeRedirect = getSafeAdminRedirect(fullAdminUrl);
+        const redirectTarget = `/admin/login?redirect=${encodeURIComponent(safeRedirect)}`;
+        if (typeof context.redirect === 'function') {
+          return context.redirect(redirectTarget, 302);
+        }
+        return new Response(null, {
+          status: 302,
+          headers: {
+            'Location': redirectTarget,
+            'Cache-Control': 'no-store, private'
+          }
+        });
+      }
     }
   }
 
@@ -134,7 +155,14 @@ export const onRequest: MiddlewareHandler = async (context, next) => {
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set('X-Frame-Options', 'SAMEORIGIN');
   response.headers.set('X-XSS-Protection', '1; mode=block');
-  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+  // Preserve dedicated Referrer-Policy if already set by downstream route (e.g. no-referrer for preview)
+  if ((locals as any)?.isReaderPreviewAuthorized) {
+    response.headers.set('Referrer-Policy', 'no-referrer');
+  } else if (!response.headers.has('Referrer-Policy')) {
+    response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  }
+
   response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
   response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
 

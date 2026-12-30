@@ -1,0 +1,36 @@
+{
+  "trial_id": "trial-20261024-luna-restore1-artb",
+  "timestamp": "2026-10-24T08:53:44.749Z",
+  "provider": "sumopod",
+  "endpoint": "https://ai.sumopod.com/v1/chat/completions",
+  "model": "gpt-5.6-luna",
+  "requestId": "chatcmpl-EcRuPkYn62ia2VO5Bz5UqXb0PpcQd",
+  "latency_ms": 22508,
+  "http_status": 200,
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokens": 5891,
+    "completionTokens": 4007,
+    "totalTokens": 9898
+  },
+  "preflight": {
+    "provider": "sumopod",
+    "endpoint": "https://ai.sumopod.com/v1/chat/completions",
+    "model": "gpt-5.6-luna",
+    "max_tokens_budget": 8000,
+    "timeout_ms": 180000,
+    "temperature": 0.6,
+    "max_retries": 0,
+    "system_prompt_characters": 9096,
+    "user_prompt_characters": 13700,
+    "total_prompt_characters": 22796,
+    "estimated_input_tokens": 5999,
+    "system_prompt_sha256": "55636207c585b3b289a01899d8fba2eced0ee51c5d49676bc56509eefdb0a1f6",
+    "user_prompt_sha256": "6cc2466381ea9ee275efa3957f36659202cf9fd293d89d0b5f286f54eb66e77b",
+    "full_prompt_sha256": "a83c59b67885e421d40069cfdbb4e1d29800aa2044513e80bac6936fb5a18881",
+    "evidence_pack_id": "pack_restore1_artB",
+    "selected_claims_count": 16,
+    "is_permitted_under_owner_auth": true
+  },
+  "word_count": 1557
+}

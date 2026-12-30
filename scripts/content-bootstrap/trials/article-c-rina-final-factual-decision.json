@@ -1,0 +1,98 @@
+{
+  "decision_id": "DEC-RINA-ART-C-FINAL-20261026-V4-PRODUCTION-HARDENED",
+  "target_article": "scripts/content-bootstrap/trials/article-c-nadia-l4-provenance-verified-candidate.md",
+  "article_content_hash": "a062a2dceaf3503ae25fa847b30ed5a675697b9abcc822ddc9efc2403354bfc4",
+  "target_verified_ledger": "scripts/content-bootstrap/trials/article-c-verified-assertion-ledger.json",
+  "evaluated_by": "rina_editorial_qa_lead",
+  "evaluated_at": "2026-10-26T12:08:00.000Z",
+  "knowledge_version": "RANCANGLOKA_EDITORIAL_KNOWLEDGE_V1",
+  "audit_verdict": "PRODUCTION_GROUNDING_GATE_HARDENED_HOLD_RETAINED",
+  "decision": "HOLD_RETAINED_PENDING_OWNER_FINAL_REVIEW",
+  "passed": false,
+  "publication_blocked": true,
+  "summary": {
+    "total_assertions_audited": 21,
+    "claim_entailed_count": 5,
+    "claim_partially_supported_count": 8,
+    "claim_unverified_count": 8,
+    "claim_contradicted_count": 0,
+    "review_required_count": 0,
+    "source_content_verified_sources_count": 6,
+    "source_content_not_verified_sources_count": 3,
+    "rejected_external_sources_count": 7,
+    "excluded_historical_internal_claims_count": 3
+  },
+  "demonstrated_support_audit": {
+    "ast_c_04_owner_revision": {
+      "status": "CLAIM_PARTIALLY_SUPPORTED",
+      "text": "Di bidang bangunan, kondisi ini disebut solar gain, yaitu bertambahnya panas akibat radiasi matahari. Panas bisa masuk melalui kaca jendela, sementara atap dan dinding yang terkena matahari juga ikut menghangatkan ruangan. Karena itu, sumber panas terbesar bisa berbeda pada setiap rumah.",
+      "notes": "Rujukan resmi ditautkan ke Permen PUPR No. 21/PRT/M/2021 hal. cetak 106 (selubung termal BGH) dan prinsip fisika solar gain. Kutipan harfiah OTTV 35 W/m2 dicabut karena bukan bukti langsung alur perpindahan panas menyeluruh. Diklasifikasikan sebagai CLAIM_PARTIALLY_SUPPORTED."
+    },
+    "ast_c_06_ac_load_mitigation": {
+      "status": "CLAIM_PARTIALLY_SUPPORTED",
+      "text": "Peneduh luar bekerja lebih awal dengan menghalangi radiasi langsung sebelum menyentuh permukaan kaca...",
+      "notes": "Tabel SC_eff SNI 6389:2020 Bagian 4.3.5 membuktikan reduksi radiasi surya fenestrasi. Namun pengurangan beban kerja AC dan variabel kenyamanan multi-faktor adalah sintesis editorial, sehingga diklasifikasikan sebagai CLAIM_PARTIALLY_SUPPORTED."
+    },
+    "ast_c_09_high_low_angle_overhang": {
+      "status": "CLAIM_ENTAILED",
+      "text": "Meski begitu, tritisan horizontal punya batas kerja alami. Sinar matahari tengah hari yang tinggi relatif mudah ditahan oleh bidang horizontal...",
+      "notes": "Didukung secara langsung oleh temuan empiris ARTEKS (Sari & Rauzi 2021 hal. 378). Kalimat naskah adalah parafrasa Bahasa Indonesia alami yang secara semantik ter-entail penuh oleh temuan sumber primer."
+    },
+    "ast_c_12_louver_orientation": {
+      "status": "CLAIM_ENTAILED",
+      "text": "Arah bilah kisi-kisi sebaiknya disesuaikan dengan posisi matahari. Sebagai pedoman awal, bilah horizontal lebih efektif untuk bukaan yang menerima matahari dari sudut tinggi. Sementara bilah vertikal lebih cocok untuk membantu menahan matahari rendah dari sisi timur atau barat.",
+      "notes": "Didukung secara langsung oleh ketentuan selubung BGH Permen PUPR 21/2021 dan temuan ARTEKS (2021). Merupakan parafrasa alami yang ter-entail secara semantik."
+    },
+    "ast_c_17_secondary_facade_simulation": {
+      "status": "CLAIM_PARTIALLY_SUPPORTED",
+      "text": "Lapisan pelindung ini dipasang di depan dinding utama dengan menyisakan rongga udara di antaranya...",
+      "notes": "Didukung oleh simulasi CFD Wirajaya & Sari (2024, Jurnal RISA) pada 3500mm House Jakarta Selatan. Kutipan bahasa Inggris dicabut karena bukan teks literal naskah jurnal; berstatus CLAIM_PARTIALLY_SUPPORTED karena berbasis pemodelan komputasi."
+    },
+    "ast_c_18_citation_purge": {
+      "status": "CLAIM_UNVERIFIED",
+      "notes": "Koreksi audit Rina: Sitasi ke RISA (2024) halaman 141 telah dicabut karena halaman 141 membahas tabel simulasi optimasi temperatur, bukan pembersihan serangga atau debu. Asersi dipertahankan dalam naskah semata sebagai observasi praktis lapangan tanpa klaim sitasi ilmiah."
+    },
+    "ast_c_05_paraphrase_correction": {
+      "status": "CLAIM_PARTIALLY_SUPPORTED",
+      "notes": "Koreksi audit Rina: Klaim kutipan harfiah palsu dari Shading and Glazing Wikipedia dicabut. Asersi diklasifikasikan ulang secara jujur sebagai deduksi fisika (paraphrase), bukan kutipan verbatim."
+    },
+    "ast_c_20_checklist_revision": {
+      "status": "CLAIM_UNVERIFIED",
+      "text": "Perhatikan apakah kaca atau dinding terasa hangat menjelang sore. Kondisi ini bisa menjadi petunjuk awal, tetapi belum memastikan dari mana panas paling banyak masuk. Amati juga arah matahari dan kapan ruangan mulai terasa gerah.",
+      "notes": "Buku fisik Satwiko (2009) Bab 3 tidak memiliki teks digital terverifikasi dalam repositori lokal (PHYSICAL_BOOK_OFFLINE). Mark as CLAIM_UNVERIFIED under strict evidence provenance rules."
+    },
+    "risa_case_study_correction": {
+      "status": "ACCURATELY_DOCUMENTED",
+      "case_study": "3500mm House, Jalan Haji Nawi, Jakarta Selatan",
+      "methodology": "Autodesk Revit modeling, CFD simulations, and initial site observation/measurements",
+      "notes": "Koreksi audit: Lokasi studi adalah 3500mm House di Jakarta Selatan (bukan gedung kampus di Bandung). Penelitian menggunakan simulasi CFD dan pemodelan Revit dengan observasi awal lapangan."
+    },
+    "sni_6389_2020_clause_and_scope": {
+      "status": "ACCURATELY_DOCUMENTED",
+      "clause": "Pasal 4.3 (OTTV) dan Pasal 4.3.5 (Koefisien Peneduh Efektif SC_eff)",
+      "scope": "Berlaku formal untuk bangunan gedung yang dikondisikan (ber-AC). Berfungsi sebagai analogi rekayasa fisika fenestrasi pada rumah tapak, bukan mandat izin PBG."
+    }
+  },
+  "next_action": "STOP_FOR_OWNER_REVIEW",
+  "compliance_check": {
+    "no_paid_llm_used": true,
+    "no_auto_publish": true,
+    "no_git_mutation": true,
+    "rina_gate_retained": true,
+    "content_hash_bound": true
+  },
+  "coverage_audit": {
+    "total_extracted_spans": 87,
+    "substantive_spans": 86,
+    "directly_covered_spans": 54,
+    "unmapped_spans": 32,
+    "unmapped_classification": {
+      "already_supported_by_existing_mapped_assertions": 10,
+      "practical_recommendations_requiring_support": 17,
+      "non_claim_editorial_prose": 4,
+      "unsupported_research_required": 1
+    },
+    "actionable_decision": "HOLD_RETAINED_PENDING_OWNER_FINAL_REVIEW",
+    "rina_action": "Substantive assertions and offline book references remain UNVERIFIED; publication gate remains blocked."
+  }
+}

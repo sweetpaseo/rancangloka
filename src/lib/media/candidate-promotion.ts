@@ -351,18 +351,18 @@ export async function promoteBatch1ApprovedMedia(db: any): Promise<{
   const BATCH_1_TARGETS = [
     // Article #9993
     { candidateId: 'candidate-9993-flux-1-schnell-v3', slotKey: 'featured', expectedApproved: true },
-    { candidateId: 'candidate-9993-s1-jalur-rembesan-svg', slotKey: 'inline_concept_diagram_1', expectedApproved: false },
+    { candidateId: 'candidate-9993-s1-jalur-rembesan-svg', slotKey: 'inline_concept_diagram_1', expectedApproved: true },
     { candidateId: 'candidate-9993-s2-detail-cat-menggelembung-flux-v2', slotKey: 'inline_detail_close_up_1', expectedApproved: true },
 
     // Article #9999
     { candidateId: 'candidate-9999-flux-1-schnell', slotKey: 'featured', expectedApproved: true },
-    { candidateId: 'candidate-9999-s1-meja-gantung-railing-flux-v2', slotKey: 'inline_concept_diagram_1', expectedApproved: false },
+    { candidateId: 'candidate-9999-s1-meja-gantung-railing-flux-v2', slotKey: 'inline_concept_diagram_1', expectedApproved: true },
     { candidateId: 'candidate-9999-s2-sudut-santai-tanaman-vertikal-flux', slotKey: 'inline_detail_close_up_1', expectedApproved: true },
 
     // Article #10000
     { candidateId: 'candidate-10000-sdxl-lightning', slotKey: 'featured', expectedApproved: true },
     { candidateId: 'candidate-10000-s1-denah-konseptual-inner-court-svg', slotKey: 'inline_comparative_visual_1', expectedApproved: true },
-    { candidateId: 'candidate-10000-s2-potongan-void-stack-ventilation-svg', slotKey: 'inline_section_detail_1', expectedApproved: false }
+    { candidateId: 'candidate-10000-s2-potongan-void-stack-ventilation-svg', slotKey: 'inline_section_detail_1', expectedApproved: true }
   ];
 
   const candidates = loadCandidatesLedger();

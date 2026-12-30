@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "RancangLoka LokaMedia",
-  "version": "0.1.24",
+  "version": "0.1.49",
   "description": "Durable operator extension core for server-authoritative LokaMedia jobs.",
   "permissions": ["storage", "alarms", "tabs", "scripting", "sidePanel", "clipboardRead"],
-  "host_permissions": ["http://localhost/*", "https://rancangloka.com/*", "https://chatgpt.com/*", "https://gemini.google.com/*", "https://*.googleusercontent.com/*"],
+  "host_permissions": ["http://localhost/*", "https://rancangloka.com/*", "https://rancangloka-staging.chandrajoyko.workers.dev/*", "https://chatgpt.com/*", "https://gemini.google.com/*", "https://*.googleusercontent.com/*"],
   "background": {
     "service_worker": "src/background.js",
     "type": "module"
@@ -12,6 +12,7 @@
   "content_scripts": [
     {
       "matches": ["https://chatgpt.com/*"],
+      "match_origin_as_fallback": true,
       "js": ["src/providers/chatgpt/content-script.js"],
       "run_at": "document_idle"
     },

@@ -1,0 +1,121 @@
+{
+  "manifest_version": "1.0.0",
+  "article_id": "ARTICLE-C-FINAL",
+  "article_slug": "memilih-sistem-shading-luar-rumah-tropis",
+  "content_hash": "885b998073acecf5371d2b9dc3f7f65ba273bb59389b97473118bc49f924af78",
+  "featured_image": {
+    "slot_key": "featured",
+    "asset_id": "ast_4ee0363758a41bd45aae7353",
+    "storage_key": "/media/images/4ee0363758a41bd45aae735349028ab19ca6256964c20ec1d98af4e65c578bf4.webp",
+    "sha256": "4ee0363758a41bd45aae735349028ab19ca6256964c20ec1d98af4e65c578bf4",
+    "dimensions": "1315x660",
+    "caption": "Detail sistem peneduh luar louver vertikal dan overhang atap pada fasad rumah tropis modern yang melindungi bukaan kaca dari radiasi matahari langsung.",
+    "alt_text": "Detail sistem peneduh luar louver vertikal dan overhang atap pada fasad rumah tropis modern yang melindungi bukaan kaca dari radiasi matahari langsung."
+  },
+  "visual_items": [
+    {
+      "visual_id": "vis-artc-01-overhang-tritisan",
+      "slot_key": "inline_overhang_1",
+      "media_type": "photograph",
+      "priority": "essential",
+      "placement": {
+        "target_heading_text": "1. Overhang (Tritisan Atap): Peneduh Tetap yang Bebas Perawatan Mekanis",
+        "position": "after_heading"
+      },
+      "visual_purpose": "Memperlihatkan fungsi tritisan atap beton menaungi bukaan lantai dari matahari bersudut tinggi tengah hari serta memberikan perlindungan dari tempias air hujan.",
+      "visual_brief": {
+        "prompt_indonesian": "Foto arsitektur rumah tropis kontemporer di Indonesia memperlihatkan tritisan atap dak beton lebar menjorok di atas deretan jendela kaca, menghasilkan bidang bayangan teduh di bawah matahari siang tropis, detail kusen terlindung rapi, tanpa teks atau watermark.",
+        "storytelling_class": "PRACTICAL_DETAIL",
+        "aspect_ratio": "16:9",
+        "intended_width": 1200,
+        "intended_height": 675
+      },
+      "caption": "Tritisan atap beton menaungi jendela lantai atas dari matahari bersudut tinggi di siang hari sekaligus melindungi kusen dari tempias hujan.",
+      "alt_text": "Tritisan atap beton lebar menjorok di atas deretan jendela kaca rumah tropis modern menghasilkan bidang bayangan teduh.",
+      "asset_id": "ast_df285e6bc14bca59f72a2635",
+      "review_status": "AVAILABLE_LOCAL_CANDIDATE",
+      "storage_key": "media/images/df285e6bc14bca59f72a26354858c6d67146e7feb125ebaaca4b8dcb58094e12.webp",
+      "public_url": "/media/images/df285e6bc14bca59f72a26354858c6d67146e7feb125ebaaca4b8dcb58094e12.webp",
+      "sha256": "df285e6bc14bca59f72a26354858c6d67146e7feb125ebaaca4b8dcb58094e12",
+      "dimensions": "1200x675"
+    },
+    {
+      "visual_id": "vis-artc-02-louver-vertical",
+      "slot_key": "inline_louver_1",
+      "media_type": "photograph",
+      "priority": "essential",
+      "placement": {
+        "target_heading_text": "2. Louver (Kisi-Kisi): Menyaring Silau Tanpa Mematikan Aliran Udara",
+        "position": "after_heading"
+      },
+      "visual_purpose": "Menunjukkan kisi-kisi bilah vertikal aluminium yang menyaring terik matahari condong rendah dari arah barat sembari tetap meloloskan udara dan cahaya alami.",
+      "visual_brief": {
+        "prompt_indonesian": "Foto eksterior bukaan jendela lantai dua rumah tropis dengan kisi-kisi bilah vertikal aluminium warna abu-abu gelap, menyaring sinar matahari sore dari sisi barat dengan bayangan teratur di dinding dalam, sirkulasi udara tetap terbuka, foto nyata tanpa CGI.",
+        "storytelling_class": "COMPARATIVE_VISUAL",
+        "aspect_ratio": "16:9",
+        "intended_width": 1200,
+        "intended_height": 675
+      },
+      "caption": "Kisi-kisi bilah horizontal efektif meredam matahari tengah hari dari atas, sementara bilah vertikal memotong sudut datang matahari condong miring dari samping.",
+      "alt_text": "Komposisi kisi-kisi bilah horizontal di atas dan bilah vertikal di bawah menyaring sudut datang matahari tropis.",
+      "asset_id": "ast_2f14cb3080995f6398c1121b",
+      "review_status": "AVAILABLE_LOCAL_CANDIDATE",
+      "storage_key": "media/images/2f14cb3080995f6398c1121bc4b021b7f539f41be80a1f4d4dcdf67b289c6b54.webp",
+      "public_url": "/media/images/2f14cb3080995f6398c1121bc4b021b7f539f41be80a1f4d4dcdf67b289c6b54.webp",
+      "sha256": "2f14cb3080995f6398c1121bc4b021b7f539f41be80a1f4d4dcdf67b289c6b54",
+      "dimensions": "1200x675"
+    },
+    {
+      "visual_id": "vis-artc-03-awning-kanopi",
+      "slot_key": "inline_awning_1",
+      "media_type": "photograph",
+      "priority": "helpful",
+      "placement": {
+        "target_heading_text": "3. Awning atau Kanopi: Solusi Praktis untuk Rumah yang Sudah Dihuni",
+        "position": "after_heading"
+      },
+      "visual_purpose": "Memperlihatkan kanopi kantilever modern di atas jendela kamar tidur rumah eksisting dengan kemiringan pembuangan air hujan yang baik.",
+      "visual_brief": {
+        "prompt_indonesian": "Foto kanopi peneduh modern rangka aluminium hitam dengan penutup lembaran datar terpasang mandiri di atas jendela kamar tidur rumah tinggal eksisting, kemiringan aliran air terarah dengan talang rapi.",
+        "storytelling_class": "PRACTICAL_DETAIL",
+        "aspect_ratio": "16:9",
+        "intended_width": 1200,
+        "intended_height": 675
+      },
+      "caption": "Awning atau kanopi bukaan menjadi solusi peneduh tambahan yang praktis untuk rumah yang sudah dihuni tanpa merombak atap utama.",
+      "alt_text": "Kanopi awning eksterior terpasang rapi dengan kemiringan talang air di atas jendela kamar lantai dua rumah tinggal.",
+      "asset_id": "ast_c8bce911e3749b46fe1138c7",
+      "review_status": "AVAILABLE_LOCAL_CANDIDATE",
+      "storage_key": "media/images/c8bce911e3749b46fe1138c7b4be4ccd619718c0e50b32610f55a5774c3b7c17.webp",
+      "public_url": "/media/images/c8bce911e3749b46fe1138c7b4be4ccd619718c0e50b32610f55a5774c3b7c17.webp",
+      "sha256": "c8bce911e3749b46fe1138c7b4be4ccd619718c0e50b32610f55a5774c3b7c17",
+      "dimensions": "1200x675"
+    },
+    {
+      "visual_id": "vis-artc-04-secondary-facade-roster",
+      "slot_key": "inline_secondary_facade_1",
+      "media_type": "photograph",
+      "priority": "essential",
+      "placement": {
+        "target_heading_text": "4. Secondary Facade (Fasad Lapis Kedua): Pelindung untuk Bidang Dinding yang Luas",
+        "position": "after_heading"
+      },
+      "visual_purpose": "Memperlihatkan aplikasi secondary skin bata roster pada bidang fasad barat dengan rongga udara berventilasi yang memisahkan bidang peneduh dari dinding utama.",
+      "visual_brief": {
+        "prompt_indonesian": "Foto bidang fasad sekunder bata roster semen putih pada lantai dua rumah tropis menghadap barat, memperlihatkan celah rongga udara berventilasi antara roster dan dinding kaca di belakangnya.",
+        "storytelling_class": "TECHNICAL_EXPLANATION",
+        "aspect_ratio": "16:9",
+        "intended_width": 1200,
+        "intended_height": 675
+      },
+      "caption": "Fasad lapis kedua berbahan bata roster menciptakan kantong udara berventilasi di depan dinding utama, melindungi ruangan dari panas radiasi matahari sore.",
+      "alt_text": "Fasad lapis kedua bata roster semen putih dengan rongga udara berventilasi di depan dinding kaca rumah tropis.",
+      "asset_id": "ast_249e45facdce285adeebabca",
+      "review_status": "AVAILABLE_LOCAL_CANDIDATE",
+      "storage_key": "media/images/249e45facdce285adeebabca57721a665d25304cc912217ac4a7d8b2e286a483.webp",
+      "public_url": "/media/images/249e45facdce285adeebabca57721a665d25304cc912217ac4a7d8b2e286a483.webp",
+      "sha256": "249e45facdce285adeebabca57721a665d25304cc912217ac4a7d8b2e286a483",
+      "dimensions": "1200x675"
+    }
+  ]
+}

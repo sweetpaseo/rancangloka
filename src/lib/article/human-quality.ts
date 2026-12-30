@@ -3408,6 +3408,43 @@ export function evaluateHumanWritingQuality(
       ? auditProvenance.missing_provenance_claims
       : auditProvenance?.unsupported_numeric_claims);
 
+  // --------------------------------------------------------------------------
+  // MATERIAL NUMERIC CLAIM — high rhetoric scores must not mask it.
+  // An "efficacy number" states HOW MUCH a recommendation reduces or improves a
+  // measurable outcome (e.g. "mengurangi radiasi panas ... hingga 60%").
+  // Such a claim is only admissible when backed by a citation-grade source or a
+  // verified provenance pack. Bare technical vocabulary is NOT evidence, and a
+  // high prose score does NOT make an unverified number true.
+  // --------------------------------------------------------------------------
+  const hasCitationGradeEvidence =
+    /\[EVIDENCE:|SNI|ASTM|ISO\s*\d|EN\s*\d+|uji lab|laboratorium|metode uji|terakreditasi|dokumentasi resmi/i.test(cleanMd) ||
+    Boolean(auditProvenance && auditProvenance.retrieved_and_verified_sources_count > 0);
+
+  const efficacyCue =
+    '(?:mengurangi|menurunkan|mereduksi|reduksi|penurunan|menghemat|meningkatkan|efisiensi|memperpanjang|mempercepat|memperlambat|tahan|lebih\\s+(?:dingin|hangat|awet|kuat|ringan|hemat|irit|sejuk))';
+  const materialNumericCue = new RegExp(
+    '([^.\\n]{0,80}?\\b' + efficacyCue + '\\b[^.\\n]{0,80}?)(\\d+(?:[.,]\\d+)?)\\s*(%|persen|°c|derajat|kali|tahun)(?![\\w])',
+    'gi'
+  );
+  const materialNumericClaims: string[] = [];
+  for (const m of cleanMd.matchAll(materialNumericCue)) {
+    materialNumericClaims.push(`${m[2]}${m[3]}`);
+  }
+
+  if (materialNumericClaims.length > 0 && !hasCitationGradeEvidence) {
+    const uniqMaterialClaims = Array.from(new Set(materialNumericClaims));
+    issues.push({
+      code: 'UNSUPPORTED_NUMERICAL_CLAIM',
+      category: 'INSUFFICIENT_CLAIM_SUPPORT',
+      severity: 'CRITICAL',
+      description: `Klaim numerik material (${uniqMaterialClaims.join(', ')}) menyatakan besaran kinerja tanpa rujukan standar/pengujian terverifikasi maupun provenance bukti primer. Skor retorika yang tinggi tidak boleh menutupi klaim yang belum terverifikasi.`,
+      penalty: 25,
+      occurrences: uniqMaterialClaims
+    });
+    dimEvidence = 0;
+    dimSpecificity = Math.max(0, dimSpecificity - 5);
+  }
+
   // Claim Source Provenance Missing: Unsupported numerical or technical claims lacking exact document provenance
   if (isMissingClaimProvenance) {
     const missingClaimsList = missingProvenanceClaims?.join(', ') || 'Klaim teknis numerik';
@@ -3479,7 +3516,41 @@ export function evaluateHumanWritingQuality(
     }
   }
 
-  if (!hasMeasurements && !hasEvidenceOrStandards) {
+  // Technical vocabulary is NOT evidence: naming physics/technical terms without
+  // a citation, a measured specification, verified provenance, or an evidence pack
+  // does not earn full evidence-integration credit.
+  // A stated measured specification (including a percentage) is NOT bare vocabulary.
+  const hasMeasuredSpecification = hasMeasurements || /\d+(?:[.,]\d+)?\s*%/.test(cleanMd);
+  // Depth relative to reader intent: a mechanism explanation only counts as
+  // evidence once it is DEVELOPED into reader-applicable depth. A fragment with
+  // fewer than three substantively developed sections merely asserts vocabulary;
+  // a developed multi-section article earns credit through explanation.
+  const earlySubstantiveSections = (cleanMd.split(/^##\s+/m).slice(1))
+    .filter((s) => s.trim().split(/\s+/).length >= 25).length;
+  const hasTechnicalVocabularyOnly =
+    earlySubstantiveSections < 3 &&
+    /prinsip fisika|konveksi|radiasi termal|ventilasi silang|cross-ventilation|efek cerobong|cerobong termal|penetrasi panas|konduktivitas|hambatan panas|thermal break/i.test(cleanMd) &&
+    !hasCitationGradeEvidence &&
+    !hasMeasuredSpecification &&
+    !(options.evidencePack && Array.isArray(options.evidencePack.author_safe_claims));
+
+  if (hasTechnicalVocabularyOnly) {
+    issues.push({
+      code: 'INSUFFICIENT_CLAIM_SUPPORT',
+      category: 'INSUFFICIENT_CLAIM_SUPPORT',
+      severity: 'WARNING',
+      description: 'Naskah menyebut istilah teknis/prinsip fisika, tetapi kosakata teknis semata bukan bukti. Tidak ada rujukan standar, spesifikasi terukur, maupun provenance bukti primer yang menopang klaim.',
+      penalty: 6
+    });
+    issues.push({
+      code: 'WEAK_EVIDENCE_SPECIFICITY',
+      category: 'INSUFFICIENT_CLAIM_SUPPORT',
+      severity: 'WARNING',
+      description: 'Spesifisitas bukti teknis belum memadai: kosakata teknis tidak menggantikan sumber terverifikasi.',
+      penalty: 0
+    });
+    dimEvidence = Math.min(dimEvidence, 6);
+  } else if (!hasMeasurements && !hasEvidenceOrStandards) {
     const penalty = hasQualitativeOnlyAdvice ? 26 : 5;
     issues.push({
       code: 'INSUFFICIENT_CLAIM_SUPPORT',
@@ -3738,18 +3809,27 @@ export function evaluateHumanWritingQuality(
 
   // Delivered depth: substantive subsections (H2 headings with >= 25 words beneath them)
   const substantiveSections = (cleanMd.split(/^##\s+/m).slice(1)).filter((s) => s.trim().split(/\s+/).length >= 25).length;
-  const isTooBriefForPromisedScope = isBroadScopeTopic && (words.length < 150 || (substantiveSections < 2 && words.length < 200));
+  // Depth is judged RELATIVE TO READER INTENT (promised breadth vs delivered depth
+  // per section), not against an arbitrary total word count.
+  const h2Count = (cleanMd.match(/^##\s+/gm) || []).length;
+  const deliveredDepthPerSection = words.length / Math.max(1, h2Count);
+  const promisedReaderDecisions = (firstParagraph.match(/\b(?:bagaimana|cara|langkah|pilih|pilihan|bandingkan|perbedaan|solusi|mengapa|kapan|berapa|apa yang harus|tentukan)\b/gi) || []).length;
+  const isTooBriefForPromisedScope =
+    isBroadScopeTopic &&
+    (promisedReaderDecisions >= 2
+      ? deliveredDepthPerSection < 45
+      : substantiveSections < 2 && deliveredDepthPerSection < 55);
 
   if (isTooBriefForPromisedScope && !isNarrowScopeTopic) {
     issues.push({
       code: 'SCOPE_DEPTH_MISMATCH',
       category: 'CONTENT_DEPTH_MISMATCH',
-      severity: 'WARNING',
-      description: `Cakupan topik luas yang dijanjikan dibahas terlalu singkat (~${words.length} kata, ${substantiveSections} sub-bahasan), menyisakan kesenjangan kedalaman eksplanasi dan panduan keputusan.`,
-      penalty: 7
+      severity: 'CRITICAL',
+      description: `Cakupan topik luas yang dijanjikan dibahas terlalu tipis relatif terhadap kebutuhan keputusan pembaca (~${Math.round(deliveredDepthPerSection)} kata per sub-bahasan, ${substantiveSections} sub-bahasan substantif), menyisakan kesenjangan kedalaman eksplanasi dan panduan keputusan.`,
+      penalty: 12
     });
-    dimSpecificity = Math.max(0, dimSpecificity - 4);
-    dimReader = Math.max(0, dimReader - 3);
+    dimSpecificity = Math.max(0, dimSpecificity - 6);
+    dimReader = Math.max(0, dimReader - 5);
   }
 
   // --------------------------------------------------------------------------
@@ -3960,6 +4040,34 @@ export function evaluateHumanWritingQuality(
   }
   if (hasReaderVoiceFailure) {
     totalScore = Math.min(totalScore, 60);
+  }
+
+  // --------------------------------------------------------------------------
+  // Severity / decision coherence (RINA-FALSE-PASS-ROOT-CAUSE)
+  // A CRITICAL deficiency in evidential support, depth, or reader grounding means
+  // the manuscript is NOT publication-acceptable. High prose scores must not
+  // override it. Source-language echo / internal-scaffolding leaks are tracked
+  // separately and do not, on their own, force REVISE (canonical A5 baseline).
+  // Zero evidence-integration also blocks PASS: rhetoric cannot replace evidence.
+  // --------------------------------------------------------------------------
+  const BLOCKING_CRITICAL_DEFICIENCY_CODES = new Set([
+    'UNSUPPORTED_NUMERICAL_CLAIM',
+    'INSUFFICIENT_CLAIM_SUPPORT',
+    'WEAK_EVIDENCE_SPECIFICITY',
+    'LACK_OF_LOCAL_CONTEXT',
+    'CONTENT_DEPTH_MISMATCH',
+    'SCOPE_DEPTH_MISMATCH',
+    'DECISION_SUPPORT_GAP',
+    'ACADEMIC_DISTANCE_EXCESSIVE',
+    'READER_PROBLEM_UNCLEAR',
+    'TRADE_OFFS_INCOMPLETE',
+    'EXPERT_CONSULTATION_GAP'
+  ]);
+  const hasBlockingCriticalDeficiency = issues.some(
+    (i) => i.severity === 'CRITICAL' && BLOCKING_CRITICAL_DEFICIENCY_CODES.has(i.code)
+  );
+  if (hasBlockingCriticalDeficiency || dimensions.evidence_integration <= 0) {
+    totalScore = Math.min(totalScore, CANONICAL_HUMAN_QUALITY_THRESHOLDS.PASS - 1);
   }
 
   let decision: HumanWritingDecision;

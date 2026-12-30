@@ -5,15 +5,8 @@ import { getDb, getAllArticles, getAllCategories, getSiteSettings } from '../../
 import { getResponsiveImageAttrs } from '../../lib/image';
 
 const { category } = Astro.params;
-const db = await getDb(Astro.locals);
 
-const [allArticles, categories, siteSettings] = await Promise.all([
-  getAllArticles(db, 100, 0, 'published'),
-  getAllCategories(db),
-  getSiteSettings(db)
-]);
-
-// Atlas V2 & HGTV slug aliases to canonical DB category slugs
+// Atlas V2 & HGTV slug aliases to canonical DB category slugs (301 Permanent Redirect before D1 query)
 const CATEGORY_ALIASES: Record<string, string> = {
   'material': 'material-finishing',
   'renovasi': 'arsitektur-renovasi',
@@ -21,18 +14,28 @@ const CATEGORY_ALIASES: Record<string, string> = {
   'taman-outdoor': 'eksterior-lanskap'
 };
 
-const resolvedCategorySlug = (category && CATEGORY_ALIASES[category]) ? CATEGORY_ALIASES[category] : category;
+if (category && CATEGORY_ALIASES[category]) {
+  const targetSlug = CATEGORY_ALIASES[category];
+  const search = Astro.url.search || '';
+  return Astro.redirect(`/category/${targetSlug}${search}`, 301);
+}
+
+const resolvedCategorySlug = category || '';
+const db = await getDb(Astro.locals);
+
+const [filteredArticles, categories, siteSettings] = await Promise.all([
+  resolvedCategorySlug
+    ? getAllArticles(db, 200, 0, 'published', { category: resolvedCategorySlug })
+    : Promise.resolve([]),
+  getAllCategories(db),
+  getSiteSettings(db)
+]);
 
 const currentCategory = categories.find((c) => c.slug === resolvedCategorySlug || c.slug === category);
-const filteredArticles = allArticles.filter((a) =>
-  a.category_slug === resolvedCategorySlug ||
-  a.category_slug === category ||
-  (currentCategory && a.category_id === currentCategory.id)
-);
 
 const breadcrumbItems = [
   { name: 'Beranda', url: '/' },
-  { name: currentCategory?.name || 'Kategori', url: `/category/${category}` }
+  { name: currentCategory?.name || 'Kategori', url: `/category/${currentCategory?.slug || category}` }
 ];
 
 function resolveCategoryCardImage(url?: string | null): string | null {
@@ -49,6 +52,7 @@ function resolveCategoryCardImage(url?: string | null): string | null {
 <BaseLayout
   title={`Kategori: ${currentCategory?.name || 'Arsip'}`}
   description={currentCategory?.description || `Kumpulan artikel dan panduan desain seputar ${currentCategory?.name || category}.`}
+  canonicalUrl={`${siteSettings.site_url || 'https://rancangloka.com'}/category/${currentCategory?.slug || category}`}
   categories={categories}
   siteSettings={siteSettings}
 >
@@ -80,8 +84,7 @@ function resolveCategoryCardImage(url?: string | null): string | null {
           {c.name}
         </a>
       ))}
-      <a href="/solusi" class="text-[var(--primary)] font-bold">✦ Solusi</a>
-      <a href="/komparasi">Komparasi</a>
+      <a href="/explore" class="text-[var(--primary)] font-bold">Semua Arsip →</a>
     </div>
 
     <!-- 4. Articles Grid (Atlas T02 Story Cards) -->

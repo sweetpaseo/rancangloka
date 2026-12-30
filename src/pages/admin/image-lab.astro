@@ -1,0 +1,1013 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { SUPPORTED_LAB_MODELS, loadImageLabRuns } from '../../lib/media/image-lab-service.ts';
+
+const initialRuns = loadImageLabRuns().slice(0, 10);
+---
+
+<AdminLayout title="Image Lab — Evaluasi Komparasi Model AI">
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-8">
+    
+    <!-- Header Section -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 pb-5">
+      <div>
+        <div class="flex items-center gap-3">
+          <h1 class="text-2xl font-bold tracking-tight text-slate-900">Image Lab V1</h1>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700 ring-1 ring-inset ring-blue-700/10">
+            <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+            Eksperimental & Terisolasi
+          </span>
+          <span class="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-600/20">
+            AUTO_PUBLISH: OFF
+          </span>
+        </div>
+        <p class="mt-1 text-sm text-slate-500">
+          Laboratorium komparasi kualitas visual arsitektur: Kling Image 3.0 vs Kling Image 4.0 vs Seedream 5.0 Pro secara berdampingan.
+        </p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="#history-section" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50">
+          <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Histori Evaluasi ({initialRuns.length})
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Lab Card -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      
+      <!-- Mode Toggle -->
+      <div class="flex items-center justify-between pb-6 border-b border-slate-100">
+        <div class="flex items-center gap-1 rounded-xl bg-slate-100 p-1">
+          <button
+            type="button"
+            id="tab-mode-comparison"
+            class="rounded-lg px-4 py-2 text-xs font-bold transition shadow-xs bg-white text-slate-900"
+          >
+            Side-by-Side (2 Model)
+          </button>
+          <button
+            type="button"
+            id="tab-mode-single"
+            class="rounded-lg px-4 py-2 text-xs font-medium text-slate-600 hover:text-slate-900 transition"
+          >
+            Single Model
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Dry Run Switch -->
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="dry-run-toggle" class="sr-only peer" checked>
+            <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+            <span class="ml-2.5 text-xs font-semibold text-slate-700">Simulasi Dry-Run (Biaya $0.00)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Quick Preset Architectural Prompts -->
+      <div class="pt-5 space-y-2">
+        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider">Preset Prompt Arsitektural RancangLoka</label>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="preset-btn rounded-lg bg-slate-50 border border-slate-200 px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-100 transition" data-prompt="Plafon drop ceiling ruang tamu minimalis dengan aksen indirect lighting LED warm white 3000K, pertemuan sambungan kompon rapi, bayangan celah tali air doff alami, interior rumah tropis modern Indonesia.">
+            🏡 Plafon Drop Ceiling & Indirect Warm White
+          </button>
+          <button type="button" class="preset-btn rounded-lg bg-slate-50 border border-slate-200 px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-100 transition" data-prompt="Dinding bata plesteran dengan cat menggelembung dan retak mikro akibat kelembapan kapiler air tanah (rising damp), ketinggian 30cm dari lantai plint keramik, detail tekstur rembes basah realistis.">
+            💧 Dinding Rembes & Cat Menggelembung
+          </button>
+          <button type="button" class="preset-btn rounded-lg bg-slate-50 border border-slate-200 px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-100 transition" data-prompt="Balkon sempit townhouse lebar 3 meter, railing besi hollow hitam doff 40x40mm dengan handrail kayu kamper, lantai semen ekspos bertekstur anti-slip, pot tanaman monstera dan pencahayaan sore hari.">
+            🌿 Balkon Townhouse & Railing Hollow
+          </button>
+          <button type="button" class="preset-btn rounded-lg bg-slate-50 border border-slate-200 px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-100 transition" data-prompt="Pintu geser kaca frame aluminium hitam membuka ke taman inner court void vertikal, saringan floor drain stainless steel di antara batu kerikil sungai hitam, pantulan cahaya alami open-to-sky.">
+            ☀️ Pintu Geser Kaca & Void Inner Court
+          </button>
+        </div>
+      </div>
+
+      <!-- Form Inputs -->
+      <div class="mt-5 space-y-5">
+        <div>
+          <label for="lab-prompt" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+            Prompt Arsitektural (Bahasa Indonesia / Inggris)
+          </label>
+          <textarea
+            id="lab-prompt"
+            rows="3"
+            class="block w-full rounded-xl border border-slate-300 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+            placeholder="Tuliskan deskripsi detail elemen arsitektur, tekstur material (kayu, semen, gipsum), pencahayaan, dan sudut pandang..."
+          >Plafon drop ceiling ruang tamu minimalis dengan aksen indirect lighting LED warm white 3000K, pertemuan sambungan kompon rapi, bayangan celah tali air doff alami, interior rumah tropis modern Indonesia.</textarea>
+        </div>
+
+        <!-- Optional Negative Prompt -->
+        <div>
+          <details class="group">
+            <summary class="text-xs font-semibold text-slate-500 cursor-pointer hover:text-slate-800 transition">
+              + Opsi Negative Prompt (Klik untuk membuka)
+            </summary>
+            <div class="mt-2">
+              <input
+                type="text"
+                id="lab-negative-prompt"
+                class="block w-full rounded-lg border border-slate-200 p-2.5 text-xs text-slate-800 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                placeholder="cartoon, 3d render, anime, over-saturated, blurry, deformed furniture, unrealistic reflection"
+                value="cartoon, 3d render, anime, plastic look, low quality, warped architectural lines, distorted perspective"
+              />
+            </div>
+          </details>
+        </div>
+
+        <!-- Selectors Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 pt-2">
+          
+          <!-- Model A -->
+          <div>
+            <label for="model-a-select" class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center justify-between">
+              <span>Model A (Utama)</span>
+              <span id="badge-model-a" class="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">API AKTIF</span>
+            </label>
+            <select
+              id="model-a-select"
+              class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+            >
+              <option value="kling-v3" selected>Kling Image 3.0 (Kling AI)</option>
+              <option value="kling-v4">Kling Image 4.0 (Kling AI)</option>
+              <option value="bytedance/seedream/v5/pro/text-to-image">Seedream 5.0 Pro (fal.ai)</option>
+            </select>
+            <p id="model-a-price-hint" class="mt-1 text-[11px] text-slate-500">Estimasi: $0.0280 USD (2K)</p>
+          </div>
+
+          <!-- Model B (Comparison) -->
+          <div id="model-b-container">
+            <label for="model-b-select" class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center justify-between">
+              <span>Model B (Komparator)</span>
+              <span id="badge-model-b" class="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">API AKTIF</span>
+            </label>
+            <select
+              id="model-b-select"
+              class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+            >
+              <option value="bytedance/seedream/v5/pro/text-to-image" selected>Seedream 5.0 Pro (fal.ai)</option>
+              <option value="kling-v3">Kling Image 3.0 (Kling AI)</option>
+              <option value="kling-v4">Kling Image 4.0 (Kling AI)</option>
+            </select>
+            <p id="model-b-price-hint" class="mt-1 text-[11px] text-slate-500">Estimasi: $0.0675 USD (2K)</p>
+          </div>
+
+          <!-- Aspect Ratio -->
+          <div>
+            <label for="aspect-ratio-select" class="block text-xs font-bold text-slate-700 mb-1.5">
+              Aspect Ratio
+            </label>
+            <select
+              id="aspect-ratio-select"
+              class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+            >
+              <option value="16:9" selected>16:9 (Landscape Standar RancangLoka)</option>
+              <option value="1:1">1:1 (Persegi)</option>
+              <option value="4:3">4:3 (Landscape Klasik)</option>
+              <option value="9:16">9:16 (Portrait / Story)</option>
+              <option value="21:9">21:9 (Ultrawide Cinematic)</option>
+            </select>
+          </div>
+
+          <!-- Resolution -->
+          <div>
+            <label for="resolution-select" class="block text-xs font-bold text-slate-700 mb-1.5">
+              Resolusi Render
+            </label>
+            <select
+              id="resolution-select"
+              class="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+            >
+              <option value="1k">1K (Ekonomis / Cepat)</option>
+              <option value="2k" selected>2K (Standar Editorial)</option>
+              <option value="4k">4K (Detail Ultra - Kling Only)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Cost Calculation & Action Bar -->
+        <div class="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl bg-slate-50 p-4 border border-slate-200">
+          <div class="space-y-0.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-600 uppercase tracking-wide">Estimasi Biaya:</span>
+              <span id="cost-display" class="text-base font-extrabold text-blue-600">$0.0000 USD</span>
+              <span id="cost-dry-tag" class="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">DRY-RUN MODE</span>
+            </div>
+            <p id="cost-note" class="text-[11px] text-slate-500">
+              Simulasi aktif: Tidak ada panggilan API berbayar dan tidak mengurangi saldo kuota.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            id="btn-generate"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600/30 transition disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <svg id="generate-spinner" class="hidden h-4 w-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span id="btn-generate-text">Bandingkan Hasil</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Live Execution Status Banner (hidden by default) -->
+    <div id="status-banner" class="hidden rounded-xl border border-blue-200 bg-blue-50/70 p-4">
+      <div class="flex items-center gap-3">
+        <div class="h-2.5 w-2.5 rounded-full bg-blue-600 animate-pulse"></div>
+        <div>
+          <p id="status-banner-title" class="text-xs font-bold text-blue-900">Sedang Memproses Generasi Gambar...</p>
+          <p id="status-banner-desc" class="text-[11px] text-blue-700">Menghubungi provider server-side, menunggu polling hasil render, dan mengamankan aset ke staging storage.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error Banner (hidden by default) -->
+    <div id="error-banner" class="hidden rounded-xl border border-rose-200 bg-rose-50 p-4">
+      <div class="flex items-start gap-3">
+        <span class="text-rose-600 font-bold text-base leading-none">⚠️</span>
+        <div>
+          <p id="error-banner-title" class="text-xs font-bold text-rose-900">Terjadi Kesalahan</p>
+          <p id="error-banner-desc" class="text-xs text-rose-700 mt-0.5 leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison Results View (Dynamic) -->
+    <div id="results-section" class="space-y-4 hidden">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h2 class="text-base font-bold text-slate-900">Hasil Evaluasi Visual</h2>
+        <span id="result-run-id" class="text-xs font-mono text-slate-500">Run ID: -</span>
+      </div>
+
+      <!-- Result Grid (1 or 2 Columns) -->
+      <div id="results-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+
+    <!-- History & Saved Evaluations Section -->
+    <div id="history-section" class="space-y-4 pt-6 border-t border-slate-200">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Histori Evaluasi & Catatan Kualitas</h2>
+          <p class="text-xs text-slate-500">Daftar perbandingan kualitas arsitektur yang pernah dijalankan di Image Lab.</p>
+        </div>
+        <button
+          type="button"
+          id="btn-refresh-history"
+          class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-xs"
+        >
+          Muat Ulang Histori
+        </button>
+      </div>
+
+      <div id="history-list" class="space-y-3">
+        {initialRuns.length === 0 ? (
+          <div class="rounded-xl border border-dashed border-slate-200 p-8 text-center">
+            <p class="text-xs text-slate-500 font-medium">Belum ada histori generasi di Image Lab. Silakan mulai uji coba pertama di atas.</p>
+          </div>
+        ) : (
+          initialRuns.map((run) => (
+            <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-xs hover:border-slate-300 transition space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-2">
+                <div class="flex items-center gap-2">
+                  <span class="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-mono font-bold text-slate-700">{run.run_id}</span>
+                  <span class="text-xs font-semibold text-slate-800">{run.mode === 'comparison' ? 'Side-by-Side (2 Model)' : 'Single Model'}</span>
+                  {run.is_dry_run && (
+                    <span class="rounded bg-emerald-50 text-emerald-700 px-1.5 py-0.5 text-[10px] font-bold">DRY-RUN</span>
+                  )}
+                </div>
+                <div class="flex items-center gap-3 text-[11px] text-slate-500">
+                  <span>Biaya: ${run.total_cost_usd.toFixed(4)} USD</span>
+                  <span>•</span>
+                  <span>{new Date(run.created_at).toLocaleString('id-ID')}</span>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-600 line-clamp-2 italic">"{run.prompt}"</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                {run.results.map((res) => (
+                  <div class="flex items-center gap-3 rounded-lg border border-slate-100 bg-slate-50/50 p-2.5">
+                    <img
+                      src={res.thumbnail_url || res.url}
+                      alt={res.model_name}
+                      class="h-16 w-24 rounded object-cover border border-slate-200 bg-slate-200"
+                      loading="lazy"
+                    />
+                    <div class="min-w-0 flex-1 space-y-1">
+                      <p class="text-xs font-bold text-slate-800 truncate">{res.model_name}</p>
+                      <p class="text-[11px] text-slate-500">
+                        {res.resolution.toUpperCase()} • ${(res.cost_usd || 0).toFixed(4)} • {(res.latency_ms / 1000).toFixed(1)}s
+                      </p>
+                      {res.rating ? (
+                        <div class="flex items-center gap-1.5 text-[11px] text-amber-600 font-semibold">
+                          <span>★ {res.rating.overall_editorial}/5</span>
+                          <span class="text-slate-400">•</span>
+                          <span class="text-slate-500 font-normal truncate max-w-[150px]">{res.rating.notes || 'Tervalidasi'}</span>
+                        </div>
+                      ) : (
+                        <span class="text-[10px] text-slate-400 italic">Belum dirating</span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-lg">
+          ⚠️
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Konfirmasi Biaya Generasi</h3>
+          <p class="text-xs text-slate-500">Generasi nyata akan memotong saldo API provider.</p>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-slate-100 bg-slate-50 p-3.5 space-y-2 text-xs text-slate-700">
+        <div class="flex justify-between">
+          <span class="font-medium text-slate-500">Model A:</span>
+          <span id="modal-model-a" class="font-bold text-slate-800">-</span>
+        </div>
+        <div id="modal-row-b" class="flex justify-between">
+          <span class="font-medium text-slate-500">Model B:</span>
+          <span id="modal-model-b" class="font-bold text-slate-800">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="font-medium text-slate-500">Resolusi:</span>
+          <span id="modal-res" class="font-bold text-slate-800">-</span>
+        </div>
+        <div class="border-t border-slate-200 pt-2 flex justify-between font-extrabold text-slate-900">
+          <span>Total Estimasi Biaya:</span>
+          <span id="modal-total-cost" class="text-blue-600">$0.0000 USD</span>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-slate-500 italic">
+        * Biaya ini bersifat independen dan TIDAK memotong pagu anggaran artikel editorial pilot.
+      </p>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button
+          type="button"
+          id="btn-modal-cancel"
+          class="rounded-xl border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+        >
+          Batalkan
+        </button>
+        <button
+          type="button"
+          id="btn-modal-confirm"
+          class="rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700 transition"
+        >
+          Ya, Eksekusi Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex flex-col p-4">
+    <div class="flex items-center justify-between pb-3 text-white">
+      <div class="flex items-center gap-3">
+        <span id="lightbox-title" class="text-sm font-bold">Preview Gambar</span>
+        <span id="lightbox-meta" class="text-xs text-slate-400"></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a id="lightbox-download-link" href="#" download class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-white/20 transition">
+          Unduh Asli
+        </a>
+        <button type="button" id="btn-close-lightbox" class="rounded-lg bg-white/10 p-1.5 text-white hover:bg-white/20 transition">
+          ✕
+        </button>
+      </div>
+    </div>
+    <div class="flex-1 flex items-center justify-center overflow-auto p-2">
+      <img id="lightbox-img" src="" alt="Full Preview" class="max-h-full max-w-full rounded-lg shadow-2xl object-contain border border-slate-800" />
+    </div>
+  </div>
+
+</AdminLayout>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    let currentMode = 'comparison';
+    let currentRunData = null;
+
+    // Elements
+    const tabComp = document.getElementById('tab-mode-comparison');
+    const tabSingle = document.getElementById('tab-mode-single');
+    const modelBContainer = document.getElementById('model-b-container');
+    const modelASelect = document.getElementById('model-a-select');
+    const modelBSelect = document.getElementById('model-b-select');
+    const aspectSelect = document.getElementById('aspect-ratio-select');
+    const resSelect = document.getElementById('resolution-select');
+    const dryRunToggle = document.getElementById('dry-run-toggle');
+    const promptArea = document.getElementById('lab-prompt');
+    const negativePromptInput = document.getElementById('lab-negative-prompt');
+    const costDisplay = document.getElementById('cost-display');
+    const costDryTag = document.getElementById('cost-dry-tag');
+    const costNote = document.getElementById('cost-note');
+    const btnGenerate = document.getElementById('btn-generate');
+    const btnGenerateText = document.getElementById('btn-generate-text');
+    const generateSpinner = document.getElementById('generate-spinner');
+    const statusBanner = document.getElementById('status-banner');
+    const errorBanner = document.getElementById('error-banner');
+    const errorBannerTitle = document.getElementById('error-banner-title');
+    const errorBannerDesc = document.getElementById('error-banner-desc');
+    const resultsSection = document.getElementById('results-section');
+    const resultsGrid = document.getElementById('results-grid');
+    const resultRunId = document.getElementById('result-run-id');
+
+    // Modal elements
+    const confirmModal = document.getElementById('confirm-modal');
+    const btnModalCancel = document.getElementById('btn-modal-cancel');
+    const btnModalConfirm = document.getElementById('btn-modal-confirm');
+    const modalModelA = document.getElementById('modal-model-a');
+    const modalModelB = document.getElementById('modal-model-b');
+    const modalRowB = document.getElementById('modal-row-b');
+    const modalRes = document.getElementById('modal-res');
+    const modalTotalCost = document.getElementById('modal-total-cost');
+
+    // Lightbox elements
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxMeta = document.getElementById('lightbox-meta');
+    const lightboxDownloadLink = document.getElementById('lightbox-download-link');
+    const btnCloseLightbox = document.getElementById('btn-close-lightbox');
+
+    function updateButtonLabel() {
+      if (btnGenerate.disabled) return;
+      btnGenerateText.textContent = currentMode === 'comparison' ? 'Bandingkan Hasil' : 'Generate Gambar';
+    }
+
+    function generateFallbackDryRunSvg(modelName, modelId, width, height, resolution) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+        <defs>
+          <pattern id="grid_${modelId}" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#334155" stroke-width="1" stroke-opacity="0.3"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="#0f172a"/>
+        <rect width="100%" height="100%" fill="url(#grid_${modelId})"/>
+        <rect x="40" y="40" width="${width - 80}" height="${height - 80}" rx="16" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="8 8"/>
+        <rect x="${(width - 340) / 2}" y="${height / 2 - 120}" width="340" height="44" rx="10" fill="#f59e0b"/>
+        <text x="${width / 2}" y="${height / 2 - 92}" fill="#78350f" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="900" text-anchor="middle" letter-spacing="1">⚠️ SIMULASI — BUKAN HASIL AI</text>
+        <text x="${width / 2}" y="${height / 2 - 30}" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="bold" text-anchor="middle">${modelName}</text>
+        <text x="${width / 2}" y="${height / 2 + 15}" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="16" text-anchor="middle">${width} x ${height} px • ${resolution.toUpperCase()} • 16:9</text>
+        <text x="${width / 2}" y="${height / 2 + 65}" fill="#10b981" font-family="monospace" font-size="18" font-weight="bold" text-anchor="middle">$0.0000 USD (Dry-Run Simulation)</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // Mode Toggle Logic
+    tabComp.addEventListener('click', () => {
+      currentMode = 'comparison';
+      tabComp.classList.add('bg-white', 'text-slate-900', 'font-bold', 'shadow-xs');
+      tabComp.classList.remove('text-slate-600', 'font-medium');
+      tabSingle.classList.remove('bg-white', 'text-slate-900', 'font-bold', 'shadow-xs');
+      tabSingle.classList.add('text-slate-600', 'font-medium');
+      modelBContainer.classList.remove('hidden');
+      updateButtonLabel();
+      updatePriceEstimate();
+    });
+
+    tabSingle.addEventListener('click', () => {
+      currentMode = 'single';
+      tabSingle.classList.add('bg-white', 'text-slate-900', 'font-bold', 'shadow-xs');
+      tabSingle.classList.remove('text-slate-600', 'font-medium');
+      tabComp.classList.remove('bg-white', 'text-slate-900', 'font-bold', 'shadow-xs');
+      tabComp.classList.add('text-slate-600', 'font-medium');
+      modelBContainer.classList.add('hidden');
+      updateButtonLabel();
+      updatePriceEstimate();
+    });
+
+    // Preset prompts
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.getAttribute('data-prompt');
+        if (p) promptArea.value = p;
+      });
+    });
+
+    // Price recalculation & availability inspection
+    async function updatePriceEstimate() {
+      const modelA = modelASelect.value;
+      const modelB = modelBSelect.value;
+      const res = resSelect.value;
+      const isDry = dryRunToggle.checked;
+
+      const badgeA = document.getElementById('badge-model-a');
+      const badgeB = document.getElementById('badge-model-b');
+      const hintA = document.getElementById('model-a-price-hint');
+      const hintB = document.getElementById('model-b-price-hint');
+
+      if (modelA === 'kling-v4') {
+        if (badgeA) {
+          badgeA.textContent = 'API AKTIF';
+          badgeA.className = 'rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700';
+        }
+        if (hintA) hintA.textContent = 'Estimasi: $0.0420 USD (2K) • Dedicated Endpoint';
+      } else if (modelA === 'kling-v3') {
+        if (badgeA) {
+          badgeA.textContent = 'API AKTIF';
+          badgeA.className = 'rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700';
+        }
+        if (hintA) hintA.textContent = 'Estimasi: $0.0280 USD (2K) • Resmi Tersedia';
+      } else {
+        if (badgeA) {
+          badgeA.textContent = 'API AKTIF';
+          badgeA.className = 'rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700';
+        }
+        if (hintA) hintA.textContent = 'Estimasi: $0.0675 USD (2K) • Resmi Tersedia';
+      }
+
+      if (modelB === 'kling-v4') {
+        if (badgeB) {
+          badgeB.textContent = 'API AKTIF';
+          badgeB.className = 'rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700';
+        }
+        if (hintB) hintB.textContent = 'Estimasi: $0.0420 USD (2K) • Dedicated Endpoint';
+      } else if (modelB === 'kling-v3') {
+        if (badgeB) {
+          badgeB.textContent = 'API AKTIF';
+          badgeB.className = 'rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700';
+        }
+        if (hintB) hintB.textContent = 'Estimasi: $0.0280 USD (2K) • Resmi Tersedia';
+      } else {
+        if (badgeB) {
+          badgeB.textContent = 'API AKTIF';
+          badgeB.className = 'rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700';
+        }
+        if (hintB) hintB.textContent = 'Estimasi: $0.0675 USD (2K) • Resmi Tersedia';
+      }
+
+      if (isDry) {
+        costDisplay.textContent = '$0.0000 USD';
+        costDryTag.classList.remove('hidden');
+        costNote.textContent = 'Simulasi aktif: Tidak ada panggilan API berbayar dan tidak mengurangi saldo kuota.';
+        btnGenerate.disabled = false;
+        return;
+      }
+
+      costDryTag.classList.add('hidden');
+      costNote.textContent = 'Mode Produksi/Berbayar: Biaya akan didebit dari provider saat eksekusi.';
+      btnGenerate.disabled = false;
+
+      try {
+        const resEst = await fetch('/api/admin/image-lab/estimate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model_a: modelA,
+            model_b: modelB,
+            resolution: res,
+            mode: currentMode
+          })
+        });
+        const data = await resEst.json();
+        if (data.status === 'success') {
+          costDisplay.textContent = `$${data.total_estimated_cost_usd.toFixed(4)} USD`;
+        }
+      } catch (err) {
+        console.warn('Failed estimating price:', err);
+      }
+    }
+
+    [modelASelect, modelBSelect, resSelect, dryRunToggle].forEach(el => {
+      el.addEventListener('change', updatePriceEstimate);
+    });
+
+    updatePriceEstimate();
+
+    // Generate Click
+    btnGenerate.addEventListener('click', () => {
+      const prompt = promptArea.value.trim();
+      if (prompt.length < 5) {
+        alert('Prompt arsitektur wajib diisi minimal 5 karakter.');
+        return;
+      }
+
+      const isDry = dryRunToggle.checked;
+      if (isDry) {
+        executeGeneration(false);
+      } else {
+        // Open confirmation modal
+        modalModelA.textContent = modelASelect.options[modelASelect.selectedIndex].text;
+        if (currentMode === 'comparison') {
+          modalRowB.classList.remove('hidden');
+          modalModelB.textContent = modelBSelect.options[modelBSelect.selectedIndex].text;
+        } else {
+          modalRowB.classList.add('hidden');
+        }
+        modalRes.textContent = resSelect.value.toUpperCase();
+        modalTotalCost.textContent = costDisplay.textContent;
+        confirmModal.classList.remove('hidden');
+      }
+    });
+
+    btnModalCancel.addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+    });
+
+    btnModalConfirm.addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+      executeGeneration(true);
+    });
+
+    // Execute Generation
+    async function executeGeneration(isConfirmed) {
+      const prompt = promptArea.value.trim();
+      const negPrompt = negativePromptInput ? negativePromptInput.value.trim() : '';
+      const modelA = modelASelect.value;
+      const modelB = currentMode === 'comparison' ? modelBSelect.value : undefined;
+      const aspectRatio = aspectSelect.value;
+      const resolution = resSelect.value;
+      const isDry = dryRunToggle.checked;
+
+      // Reset error state
+      if (errorBanner) {
+        errorBanner.classList.add('hidden');
+        errorBannerDesc.textContent = '';
+      }
+
+      // Loading state
+      btnGenerate.disabled = true;
+      generateSpinner.classList.remove('hidden');
+      btnGenerateText.textContent = 'Memproses Render...';
+      statusBanner.classList.remove('hidden');
+      resultsSection.classList.add('hidden');
+
+      try {
+        const resp = await fetch('/api/admin/image-lab/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt,
+            negative_prompt: negPrompt,
+            model_a: modelA,
+            model_b: modelB,
+            aspect_ratio: aspectRatio,
+            resolution,
+            mode: currentMode,
+            confirmed: isConfirmed,
+            dry_run: isDry
+          })
+        });
+
+        const data = await resp.json();
+        if (data.status !== 'success') {
+          throw new Error(data.message || 'Gagal mengeksekusi generasi Image Lab.');
+        }
+
+        currentRunData = data;
+        renderResults(data);
+      } catch (err) {
+        console.error('Image Lab Generation Error:', err);
+
+        // Client-side fallback specifically for dry-run simulation
+        if (isDry) {
+          const resA_name = modelASelect.options[modelASelect.selectedIndex].text;
+          const resB_name = currentMode === 'comparison' && modelB ? modelBSelect.options[modelBSelect.selectedIndex].text : '';
+          const results = [
+            {
+              model_id: modelA,
+              model_name: resA_name,
+              url: generateFallbackDryRunSvg(resA_name, modelA, 1280, 720, resolution),
+              width: 1280,
+              height: 720,
+              aspect_ratio: aspectRatio,
+              resolution: resolution,
+              cost_usd: 0,
+              latency_ms: 600,
+              sha256: 'sim_' + modelA + '_' + Date.now().toString(16),
+              byte_size: 4200,
+              status: 'completed',
+              created_at: new Date().toISOString()
+            }
+          ];
+          if (currentMode === 'comparison' && modelB) {
+            results.push({
+              model_id: modelB,
+              model_name: resB_name,
+              url: generateFallbackDryRunSvg(resB_name, modelB, 1280, 720, resolution),
+              width: 1280,
+              height: 720,
+              aspect_ratio: aspectRatio,
+              resolution: resolution,
+              cost_usd: 0,
+              latency_ms: 750,
+              sha256: 'sim_' + modelB + '_' + Date.now().toString(16),
+              byte_size: 4300,
+              status: 'completed',
+              created_at: new Date().toISOString()
+            });
+          }
+          const simulatedData = {
+            status: 'success',
+            run_id: 'dry_' + Date.now().toString(36),
+            mode: currentMode,
+            dry_run: true,
+            results
+          };
+          currentRunData = simulatedData;
+          renderResults(simulatedData);
+        } else {
+          // Visible error banner in production/paid mode
+          if (errorBanner) {
+            errorBannerTitle.textContent = 'Gagal Mengeksekusi Generasi';
+            errorBannerDesc.textContent = err.message || 'Terjadi kesalahan saat memproses generasi gambar.';
+            errorBanner.classList.remove('hidden');
+            errorBanner.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            alert(`Error: ${err.message}`);
+          }
+        }
+      } finally {
+        btnGenerate.disabled = false;
+        generateSpinner.classList.add('hidden');
+        updateButtonLabel();
+        statusBanner.classList.add('hidden');
+      }
+    }
+
+    // Render results
+    function renderResults(runData) {
+      resultRunId.textContent = `Run ID: ${runData.run_id}`;
+      resultsGrid.innerHTML = '';
+
+      if (runData.results.length === 1) {
+        resultsGrid.className = 'grid grid-cols-1 max-w-2xl mx-auto gap-6';
+      } else {
+        resultsGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-6';
+      }
+
+      runData.results.forEach((res, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4';
+
+        const isSimulation = res.cost_usd === 0 || runData.dry_run || dryRunToggle.checked;
+
+        card.innerHTML = `
+          <!-- Simulation Notice Badge if Dry-Run -->
+          ${isSimulation ? `
+            <div class="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 flex items-center justify-between text-amber-900">
+              <span class="text-xs font-bold flex items-center gap-1.5">
+                <span>⚠️</span>
+                <span>SIMULASI — BUKAN HASIL AI</span>
+              </span>
+              <span class="rounded bg-amber-200/80 px-2 py-0.5 text-[10px] font-mono font-bold">$0.0000 USD</span>
+            </div>
+          ` : ''}
+
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <span class="rounded bg-blue-50 text-blue-700 px-2 py-0.5 text-xs font-bold mr-1.5 uppercase">${idx === 0 ? 'Model A' : 'Model B'}</span>
+              <span class="text-sm font-bold text-slate-900">${res.model_name}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-mono text-slate-700 font-bold">${(res.latency_ms / 1000).toFixed(1)}s</span>
+              <span class="rounded bg-emerald-50 text-emerald-700 px-2 py-0.5 text-[11px] font-mono font-bold">$${(res.cost_usd || 0).toFixed(4)}</span>
+            </div>
+          </div>
+
+          <!-- Image Preview -->
+          <div class="relative group rounded-xl overflow-hidden border border-slate-200 bg-slate-900 flex items-center justify-center cursor-pointer result-img-trigger" data-idx="${idx}">
+            <img src="${res.url}" alt="${res.model_name}" loading="eager" width="1280" height="720" class="w-full h-auto max-h-[420px] object-contain transition duration-200 group-hover:scale-[1.01]" />
+            <div class="absolute inset-0 bg-slate-900/20 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-2">
+              <span class="rounded-lg bg-white/90 backdrop-blur-xs px-3 py-1.5 text-xs font-bold text-slate-900 shadow">
+                🔍 Klik untuk Zoom / Fullscreen
+              </span>
+            </div>
+          </div>
+
+          <!-- Specs Meta -->
+          <div class="grid grid-cols-3 gap-2 text-center text-[11px] bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+            <div>
+              <span class="text-slate-400 block">Dimensi</span>
+              <span class="font-bold text-slate-700">${res.width}x${res.height} px</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block">Rasio</span>
+              <span class="font-bold text-slate-700">${res.aspect_ratio}</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block">Ukuran File</span>
+              <span class="font-bold text-slate-700">${(res.byte_size / 1024).toFixed(1)} KB</span>
+            </div>
+          </div>
+
+          <!-- Model Provenance Identity (Task 4) -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-[11px] space-y-1 font-mono">
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400">Model Diminta:</span>
+              <span class="font-bold text-slate-800">${res.requested_model_id || res.model_id}</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400">Model Provider:</span>
+              <span class="font-bold text-blue-700">${res.actual_provider_model || res.model_id}</span>
+            </div>
+            ${res.provider_task_id ? `
+              <div class="flex justify-between items-center text-[10px] text-slate-500">
+                <span class="text-slate-400">Task/Req ID:</span>
+                <span class="truncate max-w-[200px] text-slate-700" title="${res.provider_task_id}">${res.provider_task_id}</span>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Actions & Download -->
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[10px] font-mono text-slate-400 truncate max-w-[220px]" title="${res.sha256}">SHA: ${res.sha256.slice(0, 16)}...</span>
+            <a href="${res.url}" download="${res.model_id}_${runData.run_id}.png" target="_blank" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+              💾 Unduh Asli
+            </a>
+          </div>
+
+          <!-- Rating & Notes Evaluation Form -->
+          <div class="rounded-xl border border-slate-100 bg-slate-50/70 p-4 space-y-3.5">
+            <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Evaluasi Kualitas Redaksi</h4>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block text-slate-600 font-medium mb-1">Fotorealisme:</label>
+                <select class="rating-photorealism w-full rounded-lg border border-slate-200 bg-white p-1.5 text-xs">
+                  <option value="5">★★★★★ (5 - Luar Biasa)</option>
+                  <option value="4" selected>★★★★☆ (4 - Sangat Bagus)</option>
+                  <option value="3">★★★☆☆ (3 - Cukup)</option>
+                  <option value="2">★★☆☆☆ (2 - Kurang)</option>
+                  <option value="1">★☆☆☆☆ (1 - Buruk)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-slate-600 font-medium mb-1">Akurasi Arsitektur:</label>
+                <select class="rating-tech w-full rounded-lg border border-slate-200 bg-white p-1.5 text-xs">
+                  <option value="5">★★★★★ (5 - Presisi)</option>
+                  <option value="4" selected>★★★★☆ (4 - Sesuai Standar)</option>
+                  <option value="3">★★★☆☆ (3 - Ada Distorsi Minor)</option>
+                  <option value="2">★★☆☆☆ (2 - Struktur Rusak)</option>
+                  <option value="1">★☆☆☆☆ (1 - Sangat Keliru)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-slate-600 font-medium mb-1">Adherensi Prompt:</label>
+                <select class="rating-prompt w-full rounded-lg border border-slate-200 bg-white p-1.5 text-xs">
+                  <option value="5" selected>★★★★★ (5 - Lengkap)</option>
+                  <option value="4">★★★★☆ (4 - Hampir Lengkap)</option>
+                  <option value="3">★★★☆☆ (3 - Sebagian Elemen Hilang)</option>
+                  <option value="2">★★☆☆☆ (2 - Beda Jauh)</option>
+                  <option value="1">★☆☆☆☆ (1 - Tidak Nyambung)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-slate-600 font-medium mb-1">Realisme Material:</label>
+                <select class="rating-material w-full rounded-lg border border-slate-200 bg-white p-1.5 text-xs">
+                  <option value="5">★★★★★ (5 - Alami/Doff)</option>
+                  <option value="4" selected>★★★★☆ (4 - Tekstur Baik)</option>
+                  <option value="3">★★★☆☆ (3 - Sedikit Plastik)</option>
+                  <option value="2">★★☆☆☆ (2 - Sangat Plastik/CGI)</option>
+                  <option value="1">★☆☆☆☆ (1 - Palsu)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-slate-600 font-medium text-xs mb-1">Overall Editorial Quality:</label>
+              <select class="rating-overall w-full rounded-lg border border-slate-200 bg-white p-1.5 text-xs">
+                <option value="5">★★★★★ (5 - Layak Terbit Langsung)</option>
+                <option value="4" selected>★★★★☆ (4 - Bagus dengan Catatan)</option>
+                <option value="3">★★★☆☆ (3 - Perlu Ditingkatkan)</option>
+                <option value="2">★★☆☆☆ (2 - Tidak Layak)</option>
+                <option value="1">★☆☆☆☆ (1 - Ditolak Mentah)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-slate-600 font-medium text-xs mb-1">Catatan Evaluator:</label>
+              <textarea rows="2" class="rating-notes w-full rounded-lg border border-slate-200 bg-white p-2 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-600" placeholder="Komentar spesifik mengenai bayangan, sambungan material, atau cacat visual..."></textarea>
+            </div>
+
+            <div class="flex justify-end pt-1">
+              <button
+                type="button"
+                class="btn-save-rating rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-slate-800 transition"
+                data-run-id="${runData.run_id}"
+                data-model-id="${res.model_id}"
+              >
+                Simpan Rating
+              </button>
+            </div>
+          </div>
+        `;
+
+        resultsGrid.appendChild(card);
+      });
+
+      // Bind lightbox click triggers
+      document.querySelectorAll('.result-img-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const idx = parseInt(trigger.getAttribute('data-idx'), 10);
+          const item = runData.results[idx];
+          if (item) {
+            lightboxImg.src = item.url;
+            lightboxTitle.textContent = item.model_name;
+            lightboxMeta.textContent = `${item.width}x${item.height} • ${item.resolution.toUpperCase()} • ${item.aspect_ratio}`;
+            lightboxDownloadLink.href = item.url;
+            lightboxDownloadLink.download = `${item.model_id}_${runData.run_id}.png`;
+            lightboxModal.classList.remove('hidden');
+          }
+        });
+      });
+
+      // Bind Rating save buttons
+      document.querySelectorAll('.btn-save-rating').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const runId = btn.getAttribute('data-run-id');
+          const modelId = btn.getAttribute('data-model-id');
+          const parent = btn.closest('.rounded-xl');
+
+          const photorealism = parent.querySelector('.rating-photorealism').value;
+          const technical_accuracy = parent.querySelector('.rating-tech').value;
+          const prompt_adherence = parent.querySelector('.rating-prompt').value;
+          const material_realism = parent.querySelector('.rating-material').value;
+          const overall_editorial = parent.querySelector('.rating-overall').value;
+          const notes = parent.querySelector('.rating-notes').value;
+
+          btn.disabled = true;
+          btn.textContent = 'Menyimpan...';
+
+          try {
+            const resp = await fetch('/api/admin/image-lab/rating', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                run_id: runId,
+                model_id: modelId,
+                photorealism,
+                technical_accuracy,
+                prompt_adherence,
+                material_realism,
+                overall_editorial,
+                notes
+              })
+            });
+            const data = await resp.json();
+            if (data.status === 'success') {
+              btn.textContent = '✅ Tersimpan!';
+              setTimeout(() => {
+                btn.disabled = false;
+                btn.textContent = 'Simpan Ulang';
+              }, 2000);
+            } else {
+              throw new Error(data.message || 'Gagal menyimpan');
+            }
+          } catch (err) {
+            alert(`Gagal menyimpan rating: ${err.message}`);
+            btn.disabled = false;
+            btn.textContent = 'Simpan Rating';
+          }
+        });
+      });
+
+      resultsSection.classList.remove('hidden');
+      resultsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Lightbox close
+    btnCloseLightbox.addEventListener('click', () => {
+      lightboxModal.classList.add('hidden');
+    });
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) {
+        lightboxModal.classList.add('hidden');
+      }
+    });
+
+    // Refresh history
+    const btnRefreshHistory = document.getElementById('btn-refresh-history');
+    btnRefreshHistory.addEventListener('click', () => {
+      window.location.reload();
+    });
+  });
+</script>

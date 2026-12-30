@@ -10,7 +10,12 @@ const [categories, siteSettings, articles] = await Promise.all([
   getAllArticles(db, 20, 0, 'published')
 ]);
 
-const activeProblem = Astro.url.searchParams.get('problem') || 'panas';
+const rawQ = Astro.url.searchParams.get('q');
+const problemParam = Astro.url.searchParams.get('problem');
+if (rawQ && !problemParam) {
+  return Astro.redirect('/solusi', 301);
+}
+const activeProblem = problemParam || 'panas';
 
 const problems = [
   {
@@ -46,7 +51,7 @@ const problems = [
     relevantLinks: [
       { title: 'Perbedaan Atap Metal dan Genteng Beton untuk Rumah Tropis', url: '/perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis' },
       { title: 'Memilih Sistem Shading Luar Rumah Tropis', url: '/memilih-sistem-shading-luar-rumah-tropis' },
-      { title: 'Ventilasi Alami Rumah Tropis Tanpa AC', url: '/search?q=ventilasi' }
+      { title: 'Menata Denah Rumah Lebar 5-6 Meter agar Sejuk dan Tidak Pengap', url: '/menata-denah-rumah-lebar-5-6-meter-solusi-sirkulasi-bukaan-ruang-tengah-tidak-pengap' }
     ]
   },
   {
@@ -80,8 +85,8 @@ const problems = [
       }
     ],
     relevantLinks: [
-      { title: 'Eksplorasi Ide & Tata Letak Ruang Keluarga', url: '/category/ruang' },
-      { title: 'Panduan Renovasi Rumah Bertahap', url: '/category/renovasi' }
+      { title: 'Eksplorasi Ide & Tata Letak Ruang Keluarga', url: '/category/interior-design' },
+      { title: 'Panduan Renovasi Rumah Bertahap', url: '/category/arsitektur-renovasi' }
     ]
   },
   {
@@ -162,11 +167,16 @@ const breadcrumbItems = [
   { name: 'Beranda', url: '/' },
   { name: 'Problem Solver', url: '/solusi' }
 ];
+
+// Feature temporarily hidden from public indexing while under refinement
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 ---
 
 <BaseLayout
   title="Problem Solver: Diagnosa Masalah Hunian Berbasis Bukti"
   description="Identifikasi keluhan rumah: panas, sempit, lembap, atau bising. Kenali akar penyebab fisik dan langkah perbaikan bertahap yang masuk akal."
+  canonicalUrl={`${siteSettings.site_url || 'https://rancangloka.com'}/solusi`}
+  robotsDirective="noindex, nofollow"
   categories={categories}
   siteSettings={siteSettings}
 >
@@ -194,6 +204,7 @@ const breadcrumbItems = [
         return (
           <a
             href={`/solusi?problem=${p.id}`}
+            rel="nofollow"
             class={`p-5 rounded-lg border transition text-center block ${
               isActive
                 ? 'bg-[var(--wash)] border-[var(--lemon)] shadow-xs'

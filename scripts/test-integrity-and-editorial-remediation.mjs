@@ -337,21 +337,38 @@ Pilihlah atap spandek vs genteng pasir sesuai kebutuhanmu.`;
 });
 
 // ----------------------------------------------------------------------------
-// Test 12: Unauthorized paid inference or publication is REJECTED (Fail-Closed)
+// Test 12: Unauthorized paid inference is REJECTED before any transport
 // ----------------------------------------------------------------------------
 testAsync('T12: Provider fails closed if unconfigured or unauthorized', async () => {
-  const unauthProvider = new EditorialLlmProvider({
+  // Contract split made explicit: without a credential nothing can be dispatched
+  // (CONFIG_MISSING), and with a credential but no valid grant nothing may be
+  // dispatched either (AUTHORITATIVE_PAID_AUTHORIZATION_REQUIRED, zero transport).
+  const unconfiguredProvider = new EditorialLlmProvider({
     provider: 'sumopod',
-    apiKey: '', // No key
+    apiKey: '',
     endpoint: 'https://ai.sumopod.com/v1/chat/completions'
   });
 
-  const res = await unauthProvider.generate({
+  const unconfigured = await unconfiguredProvider.generate({
     messages: [{ role: 'user', content: 'Test unauthorized call' }]
   });
+  assert.equal(unconfigured.success, false, 'Must fail closed without API key');
+  assert.equal(unconfigured.errorCategory, 'CONFIG_MISSING');
 
-  assert.equal(res.success, false, 'Must fail closed without API key');
-  assert.equal(res.errorCategory, 'CONFIG_MISSING', 'Must classify as CONFIG_MISSING');
+  let transportCalls = 0;
+  const unauthenticatedProvider = new EditorialLlmProvider({
+    provider: 'sumopod',
+    apiKey: 'test-credential-placeholder',
+    endpoint: 'https://ai.sumopod.com/v1/chat/completions',
+    fetchFn: async () => { transportCalls++; return new Response('{}', { status: 200 }); }
+  });
+
+  const unauthenticated = await unauthenticatedProvider.generate({
+    messages: [{ role: 'user', content: 'Test unauthorized call' }]
+  });
+  assert.equal(unauthenticated.success, false, 'Must fail closed without an Owner grant');
+  assert.equal(unauthenticated.errorCategory, 'AUTHORITATIVE_PAID_AUTHORIZATION_REQUIRED', 'Authorization must be rejected before transport');
+  assert.equal(transportCalls, 0, 'Zero paid dispatches without authorization');
 });
 
 setTimeout(() => {

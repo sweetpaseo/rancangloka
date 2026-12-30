@@ -1,0 +1,45 @@
+{
+  "article_id": 4,
+  "canonical_slug": "perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis",
+  "proposed_title": "Atap Metal vs Genteng Beton: Mana yang Cocok untuk Rumah Tropis?",
+  "seo_metadata": {
+    "meta_title": "Atap Metal vs Genteng Beton: Mana yang Cocok untuk Rumah Tropis? | RancangLoka",
+    "meta_description": "Bingung memilih atap metal atau genteng beton? Simak perbandingan beban struktur SNI, kinerja termal siang-malam, peredam bising hujan, dan risiko bocor di iklim tropis.",
+    "focus_keyword": "atap metal vs genteng beton",
+    "secondary_keywords": [
+      "perbedaan atap metal dan genteng beton",
+      "atap rumah tropis",
+      "beban genteng beton SNI 1727:2020",
+      "atap metal peredam panas insulasi"
+    ],
+    "canonical_url": "https://rancangloka.com/perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis",
+    "reading_time_minutes": 6,
+    "category_id": 3,
+    "category_slug": "arsitektur-renovasi",
+    "author_id": 3,
+    "author_name": "RancangLoka Editorial Desk"
+  },
+  "semantic_internal_links": {
+    "plane_a_dynamic_support_module": [
+      {
+        "target_slug": "memilih-sistem-shading-luar-rumah-tropis",
+        "target_title": "Memilih Sistem Shading Luar untuk Rumah Tropis: Overhang, Louver, Awning, atau Secondary Facade?",
+        "relationship_type": "RELATED_PROBLEM",
+        "reader_reason": "Setelah menentukan penutup atap, pelajari bagaimana sistem peneduh luar (overhang dan tritisan) melindungi bukaan dinding dari tempias hujan dan radiasi matahari langsung."
+      },
+      {
+        "target_slug": "cat-eksterior-tahan-cuaca-tropis-dinding-luar",
+        "target_title": "Cat Dinding Eksterior Tahan Cuaca Tropis",
+        "relationship_type": "RELATED_MATERIAL",
+        "reader_reason": "Pahami ketahanan pelapis selubung bangunan terhadap kelembapan tinggi dan sinar ultraviolet di iklim tropis."
+      }
+    ],
+    "plane_b_editorial_inline_proposals": [
+      {
+        "anchor_text": "lebar tritisan atap dan peneduh luar",
+        "target_slug": "memilih-sistem-shading-luar-rumah-tropis",
+        "context_paragraph": "Ventilasi rongga loteng dan perlindungan dinding samping dari tempias air hujan."
+      }
+    ]
+  }
+}

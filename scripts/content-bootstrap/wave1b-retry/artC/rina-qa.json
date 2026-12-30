@@ -1,0 +1,107 @@
+{
+  "knowledge_version": "RANCANGLOKA_EDITORIAL_KNOWLEDGE_V1",
+  "total_score": 65,
+  "decision": "HUMAN_WRITING_REWRITE",
+  "passed": false,
+  "dimensions": {
+    "sentence_rhythm": 20,
+    "specificity_detail": 15,
+    "contextual_relevance": 8,
+    "editorial_voice": 15,
+    "non_template_structure": 10,
+    "evidence_integration": 0,
+    "reader_perspective": 10,
+    "conclusion_originality": 5
+  },
+  "issues": [
+    {
+      "code": "LACK_OF_LOCAL_CONTEXT",
+      "category": "LACK_OF_LOCAL_CONTEXT",
+      "severity": "CRITICAL",
+      "description": "Kurang mengakar pada konteks iklim dan realitas hunian Indonesia (hujan tropis, panas sore, kelembapan, kondisi tukang/material lokal).",
+      "penalty": 7
+    },
+    {
+      "code": "CLAIM_SOURCE_PROVENANCE_MISSING",
+      "category": "INSUFFICIENT_CLAIM_SUPPORT",
+      "severity": "CRITICAL",
+      "description": "Klaim teknis tidak memiliki keterlacakan sumber bukti primer yang terverifikasi (RECOMMENDATION_DERIVED_FROM_BLOCKED_CLAIM: Rekomendasi 'CLM-768' diturunkan dari klaim 'CLM-001' yang diblokir untuk authoring (allowed_for_authoring = false)., RECOMMENDATION_DERIVED_FROM_BLOCKED_CLAIM: Rekomendasi 'CLM-768' diturunkan dari klaim 'CLM-003' yang diblokir untuk authoring (allowed_for_authoring = false).). Klaim numerik tanpa pembuktian persis tidak boleh lolos ke publikasi.",
+      "penalty": 25
+    },
+    {
+      "code": "INSUFFICIENT_CLAIM_SUPPORT",
+      "category": "INSUFFICIENT_CLAIM_SUPPORT",
+      "severity": "WARNING",
+      "description": "Naskah minim dasar klaim teknis terukur atau rujukan standar teknis konstruksi.",
+      "penalty": 5
+    },
+    {
+      "code": "WEAK_EVIDENCE_SPECIFICITY",
+      "category": "INSUFFICIENT_CLAIM_SUPPORT",
+      "severity": "WARNING",
+      "description": "Dasar klaim dan spesifisitas bukti teknis belum memadai.",
+      "penalty": 0
+    }
+  ],
+  "strong_areas": [
+    "Alur antar-paragraf mengalir alami tanpa ketergantungan frasa transisi klise",
+    "Bahasa mengalir asli dalam bahasa Indonesia tanpa struktur terjemahan kaku",
+    "Terminologi teknis konsisten sesuai standar kanonikal RancangLoka"
+  ],
+  "evaluated_by": "editorial_qa_primary",
+  "evaluated_at": "2026-10-06T14:31:15.116Z",
+  "attempt_count": 0,
+  "max_attempts": 2,
+  "rewrite_brief": {
+    "target_agent_id": "evidence_researcher_lead",
+    "supporting_agent_id": "content_writer_primary",
+    "supporting_agent_ids": [
+      "content_writer_primary"
+    ],
+    "reason": "HUMAN_WRITING_QUALITY",
+    "revision_reason": "RESEARCH_REQUIRED",
+    "quality_decision": "HUMAN_WRITING_REWRITE",
+    "quality_score": 65,
+    "quality_issue": "LACK_OF_LOCAL_CONTEXT",
+    "primary_quality_issue": "LACK_OF_LOCAL_CONTEXT",
+    "quality_issues": [
+      "LACK_OF_LOCAL_CONTEXT",
+      "CLAIM_SOURCE_PROVENANCE_MISSING",
+      "INSUFFICIENT_CLAIM_SUPPORT",
+      "WEAK_EVIDENCE_SPECIFICITY"
+    ],
+    "article_intent": "PROBLEM_SOLVING",
+    "article_id": "art_wave1b_artC",
+    "task_id": "wave1b_retry_artC_gap",
+    "attempt": 1,
+    "required_actions": [
+      "Kaitkan material/desain dengan iklim tropis Indonesia, kelembapan, curah hujan tinggi, atau realitas pemasangan lokal.",
+      "Lakukan verifikasi sumber bukti primer (dokumen, bab/pasal, edisi standar) atau kualifikasikan klaim numerik menjadi penjelasan kualitatif tanpa angka fiktif.",
+      "Sertakan rujukan standar konstruksi (SNI/ASTM), prinsip fisika hunian, atau metrik spesifikasi terukur untuk mendukung klaim.",
+      "Sertakan rujukan standar konstruksi (SNI/ASTM), prinsip fisika hunian, atau metrik spesifikasi terukur untuk mendukung klaim."
+    ],
+    "preserved_invariants": [
+      "Fakta riset teknis, angka spesifikasi, dan rujukan standar konstruksi (SNI/ASTM) tidak boleh diubah.",
+      "Dilarang mengarang testimoni personal palsu (\"kami sudah menguji\", \"berdasarkan pengalaman kami\") jika tidak ada bukti primer.",
+      "Kepatuhan Monetary Silence tetap berlaku mutlak (dilarang menebak harga tanpa riset terverifikasi)."
+    ],
+    "failing_sections": [
+      "Keterlacakan Sumber Bukti (Provenance)",
+      "Bukti & Fakta Teknis",
+      "Bukti & Fakta Teknis"
+    ]
+  },
+  "article_intent": "PROBLEM_SOLVING",
+  "article_intent_profile": {
+    "primary_intent": "PROBLEM_SOLVING",
+    "secondary_intents": [
+      "EXPLANATORY"
+    ],
+    "confidence": "HIGH",
+    "reasons": [
+      "Judul membingkai masalah atau solusi perbaikan",
+      "Subjudul membahas diagnosis atau solusi masalah",
+      "Judul mengindikasikan paparan konsep atau pemahaman"
+    ]
+  }
+}

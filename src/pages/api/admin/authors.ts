@@ -26,7 +26,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const slug = body.slug ? slugifyText(body.slug) : slugifyText(name);
     const role = body.role || 'Contributor';
     const bio = body.bio || '';
-    const avatar = body.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80';
+    const avatar = body.avatar || '/media/editorial/rancangloka-editorial-desk.svg';
     const social_links = JSON.stringify({
       twitter: body.twitter || '',
       linkedin: body.linkedin || '',

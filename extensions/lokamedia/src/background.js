@@ -539,6 +539,33 @@ if (chrome.windows?.onFocusChanged) {
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   const protocol = new MessageProtocol(storage);
   void protocol.handle(message, {
+    CHATGPT_FETCH_IMAGE_BYTES: async (request) => {
+      let originTab = sender?.tab || null;
+      if (!originTab && Number.isInteger(request?.tabId)) {
+        try { originTab = await chrome.tabs.get(request.tabId); } catch {}
+      }
+      if (sender?.id !== chrome.runtime.id || !originTab?.url || !originTab.url.startsWith('https://chatgpt.com/')) {
+        return { ok: false, error: 'IMAGE_FETCH_SOURCE_NOT_CHATGPT' };
+      }
+      let source;
+      try { source = new URL(String(request?.src || '')); } catch { return { ok: false, error: 'IMAGE_URL_INVALID' }; }
+      const allowedHost = source.hostname === 'chatgpt.com' || source.hostname === 'googleusercontent.com' || source.hostname.endsWith('.googleusercontent.com');
+      if (source.protocol !== 'https:' || !allowedHost) return { ok: false, error: 'IMAGE_HOST_NOT_PERMITTED', host: source.hostname };
+      try {
+        const response = await fetch(source.href, { credentials: source.hostname === 'chatgpt.com' ? 'include' : 'omit' });
+        if (!response.ok) return { ok: false, error: `IMAGE_HTTP_${response.status}`, host: source.hostname };
+        const blob = await response.blob();
+        if (!blob.type.startsWith('image/')) return { ok: false, error: 'IMAGE_RESPONSE_NOT_IMAGE', mime: blob.type };
+        if (blob.size > 25 * 1024 * 1024) return { ok: false, error: 'IMAGE_TOO_LARGE', size: blob.size };
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        let binary = '';
+        const chunkSize = 8192;
+        for (let i = 0; i < bytes.length; i += chunkSize) binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+        return { ok: true, data_url: `data:${blob.type};base64,${btoa(binary)}`, mime: blob.type, byte_size: blob.size };
+      } catch (error) {
+        return { ok: false, error: `IMAGE_FETCH_FAILED: ${String(error?.message || error)}`, host: source.hostname };
+      }
+    },
     STATUS: async (request) => {
       const stateBefore = await storage.readState();
       const isJobActive = isProviderExecutionInFlight(stateBefore);

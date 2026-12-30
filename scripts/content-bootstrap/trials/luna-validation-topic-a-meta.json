@@ -1,0 +1,20 @@
+{
+  "topic": "Topic A: Desain Japandi (Home & Living Inspiration)",
+  "model": "gpt-5.6-luna",
+  "provider": "sumopod",
+  "timestamp": "2026-10-22T17:06:46.307Z",
+  "latencyMs": 18686,
+  "wordCount": 1599,
+  "usage": {
+    "promptTokens": 1796,
+    "completionTokens": 2720,
+    "totalTokens": 4516
+  },
+  "generationParameters": {
+    "temperature": 0.6,
+    "maxTokens": 8000,
+    "timeoutMs": 180000
+  },
+  "factualVerificationStatus": "GROUNDED_CALIBRATED_BRIEF_V2",
+  "author": "Dewan Redaksi RancangLoka"
+}

@@ -1,0 +1,34 @@
+{
+  "ledger_version": "1.0.0",
+  "approval_id": "appr_artC_owner_final_20261027",
+  "article_id": 9,
+  "canonical_slug": "memilih-sistem-shading-luar-rumah-tropis",
+  "title": "Memilih Peneduh Luar untuk Rumah Tropis: Overhang, Louver, Awning, atau Secondary Facade?",
+  "approval_status": "APPROVED",
+  "approved_by": "Chief Editor / Owner",
+  "approved_role": "owner_editor_in_chief",
+  "approval_scope": "CONTENT_ONLY",
+  "publication_authorized": false,
+  "approved_content_file": "scripts/content-bootstrap/trials/article-c-owner-final-candidate.md",
+  "approved_content_hash": "3cc4b2e88274a65e3f1c7e2b274c85097cb192b2678fe32de4cd5d740221bbfe",
+  "content_metrics": {
+    "total_lines": 95,
+    "total_words": 1542,
+    "voice_level": "Warm Advisory / Kamu-Rumahmu"
+  },
+  "approved_featured_media": {
+    "asset_id": "ast_4ee0363758a41bd45aae7353",
+    "sha256": "4ee0363758a41bd45aae735349028ab19ca6256964c20ec1d98af4e65c578bf4",
+    "storage_key": "/media/images/4ee0363758a41bd45aae735349028ab19ca6256964c20ec1d98af4e65c578bf4.webp"
+  },
+  "visual_manifest_file": "scripts/content-bootstrap/manifests/article-c-visual-manifest.json",
+  "recorded_at": "2026-10-27T05:50:00.000Z",
+  "notes": "Owner editorial approval of final Article C candidate with 'kamu/rumahmu' voice adjustment. Content approved; publication held pending separate release authorization.",
+  "invariants_enforced": [
+    "AUTO_PUBLISH = OFF",
+    "ZERO_AUTOMATIC_PUBLICATION",
+    "CONTENT_HASH_CRYPTOGRAPHICALLY_BOUND",
+    "FEATURED_ASSET_BOUND",
+    "PRESERVE_ALL_PREVIOUS_EXPERIMENTS"
+  ]
+}

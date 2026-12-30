@@ -1,0 +1,87 @@
+[
+  {
+    "filename": "final5-assertion-ledger.json",
+    "byte_size": 55281,
+    "sha256": "496a16ff2607dedf8bfb6576c027c8462494ef56bda530211588fe9ef631e619"
+  },
+  {
+    "filename": "final5-author-safe-claims.json",
+    "byte_size": 55660,
+    "sha256": "e2fe362c2379e695015bb00bcc97c8a4ee6c91b63681cb5b0cd04312018a1af0"
+  },
+  {
+    "filename": "final5-candidate-lifecycle.json",
+    "byte_size": 12128,
+    "sha256": "c1591507f7080f4e0987aecdca6dcc37d380a11b3eb59fe83bc27a14e3eaefb2"
+  },
+  {
+    "filename": "final5-coverage-report.json",
+    "byte_size": 705,
+    "sha256": "543f84a73f4ee82db50e87a91a20a23c1fcab222c5dba545815b2d82b5497c15"
+  },
+  {
+    "filename": "final5-draft-envelope.json",
+    "byte_size": 11183,
+    "sha256": "e353a5898c3f2058b8bcf72b17de1353d97a8e927dd8519e51cf947ad2b3826b"
+  },
+  {
+    "filename": "final5-evidence-pack.json",
+    "byte_size": 752880,
+    "sha256": "59c4b55f1006330cec0d556b71e7ea25bf583b8587cd380662000d330ce567b6"
+  },
+  {
+    "filename": "final5-execution-trace.json",
+    "byte_size": 14839,
+    "sha256": "3a21eab77bad954c8294e909fa8d4ace35a0e62997066056a67d2906158cbf3b"
+  },
+  {
+    "filename": "final5-grounded-draft.md",
+    "byte_size": 8589,
+    "sha256": "479ade4a087bd9cb5d87af0b3ec2e02ef89523791e13d8ef926129eef6890e9f"
+  },
+  {
+    "filename": "final5-grounding-audit.json",
+    "byte_size": 71804,
+    "sha256": "5e2474745db06cf5a76ed66062b5f5b158ac51f8ef7a9057ccc44c6098209486"
+  },
+  {
+    "filename": "final5-joko-prompt-envelope.json",
+    "byte_size": 107640,
+    "sha256": "3f2d7a15440dcf5aae480facd2fdab7295d105ba432536aba48d39ab95f8a3c6"
+  },
+  {
+    "filename": "final5-meta.json",
+    "byte_size": 744,
+    "sha256": "c0fab414632612db0c8268dbc7b28250213dae347d884be58697e3a2ce64ed57"
+  },
+  {
+    "filename": "final5-prompt-leak-audit.json",
+    "byte_size": 387,
+    "sha256": "2dd21ff4bf29ca88365fc00205e66ffdbb01befa6f8de8649fb51771e82e3434"
+  },
+  {
+    "filename": "final5-raw-draft.md",
+    "byte_size": 8589,
+    "sha256": "479ade4a087bd9cb5d87af0b3ec2e02ef89523791e13d8ef926129eef6890e9f"
+  },
+  {
+    "filename": "final5-research-passes.json",
+    "byte_size": 1342,
+    "sha256": "1255d8239ad8eb460702b38241f744c530984890583ebe26edc48800c26a2f3f"
+  },
+  {
+    "filename": "final5-research-questions.json",
+    "byte_size": 2607,
+    "sha256": "72b2eb8c3d8800a23aed8700de1f581274b5b5bae3c452b538747e1cc8d2af3b"
+  },
+  {
+    "filename": "final5-source-acquisition.json",
+    "byte_size": 5700,
+    "sha256": "8aede8e00425428e705b7c425407035f177a1ec1e5adc89be9567501c978d9ee"
+  },
+  {
+    "filename": "final5-visitor-pain.json",
+    "byte_size": 4238,
+    "sha256": "2959cf5d5ec4c765eb244d086e178d4aa41aa40c77a3ba252a098391a2c95ecc"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "topic": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan?",
+  "primary_classification": "FINAL3_RESEARCH_INSUFFICIENT",
+  "human_review_gate": "EDITORIAL_FINAL3_HUMAN_REVIEW_REQUIRED",
+  "stage_reached": "TOPIC_ALIGNMENT_GATE",
+  "stop_reason": "RESEARCH_COVERAGE_INSUFFICIENT: Paket bukti hanya mencakup 3/6 pertanyaan riset (rasio 50%). Kategori belum terpenuhi: DIFFERENTIAL_DIAGNOSIS, LIMITATIONS_AND_FALSE_FIXES, ESCALATION_CONDITIONS.",
+  "safety_invariants": {
+    "automation_mode": "OFF",
+    "AUTO_PUBLISH": "OFF",
+    "publishingAuthority": 0
+  }
+}

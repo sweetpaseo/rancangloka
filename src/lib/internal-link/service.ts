@@ -28,6 +28,7 @@ import {
   type DiscoveryCandidate,
   type InternalLinkActionableState
 } from './types.ts';
+import { isQuarantined } from '../quarantine.ts';
 
 export const VALID_PILLAR_ROLES = PILLAR_ROLES;
 
@@ -629,6 +630,9 @@ export async function getActivePlaneALinks(
   const deduplicated: ResolvedPlaneALink[] = [];
 
   for (const row of rawResults) {
+    if (!row.target_slug || isQuarantined(row.target_slug)) {
+      continue;
+    }
     if (seenTargets.has(row.target_article_id)) {
       continue;
     }

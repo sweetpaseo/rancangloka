@@ -1,0 +1,530 @@
+---
+/**
+ * RancangLoka Hermes Mission Control — Individual Meeting Minutes Detail View
+ * Milestone: OLCI-MEETING-MINUTES-V1
+ * Route: /admin/mission-control/meetings/[meeting_id]
+ *
+ * Renders complete formal meeting minutes (Sections A through N) with copy & export capabilities.
+ */
+
+import AdminLayout from '../../../../layouts/AdminLayout.astro';
+import { getDb } from '../../../../lib/db.ts';
+import {
+  getMeetingRecord,
+  generateMarkdownMinutes,
+  formatWibTime,
+  calculateActualDuration,
+  translateMeetingType,
+  translateMeetingStatus,
+  translateProvenance
+} from '../../../../lib/editorial/meeting-manager.ts';
+import { seedHistoricalMeetingRecords } from '../../../../lib/editorial/meeting-seeds.ts';
+
+const env = (Astro.locals as any)?.runtime?.env || (globalThis as any).process?.env || {};
+const db = (await getDb(Astro.locals)) || env.DB || (Astro.locals as any)?.db;
+
+await seedHistoricalMeetingRecords(db);
+
+const { meeting_id } = Astro.params;
+const meeting = meeting_id ? getMeetingRecord(meeting_id) : null;
+
+if (!meeting) {
+  return Astro.redirect('/admin/mission-control/meetings');
+}
+
+const durationInfo = calculateActualDuration(meeting.actual_start_at, meeting.actual_end_at);
+const statusInfo = translateMeetingStatus(meeting.meeting_status);
+const fullMarkdown = generateMarkdownMinutes(meeting);
+---
+
+<AdminLayout title={`Notulen Rapat: ${meeting.title}`}>
+  <div class="space-y-6 pb-20 font-sans max-w-5xl mx-auto">
+
+    <!-- Top Action Navigation Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs">
+      <div class="flex items-center gap-2">
+        <a
+          href="/admin/mission-control/meetings"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition"
+        >
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+          <span>Daftar Notulen Rapat</span>
+        </a>
+        <span class="text-slate-300">•</span>
+        <span class="font-mono text-xs font-bold text-slate-500">{meeting.meeting_id}</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button
+          type="button"
+          id="btn-copy-minutes"
+          class="px-3.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-outfit font-bold transition flex items-center gap-1.5 shadow-2xs cursor-pointer"
+        >
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span id="copy-btn-text">Salin Markdown</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-download-md"
+          class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-xl text-xs font-outfit font-bold transition flex items-center gap-1.5 shadow-2xs cursor-pointer"
+        >
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Unduh .md</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-download-txt"
+          class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-xl text-xs font-outfit font-bold transition flex items-center gap-1.5 shadow-2xs cursor-pointer"
+        >
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span>Unduh .txt</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hidden Raw Markdown Storage for Client Copy & Export -->
+    <textarea id="raw-markdown-content" class="hidden">{fullMarkdown}</textarea>
+
+    <!-- Main Notulen Document Paper View -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm space-y-8 font-sans">
+      
+      <!-- Document Header -->
+      <div class="border-b-2 border-slate-900 pb-5 space-y-2">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-wider font-bold text-slate-500">
+            <span>RANCANGLOKA MEDIA</span>
+            <span>•</span>
+            <span>RISALAH & NOTULEN RESMI</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class={`text-[10px] font-mono uppercase font-bold px-2 py-0.5 rounded border ${statusInfo.badgeClass}`}>
+              {statusInfo.label}
+            </span>
+            <span class={`text-[10px] font-mono uppercase font-bold px-2 py-0.5 rounded border ${translateProvenance(meeting.provenance).badgeClass}`}>
+              {translateProvenance(meeting.provenance).label}
+            </span>
+          </div>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-outfit font-black text-slate-900 tracking-tight leading-tight">
+          {meeting.title}
+        </h1>
+        <div class="text-xs font-mono text-slate-500 pt-1">
+          ID Rapat: <strong class="text-indigo-700">{meeting.meeting_id}</strong> • Tanggal: {meeting.meeting_date} • Selesai: {formatWibTime(meeting.actual_end_at)}
+        </div>
+      </div>
+
+      <!-- SECTION A: IDENTITAS RAPAT -->
+      <section class="space-y-3">
+        <h2 class="text-sm font-mono uppercase font-black text-indigo-900 bg-indigo-50/70 border-l-4 border-indigo-600 px-3 py-1.5 rounded-r">
+          A. IDENTITAS RAPAT
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+          <div>
+            <div class="text-slate-400 font-mono text-[10px] uppercase font-bold">Jenis Pertemuan</div>
+            <div class="font-bold text-slate-800 mt-0.5">{translateMeetingType(meeting.meeting_type)}</div>
+          </div>
+          <div>
+            <div class="text-slate-400 font-mono text-[10px] uppercase font-bold">Durasi Aktual</div>
+            <div class="font-bold text-slate-800 font-mono mt-0.5">
+              {meeting.actual_duration_seconds === null && meeting.provenance === 'HISTORICAL_RECONSTRUCTION' ? 'Tanpa Timer Rapat (Rekonstruksi Dokumen Asinkron)' : durationInfo.formatted}
+            </div>
+          </div>
+          <div>
+            <div class="text-slate-400 font-mono text-[10px] uppercase font-bold">Waktu Mulai (WIB)</div>
+            <div class="font-mono text-slate-700 mt-0.5">{formatWibTime(meeting.actual_start_at)}</div>
+          </div>
+          <div>
+            <div class="text-slate-400 font-mono text-[10px] uppercase font-bold">Waktu Selesai (WIB)</div>
+            <div class="font-mono text-slate-700 mt-0.5">{formatWibTime(meeting.actual_end_at)}</div>
+          </div>
+          <div class="sm:col-span-2">
+            <div class="text-slate-400 font-mono text-[10px] uppercase font-bold">Pemicu Rapat (Trigger)</div>
+            <div class="text-slate-800 mt-0.5">{meeting.meeting_trigger}</div>
+          </div>
+          <div>
+            <div class="text-slate-400 font-mono text-[10px] uppercase font-bold">Inisiator</div>
+            <div class="font-bold text-slate-800 mt-0.5">{meeting.initiator_name}</div>
+          </div>
+          <div>
+            <div class="text-slate-400 font-mono text-[10px] uppercase font-bold">Pimpinan Rapat (Chair)</div>
+            <div class="font-bold text-slate-800 mt-0.5">{meeting.chair_name}</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION B: AGENDA & SASARAN -->
+      <section class="space-y-3">
+        <h2 class="text-sm font-mono uppercase font-black text-indigo-900 bg-indigo-50/70 border-l-4 border-indigo-600 px-3 py-1.5 rounded-r">
+          B. AGENDA & SASARAN RAPAT
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div class="border border-slate-200 rounded-xl p-4 bg-white space-y-2">
+            <h3 class="font-bold text-slate-900 font-outfit uppercase tracking-wider text-[11px]">Agenda Rapat</h3>
+            <ol class="space-y-1.5 pl-4 list-decimal text-slate-700">
+              {meeting.agenda.map(a => <li>{a}</li>)}
+            </ol>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-4 bg-white space-y-2">
+            <h3 class="font-bold text-slate-900 font-outfit uppercase tracking-wider text-[11px]">Sasaran / Objektif</h3>
+            <ul class="space-y-1.5 pl-4 list-disc text-slate-700">
+              {meeting.objectives.map(o => <li>{o}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION C: DAFTAR PESERTA -->
+      <section class="space-y-3">
+        <h2 class="text-sm font-mono uppercase font-black text-indigo-900 bg-indigo-50/70 border-l-4 border-indigo-600 px-3 py-1.5 rounded-r">
+          C. DAFTAR PESERTA RAPAT
+        </h2>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 border-b border-slate-200 font-mono text-[11px] uppercase text-slate-500 font-bold">
+              <tr>
+                <th class="p-3">Nama Staf</th>
+                <th class="p-3">Peran / Jabatan</th>
+                <th class="p-3">Departemen</th>
+                <th class="p-3">Peran Rapat</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              {meeting.participants.map(p => (
+                <tr>
+                  <td class="p-3 font-bold text-slate-900">
+                    {p.name} <span class="font-mono text-slate-400 font-normal">(@{p.id})</span>
+                  </td>
+                  <td class="p-3 text-slate-700">{p.role}</td>
+                  <td class="p-3 font-mono text-slate-600">{p.department}</td>
+                  <td class="p-3">
+                    <span class={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${p.id === meeting.chair_id || p.is_chair ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100 text-slate-700'}`}>
+                      {p.id === meeting.chair_id || p.is_chair ? 'Pimpinan Rapat' : 'Peserta Aktif'}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION D: MASALAH & KELUHAN STAF (UNVARNISHED) -->
+      <section class="space-y-3">
+        <h2 class="text-sm font-mono uppercase font-black text-amber-900 bg-amber-50/70 border-l-4 border-amber-600 px-3 py-1.5 rounded-r flex items-center justify-between">
+          <span>D. MASALAH YANG DIANGKAT & KELUHAN STAF</span>
+          <span class="text-[10px] font-mono text-amber-800">UNVARNISHED TRANSPARENCY</span>
+        </h2>
+        <div class="space-y-3 text-xs">
+          {meeting.issues_raised.length > 0 && (
+            <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60">
+              <h4 class="font-bold text-slate-800 mb-2 font-outfit uppercase tracking-wider text-[11px]">Masalah Portofolio / Sistem:</h4>
+              <ul class="space-y-1.5 list-disc pl-4 text-slate-700">
+                {meeting.issues_raised.map(i => <li>{i}</li>)}
+              </ul>
+            </div>
+          )}
+          {meeting.staff_complaints.length > 0 && (
+            <div class="border border-amber-200 rounded-xl p-4 bg-amber-50/40 space-y-2">
+              <h4 class="font-bold text-amber-950 font-outfit uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                <span>⚠️</span>
+                <span>Keluhan Nyata Staf (Kritik Terbuka):</span>
+              </h4>
+              <ul class="space-y-1.5 pl-2 text-slate-800">
+                {meeting.staff_complaints.map(c => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-amber-600 font-bold shrink-0">•</span>
+                    <span class="leading-relaxed">{c}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <!-- SECTION E: TEMUAN & BUKTI -->
+      <section class="space-y-3">
+        <h2 class="text-sm font-mono uppercase font-black text-indigo-900 bg-indigo-50/70 border-l-4 border-indigo-600 px-3 py-1.5 rounded-r">
+          E. TEMUAN UTAMA & BUKTI PENDUKUNG
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div class="border border-slate-200 rounded-xl p-4 bg-white space-y-2">
+            <h3 class="font-bold text-slate-900 font-outfit uppercase tracking-wider text-[11px]">Temuan Faktual</h3>
+            <ul class="space-y-1.5 pl-4 list-disc text-slate-700">
+              {meeting.findings.map(f => <li>{f}</li>)}
+            </ul>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-4 bg-white space-y-2">
+            <h3 class="font-bold text-slate-900 font-outfit uppercase tracking-wider text-[11px]">Bukti Pendukung (Evidence)</h3>
+            <ul class="space-y-1.5 pl-4 list-disc text-slate-700 font-mono text-[11px]">
+              {meeting.supporting_evidence.map(e => <li>{e}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION F: RINGKASAN KONTRIBUSI INDIVIDU STAF -->
+      <section class="space-y-3">
+        <h2 class="text-sm font-mono uppercase font-black text-indigo-900 bg-indigo-50/70 border-l-4 border-indigo-600 px-3 py-1.5 rounded-r">
+          F. RINGKASAN KONTRIBUSI INDIVIDU STAF
+        </h2>
+        <div class="space-y-3">
+          {meeting.individual_contributions.map(c => (
+            <div class="border border-slate-200 rounded-xl p-4 bg-white space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="font-bold text-slate-900 font-outfit text-sm">
+                  {c.staff_name} <span class="font-mono text-xs text-slate-400 font-normal">({c.role})</span>
+                </div>
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 text-slate-600">
+                  {c.department_id}
+                </span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                "{c.statement_summary}"
+              </p>
+              {c.reported_findings && c.reported_findings.length > 0 && (
+                <div class="text-xs text-slate-600">
+                  <span class="font-bold text-slate-800">Temuan Dilaporkan:</span> {c.reported_findings.join(', ')}
+                </div>
+              )}
+              {c.complaints_raised && c.complaints_raised.length > 0 && (
+                <div class="text-xs text-amber-800 bg-amber-50 p-2 rounded border border-amber-200">
+                  <span class="font-bold">⚠️ Keluhan Diajukan:</span> {c.complaints_raised.join('; ')}
+                </div>
+              )}
+              {c.suggestions_proposed && c.suggestions_proposed.length > 0 && (
+                <div class="text-xs text-emerald-800 bg-emerald-50 p-2 rounded border border-emerald-200">
+                  <span class="font-bold">💡 Usulan Solusi:</span> {c.suggestions_proposed.join('; ')}
+                </div>
+              )}
+              {c.concerns_or_disagreements && c.concerns_or_disagreements.length > 0 && (
+                <div class="text-xs text-rose-800 bg-rose-50 p-2 rounded border border-rose-200">
+                  <span class="font-bold">⚡ Bantahan / Kekhawatiran:</span> {c.concerns_or_disagreements.join('; ')}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- SECTION G & H: USULAN SOLUSI & PERBEDAAN PENDAPAT -->
+      <section class="space-y-3">
+        <h2 class="text-sm font-mono uppercase font-black text-indigo-900 bg-indigo-50/70 border-l-4 border-indigo-600 px-3 py-1.5 rounded-r">
+          G & H. USULAN SOLUSI & DINAMIKA DISKUSI
+        </h2>
+        <div class="space-y-3 text-xs">
+          {meeting.suggestions.length > 0 && (
+            <div class="border border-slate-200 rounded-xl p-4 bg-white space-y-2">
+              <h3 class="font-bold text-slate-900 font-outfit uppercase tracking-wider text-[11px]">Usulan Solusi:</h3>
+              <ol class="space-y-1.5 list-decimal pl-4 text-slate-700">
+                {meeting.suggestions.map(s => <li>{s}</li>)}
+              </ol>
+            </div>
+          )}
+          {meeting.disagreements.length > 0 && (
+            <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2">
+              <h3 class="font-bold text-slate-900 font-outfit uppercase tracking-wider text-[11px]">Perbedaan Pandangan / Perdebatan:</h3>
+              <ul class="space-y-1.5 pl-2 text-slate-700">
+                {meeting.disagreements.map(d => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-rose-600 font-bold">⚡</span>
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 leading-relaxed">
+            <span class="font-bold text-slate-900">Rangkuman Jalannya Diskusi:</span> {meeting.discussion_summary}
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION I & J: KEPUTUSAN & RASIONAL -->
+      <section class="space-y-3">
+        <h2 class="text-sm font-mono uppercase font-black text-indigo-900 bg-indigo-50/70 border-l-4 border-indigo-600 px-3 py-1.5 rounded-r">
+          I & J. KEPUTUSAN YANG DISEPAKATI (DECISIONS) & RASIONAL
+        </h2>
+        <div class="space-y-4">
+          {meeting.decisions.map(dec => (
+            <div class="border-2 border-indigo-200 rounded-xl p-5 bg-indigo-50/20 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs font-black text-indigo-700 bg-indigo-100 border border-indigo-300 px-2 py-0.5 rounded">
+                    {dec.decision_id}
+                  </span>
+                  <h3 class="text-base font-outfit font-black text-slate-900">{dec.title}</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-200 text-slate-800">
+                    Otoritas: {dec.authority_role}
+                  </span>
+                  <span class={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${dec.status === 'ADOPTED' ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-amber-100 text-amber-800 border border-amber-300'}`}>
+                    {dec.status}
+                  </span>
+                </div>
+              </div>
+              <p class="text-xs text-slate-800 font-medium leading-relaxed bg-white p-3 rounded-lg border border-slate-200">
+                {dec.decision_text}
+              </p>
+              <div class="text-xs text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                <strong class="text-slate-800 font-outfit uppercase tracking-wider text-[10px]">Rasional / Dasar Pertimbangan:</strong>
+                <p class="mt-0.5 leading-relaxed">{dec.rationale}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- SECTION K: PEMBAGIAN TUGAS & RENCANA AKSI (ACTION ITEMS) -->
+      <section class="space-y-3">
+        <h2 class="text-sm font-mono uppercase font-black text-indigo-900 bg-indigo-50/70 border-l-4 border-indigo-600 px-3 py-1.5 rounded-r">
+          K. PEMBAGIAN TUGAS & RENCANA AKSI (ACTION ITEMS)
+        </h2>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 border-b border-slate-200 font-mono text-[11px] uppercase text-slate-500 font-bold">
+              <tr>
+                <th class="p-3">ID Aksi</th>
+                <th class="p-3">Deskripsi Tindak Lanjut</th>
+                <th class="p-3">Penanggung Jawab</th>
+                <th class="p-3">Tenggat Waktu</th>
+                <th class="p-3">Status</th>
+                <th class="p-3">Bukti Selesai</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              {meeting.action_items.map(act => (
+                <tr>
+                  <td class="p-3 font-mono font-bold text-indigo-700 whitespace-nowrap">{act.action_id}</td>
+                  <td class="p-3 font-medium text-slate-900 max-w-xs">{act.description}</td>
+                  <td class="p-3 whitespace-nowrap">
+                    <span class="font-bold text-slate-800">{act.responsible_staff_name}</span>
+                    <span class="font-mono text-slate-400 text-[10px]"> (@{act.responsible_staff_id})</span>
+                  </td>
+                  <td class="p-3 font-mono text-slate-600 whitespace-nowrap">{act.due_date || 'Segera'}</td>
+                  <td class="p-3 whitespace-nowrap">
+                    <span class={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${act.status === 'COMPLETED' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-blue-100 text-blue-800 border border-blue-200'}`}>
+                      {act.status}
+                    </span>
+                  </td>
+                  <td class="p-3 font-mono text-slate-500 text-[11px] max-w-xs truncate" title={act.completion_evidence || '-'}>
+                    {act.completion_evidence || '-'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION L & M: MASALAH BELUM TERSELESAIKAN & PEMBELAJARAN ORGANISASI -->
+      <section class="space-y-3">
+        <h2 class="text-sm font-mono uppercase font-black text-indigo-900 bg-indigo-50/70 border-l-4 border-indigo-600 px-3 py-1.5 rounded-r">
+          L & M. MASALAH BELUM TUNTAS & PEMBELAJARAN ORGANISASI (OLCI)
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div class="border border-slate-200 rounded-xl p-4 bg-white space-y-2">
+            <h3 class="font-bold text-slate-900 font-outfit uppercase tracking-wider text-[11px]">Masalah Belum Terselesaikan</h3>
+            <ul class="space-y-1.5 pl-4 list-disc text-slate-700">
+              {meeting.unresolved_issues.map(u => <li>⏳ {u}</li>)}
+            </ul>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-4 bg-white space-y-2">
+            <h3 class="font-bold text-slate-900 font-outfit uppercase tracking-wider text-[11px]">Pembelajaran Berharga (OLCI Lessons)</h3>
+            <div class="space-y-2">
+              {meeting.learning_outcomes.map(l => (
+                <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                  <div class="font-bold text-slate-900 font-outfit">@{l.target_staff_id}: {l.insight}</div>
+                  <div class="text-slate-600 text-[11px] mt-0.5">{l.actionable_guidance}</div>
+                  {l.stored_in_memory_ref && (
+                    <div class="text-[10px] font-mono text-indigo-700 mt-1">Ref: {l.stored_in_memory_ref}</div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION N: PENUTUP & AUDIT TRAIL -->
+      <section class="border-t border-slate-200 pt-5 text-xs text-slate-500 space-y-1">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            Status Tindak Lanjut: <strong class="text-slate-800">{meeting.action_items.every(a => a.status === 'COMPLETED') ? 'Seluruh Action Item Tuntas' : 'Tindak Lanjut Berjalan'}</strong>
+          </div>
+          <div class="font-mono text-[11px]">
+            Diperbarui: {formatWibTime(meeting.updated_at)}
+          </div>
+        </div>
+        {meeting.revision_history.length > 0 && (
+          <div class="pt-2 text-[11px] font-mono">
+            <strong>Riwayat Perubahan Notulen:</strong>
+            <ul class="list-disc pl-4 mt-0.5 space-y-0.5">
+              {meeting.revision_history.map(r => (
+                <li>[{formatWibTime(r.revised_at)}] oleh {r.revised_by}: {r.reason}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Client-side Script for Copy & Download Actions -->
+  <script is:inline>
+    const rawMd = document.getElementById('raw-markdown-content')?.value || '';
+    const btnCopy = document.getElementById('btn-copy-minutes');
+    const copyText = document.getElementById('copy-btn-text');
+    const btnDownloadMd = document.getElementById('btn-download-md');
+    const btnDownloadTxt = document.getElementById('btn-download-txt');
+
+    if (btnCopy) {
+      btnCopy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(rawMd);
+          if (copyText) copyText.textContent = 'Tersalin!';
+          btnCopy.classList.add('bg-emerald-100', 'text-emerald-800', 'border-emerald-300');
+          setTimeout(() => {
+            if (copyText) copyText.textContent = 'Salin Markdown';
+            btnCopy.classList.remove('bg-emerald-100', 'text-emerald-800', 'border-emerald-300');
+          }, 2500);
+        } catch (e) {
+          alert('Gagal menyalin otomatis. Silakan salin manual.');
+        }
+      });
+    }
+
+    if (btnDownloadMd) {
+      btnDownloadMd.addEventListener('click', () => {
+        const blob = new Blob([rawMd], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'notulen-rapat.md';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    if (btnDownloadTxt) {
+      btnDownloadTxt.addEventListener('click', () => {
+        const blob = new Blob([rawMd], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'notulen-rapat.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    }
+  </script>
+</AdminLayout>

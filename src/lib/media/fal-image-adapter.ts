@@ -120,18 +120,30 @@ export class FalImageProviderAdapter implements ImageProviderAdapter {
           num_images: 1,
           enable_safety_checker: true
         }, { signal: abortController.signal });
-      } else if (client) {
-        // Official fal client subscribe invocation
-        const subResult = await client.subscribe(selectedModel, {
-          input: {
+      } else {
+        // Direct synchronous HTTP call to https://fal.run/<model>
+        // Exactly 1 subrequest, eliminating Cloudflare Worker subrequest limits
+        const resp = await this.fetchFn(`https://fal.run/${selectedModel}`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Key ${this.apiKey}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
             prompt: request.prompt,
             image_size: imageSize,
             num_images: 1,
             enable_safety_checker: true
-          },
-          logs: false
+          }),
+          signal: abortController.signal
         });
-        rawResult = subResult;
+
+        if (!resp.ok) {
+          const errText = await resp.text().catch(() => '');
+          throw new Error(`fal.run error (HTTP ${resp.status}): ${errText}`);
+        }
+
+        rawResult = await resp.json();
       }
     } catch (err: any) {
       clearTimeout(timeoutId);
@@ -192,7 +204,18 @@ export class FalImageProviderAdapter implements ImageProviderAdapter {
     const validationMeta = await validateImageBinary(imageBytes, 'fal');
     const sha256 = await computeBinarySha256(imageBytes);
 
-    const costEstimate = selectedModel.includes('flux/dev') ? 0.025 : 0.05;
+    let costEstimate = 0.0500;
+    if (selectedModel.includes('seedream/v5/pro')) {
+      costEstimate = 0.0675;
+    } else if (selectedModel.includes('seedream/v5/lite')) {
+      costEstimate = 0.0350;
+    } else if (selectedModel.includes('nano-banana-pro')) {
+      costEstimate = 0.1500;
+    } else if (selectedModel.includes('flux/dev')) {
+      costEstimate = 0.0250;
+    } else if (selectedModel.includes('flux/schnell')) {
+      costEstimate = 0.0030;
+    }
 
     return {
       provider: this.providerName,

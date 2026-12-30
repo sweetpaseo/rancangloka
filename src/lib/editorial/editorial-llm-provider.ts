@@ -1,3 +1,6 @@
+
+import { consumePaidExecutionAuthorization, PAID_AUTHORIZATION_ERROR, verifyPaidExecutionAuthorization } from './paid-execution-authorization.ts';
+
 /**
  * RancangLoka Editorial LLM Provider
  * Milestone: EDITORIAL-RUNTIME-1
@@ -35,7 +38,8 @@ export type EditorialLlmErrorCategory =
   | 'NETWORK'
   | 'SERVER_ERROR'
   | 'MALFORMED'
-  | 'EMPTY_RESPONSE';
+  | 'EMPTY_RESPONSE'
+  | 'AUTHORITATIVE_PAID_AUTHORIZATION_REQUIRED';
 
 export interface TextContentPart {
   type: 'text';
@@ -65,6 +69,7 @@ export interface EditorialGenerationRequest {
   temperature?: number;
   jobId?: string;
   taskId?: string;
+  paidAuthorization?: { token: string; operation: string; topic: string; focusKeyword: string };
 }
 
 export interface EditorialGenerationUsage {
@@ -124,6 +129,12 @@ export interface EditorialLlmOptions {
   temperature?: number;
   maxRetries?: number;
   fetchFn?: typeof fetch;
+  /**
+   * Test-only trust anchor override. Production must never set this: the provider
+   * falls back to the host-provisioned public key. It exists so deterministic
+   * suites can exercise downstream runtime logic with a fixture-signed grant.
+   */
+  authorizationPublicKeyPem?: string;
 }
 
 export const DEFAULT_OPENROUTER_ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
@@ -181,9 +192,11 @@ export class EditorialLlmProvider {
   private readonly temperature: number;
   private readonly maxRetries: number;
   private readonly fetchFn: typeof fetch;
+  private readonly authorizationPublicKeyPem?: string;
 
   constructor(options: EditorialLlmOptions = {}) {
     this.hasCustomFetchFn = Boolean(options.fetchFn);
+    this.authorizationPublicKeyPem = options.authorizationPublicKeyPem;
     const env = typeof process !== 'undefined' ? process.env || {} : {};
 
     // 1. Determine Provider
@@ -239,6 +252,31 @@ export class EditorialLlmProvider {
   async generate(request: EditorialGenerationRequest): Promise<EditorialGenerationResult> {
     const startTime = Date.now();
     const effectiveModel = request.model || this.modelName;
+
+    // A credential permits transport authentication only. Owner-signed authorization
+    // is separately required at the provider boundary, before any paid dispatch —
+    // including when an injected/mock transport is used. The only way to satisfy
+    // this gate is a grant verifiable against the host trust anchor (or, in tests,
+    // an explicitly injected fixture public key).
+    const authorization = request.paidAuthorization
+      ? verifyPaidExecutionAuthorization(
+          request.paidAuthorization.token,
+          {
+            operation: request.paidAuthorization.operation,
+            model: effectiveModel,
+            topic: request.paidAuthorization.topic,
+            focusKeyword: request.paidAuthorization.focusKeyword
+          },
+          this.authorizationPublicKeyPem
+        )
+      : null;
+    if (this.apiKey && !authorization) {
+      return {
+        success: false, content: null, provider: this.providerName, model: effectiveModel,
+        latencyMs: Date.now() - startTime, error: 'A valid scoped Owner authorization is required before paid provider dispatch.',
+        errorCategory: PAID_AUTHORIZATION_ERROR, attempts: 0
+      };
+    }
 
     // 1. Fail closed if API key is not configured
     if (!this.apiKey) {
@@ -315,6 +353,37 @@ export class EditorialLlmProvider {
       estimated_input_tokens: estimatedInputTokens
     };
 
+    // Count each UTF-8 request byte as one input token for the budget gate. This
+    // deliberately overestimates ordinary text tokenization and avoids treating
+    // the diagnostic chars/3.5 estimate as a hard financial bound.
+    const conservativeEstimateUsd = (requestBodyBytes * 0.10 + outputTokens * 0.50) / 1_000_000;
+    if (!authorization || conservativeEstimateUsd > authorization.budgetUsd) {
+      return {
+        success: false, content: null, provider: this.providerName, model: effectiveModel,
+        latencyMs: Date.now() - startTime,
+        error: 'Authorization is invalid or the conservative uncached token estimate exceeds its budget.',
+        errorCategory: PAID_AUTHORIZATION_ERROR, attempts: 0, promptTelemetry
+      };
+    }
+    if (!(await consumePaidExecutionAuthorization(authorization))) {
+      return {
+        success: false, content: null, provider: this.providerName, model: effectiveModel,
+        latencyMs: Date.now() - startTime, error: 'Authorization could not be durably consumed (replay or replay-store failure).',
+        errorCategory: PAID_AUTHORIZATION_ERROR, attempts: 0, promptTelemetry
+      };
+    }
+
+    // BOUNDED DISPATCH INVARIANT (single-use grant):
+    // An Editor's paid authorization grants exactly ONE potentially billable
+    // external dispatch. Internal transport retries would each be a fresh HTTP
+    // POST to the provider and therefore a fresh billable dispatch, so they MUST
+    // NOT occur while operating under a single-use paid grant — even if the
+    // caller configured maxRetries > 0. When a grant is present we hard-bound
+    // the loop to exactly one attempt. The caller-visible maxRetries still
+    // applies only to non-granted/mock transports.
+    const grantedDispatch = Boolean(authorization);
+    const effectiveMaxAttempts = grantedDispatch ? 1 : this.maxRetries + 1;
+
     let lastError: string = '';
     let lastErrorCategory: EditorialLlmErrorCategory = 'PROVIDER_HTTP_ERROR';
     let lastCanonicalCategory: CanonicalProviderErrorCategory = 'PROVIDER_HTTP_ERROR';
@@ -323,7 +392,7 @@ export class EditorialLlmProvider {
     let attemptsCount = 0;
     const attemptsDiagnostics: EditorialAttemptDiagnostic[] = [];
 
-    for (let attempt = 1; attempt <= this.maxRetries + 1; attempt++) {
+    for (let attempt = 1; attempt <= effectiveMaxAttempts; attempt++) {
       attemptsCount = attempt;
       const attemptStartTime = Date.now();
       const controller = new AbortController();

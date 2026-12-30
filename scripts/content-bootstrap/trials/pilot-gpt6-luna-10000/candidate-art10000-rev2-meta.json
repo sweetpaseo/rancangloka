@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-11-15T00:53:39.306Z",
+  "article_id": 10000,
+  "requested_model": "gpt-6-luna",
+  "effective_model": "gpt-6-luna",
+  "provider": "sumopod",
+  "latency_ms": 33670,
+  "usage": {
+    "promptTokens": 5288,
+    "completionTokens": 4868,
+    "totalTokens": 10156
+  },
+  "word_count": 2441,
+  "character_count": 17645,
+  "finish_reason": "stop",
+  "correction_type": "TARGETED_EDITORIAL_CORRECTION_REV2",
+  "auditors": [
+    "Irwan",
+    "Joko (GPT-6 Luna)",
+    "Nadia",
+    "Rina",
+    "Dimas"
+  ]
+}

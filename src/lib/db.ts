@@ -41,6 +41,7 @@ export interface Article {
   category_color?: string;
   author_id: number;
   author_name?: string;
+  author_slug?: string;
   author_avatar?: string;
   author_role?: string;
   status: 'published' | 'draft' | 'scheduled';
@@ -942,6 +943,7 @@ export async function getAllArticles(
   let dbArticles: Article[] = [];
   if (db && typeof db.prepare === 'function') {
     try {
+      await promoteDueScheduledArticles(db);
       const orderDirection = options?.sort === 'oldest' ? 'ASC' : 'DESC';
       const selectColumns = `
         SELECT a.id, a.slug, a.title, a.description, a.featured_image, a.image_alt,
@@ -951,7 +953,7 @@ export async function getAllArticles(
                a.created_at, a.published_at, a.updated_at,
                '' as content_md, '' as content_html,
                c.name as category_name, c.slug as category_slug, c.color_badge as category_color,
-               au.name as author_name, au.avatar as author_avatar, au.role as author_role
+               au.name as author_name, au.slug as author_slug, au.avatar as author_avatar, au.role as author_role
         FROM articles a
         LEFT JOIN categories c ON a.category_id = c.id
         LEFT JOIN authors au ON a.author_id = au.id
@@ -987,9 +989,12 @@ export async function getAllArticles(
       }
 
       const whereSql = whereClauses.length > 0 ? `WHERE ${whereClauses.join(' AND ')}` : '';
+      const statusOrderSql = status === 'all'
+        ? `CASE a.status WHEN 'draft' THEN 0 WHEN 'scheduled' THEN 1 WHEN 'published' THEN 2 ELSE 3 END ASC, `
+        : '';
       const orderSql = options?.sort
-        ? `ORDER BY CASE WHEN a.created_at IS NULL THEN 1 ELSE 0 END ASC, a.created_at ${orderDirection}, a.id ${orderDirection}`
-        : `ORDER BY a.published_at DESC, a.id DESC`;
+        ? `ORDER BY ${statusOrderSql}CASE WHEN COALESCE(a.published_at, a.created_at) IS NULL THEN 1 ELSE 0 END ASC, COALESCE(a.published_at, a.created_at) ${orderDirection}, a.id ${orderDirection}`
+        : `ORDER BY ${statusOrderSql}a.published_at DESC, a.id DESC`;
 
       // Push limit and offset in SQL
       const query = `${selectColumns} ${whereSql} ${orderSql} LIMIT ? OFFSET ?`;
@@ -1296,7 +1301,7 @@ export async function getEligibleNewsArticles(
                a.published_at, a.updated_at,
                '' as content_md, '' as content_html,
                c.name as category_name, c.slug as category_slug, c.color_badge as category_color,
-               au.name as author_name, au.avatar as author_avatar, au.role as author_role
+               au.name as author_name, au.slug as author_slug, au.avatar as author_avatar, au.role as author_role
         FROM articles a
         LEFT JOIN categories c ON a.category_id = c.id
         LEFT JOIN authors au ON a.author_id = au.id
@@ -1414,7 +1419,7 @@ export async function getArticleBySlug(db: any, slug: string): Promise<Article |
       const result = await db
         .prepare(`
           SELECT a.*, c.name as category_name, c.slug as category_slug, c.color_badge as category_color,
-                 au.name as author_name, au.avatar as author_avatar, au.role as author_role
+                 au.name as author_name, au.slug as author_slug, au.avatar as author_avatar, au.role as author_role
           FROM articles a
           LEFT JOIN categories c ON a.category_id = c.id
           LEFT JOIN authors au ON a.author_id = au.id
@@ -1435,7 +1440,32 @@ export async function getArticleBySlug(db: any, slug: string): Promise<Article |
  * Retrieves an article strictly if its status is 'published'.
  * Used by public routes to ensure draft and scheduled articles are never disclosed.
  */
+let lastScheduledPromoteAt = 0;
+
+/**
+ * Promotes due scheduled articles (published_at <= now) to 'published'.
+ * Throttled to once every 30s per worker isolate to avoid redundant D1 writes.
+ */
+export async function promoteDueScheduledArticles(db: any): Promise<void> {
+  if (!db || typeof db.prepare !== 'function') return;
+  const now = Date.now();
+  if (now - lastScheduledPromoteAt < 30_000) return;
+  lastScheduledPromoteAt = now;
+  try {
+    await db.prepare(
+      `UPDATE articles
+       SET status = 'published', updated_at = datetime('now')
+       WHERE status = 'scheduled'
+         AND published_at IS NOT NULL
+         AND datetime(published_at) <= datetime('now')`
+    ).run();
+  } catch (e) {
+    console.warn('[db] promoteDueScheduledArticles failed:', e);
+  }
+}
+
 export async function getPublishedArticleBySlug(db: any, slug: string): Promise<Article | null> {
+  await promoteDueScheduledArticles(db);
   const inMem = inMemoryArticles.find(a => a.slug === slug && a.status === 'published');
   if (inMem) {
     return sanitizeArticle(inMem);
@@ -1446,7 +1476,7 @@ export async function getPublishedArticleBySlug(db: any, slug: string): Promise<
       const result = await db
         .prepare(`
           SELECT a.*, c.name as category_name, c.slug as category_slug, c.color_badge as category_color,
-                 au.name as author_name, au.avatar as author_avatar, au.role as author_role
+                 au.name as author_name, au.slug as author_slug, au.avatar as author_avatar, au.role as author_role
           FROM articles a
           LEFT JOIN categories c ON a.category_id = c.id
           LEFT JOIN authors au ON a.author_id = au.id
@@ -1470,7 +1500,7 @@ export async function getArticleById(db: any, id: number): Promise<Article | nul
       const result = await db
         .prepare(`
           SELECT a.*, c.name as category_name, c.slug as category_slug, c.color_badge as category_color,
-                 au.name as author_name, au.avatar as author_avatar, au.role as author_role
+                 au.name as author_name, au.slug as author_slug, au.avatar as author_avatar, au.role as author_role
           FROM articles a
           LEFT JOIN categories c ON a.category_id = c.id
           LEFT JOIN authors au ON a.author_id = au.id

@@ -194,3 +194,56 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
 | 6 | Kenyamanan Rumah | `kenyamanan-rumah` |
 | 7 | Eksterior & Lanskap | `eksterior-lanskap` |
 | 8 | Sistem & Konstruksi Rumah | `sistem-konstruksi-rumah` |
+| 9 | Taman & Berkebun | `taman-berkebun` |
+| 10 | Furnitur & Dekorasi | `furnitur-dekorasi` |
+| 11 | Dapur & Ruang Makan | `dapur-ruang-makan` |
+| 12 | Ruang Usaha & Komersial | `ruang-usaha-komersial` |
+| 13 | Fasilitas Publik & Sosial | `fasilitas-publik-sosial` |
+
+
+---
+
+## 📌 Checkpoint Produksi Gravy Post Pipeline (2026-12-29 00:17 WIB)
+
+* **Status Jadwal Terakhir:** `scheduled` hingga **18 Februari 2027** (`Post #132`).
+* **Artikel Baru Terjadwal (`Post #121`–`#132`):**
+  * `Post #121` (`2027-02-07`): *Dapur 2x3 Butuh Berapa Lampu? Jangan Cuma 1, Ini Hitungannya!* (`Dapur & Ruang Makan`, `id=11`)
+  * `Post #122` (`2027-02-08`): *Cara Membuat Lubang Resapan Biopori Anti Gagal di Rumah!* (`Taman & Berkebun`, `id=9`)
+  * `Post #123` (`2027-02-09`): *Trik Partisi Kamar 3x3 Tanpa Tembok: Kasur Aman Tertutup!* (`Interior & Tata Ruang`, `id=1`)
+  * `Post #124` (`2027-02-10`): *Cerobong Asap Dapur 0 Watt: Solusi Dapur Sempit Bebas Asap!* (`Dapur & Ruang Makan`, `id=11`)
+  * `Post #125` (`2027-02-11`): *Rahasia Tetes Tebu Kolam Lele: Air Keruh Jadi Bioflok Sehat!* (`Taman & Berkebun`, `id=9`)
+  * `Post #126` (`2027-02-12`): *Rahasia Lampu Botol Atap Rumah: Terang Siang Malam 0 Rupiah!* (`Arsitektur & Renovasi`, `id=2`)
+  * `Post #127` (`2027-02-13`): *Atap Kaca Surya Pengganti Genteng: BIPV vs BAPV, Pilih Mana?* (`Arsitektur & Renovasi`, `id=2`)
+  * `Post #128` (`2027-02-14`): *Aquaponic Kangkung di Kolam Lele: Bebas Bau & Panen Dobel!* (`Taman & Berkebun`, `id=9`)
+  * `Post #129` (`2027-02-15`): *Cara Bikin Kandang Ayam Petelur di Halaman: Panen Tiap Pagi!* (`Taman & Berkebun`, `id=9`)
+  * `Post #130` (`2027-02-16`): *Bikin Sungai Keliling Rumah: Bisa Naik Perahu & Bebas Banjir!* (`Eksterior & Lanskap`, `id=3`)
+  * `Post #131` (`2027-02-17`): *Rahasia Tong Sayur Kolam Lele: Hemat Pelet & Panen Gemuk!* (`Taman & Berkebun`, `id=9`)
+  * `Post #132` (`2027-02-18`): *Rahasia Mengawetkan Bambu Tanpa Kimia: Awet Bertahun-Tahun!* (`Material & Finishing`, `id=4`, penomoran FAQ & penutup telah dibersihkan)
+
+---
+
+## 📌 Checkpoint Produksi & Sistem (2026-12-29 08:25 WIB)
+
+* **Status Jadwal Terakhir:** `scheduled` hingga **14 Maret 2027 11:50 WIB** (`Post #133`–`#156` telah diproduksi dan dijadwalkan di `rancangloka_db`).
+* **Kategori Baru:** `Ruang Usaha & Komersial` (`id=12`, termasuk pemindahan `Post #142`).
+* **Pembaruan CMS (`/admin/posts`):** Kolom `DIBUAT` diubah menjadi `Jadwal / Tayang` (`published_at || created_at`, format WIB) di [index.astro](file:///d:/antigravity/rancangloka/rancangloka-astro/src/pages/admin/posts/index.astro) dan sudah di-deploy ke Cloudflare Workers (`Version ID: 5b4ab80b-32ef-48ee-9858-1f1f10516362`).
+* **Antrean Riset Berikutnya (Disimpan, belum diproses):** `https://www.arsitag.com/media/page/41/`
+
+---
+
+## 📌 Checkpoint Produksi Gravy Post Pipeline (2026-12-29 16:58 WIB)
+
+* **Total Artikel D1 (`rancangloka_db`):** **249 artikel** (`74` `published` s.d. `#80`, `175` `scheduled` dari `#81` s.d. `#256` hingga **22 Juni 2027 10:15 WIB**).
+* **Kategori Baru Diresmikan:** **`Fasilitas Publik & Sosial`** (`id: 13`, slug `fasilitas-publik-sosial`, badge `#0284c7`) untuk menaungi bangunan ibadah, aksesibilitas umum, dan fasilitas komunitas.
+* **Aturan Baru Terpasang:** **Local Human Casting Policy** ditambahkan ke `AGENTS.md` (workspace & repo) dan shared-memory visual (`budi-media-director`, `visual-policy-summary.md`, `editorial-directives.md`) — wajib karakter manusia Indonesia/Asia Tenggara/Asia untuk setiap visual manusia, format AVIF 1280x720, watermark transparan `rancangloka.com`.
+* **Batch Artikel Terjadwal Sesi Terbaru (`#248`–`#256`):**
+  * `#248` (`2027-06-14`): *Anti Retak & Roboh! Ini Tips Membuat Dinding yang Kuat di Rumah* (`Sistem & Konstruksi Rumah`, `id=8`)
+  * `#249` (`2027-06-15`): *Kontrak Jasa Arsitek: Pahami Termin, Revisi & Hak Klien!* (`Arsitektur & Renovasi`, `id=3`, diferensiasi dari `#163`)
+  * `#250` (`2027-06-16`): *Halaman Terasa Garing? Ini Kunci Desain Lanskap Anti Gagal!* (`Eksterior & Lanskap`, `id=7`)
+  * `#251` (`2027-06-17`): *Nekat Desain Rumah Tanpa Arsitek? Cek Dulu 7 Syarat Aman Ini* (`Arsitektur & Renovasi`, `id=3`)
+  * `#252` (`2027-06-18`): *Anti Bau Dapur & Boros AC! Trik Terapkan Konsep Open Space* (`Interior & Tata Ruang`, `id=1`)
+  * `#253` (`2027-06-19`): *Tiru Mentah Desain Rumah Tetangga? Awas Malah Bikin Sumpek!* (`Arsitektur & Renovasi`, `id=3`)
+  * `#254` (`2027-06-20`): *Desain Masjid 2 Lantai: Ramah Lansia, Adem & Suara Jernih!* (`Fasilitas Publik & Sosial`, `id=13`)
+  * `#255` (`2027-06-21`): *Desain Universal di Rumah & Bangunan: Aman dari Balita ke Lansia* (`Fasilitas Publik & Sosial`, `id=13`)
+  * `#256` (`2027-06-22`): *Gaya Masjid & Mushola Modern: Sejuk, Terang & Bikin Khusyuk!* (`Fasilitas Publik & Sosial`, `id=13`)
+* **Posisi Antrean `arsitekhijau-sitemap-todo.csv`:** Baris 1–52 selesai (termasuk skip duplikat/non-relevan terverifikasi: #39, #40, #44, #46, #47, #48, #50). **Baris berikutnya (belum dianalisis): Baris ke-53** (`https://arsitekhijau.com/memilih-ukuran-tanah-lahan-rumah/`, tersisa 167 URL).

@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-10-27T03:39:43.879Z",
+  "experiment": "EXPERIMENT_D_JOKO_SIMPLIFIED_PROMPT",
+  "provider": "sumopod",
+  "actual_model": "gpt-5.6-luna",
+  "endpoint": "https://ai.sumopod.com/v1/chat/completions",
+  "generation_parameters": {
+    "temperature": 0.6,
+    "maxTokens": 8000,
+    "maxRetries": 0
+  },
+  "system_prompt_used": "JOKO_SIMPLIFIED_PROMPT",
+  "system_prompt_chars": 4137,
+  "system_prompt_lines": 61,
+  "system_prompt_sha256": "cce6142e938555946eaa3f045d6691170f8e9ec7f29636fe563b64da4762451a",
+  "input_prompt_sha256": "13b2a45a40957ee9be4f0e745076df61b2453bcf91d7dd5a28021f3e30918999",
+  "input_prompt_matches_previous_comparison": true,
+  "completion_status": "SUCCESS",
+  "latency_ms": 16893,
+  "token_usage": {
+    "promptTokens": 2995,
+    "completionTokens": 3117,
+    "totalTokens": 6112
+  },
+  "reported_cost": null,
+  "envelope_extracted": true,
+  "nadia_intervention": "NONE",
+  "rina_intervention": "NONE",
+  "raw_text_modifications": "NONE",
+  "raw_output_preservation_status": "UNTOUCHED_RAW_RESPONSE",
+  "raw_content_sha256": "7cdfc08b9cb4349b086e173d674b576b91bf1e4e58adb9824d86710c3e3c2528"
+}

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { LokaMediaController } from '../extensions/lokamedia/src/controller.js';
 import { ExtensionStorage } from '../extensions/lokamedia/src/storage.js';
 import { MemoryBlobStore } from '../extensions/lokamedia/src/blob-store.js';
-import { getJobWorkflowDetails } from '../extensions/lokamedia/src/popup-core.js';
+import { getJobWorkflowDetails, resolveEffectiveDeviceId } from '../extensions/lokamedia/src/popup-core.js';
 import { POST as mediaUploadPost } from '../src/pages/api/internal/v1/media/upload.ts';
 
 function createMockProvider(customImageBytes = new Uint8Array([1, 2, 3, 4])) {
@@ -93,6 +93,26 @@ function createHarness({ jobOverrides = {}, providerBytes = new Uint8Array([1, 2
   };
 }
 
+/**
+ * Production jobs arrive at the device already LEASED by the server. The
+ * fixtures previously seeded QUEUED jobs, which the lease gate correctly
+ * classifies as UNLEASED, so Approve & Upload could never be enabled. Acquiring
+ * the lease here reproduces the real dispatch path instead of relaxing the
+ * gate: lease validity is still required for every approval.
+ */
+async function leaseJob(storage, jobId) {
+  const state = await storage.readState();
+  const deviceId = resolveEffectiveDeviceId(state);
+  await storage.update((s) => {
+    const job = s.jobs[jobId];
+    if (!job) return;
+    job.status = 'LEASED';
+    job.lease_owner = deviceId;
+    job.lease_id = `lease_${jobId}`;
+    job.lease_expires_at = new Date(Date.now() + 10 * 60 * 1000).toISOString();
+  });
+}
+
 // ---------------------------------------------------------------------------
 // TEST 1: Exact Regression - Image generation stops strictly at RESULT READY
 // ---------------------------------------------------------------------------
@@ -115,6 +135,7 @@ test('1. Exact Regression: Successful ChatGPT generation stops at RESULT READY w
 
   await storage.initialize();
   await storage.upsertJob(jobId, job);
+  await leaseJob(storage, jobId);
   await storage.armPhase4bSingleRun({ jobId, runId: 'run_init_1' });
 
   // Run job through provider generation and capture
@@ -260,6 +281,7 @@ test('3. Wrong-Candidate Regression: SHA mismatch triggers UPLOAD_APPROVAL_GATE_
 
   await storage.initialize();
   await storage.upsertJob(jobId, job);
+  await leaseJob(storage, jobId);
   await storage.armPhase4bSingleRun({ jobId, runId: 'run_wrong_sha' });
 
   await controller.runJob(job, { runId: 'run_wrong_sha', controlledRunOnce: true });
@@ -278,7 +300,7 @@ test('3. Wrong-Candidate Regression: SHA mismatch triggers UPLOAD_APPROVAL_GATE_
   const failEvent = state.auditLog.events.find((e) => e.event_code === 'UPLOAD_APPROVAL_GATE_FAIL');
   assert(failEvent, 'UPLOAD_APPROVAL_GATE_FAIL event must be recorded');
   assert.equal(failEvent.error_code, 'APPROVAL_SHA_MISMATCH');
-  assert.equal(state.jobs[jobId].status, 'QUEUED');
+  assert.equal(state.jobs[jobId].status, 'QUEUED', 'Server status must not be COMPLETE after a rejected gate');
 });
 
 // ---------------------------------------------------------------------------
@@ -302,6 +324,7 @@ test('4. Duplicate Approval Regression: Repeated APPROVE & UPLOAD calls are bloc
 
   await storage.initialize();
   await storage.upsertJob(jobId, job);
+  await leaseJob(storage, jobId);
   await storage.armPhase4bSingleRun({ jobId, runId: 'run_dup_1' });
 
   await controller.runJob(job, { runId: 'run_dup_1', controlledRunOnce: true });
@@ -351,6 +374,7 @@ test('5. Job Isolation Regression: Job B cannot approve, upload, or inherit Job 
 
   await storage.initialize();
   await storage.upsertJob(jobA.job_id, jobA);
+  await leaseJob(storage, jobA.job_id);
   await storage.upsertJob(jobB.job_id, jobB);
 
   // Arm & generate for Job A
@@ -365,10 +389,14 @@ test('5. Job Isolation Regression: Job B cannot approve, upload, or inherit Job 
   const state = await storage.readState();
   const workflowB = getJobWorkflowDetails(state, { tab_status: 'connected', auth_state: 'AUTHENTICATED', dom_status: 'SUPPORTED', composer_status: 'ready', provider_lane: 'idle', target_state: 'LOCKED', bound_tab_id: 1 }, jobB.job_id);
 
-  // Job B must NOT show Job A preview
-  assert.equal(workflowB.stage, 'PROMPT READY');
+  // Job B must NOT show Job A preview. It is QUEUED and unleased, so the
+  // correct operator state is WAITING (the prompt cannot be dispatched until
+  // an exclusive lease is acquired), never Job A's RESULT READY preview.
+  assert.equal(workflowB.stage, 'WAITING', 'Unleased Job B must wait, not inherit Job A stage');
+  assert.equal(workflowB.prompt, 'Prompt B...', 'Job B must keep its own prompt');
   assert.equal(workflowB.preview, null, 'Job B must have null preview');
   assert.equal(workflowB.can_approve_upload, false, 'Job B cannot approve');
+  assert.equal(workflowB.can_send, false, 'Unleased Job B cannot dispatch');
 
   // Attempting to call approveAndUpload for Job B must fail
   const approveBRes = await controller.approveAndUpload({ jobId: jobB.job_id });

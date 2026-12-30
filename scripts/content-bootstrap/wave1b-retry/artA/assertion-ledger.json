@@ -1,0 +1,187 @@
+{
+  "entries": [
+    {
+      "assertion_id": "AST-001",
+      "article_span": "**Jika embun berada di antara dua lapisan kaca**, prioritaskan pemeriksaan unit insulating glass dan penyegelannya.",
+      "char_start": 4085,
+      "char_end": 4200,
+      "span_hash": "7999ec758e31c71d9db72d2b7f2d1301f80a141277a26f8c34f47622e8cbeb9e",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-026"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_26"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-026)"
+    },
+    {
+      "assertion_id": "AST-002",
+      "article_span": "- **Jika terdapat tanda air masuk, sealant terputus, gasket berubah posisi, atau sambungan terbuka**, konsultasikan kepada aplikator atau tenaga ahli sebelum menambah sealant atau mengganti kaca.",
+      "char_start": 4201,
+      "char_end": 4396,
+      "span_hash": "5bf481a083f93b614c4b7014b45ed1380b99a9dd7ce5fd81be8c0f2b3184acbd",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-053"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__53"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-053)"
+    },
+    {
+      "assertion_id": "AST-003",
+      "article_span": "## Daftar periksa sebelum mengeluarkan biaya 1.",
+      "char_start": 4397,
+      "char_end": 4444,
+      "span_hash": "68145344a3111ded3d19197e002a3bdd72df533034f1bbf3f72d435467aa07c5",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_HEADING: Judul atau subjudul artikel"
+    },
+    {
+      "assertion_id": "AST-004",
+      "article_span": "2.",
+      "char_start": 4445,
+      "char_end": 4447,
+      "span_hash": "6bc54f13bea593dc5e1c8e6b16249e669d1ce99cbeac65f2a10f36e1d86f1fd4",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_FRAGMENT: Fragmen teks non-proposisional singkat"
+    },
+    {
+      "assertion_id": "AST-005",
+      "article_span": "Catat apakah embun berada di permukaan kaca, di antara lapisan kaca, pada kusen, atau di sekitar sambungan.",
+      "char_start": 4448,
+      "char_end": 4555,
+      "span_hash": "2aac9d49114d4771cfbf0915590b0d1fa92d5c4188fcab5bb506f37a805c47c5",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_PROCEDURAL_ACTION: Panduan langkah inspeksi / daftar periksa fisik mandiri tanpa asersi fakta teknis baru"
+    },
+    {
+      "assertion_id": "AST-006",
+      "article_span": "4.",
+      "char_start": 4559,
+      "char_end": 4561,
+      "span_hash": "23f663630e2f28250c09d7a0c370f55eebf635772f9ce27e46797ab8ef297f4b",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_FRAGMENT: Fragmen teks non-proposisional singkat"
+    },
+    {
+      "assertion_id": "AST-007",
+      "article_span": "Bandingkan jendela bermasalah dengan jendela lain yang ukuran dan orientasinya mendekati.",
+      "char_start": 4562,
+      "char_end": 4651,
+      "span_hash": "4d5f9222ca702a5dbe6557eef6c157ed5dc495f0bf3307f2ef440fe564a02c3d",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_PROCEDURAL_ACTION: Panduan langkah inspeksi / daftar periksa fisik mandiri tanpa asersi fakta teknis baru"
+    },
+    {
+      "assertion_id": "AST-008",
+      "article_span": "Periksa gasket, garis sealant, sambungan sudut, dan tanda air di sekitar bukaan pada siang hari.",
+      "char_start": 4655,
+      "char_end": 4751,
+      "span_hash": "daeae8ba237ed21621e4017f0d3f18e19651fe6cc3533e2c7a42486e01847098",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-053",
+        "CLM-060",
+        "CLM-026",
+        "CLM-045",
+        "CLM-054"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__53",
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__60",
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_26",
+        "psg_SRC_OPEN_WIKI_THERMAL_TRANSMITTANCE_45",
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__54"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Compound assertion all sub-propositions supported (CLM-053, CLM-060, CLM-026, CLM-045, CLM-054)"
+    },
+    {
+      "assertion_id": "AST-009",
+      "article_span": "7.",
+      "char_start": 4755,
+      "char_end": 4757,
+      "span_hash": "a50aa8b9a9806899e1d67d0d09c1ce40221cb0dffc52483e8e6da18ff1753a38",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_FRAGMENT: Fragmen teks non-proposisional singkat"
+    },
+    {
+      "assertion_id": "AST-010",
+      "article_span": "Jika embun berada di antara lapisan kaca, kusen terasa sangat berbeda dari bidang kaca, atau terdapat air masuk, minta pemeriksaan profesional sebelum membeli material.",
+      "char_start": 4758,
+      "char_end": 4926,
+      "span_hash": "b8bd83e85bcebcd759ce2d3bd48723d95e4832a5d79ddbb8578fb15b44e3554b",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-075"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_WINDOW_75"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-075)"
+    },
+    {
+      "assertion_id": "AST-011",
+      "article_span": "### Catatan Akhir Redaksi",
+      "char_start": 4927,
+      "char_end": 4952,
+      "span_hash": "3ba4de79ff533c423cac16e8617084f5ff172e8b1757017f4f2c637e6382c245",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_HEADING: Judul atau subjudul artikel"
+    }
+  ],
+  "metrics": {
+    "total_article_spans": 11,
+    "substantive_assertion_count": 4,
+    "evidence_backed_count": 4,
+    "editorial_inference_count": 0,
+    "non_claim_prose_count": 7,
+    "joko_declared_mapping_count": 0,
+    "auto_reconciled_mapping_count": 4,
+    "semantic_verifier_mapping_count": 4,
+    "unresolved_assertion_count": 0,
+    "not_entailed_count": 0,
+    "uncertain_count": 0
+  },
+  "unresolved_spans": [],
+  "is_complete": true,
+  "errors": []
+}

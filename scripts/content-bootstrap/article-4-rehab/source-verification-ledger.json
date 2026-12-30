@@ -1,0 +1,61 @@
+{
+  "ledger_id": "source_verification_ledger_art4",
+  "audit_date": "2026-10-17T15:26:00.000Z",
+  "auditor": "irwan_evidence_researcher_lead",
+  "sources": [
+    {
+      "source_id": "SRC-BSN-SNI-1727-2020",
+      "official_name": "SNI 1727:2020: Beban desain minimum dan kriteria terkait untuk bangunan gedung dan struktur lain",
+      "issuing_body": "Badan Standardisasi Nasional (BSN)",
+      "catalog_url": "https://pesta.bsn.go.id/produk/detail/12927-sni17272020",
+      "status": "ACTIVE_NATIONAL_STANDARD",
+      "admissibility": "FULLY_ADMISSIBLE",
+      "notes": "Tabel C3.1-1 menetapkan beban mati desain minimum genteng semen/beton (0,77 kN/m²) dan dek metal (0,07 - 0,14 kN/m²). Terbukti sah sebagai acuan rekayasa struktural nasional."
+    },
+    {
+      "source_id": "SRC-LYSAGHT-SPEC-2024",
+      "official_name": "Lysaght Indonesia Product Specifications (Trimdek & Klip-Lok)",
+      "issuing_body": "PT NS BlueScope Lysaght Indonesia",
+      "catalog_url": "https://www.lysaghtasean.com/id/id/",
+      "status": "ACTIVE_MANUFACTURER_CATALOG",
+      "admissibility": "FULLY_ADMISSIBLE",
+      "notes": "Memuat spesifikasi teknis berat per m² (3,6 - 5,7 kg/m²), batas sudut kemiringan minimum (1° - 3°), dan metode pengikatan baut vs klip tersembunyi."
+    },
+    {
+      "source_id": "SRC-BMI-MONIER-SPEC-2024",
+      "official_name": "BMI Monier Indonesia Concrete Roof Tile Technical Specifications (Elabana)",
+      "issuing_body": "PT BMI Monier Indonesia",
+      "catalog_url": "https://www.bmigroup.com/id/",
+      "status": "ACTIVE_MANUFACTURER_CATALOG",
+      "admissibility": "FULLY_ADMISSIBLE",
+      "notes": "Memuat spesifikasi berat (4,2 kg/keping, ~40-45 kg/m²), kemiringan minimum 25°-30° (atau dengan underlayment di bawah 25°), dan jarak reng 33-34,5 cm."
+    },
+    {
+      "source_id": "SRC-TONG-ENBUILD-2014",
+      "official_name": "Thermal performance of concrete-based roofs in tropical climate",
+      "issuing_body": "Energy and Buildings, Elsevier (DOI: 10.1016/j.enbuild.2014.02.076)",
+      "catalog_url": "https://doi.org/10.1016/j.enbuild.2014.02.076",
+      "status": "PEER_REVIEWED_JOURNAL",
+      "admissibility": "FULLY_ADMISSIBLE",
+      "notes": "Membuktikan fenomena thermal lag dan pelepasan radiasi malam hari pada penutup atap berbasis beton di iklim tropis lembap."
+    },
+    {
+      "source_id": "SRC-ANDA-KOPECKY-2021",
+      "official_name": "Thermal performance of roofs suitable for developing countries in tropical climate",
+      "issuing_body": "Journal of Physics: Conference Series (DOI: 10.1088/1742-6596/2069/1/012202)",
+      "catalog_url": "https://doi.org/10.1088/1742-6596/2069/1/012202",
+      "status": "PEER_REVIEWED_CONFERENCE",
+      "admissibility": "FULLY_ADMISSIBLE",
+      "notes": "Membuktikan perilaku atap lembaran logam: pemanasan cepat siang hari, pendinginan cepat malam hari, serta peran vital radiant barrier dan insulasi."
+    },
+    {
+      "source_id": "SRC-BMKG-IKLIM-2023",
+      "official_name": "Karakteristik Curah Hujan Ekstrem Indonesia",
+      "issuing_body": "Badan Meteorologi, Klimatologi, dan Geofisika (BMKG)",
+      "catalog_url": "https://www.bmkg.go.id/",
+      "status": "GOVERNMENT_DATA",
+      "admissibility": "FULLY_ADMISSIBLE",
+      "notes": "Landasan iklim tropis Indonesia dengan intensitas hujan lebat, tempias angin, dan radiasi matahari vertikal."
+    }
+  ]
+}

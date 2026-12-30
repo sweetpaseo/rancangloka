@@ -1,4 +1,4 @@
-export const EXTENSION_VERSION = '0.1.24';
+export const EXTENSION_VERSION = '0.1.49';
 export const STORAGE_SCHEMA_VERSION = 2;
 export const LOKAMEDIA_PROTOCOL_VERSION = 1;
 
@@ -12,7 +12,7 @@ export const BACKEND_ENVIRONMENTS = {
   STAGING: {
     id: 'staging',
     label: 'Staging',
-    defaultUrl: 'https://staging.rancangloka.com',
+    defaultUrl: 'https://rancangloka-staging.chandrajoyko.workers.dev',
     defaultDeviceId: 'dev_staging_operator'
   },
   PRODUCTION: {

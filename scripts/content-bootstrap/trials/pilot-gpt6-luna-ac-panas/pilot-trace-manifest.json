@@ -1,0 +1,153 @@
+{
+  "task_id": "task_pilot_ac_1794720629139",
+  "trace_id": "trc_1794720629139_dj2g4",
+  "article_id": 10002,
+  "topic": "Kenapa Rumah Tetap Panas Padahal Sudah Pakai AC?",
+  "focus_keyword": "kenapa rumah tetap panas padahal sudah pakai ac",
+  "executed_at": "2026-11-15T05:30:29.171Z",
+  "model_provenance": {
+    "model_requested": "gpt-6-luna",
+    "model_effective": "gpt-6-luna",
+    "provider": "sumopod",
+    "generation_latency_ms": 22624
+  },
+  "raw_draft": {
+    "file": "candidate-raw-joko.md",
+    "sha256": "5e0eb4edfc5465bbbca67f67a6b769e1eba8c87910c87266ebbb0e9f98324f6c",
+    "length": 8517
+  },
+  "final_draft": {
+    "file": "candidate-final-qa.md",
+    "sha256": "e39bf58053ea958884e07e529206eb923ac4f87c9acdcf0d386d5c88ae1693ac",
+    "length": 8699
+  },
+  "staff_verifications": {
+    "seon": {
+      "status": "PASS",
+      "search_intent": "INFORMATIONAL_PROBLEM_SOLVING"
+    },
+    "irwan": {
+      "status": "PASS",
+      "sources": 3,
+      "safe_claims": 4
+    },
+    "joko": {
+      "status": "PASS",
+      "words": 1251
+    },
+    "nadia": {
+      "status": "READER_VOICE_PASS",
+      "score": 100
+    },
+    "jefry_jev": {
+      "status": "CONFIRM_PASS",
+      "audit_id": "jev_sup_1794720629151_lqk42",
+      "revision_hash": "rev_219747f5_000021fb"
+    },
+    "rina": {
+      "status": "HUMAN_WRITING_PASS",
+      "score": 90
+    }
+  },
+  "trace_events": [
+    {
+      "event_id": "evt_1794720629140_l2fa",
+      "trace_id": "trc_1794720629139_dj2g4",
+      "task_id": "task_pilot_ac_1794720629139",
+      "article_id": 10002,
+      "timestamp": "2026-11-15T05:30:29.140Z",
+      "step": "SEON_SEARCH_INTENT",
+      "staff_id": "seo_specialist_seon",
+      "action": "Menganalisis search intent dan densitas query pencarian.",
+      "metadata": {
+        "primary_keyword": "kenapa rumah tetap panas padahal sudah pakai ac",
+        "secondary_keywords": [
+          "penyebab ac tidak dingin",
+          "beban panas rumah tropis",
+          "ac menyala tapi kamar panas"
+        ],
+        "search_intent": "INFORMATIONAL_PROBLEM_SOLVING",
+        "user_pain_point": "Pemilik rumah sudah membayar listrik AC mahal tetapi suhu kamar tetap gerah/pengap."
+      }
+    },
+    {
+      "event_id": "evt_1794720629140_l9vu",
+      "trace_id": "trc_1794720629139_dj2g4",
+      "task_id": "task_pilot_ac_1794720629139",
+      "article_id": 10002,
+      "timestamp": "2026-11-15T05:30:29.140Z",
+      "step": "IRWAN_EVIDENCE_PACK_READY",
+      "staff_id": "researcher_irwan",
+      "action": "Evidence Pack terverifikasi selesai dikompilasi (3 sumber kanonikal, 4 klaim aman).",
+      "metadata": {
+        "sources_count": 3,
+        "safe_claims_count": 4
+      }
+    },
+    {
+      "event_id": "evt_1794720629141_i0nc",
+      "trace_id": "trc_1794720629139_dj2g4",
+      "task_id": "task_pilot_ac_1794720629139",
+      "article_id": 10002,
+      "timestamp": "2026-11-15T05:30:29.141Z",
+      "step": "JOKO_DRAFT_SUBMITTED",
+      "staff_id": "writer_joko",
+      "action": "Joko berhasil menyelesaikan draf mentah (8517 karakter, 22624 ms).",
+      "metadata": {
+        "model_provenance": "gpt-6-luna",
+        "provider": "sumopod",
+        "latency_ms": 22624,
+        "draft_hash": "5e0eb4edfc5465bbbca67f67a6b769e1eba8c87910c87266ebbb0e9f98324f6c"
+      }
+    },
+    {
+      "event_id": "evt_1794720629150_x2d6",
+      "trace_id": "trc_1794720629139_dj2g4",
+      "task_id": "task_pilot_ac_1794720629139",
+      "article_id": 10002,
+      "timestamp": "2026-11-15T05:30:29.150Z",
+      "step": "NADIA_READER_VOICE_EVALUATED",
+      "staff_id": "editor_nadia",
+      "action": "Nadia mengevaluasi suara pembaca: skor 100/100, keputusan: READER_VOICE_PASS.",
+      "metadata": {
+        "score": 100,
+        "decision": "READER_VOICE_PASS",
+        "warm_advisory": "PASS",
+        "decision_handoff": "PASS"
+      }
+    },
+    {
+      "event_id": "evt_1794720629159_uji3",
+      "trace_id": "trc_1794720629139_dj2g4",
+      "task_id": "task_pilot_ac_1794720629139",
+      "article_id": 10002,
+      "timestamp": "2026-11-15T05:30:29.159Z",
+      "step": "JEV_SUPERVISION_COMPLETED",
+      "staff_id": "management_advisor_jefry",
+      "action": "Jefry menyelesaikan audit independen: CONFIRM_PASS (Discrepancy: false).",
+      "metadata": {
+        "audit_id": "jev_sup_1794720629151_lqk42",
+        "revision_hash": "rev_219747f5_000021fb",
+        "independent_result": "CLEAN",
+        "supervision_decision": "CONFIRM_PASS",
+        "violations_count": 0
+      }
+    },
+    {
+      "event_id": "evt_1794720629169_rz0j",
+      "trace_id": "trc_1794720629139_dj2g4",
+      "task_id": "task_pilot_ac_1794720629139",
+      "article_id": 10002,
+      "timestamp": "2026-11-15T05:30:29.169Z",
+      "step": "RINA_QA_EVALUATED",
+      "staff_id": "editorial_qa_primary",
+      "action": "Rina menyelesaikan QA: skor 90/100, status: HUMAN_WRITING_PASS.",
+      "metadata": {
+        "score": 90,
+        "decision": "HUMAN_WRITING_PASS",
+        "passed": true,
+        "issues_count": 2
+      }
+    }
+  ]
+}

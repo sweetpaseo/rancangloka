@@ -1,0 +1,22 @@
+{
+  "discovered_candidates_count": 0,
+  "selected_for_retrieval_count": 0,
+  "retrieval_attempt_count": 0,
+  "retrieval_success_count": 0,
+  "retrieval_failure_count": 0,
+  "content_extraction_failure_count": 0,
+  "paywall_count": 0,
+  "unsupported_content_type_count": 0,
+  "rejected_pre_retrieval_count": 0,
+  "live_retrieved_source_count": 0,
+  "verified_cached_snapshot_count": 0,
+  "test_fixture_source_count": 0,
+  "synthetic_fixture_source_count": 0,
+  "real_authoritative_source_count": 0,
+  "authentic_source_count": 0,
+  "independent_source_count": 0,
+  "source_class_count": 0,
+  "claim_source_relationship_count": 0,
+  "concentration_risk": "CRITICAL",
+  "sources": []
+}

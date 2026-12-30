@@ -1,0 +1,306 @@
+{
+  "ledger_version": "2.0.0-CURRENT-DRAFT",
+  "article_target": "scripts/content-bootstrap/trials/article-c-nadia-l4-editorial-candidate.md",
+  "generated_at": "2026-10-26T11:07:00.000Z",
+  "lead_auditors": [
+    "irwan_evidence_lead",
+    "rina_factual_qa_lead"
+  ],
+  "total_assertions_checked": 21,
+  "summary": {
+    "entailed_count": 20,
+    "entailed_with_qualification_count": 1,
+    "uncertain_count": 0,
+    "not_entailed_count": 0
+  },
+  "assertions": [
+    {
+      "assertion_id": "AST-C-01",
+      "line_number": 3,
+      "passage": "Memilih peneduh luar atau shading untuk rumah tropis sebaiknya dimulai dari empat hal nyata di lapangan: arah datangnya sinar matahari, bentuk bukaan jendela, jalur aliran angin, dan kemudahan perawatannya nanti.",
+      "assertion_class": "PRACTICAL_EDITORIAL_RECOMMENDATION",
+      "supporting_source_ids": [
+        "SRC-BOOK-KARYONO-2016",
+        "SRC-PUPR-PERMEN-21-2021"
+      ],
+      "source_relevance": "Sangat relevan: panduan keputusan praktis rumah tropis berbasis orientasi surya, ventilasi, dan batasan operasional.",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "LOW",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-02",
+      "line_number": 7,
+      "passage": "Kaca jendela yang terkena sinar matahari siang atau sore sering kali tetap hangat saat disentuh, meski gorden di dalam kamar sudah ditutup rapat. Udara di dekat jendela pun terasa gerah. Masalahnya bukan sekadar silau; sinar matahari yang menembus kaca langsung menambah panas di dalam ruangan.",
+      "assertion_class": "OBSERVATIONAL_PHYSICS_FACT",
+      "supporting_source_ids": [
+        "SRC-WIKI-SOLAR-GAIN-PHYSICS",
+        "SRC-BOOK-SATWIKO-2009"
+      ],
+      "source_relevance": "Relevan: transmisi radiasi surya langsung menembus kaca bening (transmittance ~75-80%) dan penyerapan sebagian radiasi yang memanaskan permukaan kaca.",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "LOW",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-03",
+      "line_number": 11,
+      "passage": "Prinsip dasar peneduh luar cukup sederhana: menahan sinar matahari sebelum menyentuh kaca jendela. Saat sinar matahari mengenai suatu benda, sebagian energinya diserap. Benda tersebut menjadi lebih hangat, lalu memancarkan kembali panasnya ke udara sekitar dalam bentuk radiasi.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "supporting_source_ids": [
+        "SRC-WIKI-SOLAR-GAIN-PHYSICS",
+        "SRC-BOOK-SATWIKO-2009"
+      ],
+      "source_relevance": "Universal physics: hukum perpindahan panas radiasi dan absorbsi permukaan.",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "NONE",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-04",
+      "line_number": 13,
+      "passage": "Di bidang bangunan, kondisi ini disebut solar gain, yaitu bertambahnya energi panas di dalam ruangan karena menyerap radiasi matahari. Kaca dan jendela menjadi jalur utama masuknya panas, selain atap dan dinding luar yang terpapar matahari.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "supporting_source_ids": [
+        "SRC-WIKI-SOLAR-GAIN-PHYSICS",
+        "SRC-BSN-SNI-6389-2020"
+      ],
+      "source_relevance": "Secara fisik, per m2 bukaan kaca menerima fluks radiasi tertinggi. Namun pada rumah 1 lantai tanpa insulasi, atap menyumbang beban total terbesar.",
+      "entailment_status": "ENTAILED_WITH_QUALIFICATION",
+      "factual_uncertainty": "LOW",
+      "recommended_action": "QUALIFY",
+      "qualification_note": "Kualifikasikan bahwa kaca bukaan menyalurkan radiasi langsung paling intens per satuan luas, sementara atap menyumbang porsi besar beban total jika tanpa insulasi."
+    },
+    {
+      "assertion_id": "AST-C-05",
+      "line_number": 15,
+      "passage": "Tirai atau gorden di sisi dalam tetap berguna untuk mengurangi silau dan menjaga privasi. Namun, jika sinar matahari sudah melewati kaca, sebagian panas sebenarnya sudah berada di dalam ruangan. Tirai menangkap panas tersebut setelah masuk, lalu ikut menghangat dan menghangatkan udara kamar. Tirai tidak mencegah panas tiba di bidang kaca sejak awal.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "supporting_source_ids": [
+        "SRC-BSN-SNI-6389-2020",
+        "SRC-BOOK-SATWIKO-2009"
+      ],
+      "source_relevance": "Perbedaan mendasar selubung eksterior vs interior (efek rumah kaca lokal: radiasi gelombang pendek tembus kaca, diubah jadi panas konveksi/gelombang panjang terperangkap).",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "NONE",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-06",
+      "line_number": 17,
+      "passage": "Peneduh luar bekerja lebih awal dengan menghalangi radiasi langsung sebelum menyentuh permukaan kaca. Dengan begitu, panas yang masuk ke dalam ruangan dapat dikurangi. Cara ini dapat membantu meringankan beban kerja pendingin ruangan (AC), meskipun kenyamanan ruangan pada akhirnya tetap dipengaruhi oleh kelembapan udara, ventilasi, material dinding, dan luas bukaan.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "supporting_source_ids": [
+        "SRC-BSN-SNI-6389-2020",
+        "SRC-PUPR-PERMEN-21-2021"
+      ],
+      "source_relevance": "Sesuai SNI 6389:2020: koefisien peneduh efektif (SC_eff) mereduksi nilai OTTV dan menurunkan beban pendinginan.",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "LOW",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-07",
+      "line_number": 19,
+      "passage": "Rasa nyaman di dalam rumah—yang sering disebut kenyamanan termal—tidak hanya dipengaruhi oleh suhu udara pada termometer. Suhu permukaan dinding di sekitarmu, kelembapan udara tropis, dan pergerakan udara juga ikut menentukan bagaimana panas dirasakan tubuh. Karena itu, peneduh luar sebaiknya direncanakan sebagai bagian dari kesatuan bangunan bersama atap, ventilasi, dinding, dan bukaan.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "supporting_source_ids": [
+        "SRC-BOOK-SATWIKO-2009",
+        "SRC-BOOK-KARYONO-2016"
+      ],
+      "source_relevance": "Kriteria kenyamanan termal standar (Mean Radiant Temperature, air temp, relative humidity, air velocity).",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "NONE",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-08",
+      "line_number": 25,
+      "passage": "Kelebihan utamanya adalah cara kerja yang sepenuhnya pasif. Selama lebar dan posisinya sesuai dengan ukuran bukaan dan arah lintasan matahari, tritisan dapat mengurangi paparan panas tanpa memerlukan penyetelan harian. Tritisan juga membantu melindungi kusen jendela dan dinding di sekitarnya dari tempias air hujan.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "supporting_source_ids": [
+        "SRC-BOOK-KARYONO-2016"
+      ],
+      "source_relevance": "Fungsi ganda overstek tritisan atap khas arsitektur tropis nusantara (peneduh matahari + pelindung tempias hujan lebat).",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "NONE",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-09",
+      "line_number": 27,
+      "passage": "Meski begitu, tritisan horizontal punya batas kerja alami. Sinar matahari tengah hari yang tinggi relatif mudah ditahan oleh bidang horizontal. Namun, matahari pagi dan sore yang datang dari sudut rendah masih dapat menyinari bagian bawah atau samping bukaan. Pada dinding yang menghadap ke barat, tritisan horizontal sering kali membutuhkan perlindungan vertikal tambahan.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "supporting_source_ids": [
+        "SRC-JRNL-ARTEKS-SARI-RAUZI-2021",
+        "SRC-BOOK-SATWIKO-2009"
+      ],
+      "source_relevance": "Geometri lintasan surya khatulistiwa: elevasi tinggi di tengah hari (utara-selatan), elevasi rendah pagi/sore (timur-barat).",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "NONE",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-10",
+      "line_number": 29,
+      "passage": "Pada rumah di lahan perkotaan, tritisan yang terlalu lebar juga perlu memperhatikan batas lahan, saluran air, dan kenyamanan tetangga. Jangan menentukan lebar tritisan hanya berdasarkan keinginan membuat bayangan seluas mungkin; periksa juga arah tempias hujan, jarak ke batas lahan, dan ruang yang tersedia di lahanmu.",
+      "assertion_class": "PRACTICAL_EDITORIAL_RECOMMENDATION",
+      "supporting_source_ids": [
+        "SRC-BOOK-KARYONO-2016"
+      ],
+      "source_relevance": "Kepatuhan Garis Sempadan Bangunan (GSB) dan pencegahan konflik limpasan air hujan antar-lahan hunian perkotaan.",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "LOW",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-11",
+      "line_number": 33,
+      "passage": "Louver atau kisi-kisi cocok untuk bukaan yang memerlukan perlindungan dari sinar matahari langsung, tetapi tetap ingin mempertahankan cahaya alami dan aliran udara. Bilah-bilahnya bekerja menghalangi sudut datangnya cahaya, sementara udara tetap dapat bergerak melalui celah di antara bilah.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "supporting_source_ids": [
+        "SRC-BSN-SNI-6389-2020",
+        "SRC-BOOK-KARYONO-2016"
+      ],
+      "source_relevance": "Prinsip kerja kisi-kisi peneduh (porositas dan pembiasan radiasi surya langsung).",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "NONE",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-12",
+      "line_number": 35,
+      "passage": "Arah bilah kisi-kisi sebaiknya disesuaikan dengan posisi matahari. Sebagai pedoman awal, bilah horizontal lebih efektif untuk bukaan yang menerima matahari dari sudut tinggi. Sementara bilah vertikal lebih cocok untuk membantu menahan matahari rendah dari sisi timur atau barat.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "supporting_source_ids": [
+        "SRC-JRNL-ARTEKS-SARI-RAUZI-2021",
+        "SRC-BSN-SNI-6389-2020",
+        "SRC-PUPR-PERMEN-21-2021"
+      ],
+      "source_relevance": "Validasi empiris dan regulasi: sirip vertikal (SPF) untuk fasad barat-timur, peneduh horizontal (OPF) untuk fasad utara-selatan.",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "NONE",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-13",
+      "line_number": 41,
+      "passage": "Untuk rumah yang mengandalkan ventilasi silang, kisi-kisi sebaiknya tidak dipasang terlalu rapat menyerupai dinding masif. Peneduh yang berhasil mengurangi silau tetapi menghambat aliran udara justru dapat membuat ruangan terasa pengap.",
+      "assertion_class": "PRACTICAL_EDITORIAL_RECOMMENDATION",
+      "supporting_source_ids": [
+        "SRC-BOOK-KARYONO-2016"
+      ],
+      "source_relevance": "Prinsip aerodinamika bukaan tropis: rasio luas lubang efektif (free area) terhadap hambatan aliran angin.",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "LOW",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-14",
+      "line_number": 47,
+      "passage": "Bentuknya beragam, mulai dari awning lipat berbahan kain kanvas, kanopi gantung rangka baja ringan, hingga peneduh plat aluminium di atas jendela atau pintu. Meskipun pemasangannya relatif cepat, kekuatan titik tumpu pada dinding dan arah buangan air hujan tetap perlu diperhatikan sebelum pemasangan.",
+      "assertion_class": "PRACTICAL_EDITORIAL_RECOMMENDATION",
+      "supporting_source_ids": [
+        "SRC-BOOK-KARYONO-2016"
+      ],
+      "source_relevance": "Peringatan keselamatan struktural pemasangan kanopi tambahan pada dinding pasangan bata eksisting.",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "LOW",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-15",
+      "line_number": 49,
+      "passage": "Kanopi yang dipasang tanpa kemiringan yang tepat dapat menahan genangan air dan debu. Pada material kain, air yang menggenang dapat memicu jamur dan mempercepat keausan bahan. Pada bidang kaku, genangan air menambah beban rangka dan dapat mempercepat karat pada sambungan. Kemiringan yang cukup membantu air hujan dan kotoran lekas mengalir ke bawah.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "supporting_source_ids": [
+        "SRC-BOOK-KARYONO-2016"
+      ],
+      "source_relevance": "Drainase limpasan air hujan tropis: pencegahan ponding water, lumut/jamur kain akibat kelembapan tinggi, dan korosi sambungan logam.",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "NONE",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-16",
+      "line_number": 55,
+      "passage": "Secondary facade atau dinding lapis kedua cocok untuk bidang dinding yang menerima panas matahari dalam durasi panjang, terutama dinding luas yang menghadap ke barat. Pada kondisi ini, panas tidak hanya masuk melalui jendela, tetapi juga terserap oleh dinding bata dan merambat ke dalam ruangan hingga malam hari.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "supporting_source_ids": [
+        "SRC-JRNL-RISA-WIRAJAYA-SARI-2024",
+        "SRC-BOOK-SATWIKO-2009"
+      ],
+      "source_relevance": "Perilaku kapasitas termal (thermal mass lag) dinding bata merah/batako pada fasad barat.",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "NONE",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-17",
+      "line_number": 57,
+      "passage": "Lapisan pelindung ini dipasang di depan dinding utama dengan menyisakan rongga udara di antaranya. Rongga ini membantu mengurangi rambatan panas langsung ke dinding rumah. Jika bagian atas dan bawah rongga dibiarkan terbuka, udara hangat di dalam rongga dapat bergerak naik dan keluar melalui celah atas, membantu mengurangi penumpukan panas pada permukaan dinding utama.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "supporting_source_ids": [
+        "SRC-JRNL-RISA-WIRAJAYA-SARI-2024"
+      ],
+      "source_relevance": "Prinsip konveksi bebas rongga berventilasi (ventilated cavity / stack effect) pada fasad ganda tropis.",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "NONE",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-18",
+      "line_number": 61,
+      "passage": "Hal yang kerap terlewat pada secondary facade adalah akses pembersihan di balik kisi-kisi. Seiring berjalannya waktu, rongga sempit di belakang lapisan kedua dapat mengumpulkan debu, sarang serangga, atau daun kering jika tidak disediakan celah untuk membersihkannya.",
+      "assertion_class": "PRACTICAL_EDITORIAL_RECOMMENDATION",
+      "supporting_source_ids": [
+        "SRC-JRNL-RISA-WIRAJAYA-SARI-2024",
+        "SRC-BOOK-KARYONO-2016"
+      ],
+      "source_relevance": "Aspek pemeliharaan operasional lapangan: celah inspeksi/pembersihan debu dan serangga pada rongga fasad ganda.",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "LOW",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-19",
+      "line_number": 63,
+      "passage": "Pada dinding barat, secondary facade bekerja baik jika dipadukan dengan bukaan yang tepat dan ventilasi yang tetap lancar. Namun, jika sumber utama panas di ruangan ternyata berasal dari atap yang tidak berinsulasi atau kaca besar yang tidak terlindung, menambahkan lapisan pada dinding saja tidak akan menyelesaikan seluruh masalah.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "supporting_source_ids": [
+        "SRC-BSN-SNI-6389-2020",
+        "SRC-BOOK-SATWIKO-2009"
+      ],
+      "source_relevance": "Analisis beban termal selubung terpadu: perolehan panas melalui atap vs dinding vs fenestrasi kaca.",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "NONE",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-20",
+      "line_number": 69,
+      "passage": "Sebagai pengamatan awal, raba permukaan kaca dan dinding bata menjelang sore. Kaca yang hangat menandakan radiasi bukaan, sedangkan dinding yang menyimpan panas hingga malam menandakan panas terserap massa bata. Ini memberi petunjuk awal sebelum menentukan jenis peneduh.",
+      "assertion_class": "PRACTICAL_DIAGNOSTIC_OBSERVATION",
+      "supporting_source_ids": [
+        "SRC-BOOK-SATWIKO-2009"
+      ],
+      "source_relevance": "Observasi kualitatif awal untuk membedakan radiasi surya langsung pada kaca vs penyerapan termal dinding masif.",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "LOW",
+      "recommended_action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-21",
+      "line_number": 77,
+      "passage": "Namun, jika peneduh berbobot cukup berat, ditambatkan pada dinding lama, atau berada di lantai atas yang rawan terpaan angin, konsultasikan detail sambungan dan titik angkurnya kepada tukang atau teknisi berpengalaman.",
+      "assertion_class": "SAFETY_STRUCTURAL_WARNING",
+      "supporting_source_ids": [
+        "SRC-BOOK-KARYONO-2016"
+      ],
+      "source_relevance": "Peringatan keselamatan teknis profesional terkait beban mati (dead load), beban angin (wind load), dan kapasitas cabut angkur (pull-out anchor).",
+      "entailment_status": "ENTAILED",
+      "factual_uncertainty": "NONE",
+      "recommended_action": "KEEP"
+    }
+  ]
+}

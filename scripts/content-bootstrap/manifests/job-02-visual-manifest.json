@@ -2,7 +2,7 @@
   "manifest_version": "1.0.0",
   "article_id": "JOB-02-MOISTURE-WALL",
   "article_slug": "dinding-rembes-dan-cat-menggelembung-cara-membedakan-masalah-talang-plesteran-kelembapan-tanah",
-  "content_hash": "46d9bc4264b3300bda0cf30276cb12da865f404a342aa0f1182aee3b7a8f5cf2",
+  "content_hash": "8eb174e8fcdf5c5b9c5a1478fd556af7b5a5e1ffd1144cd5fdae7da8bf64ebd8",
   "visual_items": [
     {
       "visual_id": "vis-job02-01-moisture-ingress-pathways",
@@ -10,10 +10,10 @@
       "media_type": "annotated_illustration",
       "priority": "essential",
       "placement": {
-        "target_heading_text": "2. Memahami Kemungkinan Sumber Kelembapan Dinding",
+        "target_heading_text": "2. Dari Mana Sebenarnya Air Merembes ke Dinding?",
         "position": "after_heading"
       },
-      "visual_purpose": "Menggambarkan secara visual tiga arah rambatan kelembapan pada dinding bangunan: kapilaritas air tanah naik melewati sloof, penetrasi tempias hujan pada retak plesteran luar, dan rembesan gravitasi dari dak talang atap.",
+      "visual_purpose": "Menggambarkan secara visual tiga arah rambatan kelembapan pada dinding bangunan tropis: kapilaritas air tanah di zona bawah, penetrasi tempias hujan pada zona tengah, dan rembesan gravitasi dari dak talang atap di zona atas.",
       "visual_brief": {
         "prompt_indonesian": "Diagram potongan arsitektural dinding rumah tinggal 1 lantai di iklim tropis. Menunjukkan tiga vektor perambatan air: (1) panah kapilaritas air tanah naik melalui pori bata di atas sloof yang tidak memiliki trasram, (2) panah tempias hujan mendorong air masuk melalui retak rambut plesteran luar, (3) panah rembesan air gravitasi turun dari dak talang atap yang retak atau tersumbat. Anotasi jelas dan akurat secara teknik bangunan.",
         "storytelling_class": "FAILURE_ANATOMY_VISUAL",
@@ -21,34 +21,34 @@
         "intended_width": 1200,
         "intended_height": 675
       },
-      "caption": "Tiga arah umum perambatan kelembapan dinding: kapilaritas air tanah di atas sloof, penetrasi tempias hujan pada bidang plesteran eksterior, dan rembesan limpasan air dari talang atau dak atap.",
-      "alt_text": "Diagram potongan dinding rumah satu lantai memperlihatkan arah pergerakan air dari kapilaritas tanah di bawah sloof, tempias angin pada dinding luar, dan rembesan talang atap di dekat plafon.",
-      "asset_id": null,
-      "storage_key": null,
-      "review_status": "PENDING",
-      "editorial_approval": "PENDING"
+      "caption": "Tiga jalur utama air masuk ke dinding rumah: tarikan air tanah dari bawah lantai, tempias hujan pada dinding luar, dan luapan talang atau dak bocor di atap.",
+      "alt_text": "Diagram potongan dinding rumah memperlihatkan arah rembesan air dari tanah di bawah, tempias hujan di tengah, dan bocor talang di atas.",
+      "asset_id": "ast_e196fbb21afe7d834ec0765e",
+      "storage_key": "/experimental-media/candidate-9993-s1-jalur-rembesan-svg.svg",
+      "review_status": "APPROVED_TECHNICAL_TRUTH",
+      "editorial_approval": "APPROVED_FOR_INLINE_PUBLICATION"
     },
     {
-      "visual_id": "vis-job02-02-paint-blistering-mechanics",
+      "visual_id": "vis-job02-02-rising-damp-detail",
       "slot_key": "inline_detail_close_up_1",
       "media_type": "detail_close_up",
-      "priority": "helpful",
+      "priority": "essential",
       "placement": {
-        "target_heading_text": "4. Memahami Keterbatasan Perbaikan Interior: Tekanan Uap dan Cat Kedap Air",
+        "target_heading_text": "A. Air Tanah yang Merayap Naik dari Bawah Lantai (*Rising Damp*)",
         "position": "after_heading"
       },
-      "visual_purpose": "Menjelaskan mekanisme fisik pelepasan lapisan cat interior ketika diaplikasikan pada dinding yang masih menyimpan air: tekanan uap dan pembentukan kristal garam mendorong film cat melepuh.",
+      "visual_purpose": "Menampilkan bukti fisik nyata kapilaritas air tanah (rising damp) pada zona bawah dinding: garis pasang surut horizontal (tide mark) 30–50 cm di atas plin keramik dan kristalisasi garam putih efloresensi.",
       "visual_brief": {
-        "prompt_indonesian": "Foto detail makro plesteran dinding dengan cat menggelembung dan melepuh akibat tekanan kelembapan.",
+        "prompt_indonesian": "Foto detail makro plesteran dinding bawah rumah tropis dengan garis batas pasang surut air tanah mendatar dan kristal garam putih efloresensi di atas plin keramik.",
         "storytelling_class": "FAILURE_ANATOMY_VISUAL",
         "aspect_ratio": "16:9",
-        "intended_width": 1200,
-        "intended_height": 675
+        "intended_width": 1312,
+        "intended_height": 672
       },
-      "caption": "Mekanisme pelepasan cat interior: Uap air yang mencari jalur penguapan serta kristalisasi garam higroskopis di balik lapisan cat kedap air menciptakan tekanan dorong yang melepuhkan film cat dari dasar plesteran.",
-      "alt_text": "Detail makro lapisan cat dinding interior menggelembung melepuh dan mengelupas akibat tekanan kelembapan dinding tropis.",
-      "asset_id": "candidate-9993-s2-detail-cat-menggelembung-flux-v2",
-      "storage_key": "/experimental-media/candidate-9993-s2-detail-cat-menggelembung-flux-v2.jpg",
+      "caption": "Ciri khas air tanah yang merayap naik: garis batas basah mendatar di atas plin lantai, disertai rontokan serbuk garam putih (efloresensi) dan lapisan cat yang melepuh.",
+      "alt_text": "Foto makro bagian bawah dinding di atas plin keramik memperlihatkan garis batas basah mendatar dan serbuk garam putih akibat naiknya air tanah.",
+      "asset_id": "ast_art9993_inline_seedream_pro",
+      "storage_key": "/experimental-media/candidates/art9993_inline_seedream-pro.jpg",
       "review_status": "APPROVED_TECHNICAL_TRUTH",
       "editorial_approval": "APPROVED_FOR_INLINE_PUBLICATION"
     }

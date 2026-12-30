@@ -1,0 +1,21 @@
+{
+  "model": "gemini/gemini-3.8-flash",
+  "provider": "sumopod",
+  "promptMode": "editorial_planner_trial",
+  "timestamp": "2026-10-22T16:30:12.452Z",
+  "latencyMs": 39691,
+  "usage": {
+    "promptTokens": 2097,
+    "completionTokens": 3990,
+    "totalTokens": 6087
+  },
+  "wordCount": 1526,
+  "promptTokens": 2097,
+  "completionTokens": 3990,
+  "totalTokens": 6087,
+  "generationParameters": {
+    "temperature": 0.6,
+    "maxTokens": 8000,
+    "timeoutMs": 180000
+  }
+}

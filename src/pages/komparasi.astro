@@ -14,6 +14,9 @@ const breadcrumbItems = [
   { name: 'Komparasi Material', url: '/komparasi' }
 ];
 
+// Feature temporarily hidden from public indexing while under refinement
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+
 const comparisons = [
   {
     category: 'PENUTUP ATAP TROPIS',
@@ -49,6 +52,7 @@ const comparisons = [
 <BaseLayout
   title="Komparasi Material: Atap, Kusen & Spesifikasi Bangunan"
   description="Matriks perbandingan spesifikasi teknis materialitas tropis independen: Atap metal vs genteng beton, kusen aluminium vs UPVC, ditinjau secara empiris."
+  robotsDirective="noindex, nofollow"
   categories={categories}
   siteSettings={siteSettings}
 >

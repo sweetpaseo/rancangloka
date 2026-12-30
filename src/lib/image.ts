@@ -92,6 +92,9 @@ export interface ResponsiveImageAttrs {
 export const KNOWN_LOCAL_RESPONSIVE_HASHES = new Set<string>([
   '4ee0363758a41bd45aae735349028ab19ca6256964c20ec1d98af4e65c578bf4', // Article C
   'ef702415bb6c84ebc26d9647a282385d241e161f45074287d46db6648bc1af79', // Article 4
+  'b5cd50198632fecc2810b756554ce8ffe6df3129f5d828447064beee41845af4', // Article A (Cover)
+  '8ecd77ff40bb4d933e27e44980bcec9ebb040e0cb971de72e5387ff6b463247d', // Article B (Cover)
+  '631baf7a25e9986b9f0d01073633cb434ae162b3df1241ddac56b977026276e9', // Article 5 / Kusen
   '249e45facdce285adeebabca57721a665d25304cc912217ac4a7d8b2e286a483', // Article 5
   '1f32a58df4c3f5509930920d3989c894811a2f913d3fa1fa9c5015b31f79f4a1', // Article 6
   'a169b140bb7327341e06fa66bc8d8c9735d88691563605a610ae4b22c8c4a93a', // Article 7
@@ -100,7 +103,11 @@ export const KNOWN_LOCAL_RESPONSIVE_HASHES = new Set<string>([
   '132626e2e50f3914a5efb2bc7ecfa17436ea08aa3aa6bb02497fc471ec6b67fc', // Article 10
   '2e821e348c9d8e12996062169ed4f69cc0a6ab07ec142c0884c2a609bbbb42a9',
   '2f14cb3080995f6398c1121bc4b021b7f539f41be80a1f4d4dcdf67b289c6b54',
-  '83951f20ef5db99e829378619fe4379ba92569527ec56fec9137d7c6792dc8d6'
+  '83951f20ef5db99e829378619fe4379ba92569527ec56fec9137d7c6792dc8d6',
+  '4ba662b1a2f24cea20cefb6c0abd867f5e3e461cd5716aa8134685e9202047f7',
+  'c8bce911e3749b46fe1138c7b4be4ccd619718c0e50b32610f55a5774c3b7c17',
+  'df285e6bc14bca59f72a26354858c6d67146e7feb125ebaaca4b8dcb58094e12',
+  '7e4ad047bb55d3e68d796a697878b243ead7462122bc09044085b3180de56017'
 ]);
 
 import { parseSeoImageFilename } from './media/seo-naming.ts';

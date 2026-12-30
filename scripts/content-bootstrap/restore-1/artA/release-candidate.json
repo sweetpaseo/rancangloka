@@ -1,0 +1,67 @@
+{
+  "articleId": "artA",
+  "title": "Jendela Berkondensasi: Kelembapan Ruangan, Suhu Permukaan Kaca, Ventilasi, atau Thermal Bridge?",
+  "slug": "jendela-berkondensasi-kelembapan-suhu-kaca-ventilasi-thermal-bridge",
+  "metaTitle": "Jendela Berkondensasi: Penyebab & Solusi | RancangLoka",
+  "metaDescription": "Jendela berembun bukan otomatis produk rusak. Pelajari 4 penyebab utama: kelembapan tinggi, suhu kaca dingin, ventilasi buruk, atau thermal bridge kusen.",
+  "sha256": "00dc804d7f3bd9f54772988c00709e1ff01b80ff303d42760bc4ac91df6c8298",
+  "wordCount": 1163,
+  "rinaScore": 100,
+  "rinaDecision": "HUMAN_WRITING_PASS",
+  "unresolvedCount": 0,
+  "provenancePassed": true,
+  "cleanlinessPassed": true,
+  "metrics": {
+    "total_article_spans": 56,
+    "substantive_assertion_count": 45,
+    "evidence_backed_count": 43,
+    "editorial_inference_count": 2,
+    "non_claim_prose_count": 11,
+    "joko_declared_mapping_count": 0,
+    "auto_reconciled_mapping_count": 45,
+    "semantic_verifier_mapping_count": 43,
+    "unresolved_assertion_count": 0,
+    "not_entailed_count": 0,
+    "uncertain_count": 5
+  },
+  "internalLinks": [
+    "/rekayasa-ventilasi-silang-alami-untuk-rumah-tropis-yang-lebih-nyaman"
+  ],
+  "authenticSources": [
+    {
+      "source_id": "SRC-OPEN-WIKI-ARCHITECTURAL_GLASS",
+      "source_classification": "ENCYCLOPEDIC_SECONDARY_SOURCE",
+      "publisher": "Wikimedia Foundation"
+    },
+    {
+      "source_id": "SRC-OPEN-WIKI-THERMAL_TRANSMITTANCE",
+      "source_classification": "ENCYCLOPEDIC_SECONDARY_SOURCE",
+      "publisher": "Wikimedia Foundation"
+    },
+    {
+      "source_id": "SRC-OPEN-WIKI-CURTAIN_WALL__ARCHITECTURE_",
+      "source_classification": "ENCYCLOPEDIC_SECONDARY_SOURCE",
+      "publisher": "Wikimedia Foundation"
+    },
+    {
+      "source_id": "SRC-OPEN-WIKI-WINDOW",
+      "source_classification": "ENCYCLOPEDIC_SECONDARY_SOURCE",
+      "publisher": "Wikimedia Foundation"
+    },
+    {
+      "source_id": "SRC-OPEN-WIKI-SILICONE",
+      "source_classification": "ENCYCLOPEDIC_SECONDARY_SOURCE",
+      "publisher": "Wikimedia Foundation"
+    },
+    {
+      "source_id": "SRC-GOV-EPA-MOLD",
+      "source_classification": "OFFICIAL_INSTITUTIONAL_GUIDANCE",
+      "publisher": "U.S. Environmental Protection Agency (EPA)"
+    },
+    {
+      "source_id": "SRC-INST-LBNL-THERM",
+      "source_classification": "OFFICIAL_INSTITUTIONAL_GUIDANCE",
+      "publisher": "Lawrence Berkeley National Laboratory (LBNL)"
+    }
+  ]
+}

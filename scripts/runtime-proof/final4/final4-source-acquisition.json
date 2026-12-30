@@ -1,0 +1,49 @@
+{
+  "discovered_candidates_count": 34,
+  "processed_documents_count": 2,
+  "live_retrieved_source_count": 0,
+  "verified_cached_snapshot_count": 0,
+  "test_fixture_source_count": 1,
+  "synthetic_fixture_source_count": 1,
+  "real_authoritative_source_count": 0,
+  "independent_source_count": 0,
+  "source_class_count": 0,
+  "claim_source_relationship_count": 0,
+  "concentration_risk": "CRITICAL",
+  "sources": [
+    {
+      "source_id": "SRC-OPEN-WIKI-WINDOW",
+      "title": "Window frame",
+      "publisher": "Wikimedia Foundation",
+      "source_class": "ENCYCLOPEDIC_SECONDARY_SOURCE",
+      "requested_url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=true&titles=Window%20frame&format=json&origin=*",
+      "resolved_url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=true&titles=Window%20frame&format=json&origin=*",
+      "source_origin": "TEST_FIXTURE",
+      "retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+      "http_status": null,
+      "content_type": "text/html",
+      "retrieved_at": "2026-10-05T15:49:17.611Z",
+      "raw_content_hash": "8a49e7a95259874cebc42357d7e43df4d3a9ab911ed97432683e1ec6f7b99cdf",
+      "byte_length": 1274,
+      "is_blocked": false,
+      "blocked_reason": null
+    },
+    {
+      "source_id": "SRC-OPEN-LBNL-FENESTRATION",
+      "title": "Thermal Performance and Acoustic Insulation of Window Systems: Aluminium versus uPVC Profiles",
+      "publisher": "Lawrence Berkeley National Laboratory (LBNL) / Windows and Daylighting Group",
+      "source_class": "PRIMARY_RESEARCH_DOCUMENT",
+      "requested_url": "https://windows.lbl.gov/research/thermal-performance-window-frames",
+      "resolved_url": "https://windows.lbl.gov/research/thermal-performance-window-frames",
+      "source_origin": "SYNTHETIC_FIXTURE",
+      "retrieval_status": "SOURCE_RETRIEVAL_FAILED",
+      "http_status": null,
+      "content_type": "text/html",
+      "retrieved_at": "2026-10-05T15:49:17.611Z",
+      "raw_content_hash": "10fd73e2cfb878167b917383f7ed063ca48863b85b720f8fe663adead8e5dfc6",
+      "byte_length": 0,
+      "is_blocked": true,
+      "blocked_reason": "FIXTURE_SOURCE_NOT_ALLOWED_IN_REAL_RUNTIME"
+    }
+  ]
+}

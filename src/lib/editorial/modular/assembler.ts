@@ -104,13 +104,6 @@ export async function assembleModularArticle(input: AssemblerInput): Promise<Ass
   if (!c.inline_media || !Array.isArray(c.inline_media.items) || c.inline_media.items.length < minInlineCount) {
     missing.push('inline_media');
   }
-  if (!c.key_takeaways || !Array.isArray(c.key_takeaways.takeaways) || c.key_takeaways.takeaways.length < 3) {
-    missing.push('key_takeaways');
-  }
-  if (!c.faq || !Array.isArray(c.faq.items) || c.faq.items.length === 0) {
-    missing.push('faq');
-  }
-
   const isComplete = missing.length === 0;
   const assemblyStatus: 'COMPLETE' | 'INCOMPLETE' = isComplete ? 'COMPLETE' : 'INCOMPLETE';
 

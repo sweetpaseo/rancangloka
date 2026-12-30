@@ -1,0 +1,32 @@
+[
+  {
+    "filename": "final3-evidence-pack.json",
+    "byte_size": 43600,
+    "sha256": "811be53eb22a0c79e070aee75c29ebaef924b4a6748eb0935f5468ee9cc300e8"
+  },
+  {
+    "filename": "final3-execution-trace.json",
+    "byte_size": 10438,
+    "sha256": "c7303d25be8f0363ce2b6b6347e78fde33b76f533818063a0b415578dbd8d4c9"
+  },
+  {
+    "filename": "final3-meta.json",
+    "byte_size": 620,
+    "sha256": "06308d3fd1b60f90a2454262fa8ee558b6c5a4ec059059c983029e566c88678f"
+  },
+  {
+    "filename": "final3-research-questions.json",
+    "byte_size": 2607,
+    "sha256": "72b2eb8c3d8800a23aed8700de1f581274b5b5bae3c452b538747e1cc8d2af3b"
+  },
+  {
+    "filename": "final3-source-acquisition.json",
+    "byte_size": 1890,
+    "sha256": "cabc883493fea7a6b2bc6d32d006186f80c9415337c62521805a7b9a6daac3b9"
+  },
+  {
+    "filename": "final3-visitor-pain.json",
+    "byte_size": 4238,
+    "sha256": "2959cf5d5ec4c765eb244d086e178d4aa41aa40c77a3ba252a098391a2c95ecc"
+  }
+]

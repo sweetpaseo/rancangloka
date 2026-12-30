@@ -4,6 +4,7 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 Disallow: /experimental-media/
+Disallow: /typography-preview
 
 # Selective AI Search & Citation (Allowed for Discovery & Traffic Attribution)
 User-agent: OAI-SearchBot

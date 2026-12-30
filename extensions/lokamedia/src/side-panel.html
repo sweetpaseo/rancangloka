@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,35 +18,35 @@
       </header>
 
       <nav class="panel-nav-tabs" style="display: flex; gap: 4px; margin: 10px 0; background: var(--surface-2); padding: 3px; border-radius: 6px; border: 1px solid var(--line);">
-        <button id="tab-btn-media" type="button" class="tab-btn active" style="flex: 1; padding: 6px; font-size: 11px; font-weight: 600; border-radius: 4px; border: none; background: var(--surface); cursor: pointer; color: var(--text);">🖼️ LokaMedia</button>
-        <button id="tab-btn-bridge" type="button" class="tab-btn" style="flex: 1; padding: 6px; font-size: 11px; font-weight: 600; border-radius: 4px; border: none; background: transparent; cursor: pointer; color: var(--muted);">✍️ LokaBridge Studio</button>
+        <button id="tab-btn-media" type="button" class="tab-btn" style="flex: 1; padding: 6px; font-size: 11px; font-weight: 600; border-radius: 4px; border: none; background: transparent; cursor: pointer; color: var(--muted);">Media &amp; Gambar</button>
+        <button id="tab-btn-bridge" type="button" class="tab-btn active" style="flex: 1; padding: 6px; font-size: 11px; font-weight: 600; border-radius: 4px; border: none; background: var(--surface); cursor: pointer; color: var(--text);">Buat Artikel</button>
       </nav>
 
-      <div id="panel-tab-bridge" style="display: none;"></div>
+      <div id="panel-tab-bridge"></div>
 
-      <div id="panel-tab-media">
+      <div id="panel-tab-media" style="display: none;">
       <section class="workflow-stage-card">
-        <h2>Operator Workflow</h2>
+        <h2>Antrean &amp; Proses Gambar</h2>
         <div class="stage-banner">
-          <span>Active Stage:</span>
+          <span>Tahap Job:</span>
           <strong id="workflow-stage">WAITING</strong>
         </div>
         <div class="status-row" style="margin-top: 6px;">
-          <span>Active Job</span>
+          <span>Job Gambar Aktif</span>
           <select id="job-selector" style="font-size: 11px; max-width: 190px; text-overflow: ellipsis; padding: 2px 4px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface);">
-            <option value="">Auto (Default Precedence)</option>
+            <option value="">Otomatis</option>
           </select>
         </div>
-        <div id="workflow-guidance" class="workflow-guidance">Waiting for eligible media job or provider connection.</div>
+        <div id="workflow-guidance" class="workflow-guidance">Menunggu job gambar atau koneksi ChatGPT/Gemini.</div>
       </section>
 
       <section class="prompt-preview-card">
-        <h2>Prompt Preview</h2>
-        <div class="status-row"><span>Article</span><strong id="prompt-article-title">None</strong></div>
-        <div class="status-row"><span>Slot</span><strong id="prompt-slot">featured</strong></div>
-        <div class="status-row"><span>Target Dimensions</span><strong id="prompt-dimensions">1792 × 1024 (Featured)</strong></div>
+        <h2>Prompt Gambar</h2>
+        <div class="status-row"><span>Artikel</span><strong id="prompt-article-title">None</strong></div>
+        <div class="status-row"><span>Slot Visual</span><strong id="prompt-slot">featured</strong></div>
+        <div class="status-row"><span>Ukuran Gambar</span><strong id="prompt-dimensions">1792 × 1024 (Featured)</strong></div>
         <div class="status-row" style="margin-top: 6px;">
-          <span>Provider</span>
+          <span>AI Pembuat Gambar</span>
           <select id="provider-selector" style="font-size: 11px; max-width: 190px; padding: 2px 4px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface);">
             <option value="CHATGPT_BROWSER">OpenAI / ChatGPT</option>
             <option value="GEMINI_BROWSER">Gemini</option>
@@ -61,7 +61,7 @@
             <option value="@cf/bytedance/stable-diffusion-xl-lightning">SDXL Lightning</option>
           </select>
         </div>
-        <label for="prompt-text" style="margin-top: 8px;">Generation Prompt (Editable)</label>
+        <label for="prompt-text" style="margin-top: 8px;">Prompt Gambar (bisa diedit)</label>
         <textarea id="prompt-text" placeholder="No prompt loaded..."></textarea>
         <div class="workflow-actions" style="margin-top: 8px; display: flex; gap: 6px;">
           <button id="copy-prompt" type="button" style="flex: 1;">Copy Prompt</button>
@@ -81,33 +81,35 @@
       </section>
 
       <section id="result-preview-card" class="result-preview-card">
-        <h2>Result Review</h2>
+        <h2>Periksa Hasil Gambar</h2>
         <div class="preview-box">
           <img id="result-preview-image" alt="Candidate Preview" style="display: none; max-width: 100%; border-radius: 4px; border: 1px solid var(--line);">
-          <div id="preview-placeholder" class="preview-placeholder">No image candidate captured</div>
+          <div id="preview-placeholder" class="preview-placeholder">Belum ada gambar yang diambil</div>
         </div>
         <div class="status-row"><span>Dimensions</span><strong id="result-dimensions">--</strong></div>
         <div class="status-row"><span>MIME Type</span><strong id="result-mime">--</strong></div>
         <div class="status-row"><span>File Size</span><strong id="result-size">--</strong></div>
         <div class="status-row"><span>SHA-256</span><strong id="result-sha256">--</strong></div>
-        <div class="status-row"><span>Provenance</span><strong id="result-provenance">--</strong></div>
+        <div class="status-row"><span>Sumber Gambar</span><strong id="result-provenance">--</strong></div>
         <div class="workflow-actions" style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
           <div class="result-action-row">
             <button id="capture-latest" type="button" class="btn-compact" title="Capture latest image from bound provider tab" disabled>
-              <span>📸</span> Capture Latest Image
+              <span>📸</span> Ambil Gambar Terbaru
             </button>
             <button id="paste-image" type="button" class="btn-compact" title="Paste image from clipboard (Ctrl+V)" disabled>
-              <span>📋</span> Paste Image
+              <span>📋</span> Tempel Gambar
             </button>
           </div>
           <div style="display: flex; gap: 6px;">
             <button id="reject-result" type="button" class="btn-danger" style="flex: 1;" disabled>Reset Image</button>
-            <button id="approve-upload" type="button" class="btn-primary" style="flex: 1;" disabled>Approve &amp; Upload</button>
+            <button id="approve-upload" type="button" class="btn-primary" style="flex: 1;" disabled>Setujui &amp; Unggah</button>
           </div>
           <button id="assign-featured" type="button" style="width: 100%; margin-top: 4px; display: none;" disabled>Assign as Featured</button>
         </div>
       </section>
 
+      <details class="advanced-media-tools">
+        <summary>Pengaturan dan alat lanjutan media</summary>
       <section id="manual-promotion-card" class="manual-promotion-card">
         <h2>Manual Media Promotion</h2>
         <div class="manual-guidance" style="font-size: 11px; color: var(--muted); margin-bottom: 8px;">
@@ -229,6 +231,8 @@
         <div id="run-once-reason" class="run-once-reason" aria-live="polite"></div>
       </section>
 
+      </details>
+
       <details>
         <summary>Configuration</summary>
         <div class="runtime-meta">
@@ -240,7 +244,7 @@
           <div style="display: flex; gap: 4px;">
             <select id="environment-selector" style="flex: 1; font-size: 11px; padding: 3px;">
               <option value="local">LOCAL (localhost:4321)</option>
-              <option value="staging">STAGING (staging.rancangloka.com)</option>
+              <option value="staging">STAGING (LokaBridge Workers.dev)</option>
               <option value="production">PRODUCTION (rancangloka.com)</option>
             </select>
             <button id="btn-switch-environment" type="button" style="font-size: 11px; padding: 3px 8px;">Switch</button>

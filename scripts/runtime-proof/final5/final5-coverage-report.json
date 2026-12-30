@@ -1,0 +1,26 @@
+{
+  "raw_research_coverage_ratio": 1,
+  "admissible_evidence_coverage_ratio": 1,
+  "raw_covered_categories": [
+    "PLAUSIBLE_CAUSES",
+    "DIFFERENTIAL_DIAGNOSIS",
+    "INTERVENTION_MAPPING",
+    "LIMITATIONS_AND_FALSE_FIXES",
+    "ESCALATION_CONDITIONS",
+    "EMPIRICAL_RECOMMENDATION_SUPPORT"
+  ],
+  "raw_missing_categories": [],
+  "admissible_covered_categories": [
+    "PLAUSIBLE_CAUSES",
+    "DIFFERENTIAL_DIAGNOSIS",
+    "INTERVENTION_MAPPING",
+    "LIMITATIONS_AND_FALSE_FIXES",
+    "ESCALATION_CONDITIONS",
+    "EMPIRICAL_RECOMMENDATION_SUPPORT"
+  ],
+  "admissible_missing_categories": [],
+  "authentic_source_count": 6,
+  "rejection_code": null,
+  "rejection_reason": null,
+  "evaluations": []
+}

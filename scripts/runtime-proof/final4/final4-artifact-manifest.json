@@ -1,0 +1,27 @@
+[
+  {
+    "filename": "final4-execution-trace.json",
+    "byte_size": 6172,
+    "sha256": "e34723682189a4ceb7848193f321fb99e90f4840c63781cc9c513ce819e96317"
+  },
+  {
+    "filename": "final4-meta.json",
+    "byte_size": 580,
+    "sha256": "12a50032751f9fce8b97b730ddcb3a998b1180582607366b9ac58c4cee9181b6"
+  },
+  {
+    "filename": "final4-research-questions.json",
+    "byte_size": 2607,
+    "sha256": "72b2eb8c3d8800a23aed8700de1f581274b5b5bae3c452b538747e1cc8d2af3b"
+  },
+  {
+    "filename": "final4-source-acquisition.json",
+    "byte_size": 2214,
+    "sha256": "36712d794be87429beeb92c026c9cb9338ac9f09e9c9e1f49369c17d15635f6e"
+  },
+  {
+    "filename": "final4-visitor-pain.json",
+    "byte_size": 4238,
+    "sha256": "2959cf5d5ec4c765eb244d086e178d4aa41aa40c77a3ba252a098391a2c95ecc"
+  }
+]

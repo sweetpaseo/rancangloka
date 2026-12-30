@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getDb, getAllAuthors, getAllArticles, getAllCategories, getSiteSettings } from '../../lib/db';
+import { getResponsiveImageAttrs } from '../../lib/image';
+
+const { slug } = Astro.params;
+
+// Consolidate legacy / generated author slug variants via 301 permanent redirect
+const AUTHOR_SLUG_ALIASES: Record<string, string> = {
+  'rancangloka-editorial-desk': 'dewan-redaksi-spasial',
+  'redaksi': 'dewan-redaksi-spasial',
+  'tim-redaksi': 'dewan-redaksi-spasial',
+  'dewan-redaksi': 'dewan-redaksi-spasial',
+  'dimas-prasetyo,-iai': 'dimas-prasetyo'
+};
+
+const normalizedParam = (slug || '').trim();
+if (normalizedParam && AUTHOR_SLUG_ALIASES[normalizedParam]) {
+  return Astro.redirect(`/author/${AUTHOR_SLUG_ALIASES[normalizedParam]}`, 301);
+}
+
+const db = await getDb(Astro.locals);
+const [authors, categories, siteSettings, allArticles] = await Promise.all([
+  getAllAuthors(db),
+  getAllCategories(db),
+  getSiteSettings(db),
+  getAllArticles(db, 100, 0, 'published')
+]);
+
+const author = authors.find((a) => a.slug === normalizedParam) || null;
+const siteUrl = (siteSettings.site_url || 'https://rancangloka.com').replace(/\/$/, '');
+
+if (!author) {
+  Astro.response.status = 404;
+}
+
+const authorArticles = author
+  ? allArticles.filter((a) => a.author_id === author.id || a.author_slug === author.slug)
+  : [];
+
+const breadcrumbItems = author
+  ? [
+      { name: 'Beranda', url: '/' },
+      { name: 'Penulis & Redaksi', url: '/tentang-kami' },
+      { name: author.name, url: `/author/${author.slug}` }
+    ]
+  : [
+      { name: 'Beranda', url: '/' },
+      { name: 'Penulis Tidak Ditemukan', url: '/' }
+    ];
+
+const avatarUrl =
+  author?.avatar && !author.avatar.includes('images.unsplash.com')
+    ? author.avatar
+    : '/media/editorial/rancangloka-editorial-desk.svg';
+
+const isOrgAuthor = author
+  ? Boolean(
+      author.name.toLowerCase().includes('desk') ||
+      author.name.toLowerCase().includes('redaksi') ||
+      author.name.toLowerCase().includes('editorial')
+    )
+  : false;
+
+const authorProfileSchema = author
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      mainEntity: {
+        '@type': isOrgAuthor ? 'Organization' : 'Person',
+        name: author.name,
+        description: author.bio || 'Kontributor editorial RancangLoka.',
+        url: `${siteUrl}/author/${author.slug}`,
+        ...(isOrgAuthor ? {} : { jobTitle: author.role || 'Editor' })
+      }
+    }
+  : undefined;
+
+function getSafeImage(url?: string | null): string | null {
+  if (!url || typeof url !== 'string') return null;
+  const trimmed = url.trim();
+  if (trimmed.length < 5 || trimmed.includes('[object') || trimmed.includes('undefined')) return null;
+  if (trimmed.startsWith('/media/') || trimmed.startsWith('https://') || trimmed.startsWith('http://')) {
+    return trimmed;
+  }
+  return null;
+}
+---
+
+{!author ? (
+  <BaseLayout
+    title="Penulis Tidak Ditemukan"
+    description="Profil penulis atau editor yang Anda cari tidak tersedia di RancangLoka."
+    categories={categories}
+    siteSettings={siteSettings}
+    noindex={true}
+  >
+    <div class="editorial-container py-16 text-center max-w-xl mx-auto space-y-5">
+      <h1 class="font-serif text-3xl font-bold text-[var(--ink)]">Profil Penulis Tidak Ditemukan</h1>
+      <p class="text-sm text-[var(--muted)]">
+        Halaman profil yang Anda tuju tidak tersedia. Silakan kembali ke beranda atau jelajahi seluruh kajian arsitektur kami.
+      </p>
+      <div class="flex justify-center gap-3 pt-2">
+        <a href="/" class="btn">Ke Beranda</a>
+        <a href="/explore" class="btn btn-secondary">Jelajahi Artikel</a>
+      </div>
+    </div>
+  </BaseLayout>
+) : (
+  <BaseLayout
+    title={`${author.name} — Profil Penulis & Redaksi`}
+    description={author.bio || `Kumpulan kajian arsitektur, tata ruang, dan material bangunan oleh ${author.name}.`}
+    canonicalUrl={`${siteUrl}/author/${author.slug}`}
+    categories={categories}
+    siteSettings={siteSettings}
+    jsonLdSchema={authorProfileSchema}
+  >
+    <div class="editorial-container py-8 md:py-12">
+      <div class="crumb mb-6">
+        <Breadcrumbs items={breadcrumbItems} />
+      </div>
+
+      <header class="p-6 sm:p-10 rounded-2xl bg-[var(--warm)] border border-[var(--line)] mb-10 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+        <img
+          src={avatarUrl}
+          alt={author.name}
+          class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-[var(--lemon)] bg-white flex-shrink-0"
+        />
+        <div class="space-y-2">
+          <span class="eyebrow">{author.role || 'Redaksi RancangLoka'}</span>
+          <h1 class="font-serif text-2xl sm:text-4xl font-bold text-[var(--ink)] leading-tight">
+            {author.name}
+          </h1>
+          <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed max-w-2xl">
+            {author.bio || 'Menyusun kajian arsitektur tropis, tata ruang rumah tinggal, dan pemilihan material berbasis bukti.'}
+          </p>
+        </div>
+      </header>
+
+      <div class="flex items-center justify-between border-b border-[var(--line)] pb-4 mb-8">
+        <h2 class="font-serif text-xl sm:text-2xl text-[var(--ink)]">
+          Tulisan Terbit ({authorArticles.length})
+        </h2>
+        <a href="/explore" class="text-xs font-bold text-[var(--primary)] hover:underline">
+          Lihat Semua Arsip →
+        </a>
+      </div>
+
+      {authorArticles.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {authorArticles.map((art) => {
+            const rawImg = getSafeImage(art.featured_image);
+            const cardAttrs = rawImg
+              ? getResponsiveImageAttrs(rawImg, art.image_alt || art.title, { slotType: 'card' })
+              : null;
+            return (
+              <a class="story group" href={`/${art.slug}`} aria-label={art.title}>
+                {cardAttrs && (
+                  <div class="story-img">
+                    <img
+                      src={cardAttrs.src}
+                      srcset={cardAttrs.srcset}
+                      sizes={cardAttrs.sizes}
+                      alt={cardAttrs.alt}
+                      width={cardAttrs.width}
+                      height={cardAttrs.height}
+                      loading="lazy"
+                      decoding="async"
+                      style={cardAttrs.style}
+                    />
+                  </div>
+                )}
+                <div class="story-pad">
+                  <span class="meta">{art.category_name || 'KAJIAN'}</span>
+                  <h3>{art.title}</h3>
+                  <p>{art.description || 'Panduan praktis dan analisis material hunian tropis.'}</p>
+                  <small>{art.reading_time_minutes || 5} menit baca · {author.name}</small>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="p-10 text-center rounded-xl bg-[var(--warm)] border border-[var(--line)]">
+          <p class="text-sm text-[var(--muted)]">Belum ada artikel terbit atas nama profil ini.</p>
+        </div>
+      )}
+    </div>
+  </BaseLayout>
+)}

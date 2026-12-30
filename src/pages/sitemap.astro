@@ -90,8 +90,6 @@ const indexSitemapMod = allSitemapMods.length > 0 ? new Date(Math.max(...allSite
 const institutionalPages = [
   { name: 'Beranda', url: '/', desc: 'Wajah utama publikasi independen, liputan terdepan, dan kurasi hunian terkini.', type: 'Laman Utama' },
   { name: 'Eksplorasi Arsip', url: '/explore', desc: 'Katalog arsip seluruh publikasi editorial dengan filter kategori komprehensif.', type: 'Direktori Konten' },
-  { name: 'Indeks Solusi Masalah Rumah', url: '/solusi', desc: 'Navigasi kurasi pemecahan masalah spasial hunian tropis dan kenyamanan ruang.', type: 'Problem Solver' },
-  { name: 'Komparasi Material Bangunan', url: '/komparasi', desc: 'Matriks perbandingan spesifikasi teknis materialitas tropis independen.', type: 'Kajian Teknis' },
   { name: 'Metodologi & Standar Riset', url: '/metodologi', desc: 'Transparansi pengujian material, rekayasa iklim tropis, dan objektivitas kurasi.', type: 'Transparansi' },
   { name: 'Standar Editorial & Etika', url: '/editorial-standards', desc: 'Pedoman penulisan, integritas, dan independensi tanpa sponsor terselubung.', type: 'Etika Editorial' },
   { name: 'Tentang RancangLoka', url: '/tentang-kami', desc: 'Mengenal visi independensi kurasi editorial arsitektur dan tata ruang Indonesia.', type: 'Institusional' },
@@ -447,7 +445,7 @@ function formatUtcTimestamp(dateStr?: string | null): string {
                     href={item.loc}
                     class="font-mono text-xs font-bold text-primary hover:text-deep underline flex items-center gap-1.5"
                     target="_blank"
-                    rel="noopener"
+                    rel="noopener nofollow"
                   >
                     <span>{item.loc}</span>
                     <svg class="w-3.5 h-3.5 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -486,7 +484,7 @@ function formatUtcTimestamp(dateStr?: string | null): string {
         <p>
           💡 Waktu pembaruan dihitung secara deterministik berbasis stempel modifikasi aktual naskah (bukan waktu permintaan).
         </p>
-        <a href="/rss.xml" class="text-primary hover:text-deep font-semibold underline inline-flex items-center gap-1">
+        <a href="/rss.xml" rel="nofollow" class="text-primary hover:text-deep font-semibold underline inline-flex items-center gap-1">
           <span>RSS Feed Kanal (/rss.xml)</span>
           <span aria-hidden="true">→</span>
         </a>

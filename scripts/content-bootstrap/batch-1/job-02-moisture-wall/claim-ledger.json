@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "claim_id": "CLM-JOB02-01",
+      "statement": "Kelembapan naik dari tanah (rising damp) terjadi karena aksi kapilaritas pori bata dan adukan mortar, di mana ketinggian rambatannya dibatasi oleh keseimbangan dinamis antara gaya kapiler, laju penguapan permukaan, konsentrasi garam, dan kelembapan tanah di sekitar fondasi, bukan batas ketinggian universal tetap.",
+      "category": "physics_boundary",
+      "status": "VERIFIED_QUALIFIED",
+      "primary_source": "SRC-BRE-DIGEST-245",
+      "rejection_risk": "low"
+    },
+    {
+      "claim_id": "CLM-JOB02-02",
+      "statement": "Gelembung cat dan serbuk kristal garam (efloresensi) pada pangkal dinding bawah sering kali merupakan indikator penguapan air tanah yang melarutkan garam mineral semen/tanah, namun diagnosis pasti harus menyingkirkan kemungkinan kebocoran pipa atau rembesan nat lantai kamar mandi.",
+      "category": "symptom_mechanism",
+      "status": "VERIFIED_QUALIFIED",
+      "primary_source": "SRC-BRE-DIGEST-245",
+      "rejection_risk": "low"
+    },
+    {
+      "claim_id": "CLM-JOB02-03",
+      "statement": "Rembesan dari plesteran eksterior akibat tempias angin (wind-driven rain) merupakan indikator yang berkorelasi dengan arah angin dan intensitas hujan, merambat melintang menembus porositas atau retak plesteran luar.",
+      "category": "weather_correlation",
+      "status": "VERIFIED",
+      "primary_source": "SRC-SNI-03-6861",
+      "rejection_risk": "low"
+    },
+    {
+      "claim_id": "CLM-JOB02-04",
+      "statement": "Bocoran talang air dan flashing atap bergerak mengikuti gaya gravitasi dan diindikasikan oleh pola lidah air vertikal yang bermula dari bagian atas dinding (dekat plafon/balok ring) saat atau segera sesudah hujan deras.",
+      "category": "gravity_vector",
+      "status": "VERIFIED",
+      "primary_source": "SRC-RILEM-II4",
+      "rejection_risk": "low"
+    },
+    {
+      "claim_id": "CLM-JOB02-05",
+      "statement": "Pelapisan cat kedap air pada sisi dalam ruangan tanpa menyelesaikan sumber air di luar atau bawah tanah berisiko menahan tekanan uap air dan memerangkap kelembapan di dalam badan bata, yang dapat memicu kerusakan berulang atau mengalihkan penguapan ke area lain.",
+      "category": "remedial_qualification",
+      "status": "VERIFIED_QUALIFIED",
+      "primary_source": "SRC-BRE-DIGEST-245",
+      "rejection_risk": "low"
+    },
+    {
+      "claim_id": "CLM-JOB02-06",
+      "statement": "Efektivitas injeksi kimia kedap air (chemical DPC) bervariasi tergantung pada porositas bata, keberadaan rongga kosong, dan tingkat kejenuhan air pada dinding saat aplikasi dilakukan.",
+      "category": "technology_qualification",
+      "status": "VERIFIED_QUALIFIED",
+      "primary_source": "SRC-BRE-DIGEST-245",
+      "rejection_risk": "low"
+    }
+  ]
+}

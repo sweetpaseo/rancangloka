@@ -1,12 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { getDb, getAllArticles, getAllCategories, getSiteSettings } from '../lib/db';
+import { getDb, getAllArticles, getTotalArticlesCount, getAllCategories, getSiteSettings } from '../lib/db';
 import { getResponsiveImageAttrs } from '../lib/image';
 
 const db = await getDb(Astro.locals);
-const [allArticles, categories, siteSettings] = await Promise.all([
-  getAllArticles(db, 60, 0, 'published'),
+const [categories, siteSettings] = await Promise.all([
   getAllCategories(db),
   getSiteSettings(db)
 ]);
@@ -14,19 +13,27 @@ const [allArticles, categories, siteSettings] = await Promise.all([
 const currentCategorySlug = Astro.url.searchParams.get('category') || '';
 const searchQuery = (Astro.url.searchParams.get('q') || '').toLowerCase().trim();
 
-let displayedArticles = allArticles;
-
 if (currentCategorySlug) {
-  displayedArticles = displayedArticles.filter((a) => a.category_slug === currentCategorySlug);
+  const matchedCategory = categories.find((c) => c.slug === currentCategorySlug);
+  if (matchedCategory) {
+    return Astro.redirect(`/category/${matchedCategory.slug}`, 301);
+  }
 }
 
-if (searchQuery) {
-  displayedArticles = displayedArticles.filter((a) => {
-    const titleMatch = a.title.toLowerCase().includes(searchQuery);
-    const descMatch = (a.description || '').toLowerCase().includes(searchQuery);
-    return titleMatch || descMatch;
-  });
-}
+const PAGE_SIZE = 100;
+const pageParam = Astro.url.searchParams.get('page');
+let requestedPage = pageParam ? parseInt(pageParam, 10) : 1;
+if (isNaN(requestedPage) || requestedPage < 1) requestedPage = 1;
+
+const totalPublished = await getTotalArticlesCount(db, 'published');
+const totalPages = Math.max(1, Math.ceil(totalPublished / PAGE_SIZE));
+const currentPage = Math.min(requestedPage, totalPages);
+const offset = (currentPage - 1) * PAGE_SIZE;
+
+const allArticles = await getAllArticles(db, PAGE_SIZE, offset, 'published', searchQuery ? { q: searchQuery } : undefined);
+let displayedArticles = allArticles;
+const siteUrl = (siteSettings.site_url || 'https://rancangloka.com').replace(/\/$/, '');
+const exploreCanonical = currentPage > 1 ? `${siteUrl}/explore?page=${currentPage}` : `${siteUrl}/explore`;
 
 const breadcrumbItems = [
   { name: 'Beranda', url: '/' },
@@ -48,6 +55,8 @@ function getSafeImage(url?: string, idx = 0) {
 <BaseLayout
   title="Eksplorasi Seluruh Kajian & Panduan Hunian"
   description="Telusuri seluruh artikel, panduan perbaikan, dan komparasi spesifikasi material bangunan untuk rumah di Indonesia."
+  canonicalUrl={exploreCanonical}
+  robotsDirective={searchQuery ? 'noindex, follow' : undefined}
   categories={categories}
   siteSettings={siteSettings}
 >
@@ -75,18 +84,16 @@ function getSafeImage(url?: string, idx = 0) {
         href="/explore"
         class={!currentCategorySlug ? 'selected' : ''}
       >
-        Semua Topik ({allArticles.length})
+        Semua Topik ({totalPublished})
       </a>
       {categories.map((c) => (
         <a
-          href={`/explore?category=${c.slug}`}
+          href={`/category/${c.slug}`}
           class={currentCategorySlug === c.slug ? 'selected' : ''}
         >
           {c.name}
         </a>
       ))}
-      <a href="/solusi" class="font-bold text-[var(--primary)] border-[var(--lemon)]">✦ Problem Solver</a>
-      <a href="/komparasi">Tabel Komparasi</a>
     </div>
 
     <!-- 4. Result Count & Active Filter Notice -->
@@ -150,6 +157,30 @@ function getSafeImage(url?: string, idx = 0) {
           Lihat Seluruh Artikel
         </a>
       </div>
+    )}
+
+    {totalPages > 1 && !searchQuery && (
+      <nav aria-label="Navigasi Halaman Arsip" class="flex items-center justify-between border-t border-[var(--line)] pt-6 mt-8">
+        {currentPage > 1 ? (
+          <a
+            href={currentPage === 2 ? '/explore' : `/explore?page=${currentPage - 1}`}
+            class="px-4 py-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] text-xs font-semibold text-[var(--ink)] hover:bg-[var(--warm)] transition"
+          >
+            ← Halaman Sebelumnya
+          </a>
+        ) : <div />}
+        <span class="text-xs font-mono text-[var(--muted)]">
+          Halaman {currentPage} dari {totalPages}
+        </span>
+        {currentPage < totalPages ? (
+          <a
+            href={`/explore?page=${currentPage + 1}`}
+            class="px-4 py-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] text-xs font-semibold text-[var(--ink)] hover:bg-[var(--warm)] transition"
+          >
+            Halaman Berikutnya →
+          </a>
+        ) : <div />}
+      </nav>
     )}
   </div>
 </BaseLayout>

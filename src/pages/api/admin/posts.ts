@@ -236,3 +236,35 @@ export const PUT: APIRoute = async ({ request, locals }) => {
     return new Response(JSON.stringify({ status: 'error', message: err.message }), { status: 500 });
   }
 };
+
+
+export const DELETE: APIRoute = async ({ request, locals, url }) => {
+  try {
+    const db = await getDb(locals);
+    let ids: number[] = [];
+    const queryId = Number(url.searchParams.get('id'));
+    if (queryId && !Number.isNaN(queryId)) {
+      ids = [queryId];
+    } else {
+      try {
+        const body = await request.json();
+        if (Array.isArray(body?.ids)) {
+          ids = body.ids.map((v: any) => Number(v)).filter((n: number) => n > 0 && !Number.isNaN(n));
+        } else if (body?.id) {
+          const singleId = Number(body.id);
+          if (singleId > 0 && !Number.isNaN(singleId)) ids = [singleId];
+        }
+      } catch {
+        // ignore empty body
+      }
+    }
+    if (ids.length === 0) {
+      return new Response(JSON.stringify({ error: 'ID artikel tidak valid' }), { status: 400 });
+    }
+    const placeholders = ids.map(() => '?').join(', ');
+    await db.prepare(`DELETE FROM articles WHERE id IN (${placeholders})`).bind(...ids).run();
+    return new Response(JSON.stringify({ success: true, deletedIds: ids }), { status: 200 });
+  } catch (e: any) {
+    return new Response(JSON.stringify({ error: e.message || 'Gagal menghapus artikel' }), { status: 500 });
+  }
+};

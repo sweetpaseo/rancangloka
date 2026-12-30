@@ -5,23 +5,23 @@
 
 @layer base {
   :root {
-    --canvas: #FFFFFF;
+    --canvas: #FCFBF8;
     --surface: #FFFFFF;
-    --section-alt: #FAF9F6;
-    --neutral-soft: #F5F5F0;
-    --ink: #3F4030;
-    --muted: #676957;
-    --primary: #73641E;
-    --deep: #584A18;
+    --section-alt: #F6F4EE;
+    --neutral-soft: #EFECE3;
+    --ink: #2A2B22;
+    --muted: #5C5E4E;
+    --primary: #6D5D18;
+    --deep: #4E4210;
     --lemon: #F5D95B;
     --lemon-soft: #FFF9E4;
     --wash: #FFF9E4;
-    --warm: #FAF9F6;
-    --meta: #73641E;
-    --line: #E8E7E1;
-    --footer: #574D28;
+    --warm: #F7F5EF;
+    --meta: #6D5D18;
+    --line: #E6E3DA;
+    --footer: #4A4223;
     --footer-ink: #FFFCF0;
-    --footer-line: #817644;
+    --footer-line: #7B7040;
     --max: 1180px;
 
     /* Semantic Aliases */
@@ -606,6 +606,8 @@ figure.rl-media-slot figcaption {
 
 @layer components {
   .editorial-container {
+    width: 100%;
+    min-width: 0;
     max-width: var(--max, 1180px);
     margin-inline: auto;
     padding-inline: clamp(16px, 4vw, 24px);
@@ -912,16 +914,17 @@ figure.rl-media-slot figcaption {
   flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .story:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(85, 72, 27, 0.06);
+  border-color: #D5D0C3;
+  box-shadow: 0 12px 28px rgba(42, 43, 34, 0.06);
 }
 .story-img {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--warm);
 }

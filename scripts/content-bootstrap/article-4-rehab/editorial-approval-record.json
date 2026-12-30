@@ -1,0 +1,98 @@
+{
+  "article_id": 4,
+  "canonical_slug": "perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis",
+  "approved_manuscript_file": "scripts/content-bootstrap/article-4-rehab/article-4-editorial-candidate-v3.md",
+  "approved_manuscript_sha256": "849251221a986701da4cf681e3f8ff2d08b04833115c7f6a661f59699808e257",
+  "editorial_content_status": "LOCKED_AND_APPROVED",
+  "visual_media_status": "LOCKED_AND_APPROVED",
+  "featured_cover_status": "LOCKED_AND_APPROVED",
+  "live_publication_authorized": false,
+  "owner_final_cover_decision": "Saya sudah melihat cover baru Article 4 dan menyetujuinya, termasuk alt text dan caption. Kunci persetujuan cover asset ast_ef702415bb6c84ebc26d9647. Siapkan langkah final publikasi, tetapi jangan melakukan perubahan live sampai saya memberikan izin publikasi secara terpisah.",
+  "editorial_approved_at": "2026-10-27T16:43:51.328Z",
+  "inline_visuals_approved_at": "2026-10-27T17:01:00.000Z",
+  "cover_produced_at": "2026-10-27T17:09:30.000Z",
+  "cover_approved_at": "2026-10-27T17:25:00.000Z",
+  "approved_by": "owner_chief_editor",
+  "approved_featured_cover_asset": {
+    "visual_id": "vis-art4-00-featured-cover",
+    "slot_key": "featured",
+    "role": "featured",
+    "asset_id": "ast_ef702415bb6c84ebc26d9647",
+    "filename": "ef702415bb6c84ebc26d9647a282385d241e161f45074287d46db6648bc1af79.webp",
+    "sha256": "ef702415bb6c84ebc26d9647a282385d241e161f45074287d46db6648bc1af79",
+    "dimensions": "1200x675",
+    "mime_type": "image/webp",
+    "caption": "Penerapan material atap pada hunian tropis kontemporer: genteng beton pada sayap utama memberikan massa termal dan peredam suara alami, berdampingan dengan atap metal lembaran berusuk pada sayap samping yang berbobot ringan.",
+    "alt_text": "Fasad hunian tropis kontemporer dua lantai memperlihatkan kombinasi atap genteng beton modular abu-abu arang pada sayap utama dan atap metal berusuk trapesium pada sayap samping",
+    "approval_status": "APPROVED"
+  },
+  "approved_inline_media_assets": [
+    {
+      "visual_id": "vis-art4-01-metal-vs-beton-comparison",
+      "slot_key": "inline_material_comparison_1",
+      "role": "inline",
+      "asset_id": "ast_2e821e348c9d8e1299606216",
+      "filename": "2e821e348c9d8e12996062169ed4f69cc0a6ab07ec142c0884c2a609bbbb42a9.webp",
+      "sha256": "2e821e348c9d8e12996062169ed4f69cc0a6ab07ec142c0884c2a609bbbb42a9",
+      "dimensions": "1200x675",
+      "mime_type": "image/webp",
+      "caption": "Perbandingan fisik material penutup atap: kepingan genteng beton modular tebal (kiri) versus lembaran atap metal berprofil gelombang tipis (kanan) berdampingan di bawah cahaya alami tropis.",
+      "alt_text": "Perbandingan material kepingan genteng beton tebal modular dan lembaran atap metal bergelombang berdampingan di atas meja kerja kayu",
+      "placement_anchor": "Perbedaan bentuk fisik ini—kepingan modular yang bertumpuk versus lembaran panjang menerus",
+      "approval_status": "APPROVED"
+    },
+    {
+      "visual_id": "vis-art4-02-thermal-dynamics",
+      "slot_key": "inline_concept_diagram_1",
+      "role": "inline",
+      "asset_id": "ast_4ba662b1a2f24cea20cefb6c",
+      "filename": "4ba662b1a2f24cea20cefb6c0abd867f5e3e461cd5716aa8134685e9202047f7.webp",
+      "sha256": "4ba662b1a2f24cea20cefb6c0abd867f5e3e461cd5716aa8134685e9202047f7",
+      "dimensions": "1200x675",
+      "mime_type": "image/webp",
+      "caption": "Karakter termal rakitan atap tropis: Genteng beton menyerap radiasi siang bertahap dan menahan panas di dalam massa genteng (thermal lag), sedangkan atap metal lekas melepas panas permukaan namun mengandalkan celah ventilasi udara untuk membuang hawa panas sebelum menyentuh plafon.",
+      "alt_text": "Ilustrasi potongan arsitektur perbandingan dinamika perpindahan panas rakitan atap genteng beton dengan massa termal tebal versus atap metal tipis dengan celah udara berventilasi",
+      "placement_anchor": "2. Kinerja Termal: Sifat Bahan vs Kenyamanan Nyata di Rumah",
+      "approval_status": "APPROVED"
+    }
+  ],
+  "history": [
+    {
+      "event": "OWNER_EDITORIAL_APPROVAL",
+      "timestamp": "2026-10-27T16:43:51.328Z",
+      "actor": "owner_chief_editor",
+      "editorial_status": "LOCKED_AND_APPROVED",
+      "visual_status": "PENDING_OWNER_REVIEW",
+      "statement": "Saya setujui naskah editorial final Article 4 V3 dengan SHA-256 849251221a986701da4cf681e3f8ff2d08b04833115c7f6a661f59699808e257. Kunci naskah dan siapkan produksi dua gambar Budi. Belum ada izin publikasi live."
+    },
+    {
+      "event": "OWNER_INLINE_VISUAL_APPROVAL",
+      "timestamp": "2026-10-27T17:01:00.000Z",
+      "actor": "owner_chief_editor",
+      "editorial_status": "LOCKED_AND_APPROVED",
+      "inline_visuals_status": "LOCKED_AND_APPROVED",
+      "statement": "Saya sudah melihat preview Article 4 dan menyetujui kedua gambar Budi beserta caption dan penempatannya. Kunci persetujuan visual. Siapkan langkah publikasi Article 4 yang aman, tetapi jangan menjalankan update live sebelum izin publikasi saya berikan secara terpisah."
+    },
+    {
+      "event": "OWNER_DEDICATED_COVER_PRODUCTION",
+      "timestamp": "2026-10-27T17:09:30.000Z",
+      "actor": "budi_media_ops",
+      "cover_asset_id": "ast_ef702415bb6c84ebc26d9647",
+      "cover_sha256": "ef702415bb6c84ebc26d9647a282385d241e161f45074287d46db6648bc1af79",
+      "cover_status": "PENDING_OWNER_REVIEW",
+      "statement": "Saya pilih cover khusus baru untuk Article 4. Budi boleh memproduksi satu cover 16:9 WebP, tanpa mengubah dua gambar inline dan tanpa publikasi live."
+    },
+    {
+      "event": "OWNER_FINAL_COVER_APPROVAL",
+      "timestamp": "2026-10-27T17:25:00.000Z",
+      "actor": "owner_chief_editor",
+      "cover_asset_id": "ast_ef702415bb6c84ebc26d9647",
+      "cover_sha256": "ef702415bb6c84ebc26d9647a282385d241e161f45074287d46db6648bc1af79",
+      "editorial_content_status": "LOCKED_AND_APPROVED",
+      "visual_media_status": "LOCKED_AND_APPROVED",
+      "featured_cover_status": "LOCKED_AND_APPROVED",
+      "live_publication_authorized": false,
+      "statement": "Saya sudah melihat cover baru Article 4 dan menyetujuinya, termasuk alt text dan caption. Kunci persetujuan cover asset ast_ef702415bb6c84ebc26d9647. Siapkan langkah final publikasi, tetapi jangan melakukan perubahan live sampai saya memberikan izin publikasi secara terpisah."
+    }
+  ]
+}

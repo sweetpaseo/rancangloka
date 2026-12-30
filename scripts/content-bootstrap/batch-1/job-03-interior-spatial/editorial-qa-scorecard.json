@@ -1,0 +1,63 @@
+{
+  "scorecard_id": "qa_scorecard_job03_interior_spatial_v2_repaired",
+  "job_id": "JOB-03-INTERIOR-SPATIAL",
+  "topic": "TOPIC_INTERIOR_SPATIAL",
+  "canonical_slug": "menata-denah-rumah-lebar-5-6-meter-solusi-sirkulasi-bukaan-ruang-tengah-tidak-pengap",
+  "evaluated_at": "2026-10-17T18:55:00.000Z",
+  "evaluated_by": "rina_editorial_qa_primary",
+  "voice_evaluated_by": "nadia_audience_language_editor",
+  "evidence_evaluated_by": "irwan_evidence_researcher_lead",
+  "acceptance_threshold": 85.0,
+  "overall_score": 90.5,
+  "audit_remediation_status": "AUDIT_DEFICIENCIES_RESOLVED",
+  "status": "EDITORIAL_QA_PASSED_POST_AUDIT_CALIBRATED",
+  "gate_outcome": "ACCEPT_FINAL_CANDIDATE_FOR_HUMAN_APPROVAL",
+  "criteria_scores": {
+    "technical_accuracy": {
+      "weight_percent": 25,
+      "score_obtained": 22.5,
+      "max_score": 25.0,
+      "evaluation_notes": "Akurasi teknis dikalibrasi ketat. Atribusi regulasi Permen PUPR 14/2017 untuk 10% cahaya dicabut. SNI 03-6572 Pasal 4.3.2 (min 5% ventilasi hunian berupa bukaan permanen, jendela, pintu, atau sarana lain) dikutip harfiah. Efek cerobong dan ventilasi silang dikualifikasikan berdasarkan gradien tekanan dan Delta T tropis."
+    },
+    "reader_usefulness": {
+      "weight_percent": 25,
+      "score_obtained": 23.5,
+      "max_score": 25.0,
+      "evaluation_notes": "Sangat bernilai dan aman bagi pembaca. Penambahan Bab 5 khusus peringatan keselamatan struktur mencegah renovasi berbahaya asal bobok dinding/dak. Skenario kaveling 5–6 meter tetap praktis dan membumi."
+    },
+    "natural_indonesian_writing": {
+      "weight_percent": 20,
+      "score_obtained": 18.0,
+      "max_score": 20.0,
+      "evaluation_notes": "Bahasa Indonesia hangat, lugas, khas konsultan arsitektur berwibawa (Jakarta Editorial + Warm Advisory). Bersih dari slop klise AI."
+    },
+    "evidence_integrity": {
+      "weight_percent": 15,
+      "score_obtained": 13.5,
+      "max_score": 15.0,
+      "evaluation_notes": "Integritas bukti diverifikasi ulang. Misatribusi regulasi diselesaikan secara transparan. Rujukan Szokolay dan Givoni valid. Monetary silence terjaga 100%."
+    },
+    "seo_and_information_architecture": {
+      "weight_percent": 10,
+      "score_obtained": 8.5,
+      "max_score": 10.0,
+      "evaluation_notes": "Hierarki heading logis H1-H2-H3, slug kanonikal terlindungi, kata kunci terintegrasi secara proporsional."
+    },
+    "visual_specification_and_internal_links": {
+      "weight_percent": 5,
+      "score_obtained": 4.5,
+      "max_score": 5.0,
+      "evaluation_notes": "Visual brief denah isometrik perbandingan aliran udara dan tautan kontekstual ke /komparasi dan /solusi terpasang rapi."
+    }
+  },
+  "rejection_gates": {
+    "wrong_standard_or_regulatory_attribution": false,
+    "unsupported_universal_numerical_thresholds": false,
+    "symptoms_presented_as_confirmed_diagnosis": false,
+    "unsafe_renovation_instructions_without_structural_assessment": false,
+    "guaranteed_outcomes_from_conditional_principles": false,
+    "missing_primary_evidence_for_mandatory_requirements": false,
+    "prohibited_verdict_heading_present": false,
+    "all_gates_clear": true
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "manifest_version": "1.0.0",
+  "article_id": "10010",
+  "article_slug": "mengatasi-plafon-kamar-mandi-berjamur-hitam-exhaust-fan",
+  "featured": {
+    "src": "/experimental-media/candidates/art10010_cover_seedream-pro.jpg",
+    "alt": "Foto arsitektur dan interior rumah tropis Indonesia membahas Mengatasi Plafon Kamar Mandi Berjamur Hitam: Solusi Exhaust Fan dan Cat Anti-Jamur.",
+    "caption": "Memberikan gambaran visual nyata solusi arsitektural dan penataan yang dibahas dalam Mengatasi Plafon Kamar Mandi Berjamur Hitam: Solusi Exhaust Fan dan Cat Anti-Jamur."
+  },
+  "visual_items": [
+    {
+      "visual_id": "vis-10010-1-inline_1_kenapa_plafon_kamar_man_1",
+      "slot_key": "inline_1_kenapa_plafon_kamar_man_1",
+      "media_type": "photograph",
+      "priority": "essential",
+      "placement": {
+        "target_heading_text": "1. Kenapa Plafon Kamar Mandi Sangat Mudah Menghitam dan Berjamur?",
+        "position": "after_heading"
+      },
+      "visual_purpose": "Menyajikan foto editorial konkret untuk membantu pemahaman pembaca mengenai 1. Kenapa Plafon Kamar Mandi Sangat Mudah Menghitam dan Berjamur?.",
+      "visual_brief": {
+        "prompt_indonesian": "Menyajikan foto editorial konkret untuk membantu pemahaman pembaca mengenai 1. Kenapa Plafon Kamar Mandi Sangat Mudah Menghitam dan Berjamur?.",
+        "storytelling_class": "INLINE_EDITORIAL_DETAIL",
+        "aspect_ratio": "16:9",
+        "intended_width": 1200,
+        "intended_height": 675
+      },
+      "asset_id": "ast_inline_1_kenapa_plafon_kamar_man_1",
+      "storage_key": "/experimental-media/candidates/art10010_inline_1_seedream-pro.jpg",
+      "alt_text": "Foto arsitektur dan interior realistis terkait 1. Kenapa Plafon Kamar Mandi Sangat Mudah Menghitam dan Berjamur?.",
+      "caption": "Foto detail pelaksanaan dan penataan ruang terkait 1. Kenapa Plafon Kamar Mandi Sangat Mudah Menghitam dan Berjamur?.",
+      "review_status": "PENDING",
+      "editorial_approval": "PENDING"
+    },
+    {
+      "visual_id": "vis-10010-2-inline_2_cara_kerja_exhaust_fan__2",
+      "slot_key": "inline_2_cara_kerja_exhaust_fan__2",
+      "media_type": "photograph",
+      "priority": "essential",
+      "placement": {
+        "target_heading_text": "2. Cara Kerja Exhaust Fan Membuang Uap Lembap ke Luar Rumah",
+        "position": "after_heading"
+      },
+      "visual_purpose": "Menyajikan foto editorial konkret untuk membantu pemahaman pembaca mengenai 2. Cara Kerja Exhaust Fan Membuang Uap Lembap ke Luar Rumah.",
+      "visual_brief": {
+        "prompt_indonesian": "Menyajikan foto editorial konkret untuk membantu pemahaman pembaca mengenai 2. Cara Kerja Exhaust Fan Membuang Uap Lembap ke Luar Rumah.",
+        "storytelling_class": "INLINE_EDITORIAL_DETAIL",
+        "aspect_ratio": "16:9",
+        "intended_width": 1200,
+        "intended_height": 675
+      },
+      "asset_id": "ast_inline_2_cara_kerja_exhaust_fan__2",
+      "storage_key": "/experimental-media/candidates/art10010_inline_2_seedream-pro.jpg",
+      "alt_text": "Foto arsitektur dan interior realistis terkait 2. Cara Kerja Exhaust Fan Membuang Uap Lembap ke Luar Rumah.",
+      "caption": "Foto detail pelaksanaan dan penataan ruang terkait 2. Cara Kerja Exhaust Fan Membuang Uap Lembap ke Luar Rumah.",
+      "review_status": "PENDING",
+      "editorial_approval": "PENDING"
+    },
+    {
+      "visual_id": "vis-10010-3-inline_pre_closing_decision",
+      "slot_key": "inline_pre_closing_decision",
+      "media_type": "photograph",
+      "priority": "essential",
+      "placement": {
+        "target_heading_text": "3. Langkah Pembersihan dan Pemilihan Cat Anti-Jamur yang Tepat",
+        "position": "before_heading"
+      },
+      "visual_purpose": "Visualisasi Object-First sebelum subbab penutup (3. Langkah Pembersihan dan Pemilihan Cat Anti-Jamur yang Tepat) untuk memberikan gambaran konkret hasil penerapan dan membantu keputusan praktis pembaca.",
+      "visual_brief": {
+        "prompt_indonesian": "Visualisasi Object-First sebelum subbab penutup (3. Langkah Pembersihan dan Pemilihan Cat Anti-Jamur yang Tepat) untuk memberikan gambaran konkret hasil penerapan dan membantu keputusan praktis pembaca.",
+        "storytelling_class": "INLINE_EDITORIAL_DETAIL",
+        "aspect_ratio": "16:9",
+        "intended_width": 1200,
+        "intended_height": 675
+      },
+      "asset_id": "ast_inline_pre_closing_decision",
+      "storage_key": "/experimental-media/candidates/art10010_inline_3_seedream-pro.jpg",
+      "alt_text": "Foto interior arsitektural hasil akhir penataan Mengatasi Plafon Kamar Mandi Berjamur Hitam: Solusi Exhaust Fan dan Cat Anti-Jamur sebelum bagian pertimbangan keputusan.",
+      "caption": "Penerapan rapi dan hasil akhir penataan Mengatasi Plafon Kamar Mandi Berjamur Hitam: Solusi Exhaust Fan dan Cat Anti-Jamur yang mengedepankan fungsi, kenyamanan, dan keselamatan hunian tropis.",
+      "review_status": "PENDING",
+      "editorial_approval": "PENDING"
+    }
+  ]
+}

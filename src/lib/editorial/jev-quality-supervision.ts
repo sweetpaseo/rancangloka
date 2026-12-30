@@ -785,12 +785,16 @@ async function recordDecisionTelemetryObservation(
     authoritative_reasons: [`NadiaScore: ${receipt.nadia_score}`],
     jev_decision: receipt.supervision_decision,
     jev_probabilities: null,
-    jev_confidence: receipt.discrepancy_detected ? 0.95 : 0.99,
-    provider: 'typesafe',
-    model: 'typesafe/jev-1.13',
-    model_version: '20260917',
+    jev_confidence: null,
+    // EXECUTION-INTEGRITY: this supervision is the DETERMINISTIC Jefry rule
+    // engine (evaluateIndependentEditorialRules), NOT the TypeSafe JEV model.
+    // The observation must state that truthfully so telemetry never misrepresents
+    // a deterministic audit as a successful JEV provider call.
+    provider: 'rancangloka_deterministic',
+    model: 'jefry-deterministic-rules',
+    model_version: '2026-11-28',
     input_schema_version: '2026-09-23.v2',
-    prompt_version: 'v1.13',
+    prompt_version: 'deterministic-v1',
     input_hash: receipt.revision_hash,
     latency_ms: receipt.duration_ms,
     provider_status: 'SUCCESS',
@@ -800,6 +804,8 @@ async function recordDecisionTelemetryObservation(
     created_at: receipt.evaluated_at,
     stateSnapshot: {
       slug: receipt.slug,
+      supervision_engine: 'DETERMINISTIC_JEFRY',
+      typesafe_jev_invoked: false,
       violations_count: receipt.violations.length,
       supervision_phase: receipt.supervision_phase,
       stats: independentResult.stats

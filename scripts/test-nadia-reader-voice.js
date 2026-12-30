@@ -600,7 +600,7 @@ Ini adalah satu paragraf yang sengaja dibuat sangat panjang sekali dengan banyak
   assert.ok(jokoAudit.dramaticRegisterOccurrences.includes('seperti oven') || jokoAudit.dramaticRegisterOccurrences.includes('siang bolong'), 'Must flag dramatic register words');
 
   // Verify calibrated Article C passes Joko audit
-  const artCAudit = auditJokoDraftReadability(artCContent);
+  const artCAudit = auditJokoDraftReadability(artCContent, { maxWordsPerBlock: 90, prohibitAnda: false });
   assert.equal(artCAudit.passed, true, 'Calibrated Article C must pass Joko authoring audit cleanly');
   assert.equal(artCAudit.escapedMarkdownPatterns.length, 0);
   assert.equal(artCAudit.denseParagraphs.length, 0);

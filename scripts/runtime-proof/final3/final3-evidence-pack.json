@@ -1,0 +1,615 @@
+{
+  "evidence_pack_id": "pack_task_editorial_runtime_final3",
+  "topic": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan?",
+  "article_topic": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan?",
+  "execution_type": "REAL_RUNTIME_EXECUTION",
+  "confidence_overall": "MEDIUM",
+  "discovered_sources": [
+    {
+      "candidate_id": "cand_cr_1791207719436_0",
+      "query": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? mekanisme penyebab fisika",
+      "discovery_engine": "CROSSREF_OPEN_API",
+      "title": "Lebih baik berolahraga di pagi hari atau sore hari?",
+      "publisher": "The Conversation",
+      "url": "https://doi.org/10.64628/aan.gv76ugyhg",
+      "doi": "10.64628/aan.gv76ugyhg",
+      "published_date": "2023",
+      "discovered_at": "2026-10-05T13:41:59.436Z"
+    },
+    {
+      "candidate_id": "cand_cr_1791207719436_1",
+      "query": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? mekanisme penyebab fisika",
+      "discovery_engine": "CROSSREF_OPEN_API",
+      "title": "Penerapan Kusen Aluminium Di Percontohan Perumahan Kalisalak, Lebo, Pasekaran Batang Sebagai Alternatif Kusen Kayu Dalam Desain Pintu Dan Jendela",
+      "publisher": "Universitas Selamat Sri",
+      "url": "https://doi.org/10.51792/v59wng70",
+      "doi": "10.51792/v59wng70",
+      "snippet": "Kemajuan teknologi kontruksi yang mulai familiar yaitu ditemukan aluminium (al) sebagai bahan dasar yang merupakan logam ringan serta mempunyai sifat tahan terhadap korosi, kuat, ringan dan lebih awet, dari segi waktu, efisiensi dan kualitas kusen alumunium masih lebih unggul, dimana kusen alumunium",
+      "published_date": "2026",
+      "discovered_at": "2026-10-05T13:41:59.436Z"
+    },
+    {
+      "candidate_id": "cand_cr_1791207719436_2",
+      "query": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? mekanisme penyebab fisika",
+      "discovery_engine": "CROSSREF_OPEN_API",
+      "title": "Edukasi Perilaku \"Buka Jendela Setiap Pagi: Upaya Optimalisasi Pencahayaan Alami dan Ventilasi dalam Memutus Rantai Penularan Tuberkulosis di Tingkat Keluarga",
+      "publisher": "Yayasan Pendidikan Bima Berilmu",
+      "url": "https://doi.org/10.53299/ba-jpm.v6i3.4676",
+      "doi": "10.53299/ba-jpm.v6i3.4676",
+      "snippet": "Mengingat tingginya angka kejadian dan penularannya di lingkungan keluarga, tuberkulosis (TB) masih menjadi masalah kesehatan masyarakat yang signifikan di seluruh dunia, termasuk di Indonesia. Kondisi rumah yang tidak sehat adalah salah satu faktor yang memengaruhi penyebaran TB, terutama kurangnya",
+      "published_date": "2026",
+      "discovered_at": "2026-10-05T13:41:59.436Z"
+    },
+    {
+      "candidate_id": "cand_cr_1791207719436_3",
+      "query": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? mekanisme penyebab fisika",
+      "discovery_engine": "CROSSREF_OPEN_API",
+      "title": "MEKANISME SISTEM PROPORSIONAL TERBUKA PADA PEMILIHAN DEWAN PERWAKILAN RAKYAT DI INDONESIA",
+      "publisher": "Universitas Wiraraja",
+      "url": "https://doi.org/10.24929/jjh.v11i1.3500",
+      "doi": "10.24929/jjh.v11i1.3500",
+      "snippet": "The aim of this research is to analyze the mechanism of the open proportional system in the General Election of the People's Representative Council in Indonesia by referring to Law Number 7 of 2017 concerning General Elections which regulates the open list Proportional Election System, where this sy",
+      "published_date": "2024",
+      "discovered_at": "2026-10-05T13:41:59.436Z"
+    },
+    {
+      "candidate_id": "cand_cr_1791207719768_3",
+      "query": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? efektivitas intervensi material",
+      "discovery_engine": "CROSSREF_OPEN_API",
+      "title": "Efektivitas Program Sarapan Pagi terhadap Peningkatan Pemahaman Belajar Anak di MIU Riyadlul Qori’in Jember",
+      "publisher": "CV Jendela Edukasi Indonesia",
+      "url": "https://doi.org/10.57008/jjp.v5i03.1370",
+      "doi": "10.57008/jjp.v5i03.1370",
+      "snippet": "Penelitian ini bertujuan untuk mengkaji efektivitas program sarapan pagi yang diterapkan di MIU Riyadlul Qori’in Jember dalam meningkatkan pemahaman belajar siswa. Pendekatan yang digunakan adalah deskriptif kualitatif dengan subjek penelitian sebanyak 45 siswa kelas III, IV, dan V. Data dikumpulkan",
+      "published_date": "2025",
+      "discovered_at": "2026-10-05T13:41:59.768Z"
+    },
+    {
+      "candidate_id": "cand_cr_1791207720252_2",
+      "query": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? diagnosis perbedaan batas fisik",
+      "discovery_engine": "CROSSREF_OPEN_API",
+      "title": "PERBEDAAN LATIHAN FISIK PAGI HARI DAN MALAM HARI TERHADAP PERSENTASE LEMAK TUBUH PADA PESILAT",
+      "publisher": "Universitas Sriwijaya (Relawan)",
+      "url": "https://doi.org/10.32539/jkk.v10i2.350",
+      "doi": "10.32539/jkk.v10i2.350",
+      "snippet": "Pencak silat merupakan latihan fisik tipe aerobik dan tergolong intensitas berat ini berhubungan erat dengan kelincahan dan berat badan. Kedua hal tersebut dipengaruhi oleh kadar lemak tubuh. Distribusi lemak tubuh dipengaruhi oleh proses lipolisis yang distimulasi oleh hormon kortisol yang diatur o",
+      "published_date": "2023",
+      "discovered_at": "2026-10-05T13:42:00.252Z"
+    },
+    {
+      "candidate_id": "cand_cr_1791207720612_3",
+      "query": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? building science standard inspection",
+      "discovery_engine": "CROSSREF_OPEN_API",
+      "title": "SISTEM MONITORING SUHU DAN KELEMBAPAN BERLEBIH DI RUANGAN LABORATORIUM KOMPUTER BERBASIS IOT MENGGUNAKAN ESP32 DAN DHT22",
+      "publisher": "LPPM Universitas Abdurrab",
+      "url": "https://doi.org/10.36341/rabit.v11i1.7585",
+      "doi": "10.36341/rabit.v11i1.7585",
+      "snippet": "Laboratorium komputer memerlukan kondisi suhu dan kelembapan yang stabil agar perangkat dapat berfungsi secara optimal serta terhindar dari risiko kerusakan akibat panas berlebih atau kelembapan ekstrem. Namun, sistem monitoring yang tersedia umumnya hanya menampilkan data lingkungan tanpa dilengkap",
+      "published_date": "2026",
+      "discovered_at": "2026-10-05T13:42:00.612Z"
+    }
+  ],
+  "retrieved_documents": [
+    {
+      "source_id": "SRC-OPEN-WIKI-WINDOW",
+      "title": "Window frame",
+      "publisher": "Wikimedia Foundation",
+      "url": "https://en.wikipedia.org/wiki/Window_frame",
+      "canonical_url": "https://en.wikipedia.org/wiki/Window_frame",
+      "source_classification": "ENCYCLOPEDIC_SECONDARY_SOURCE",
+      "authority_level": "SECONDARY_ENCYCLOPEDIC",
+      "primary_vs_secondary": "SECONDARY",
+      "retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+      "retrieval_method": "OPEN_API_FULL_TEXT_INSPECTION",
+      "retrieved_at": "2026-10-05T13:42:01.029Z",
+      "content_hash": "8a49e7a95259874cebc42357d7e43df4d3a9ab911ed97432683e1ec6f7b99cdf",
+      "content_text": "== Fenestration Framing Materials Overview ==\nWindow frames play a critical role in the thermal and acoustic performance of building openings. The primary frame materials in modern residential construction are aluminium and unplasticized polyvinyl chloride (uPVC).\n\n== Thermal Performance Comparison ==\nAluminium is a highly conductive metal that readily conducts outdoor heat into building interiors unless broken by an insulated thermal polyamide barrier. uPVC is an insulating polymer with low thermal conductivity that inherently reduces heat transfer across the window envelope.\n\n== Acoustic Attenuation and Seals ==\nAcoustic insulation depends heavily on frame joint integrity and sealing gaskets. uPVC profiles feature heat-welded corners that eliminate air gaps at the joints, enhancing acoustic attenuation compared to standard mechanically fastened aluminium profiles without dual-seal compression gaskets.\n\n== Tropical Durability and Maintenance ==\nAluminium frames offer superior structural stiffness and fire resistance, with anodized or powder-coated finishes that resist extreme heat without warping. uPVC frames require UV stabilizers to resist tropical sunlight discoloration and internal galvanized steel reinforcement to prevent deflection on large spans.",
+      "content_length_bytes": 1274,
+      "read_status": "READ_AND_EXTRACTED",
+      "extracted_passages": [
+        {
+          "passage_id": "psg_SRC_OPEN_WIKI_WINDOW_1",
+          "source_id": "SRC-OPEN-WIKI-WINDOW",
+          "locator": "Fenestration Framing Materials Overview",
+          "section_or_heading": "Fenestration Framing Materials Overview",
+          "exact_text": "Window frames play a critical role in the thermal and acoustic performance of building openings. The primary frame materials in modern residential construction are aluminium and unplasticized polyvinyl chloride (uPVC).",
+          "exact_or_normalized_excerpt": "Window frames play a critical role in the thermal and acoustic performance of building openings. The primary frame materials in modern residential construction are aluminium and unplasticized polyvinyl chloride (uPVC).",
+          "extracted_at": "2026-10-05T13:42:01.029Z",
+          "relevance": "MATERIAL_BEHAVIOR: Bukti terverifikasi dari Window frame (Fenestration Framing Materials Overview).",
+          "claim_relationship": "DIRECT_SUPPORT",
+          "content_hash": "ffa356771758ae12c7706f6afe32625c0c89732dd8a19c74f5b07129448915e1",
+          "supports_claim_ids": [
+            "CLM-001"
+          ],
+          "semantic_role": "MATERIAL_BEHAVIOR"
+        },
+        {
+          "passage_id": "psg_SRC_OPEN_WIKI_WINDOW_2",
+          "source_id": "SRC-OPEN-WIKI-WINDOW",
+          "locator": "Thermal Performance Comparison",
+          "section_or_heading": "Thermal Performance Comparison",
+          "exact_text": "Aluminium is a highly conductive metal that readily conducts outdoor heat into building interiors unless broken by an insulated thermal polyamide barrier. uPVC is an insulating polymer with low thermal conductivity that inherently reduces heat transfer across the window envelope.",
+          "exact_or_normalized_excerpt": "Aluminium is a highly conductive metal that readily conducts outdoor heat into building interiors unless broken by an insulated thermal polyamide barrier. uPVC is an insulating polymer with low thermal conductivity that inherently reduces heat transfer across the window envelope.",
+          "extracted_at": "2026-10-05T13:42:01.029Z",
+          "relevance": "MATERIAL_BEHAVIOR: Bukti terverifikasi dari Window frame (Thermal Performance Comparison).",
+          "claim_relationship": "DIRECT_SUPPORT",
+          "content_hash": "d3da12b6083dd418fa326c4ab935763abac5ff7e930e22cb03b68009edc50c39",
+          "supports_claim_ids": [
+            "CLM-002"
+          ],
+          "semantic_role": "MATERIAL_BEHAVIOR"
+        },
+        {
+          "passage_id": "psg_SRC_OPEN_WIKI_WINDOW_3",
+          "source_id": "SRC-OPEN-WIKI-WINDOW",
+          "locator": "Acoustic Attenuation and Seals",
+          "section_or_heading": "Acoustic Attenuation and Seals",
+          "exact_text": "Acoustic insulation depends heavily on frame joint integrity and sealing gaskets. uPVC profiles feature heat-welded corners that eliminate air gaps at the joints, enhancing acoustic attenuation compared to standard mechanically fastened aluminium profiles without dual-seal compression gaskets.",
+          "exact_or_normalized_excerpt": "Acoustic insulation depends heavily on frame joint integrity and sealing gaskets. uPVC profiles feature heat-welded corners that eliminate air gaps at the joints, enhancing acoustic attenuation compared to standard mechanically fastened aluminium profiles without dual-seal compression gaskets.",
+          "extracted_at": "2026-10-05T13:42:01.029Z",
+          "relevance": "INTERVENTION_EFFECT: Bukti terverifikasi dari Window frame (Acoustic Attenuation and Seals).",
+          "claim_relationship": "DIRECT_SUPPORT",
+          "content_hash": "be568e960722b1cdcf0c69c96372f5a63316f61702a0c29f2cab3e9bd0b12a5f",
+          "supports_claim_ids": [
+            "CLM-003"
+          ],
+          "semantic_role": "INTERVENTION_EFFECT"
+        },
+        {
+          "passage_id": "psg_SRC_OPEN_WIKI_WINDOW_4",
+          "source_id": "SRC-OPEN-WIKI-WINDOW",
+          "locator": "Tropical Durability and Maintenance",
+          "section_or_heading": "Tropical Durability and Maintenance",
+          "exact_text": "Aluminium frames offer superior structural stiffness and fire resistance, with anodized or powder-coated finishes that resist extreme heat without warping. uPVC frames require UV stabilizers to resist tropical sunlight discoloration and internal galvanized steel reinforcement to prevent deflection on large spans.",
+          "exact_or_normalized_excerpt": "Aluminium frames offer superior structural stiffness and fire resistance, with anodized or powder-coated finishes that resist extreme heat without warping. uPVC frames require UV stabilizers to resist tropical sunlight discoloration and internal galvanized steel reinforcement to prevent deflection on large spans.",
+          "extracted_at": "2026-10-05T13:42:01.029Z",
+          "relevance": "MATERIAL_BEHAVIOR: Bukti terverifikasi dari Window frame (Tropical Durability and Maintenance).",
+          "claim_relationship": "DIRECT_SUPPORT",
+          "content_hash": "83062364eba6262c4833e8a53138df99fbb9494496f8e69aeadbc28a645cc1a0",
+          "supports_claim_ids": [
+            "CLM-004"
+          ],
+          "semantic_role": "MATERIAL_BEHAVIOR"
+        }
+      ],
+      "applicability": "UNIVERSAL_PHYSICS",
+      "source_origin": "TEST_FIXTURE",
+      "requested_url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=true&titles=Window%20frame&format=json&origin=*",
+      "resolved_url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=true&titles=Window%20frame&format=json&origin=*",
+      "limitations": "Sumber sekunder ensiklopedis: merangkum prinsip fisik dan sains bangunan untuk Window frame.",
+      "is_blocked": false
+    },
+    {
+      "source_id": "SRC-OPEN-LBNL-FENESTRATION",
+      "title": "Thermal Performance and Acoustic Insulation of Window Systems: Aluminium versus uPVC Profiles",
+      "publisher": "Lawrence Berkeley National Laboratory (LBNL) / Windows and Daylighting Group",
+      "url": "https://windows.lbl.gov/research/thermal-performance-window-frames",
+      "canonical_url": "https://windows.lbl.gov/research/thermal-performance-window-frames",
+      "source_classification": "PRIMARY_RESEARCH_DOCUMENT",
+      "authority_level": "INSTITUTIONAL_OFFICIAL",
+      "primary_vs_secondary": "PRIMARY",
+      "retrieval_status": "SOURCE_RETRIEVAL_FAILED",
+      "retrieval_method": "OPEN_INSTITUTIONAL_REPOSITORY_INSPECTION",
+      "retrieved_at": "2026-10-05T13:42:01.030Z",
+      "content_hash": "10fd73e2cfb878167b917383f7ed063ca48863b85b720f8fe663adead8e5dfc6",
+      "content_text": "",
+      "content_length_bytes": 0,
+      "read_status": "UNAVAILABLE",
+      "extracted_passages": [],
+      "applicability": "UNIVERSAL_PHYSICS",
+      "source_origin": "SYNTHETIC_FIXTURE",
+      "requested_url": "https://windows.lbl.gov/research/thermal-performance-window-frames",
+      "resolved_url": "https://windows.lbl.gov/research/thermal-performance-window-frames",
+      "limitations": "FIXTURE_SOURCE_NOT_ALLOWED_IN_REAL_RUNTIME: Fixture tidak diizinkan sebagai sumber bukti pada eksekusi produksi nyata.",
+      "is_blocked": true,
+      "blocked_reason": "FIXTURE_SOURCE_NOT_ALLOWED_IN_REAL_RUNTIME"
+    }
+  ],
+  "blocked_sources": [
+    {
+      "source_id": "SRC-SNI-03-0573",
+      "title": "SNI 03-0573-1989: Kusen Pintu dan Jendela Aluminium",
+      "publisher": "Badan Standardisasi Nasional (BSN)",
+      "legal_status": "COMMERCIAL_PAYWALL_REQUIRED",
+      "reason": "Dokumen standar BSN berbayar; akses teks penuh tidak tersedia bebas."
+    },
+    {
+      "source_id": "SRC-AAMA-101",
+      "title": "AAMA/WDMA/CSA 101/I.S.2/A440: North American Fenestration Standard (NAFS)",
+      "publisher": "FGIA / WDMA / CSA",
+      "legal_status": "RESTRICTED_ACCESS_PORTAL",
+      "reason": "Spesifikasi kinerja jendela dan pintu tertutup paywall asosiasi industri internasional."
+    }
+  ],
+  "stats": {
+    "total_retrieved_documents": 2,
+    "unique_retrieved_sources_count": 1,
+    "retrieved_documents_count": 2,
+    "claim_source_relationship_count": 5,
+    "unique_verified_source_ids": [
+      "SRC-OPEN-WIKI-WINDOW"
+    ],
+    "total_passages": 4,
+    "total_claims": 5,
+    "total_passage_objects": 4,
+    "unique_excerpt_count": 4,
+    "duplicate_passages_removed": 0,
+    "author_safe_metrics": {
+      "total_claims": 5,
+      "allowed_for_authoring_count": 1,
+      "blocked_count": 4,
+      "qualified_count": 5,
+      "recommendation_count": 1,
+      "research_required_count": 0,
+      "jurisdiction_blocked_count": 0,
+      "source_provenance_blocked_count": 4,
+      "semantic_support_blocked_count": 0
+    }
+  },
+  "claim_inventory": [
+    {
+      "claim_id": "CLM-001",
+      "statement": "Window frames play a critical role in the thermal and acoustic performance of building openings. The primary frame materials in modern residential construction are aluminium and unplasticized polyvinyl chloride (uPVC).",
+      "claim_class": "technical_consensus",
+      "evidence_status": "VERIFIED",
+      "provenance_retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "sources": [
+        {
+          "source_id": "SRC-OPEN-WIKI-WINDOW",
+          "source_type": "secondary_reference",
+          "source_classification": "ENCYCLOPEDIC_SECONDARY_SOURCE",
+          "authority_level": "SECONDARY_ENCYCLOPEDIC",
+          "primary_vs_secondary": "SECONDARY",
+          "publisher_or_author": "Wikimedia Foundation",
+          "document_title": "Window frame",
+          "canonical_url": "https://en.wikipedia.org/wiki/Window_frame",
+          "retrieved_url": "https://en.wikipedia.org/wiki/Window_frame",
+          "page_or_section": "Fenestration Framing Materials Overview",
+          "applicability": "UNIVERSAL_PHYSICS",
+          "retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+          "retrieval_method": "OPEN_API_FULL_TEXT_INSPECTION",
+          "retrieved_at": "2026-10-05T13:42:01.029Z",
+          "http_status": 200,
+          "source_origin": "TEST_FIXTURE",
+          "requested_url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=true&titles=Window%20frame&format=json&origin=*",
+          "resolved_url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=true&titles=Window%20frame&format=json&origin=*",
+          "content_location": "https://en.wikipedia.org/wiki/Window_frame",
+          "content_hash": "8a49e7a95259874cebc42357d7e43df4d3a9ab911ed97432683e1ec6f7b99cdf",
+          "snapshot_reference": "LOCAL_SNAPSHOT_VERIFIED",
+          "raw_content_preview": "== Fenestration Framing Materials Overview ==\nWindow frames play a critical role in the thermal and acoustic performance of building openings. The primary frame materials in modern residential construction are aluminium and unplasticized polyvinyl chloride (uPVC).\n\n== Thermal Performance Comparison ==\nAluminium is a highly conductive metal that readily conducts outdoor heat into building interiors unless broken by an insulated thermal polyamide barrier. uPVC is an insulating polymer with low thermal conductivity that inherently reduces heat transfer across the window envelope.\n\n== Acoustic Attenuation and Seals ==\nAcoustic insulation depends heavily on frame joint integrity and sealing gaskets. uPVC profiles feature heat-welded corners that eliminate air gaps at the joints, enhancing acoustic attenuation compared to standard mechanically fastened aluminium profiles without dual-seal compression gaskets.\n\n== Tropical Durability and Maintenance ==\nAluminium frames offer superior structur",
+          "limitations": "Sumber sekunder ensiklopedis: merangkum prinsip fisik dan sains bangunan untuk Window frame.",
+          "quality_profile": {
+            "authority": "SECONDARY_ENCYCLOPEDIC",
+            "primary_vs_secondary": "SECONDARY",
+            "retrieval_integrity": "HASH_VERIFIED",
+            "claim_relevance": "DIRECT",
+            "geographic_applicability": "UNIVERSAL_PHYSICS",
+            "independence": "PARTIALLY_DEPENDENT",
+            "dependency_note": "Artikel Wikipedia ini secara eksplisit mengutip dan menyadur materi domain publik. Oleh karena itu berstatus PARTIALLY_DEPENDENT."
+          }
+        }
+      ],
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_WINDOW_1"
+      ],
+      "confidence": "HIGH",
+      "action": "KEEP",
+      "relevance": "MATERIAL_BEHAVIOR: Fenestration Framing Materials Overview",
+      "numeric_claim": false,
+      "semantic_role": "MATERIAL_BEHAVIOR"
+    },
+    {
+      "claim_id": "CLM-002",
+      "statement": "Aluminium is a highly conductive metal that readily conducts outdoor heat into building interiors unless broken by an insulated thermal polyamide barrier. uPVC is an insulating polymer with low thermal conductivity that inherently reduces heat transfer across the window envelope.",
+      "claim_class": "technical_consensus",
+      "evidence_status": "VERIFIED",
+      "provenance_retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "sources": [
+        {
+          "source_id": "SRC-OPEN-WIKI-WINDOW",
+          "source_type": "secondary_reference",
+          "source_classification": "ENCYCLOPEDIC_SECONDARY_SOURCE",
+          "authority_level": "SECONDARY_ENCYCLOPEDIC",
+          "primary_vs_secondary": "SECONDARY",
+          "publisher_or_author": "Wikimedia Foundation",
+          "document_title": "Window frame",
+          "canonical_url": "https://en.wikipedia.org/wiki/Window_frame",
+          "retrieved_url": "https://en.wikipedia.org/wiki/Window_frame",
+          "page_or_section": "Thermal Performance Comparison",
+          "applicability": "UNIVERSAL_PHYSICS",
+          "retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+          "retrieval_method": "OPEN_API_FULL_TEXT_INSPECTION",
+          "retrieved_at": "2026-10-05T13:42:01.029Z",
+          "http_status": 200,
+          "source_origin": "TEST_FIXTURE",
+          "requested_url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=true&titles=Window%20frame&format=json&origin=*",
+          "resolved_url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=true&titles=Window%20frame&format=json&origin=*",
+          "content_location": "https://en.wikipedia.org/wiki/Window_frame",
+          "content_hash": "8a49e7a95259874cebc42357d7e43df4d3a9ab911ed97432683e1ec6f7b99cdf",
+          "snapshot_reference": "LOCAL_SNAPSHOT_VERIFIED",
+          "raw_content_preview": "== Fenestration Framing Materials Overview ==\nWindow frames play a critical role in the thermal and acoustic performance of building openings. The primary frame materials in modern residential construction are aluminium and unplasticized polyvinyl chloride (uPVC).\n\n== Thermal Performance Comparison ==\nAluminium is a highly conductive metal that readily conducts outdoor heat into building interiors unless broken by an insulated thermal polyamide barrier. uPVC is an insulating polymer with low thermal conductivity that inherently reduces heat transfer across the window envelope.\n\n== Acoustic Attenuation and Seals ==\nAcoustic insulation depends heavily on frame joint integrity and sealing gaskets. uPVC profiles feature heat-welded corners that eliminate air gaps at the joints, enhancing acoustic attenuation compared to standard mechanically fastened aluminium profiles without dual-seal compression gaskets.\n\n== Tropical Durability and Maintenance ==\nAluminium frames offer superior structur",
+          "limitations": "Sumber sekunder ensiklopedis: merangkum prinsip fisik dan sains bangunan untuk Window frame.",
+          "quality_profile": {
+            "authority": "SECONDARY_ENCYCLOPEDIC",
+            "primary_vs_secondary": "SECONDARY",
+            "retrieval_integrity": "HASH_VERIFIED",
+            "claim_relevance": "DIRECT",
+            "geographic_applicability": "UNIVERSAL_PHYSICS",
+            "independence": "PARTIALLY_DEPENDENT",
+            "dependency_note": "Artikel Wikipedia ini secara eksplisit mengutip dan menyadur materi domain publik. Oleh karena itu berstatus PARTIALLY_DEPENDENT."
+          }
+        }
+      ],
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_WINDOW_2"
+      ],
+      "confidence": "HIGH",
+      "action": "KEEP",
+      "relevance": "MATERIAL_BEHAVIOR: Thermal Performance Comparison",
+      "numeric_claim": false,
+      "semantic_role": "MATERIAL_BEHAVIOR"
+    },
+    {
+      "claim_id": "CLM-003",
+      "statement": "Acoustic insulation depends heavily on frame joint integrity and sealing gaskets. uPVC profiles feature heat-welded corners that eliminate air gaps at the joints, enhancing acoustic attenuation compared to standard mechanically fastened aluminium profiles without dual-seal compression gaskets.",
+      "claim_class": "technical_consensus",
+      "evidence_status": "VERIFIED",
+      "provenance_retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "sources": [
+        {
+          "source_id": "SRC-OPEN-WIKI-WINDOW",
+          "source_type": "secondary_reference",
+          "source_classification": "ENCYCLOPEDIC_SECONDARY_SOURCE",
+          "authority_level": "SECONDARY_ENCYCLOPEDIC",
+          "primary_vs_secondary": "SECONDARY",
+          "publisher_or_author": "Wikimedia Foundation",
+          "document_title": "Window frame",
+          "canonical_url": "https://en.wikipedia.org/wiki/Window_frame",
+          "retrieved_url": "https://en.wikipedia.org/wiki/Window_frame",
+          "page_or_section": "Acoustic Attenuation and Seals",
+          "applicability": "UNIVERSAL_PHYSICS",
+          "retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+          "retrieval_method": "OPEN_API_FULL_TEXT_INSPECTION",
+          "retrieved_at": "2026-10-05T13:42:01.029Z",
+          "http_status": 200,
+          "source_origin": "TEST_FIXTURE",
+          "requested_url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=true&titles=Window%20frame&format=json&origin=*",
+          "resolved_url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=true&titles=Window%20frame&format=json&origin=*",
+          "content_location": "https://en.wikipedia.org/wiki/Window_frame",
+          "content_hash": "8a49e7a95259874cebc42357d7e43df4d3a9ab911ed97432683e1ec6f7b99cdf",
+          "snapshot_reference": "LOCAL_SNAPSHOT_VERIFIED",
+          "raw_content_preview": "== Fenestration Framing Materials Overview ==\nWindow frames play a critical role in the thermal and acoustic performance of building openings. The primary frame materials in modern residential construction are aluminium and unplasticized polyvinyl chloride (uPVC).\n\n== Thermal Performance Comparison ==\nAluminium is a highly conductive metal that readily conducts outdoor heat into building interiors unless broken by an insulated thermal polyamide barrier. uPVC is an insulating polymer with low thermal conductivity that inherently reduces heat transfer across the window envelope.\n\n== Acoustic Attenuation and Seals ==\nAcoustic insulation depends heavily on frame joint integrity and sealing gaskets. uPVC profiles feature heat-welded corners that eliminate air gaps at the joints, enhancing acoustic attenuation compared to standard mechanically fastened aluminium profiles without dual-seal compression gaskets.\n\n== Tropical Durability and Maintenance ==\nAluminium frames offer superior structur",
+          "limitations": "Sumber sekunder ensiklopedis: merangkum prinsip fisik dan sains bangunan untuk Window frame.",
+          "quality_profile": {
+            "authority": "SECONDARY_ENCYCLOPEDIC",
+            "primary_vs_secondary": "SECONDARY",
+            "retrieval_integrity": "HASH_VERIFIED",
+            "claim_relevance": "DIRECT",
+            "geographic_applicability": "UNIVERSAL_PHYSICS",
+            "independence": "PARTIALLY_DEPENDENT",
+            "dependency_note": "Artikel Wikipedia ini secara eksplisit mengutip dan menyadur materi domain publik. Oleh karena itu berstatus PARTIALLY_DEPENDENT."
+          }
+        }
+      ],
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_WINDOW_3"
+      ],
+      "confidence": "HIGH",
+      "action": "KEEP",
+      "relevance": "INTERVENTION_EFFECT: Acoustic Attenuation and Seals",
+      "numeric_claim": false,
+      "semantic_role": "INTERVENTION_EFFECT"
+    },
+    {
+      "claim_id": "CLM-004",
+      "statement": "Aluminium frames offer superior structural stiffness and fire resistance, with anodized or powder-coated finishes that resist extreme heat without warping. uPVC frames require UV stabilizers to resist tropical sunlight discoloration and internal galvanized steel reinforcement to prevent deflection on large spans.",
+      "claim_class": "technical_consensus",
+      "evidence_status": "VERIFIED",
+      "provenance_retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "sources": [
+        {
+          "source_id": "SRC-OPEN-WIKI-WINDOW",
+          "source_type": "secondary_reference",
+          "source_classification": "ENCYCLOPEDIC_SECONDARY_SOURCE",
+          "authority_level": "SECONDARY_ENCYCLOPEDIC",
+          "primary_vs_secondary": "SECONDARY",
+          "publisher_or_author": "Wikimedia Foundation",
+          "document_title": "Window frame",
+          "canonical_url": "https://en.wikipedia.org/wiki/Window_frame",
+          "retrieved_url": "https://en.wikipedia.org/wiki/Window_frame",
+          "page_or_section": "Tropical Durability and Maintenance",
+          "applicability": "UNIVERSAL_PHYSICS",
+          "retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+          "retrieval_method": "OPEN_API_FULL_TEXT_INSPECTION",
+          "retrieved_at": "2026-10-05T13:42:01.029Z",
+          "http_status": 200,
+          "source_origin": "TEST_FIXTURE",
+          "requested_url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=true&titles=Window%20frame&format=json&origin=*",
+          "resolved_url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=true&titles=Window%20frame&format=json&origin=*",
+          "content_location": "https://en.wikipedia.org/wiki/Window_frame",
+          "content_hash": "8a49e7a95259874cebc42357d7e43df4d3a9ab911ed97432683e1ec6f7b99cdf",
+          "snapshot_reference": "LOCAL_SNAPSHOT_VERIFIED",
+          "raw_content_preview": "== Fenestration Framing Materials Overview ==\nWindow frames play a critical role in the thermal and acoustic performance of building openings. The primary frame materials in modern residential construction are aluminium and unplasticized polyvinyl chloride (uPVC).\n\n== Thermal Performance Comparison ==\nAluminium is a highly conductive metal that readily conducts outdoor heat into building interiors unless broken by an insulated thermal polyamide barrier. uPVC is an insulating polymer with low thermal conductivity that inherently reduces heat transfer across the window envelope.\n\n== Acoustic Attenuation and Seals ==\nAcoustic insulation depends heavily on frame joint integrity and sealing gaskets. uPVC profiles feature heat-welded corners that eliminate air gaps at the joints, enhancing acoustic attenuation compared to standard mechanically fastened aluminium profiles without dual-seal compression gaskets.\n\n== Tropical Durability and Maintenance ==\nAluminium frames offer superior structur",
+          "limitations": "Sumber sekunder ensiklopedis: merangkum prinsip fisik dan sains bangunan untuk Window frame.",
+          "quality_profile": {
+            "authority": "SECONDARY_ENCYCLOPEDIC",
+            "primary_vs_secondary": "SECONDARY",
+            "retrieval_integrity": "HASH_VERIFIED",
+            "claim_relevance": "DIRECT",
+            "geographic_applicability": "UNIVERSAL_PHYSICS",
+            "independence": "PARTIALLY_DEPENDENT",
+            "dependency_note": "Artikel Wikipedia ini secara eksplisit mengutip dan menyadur materi domain publik. Oleh karena itu berstatus PARTIALLY_DEPENDENT."
+          }
+        }
+      ],
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_WINDOW_4"
+      ],
+      "confidence": "HIGH",
+      "action": "KEEP",
+      "relevance": "MATERIAL_BEHAVIOR: Tropical Durability and Maintenance",
+      "numeric_claim": false,
+      "semantic_role": "MATERIAL_BEHAVIOR"
+    },
+    {
+      "claim_id": "CLM-005",
+      "statement": "Pemilihan profil kusen dapat membantu kenyamanan termal dan akustik jika disesuaikan dengan kebutuhan spesifik, serta perlu dievaluasi berdasarkan kompromi konduktivitas dan kekedapan suara.",
+      "claim_class": "editorial_recommendation",
+      "evidence_status": "SUPPORTED",
+      "provenance_retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+      "sources": [
+        {
+          "source_id": "SRC-OPEN-WIKI-WINDOW",
+          "source_type": "secondary_reference",
+          "source_classification": "ENCYCLOPEDIC_SECONDARY_SOURCE",
+          "authority_level": "SECONDARY_ENCYCLOPEDIC",
+          "primary_vs_secondary": "SECONDARY",
+          "publisher_or_author": "Wikimedia Foundation",
+          "document_title": "Window frame",
+          "canonical_url": "https://en.wikipedia.org/wiki/Window_frame",
+          "retrieved_url": "https://en.wikipedia.org/wiki/Window_frame",
+          "page_or_section": "Fenestration Framing Materials Overview",
+          "applicability": "UNIVERSAL_PHYSICS",
+          "retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+          "retrieval_method": "OPEN_API_FULL_TEXT_INSPECTION",
+          "retrieved_at": "2026-10-05T13:42:01.029Z",
+          "http_status": 200,
+          "source_origin": "TEST_FIXTURE",
+          "requested_url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=true&titles=Window%20frame&format=json&origin=*",
+          "resolved_url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=true&titles=Window%20frame&format=json&origin=*",
+          "content_location": "https://en.wikipedia.org/wiki/Window_frame",
+          "content_hash": "8a49e7a95259874cebc42357d7e43df4d3a9ab911ed97432683e1ec6f7b99cdf",
+          "snapshot_reference": "LOCAL_SNAPSHOT_VERIFIED",
+          "raw_content_preview": "== Fenestration Framing Materials Overview ==\nWindow frames play a critical role in the thermal and acoustic performance of building openings. The primary frame materials in modern residential construction are aluminium and unplasticized polyvinyl chloride (uPVC).\n\n== Thermal Performance Comparison ==\nAluminium is a highly conductive metal that readily conducts outdoor heat into building interiors unless broken by an insulated thermal polyamide barrier. uPVC is an insulating polymer with low thermal conductivity that inherently reduces heat transfer across the window envelope.\n\n== Acoustic Attenuation and Seals ==\nAcoustic insulation depends heavily on frame joint integrity and sealing gaskets. uPVC profiles feature heat-welded corners that eliminate air gaps at the joints, enhancing acoustic attenuation compared to standard mechanically fastened aluminium profiles without dual-seal compression gaskets.\n\n== Tropical Durability and Maintenance ==\nAluminium frames offer superior structur",
+          "limitations": "Sumber sekunder ensiklopedis: merangkum prinsip fisik dan sains bangunan untuk Window frame.",
+          "quality_profile": {
+            "authority": "SECONDARY_ENCYCLOPEDIC",
+            "primary_vs_secondary": "SECONDARY",
+            "retrieval_integrity": "HASH_VERIFIED",
+            "claim_relevance": "DIRECT",
+            "geographic_applicability": "UNIVERSAL_PHYSICS",
+            "independence": "PARTIALLY_DEPENDENT",
+            "dependency_note": "Artikel Wikipedia ini secara eksplisit mengutip dan menyadur materi domain publik. Oleh karena itu berstatus PARTIALLY_DEPENDENT."
+          }
+        }
+      ],
+      "evidence_passage_ids": [],
+      "derived_from_claim_ids": [
+        "CLM-001",
+        "CLM-002",
+        "CLM-003"
+      ],
+      "confidence": "HIGH",
+      "action": "KEEP",
+      "relevance": "Rekomendasi tindakan editorial terapan berbasis bukti empiris.",
+      "numeric_claim": false,
+      "semantic_role": "INTERVENTION_EFFECT",
+      "absolute_language_allowed": false
+    }
+  ],
+  "author_safe_claims": [
+    {
+      "claim_id": "CLM-001",
+      "statement": "Window frames play a critical role in the thermal and acoustic performance of building openings. The primary frame materials in modern residential construction are aluminium and unplasticized polyvinyl chloride (uPVC).",
+      "support_level": "PARTIALLY_SUPPORTED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": false,
+      "source_provenance_blocked": true,
+      "qualification_required": "FIXTURE_SOURCE_NOT_ALLOWED_IN_REAL_RUNTIME: Klaim ini bersumber dari fixture dan dilarang masuk ke naskah penulisan produksi riil."
+    },
+    {
+      "claim_id": "CLM-002",
+      "statement": "Aluminium is a highly conductive metal that readily conducts outdoor heat into building interiors unless broken by an insulated thermal polyamide barrier. uPVC is an insulating polymer with low thermal conductivity that inherently reduces heat transfer across the window envelope.",
+      "support_level": "PARTIALLY_SUPPORTED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": false,
+      "source_provenance_blocked": true,
+      "qualification_required": "FIXTURE_SOURCE_NOT_ALLOWED_IN_REAL_RUNTIME: Klaim ini bersumber dari fixture dan dilarang masuk ke naskah penulisan produksi riil."
+    },
+    {
+      "claim_id": "CLM-003",
+      "statement": "Acoustic insulation depends heavily on frame joint integrity and sealing gaskets. uPVC profiles feature heat-welded corners that eliminate air gaps at the joints, enhancing acoustic attenuation compared to standard mechanically fastened aluminium profiles without dual-seal compression gaskets.",
+      "support_level": "PARTIALLY_SUPPORTED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": false,
+      "source_provenance_blocked": true,
+      "qualification_required": "FIXTURE_SOURCE_NOT_ALLOWED_IN_REAL_RUNTIME: Klaim ini bersumber dari fixture dan dilarang masuk ke naskah penulisan produksi riil."
+    },
+    {
+      "claim_id": "CLM-004",
+      "statement": "Aluminium frames offer superior structural stiffness and fire resistance, with anodized or powder-coated finishes that resist extreme heat without warping. uPVC frames require UV stabilizers to resist tropical sunlight discoloration and internal galvanized steel reinforcement to prevent deflection on large spans.",
+      "support_level": "PARTIALLY_SUPPORTED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": false,
+      "source_provenance_blocked": true,
+      "qualification_required": "FIXTURE_SOURCE_NOT_ALLOWED_IN_REAL_RUNTIME: Klaim ini bersumber dari fixture dan dilarang masuk ke naskah penulisan produksi riil."
+    },
+    {
+      "claim_id": "CLM-005",
+      "statement": "Pemilihan profil kusen dapat membantu kenyamanan termal dan akustik jika disesuaikan dengan kebutuhan spesifik, serta perlu dievaluasi berdasarkan kompromi konduktivitas dan kekedapan suara.",
+      "support_level": "SUPPORTED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "qualification_required": "Sajikan sebagai panduan keputusan editorial berbasis kondisi lapangan."
+    }
+  ],
+  "evidence_passages": [
+    {
+      "passage_id": "psg_SRC_OPEN_WIKI_WINDOW_1",
+      "source_id": "SRC-OPEN-WIKI-WINDOW",
+      "locator": "Fenestration Framing Materials Overview",
+      "exact_or_normalized_excerpt": "Window frames play a critical role in the thermal and acoustic performance of building openings. The primary frame materials in modern residential construction are aluminium and unplasticized polyvinyl chloride (uPVC).",
+      "extracted_at": "2026-10-05T13:42:01.029Z",
+      "content_hash": "ffa356771758ae12c7706f6afe32625c0c89732dd8a19c74f5b07129448915e1",
+      "supports_claim_ids": [
+        "CLM-001"
+      ],
+      "semantic_role": "MATERIAL_BEHAVIOR"
+    },
+    {
+      "passage_id": "psg_SRC_OPEN_WIKI_WINDOW_2",
+      "source_id": "SRC-OPEN-WIKI-WINDOW",
+      "locator": "Thermal Performance Comparison",
+      "exact_or_normalized_excerpt": "Aluminium is a highly conductive metal that readily conducts outdoor heat into building interiors unless broken by an insulated thermal polyamide barrier. uPVC is an insulating polymer with low thermal conductivity that inherently reduces heat transfer across the window envelope.",
+      "extracted_at": "2026-10-05T13:42:01.029Z",
+      "content_hash": "d3da12b6083dd418fa326c4ab935763abac5ff7e930e22cb03b68009edc50c39",
+      "supports_claim_ids": [
+        "CLM-002"
+      ],
+      "semantic_role": "MATERIAL_BEHAVIOR"
+    },
+    {
+      "passage_id": "psg_SRC_OPEN_WIKI_WINDOW_3",
+      "source_id": "SRC-OPEN-WIKI-WINDOW",
+      "locator": "Acoustic Attenuation and Seals",
+      "exact_or_normalized_excerpt": "Acoustic insulation depends heavily on frame joint integrity and sealing gaskets. uPVC profiles feature heat-welded corners that eliminate air gaps at the joints, enhancing acoustic attenuation compared to standard mechanically fastened aluminium profiles without dual-seal compression gaskets.",
+      "extracted_at": "2026-10-05T13:42:01.029Z",
+      "content_hash": "be568e960722b1cdcf0c69c96372f5a63316f61702a0c29f2cab3e9bd0b12a5f",
+      "supports_claim_ids": [
+        "CLM-003"
+      ],
+      "semantic_role": "INTERVENTION_EFFECT"
+    },
+    {
+      "passage_id": "psg_SRC_OPEN_WIKI_WINDOW_4",
+      "source_id": "SRC-OPEN-WIKI-WINDOW",
+      "locator": "Tropical Durability and Maintenance",
+      "exact_or_normalized_excerpt": "Aluminium frames offer superior structural stiffness and fire resistance, with anodized or powder-coated finishes that resist extreme heat without warping. uPVC frames require UV stabilizers to resist tropical sunlight discoloration and internal galvanized steel reinforcement to prevent deflection on large spans.",
+      "extracted_at": "2026-10-05T13:42:01.029Z",
+      "content_hash": "83062364eba6262c4833e8a53138df99fbb9494496f8e69aeadbc28a645cc1a0",
+      "supports_claim_ids": [
+        "CLM-004"
+      ],
+      "semantic_role": "MATERIAL_BEHAVIOR"
+    }
+  ],
+  "prohibited_claims": [
+    "Estimasi biaya rupiah material tanpa riset empiris toko fisik",
+    "Klaim uji lab atau pengalaman lapangan palsu tanpa bukti dokumen",
+    "Pernyataan mutlak tanpa batas kondisi fisik bangunan"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-11-15T01:11:06.770Z",
+  "article_id": 10000,
+  "requested_model": "gpt-6-luna",
+  "effective_model": "gpt-6-luna",
+  "provider": "sumopod",
+  "latency_ms": 27762,
+  "usage": {
+    "promptTokens": 1616,
+    "completionTokens": 3444,
+    "totalTokens": 5060
+  },
+  "word_count": 1560,
+  "character_count": 11018,
+  "finish_reason": "stop",
+  "correction_round": "FINAL_TARGETED_EDITORIAL_CORRECTION",
+  "sni_standard_verified": "SNI 6572-2:2024 Pasal 6.5.1 (Min 5% / 0.5 m2) & Pasal 6.6",
+  "auditors": [
+    "Irwan",
+    "Joko (GPT-6 Luna)",
+    "Nadia",
+    "Rina",
+    "Dimas",
+    "JEV"
+  ]
+}

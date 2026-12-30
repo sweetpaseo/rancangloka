@@ -11,8 +11,8 @@
   Media digital Indonesia independen yang fokus pada arsitektur, hunian, material bangunan, renovasi, dan problem solving desain rumah.
 * **Prinsip Editorial:**
   *"Media arsitektur dan hunian yang berbicara dengan bahasa orang rumah, tetapi berpikir seperti editor yang paham teknis."*
-* **Tone of Voice (*Human Voice Layer v2 / Jakarta Editorial*):**
-  Bahasa Indonesia sehari-hari yang alami, jelas, lugas, dan tidak kaku. Hindari jargon akademis berlebih, bahasa brosur marketing, dan teks klise AI generik (*anti-slop*).
+* **Tone of Voice (Signature Editorial Voice V2 / Dynamic Natural Conversational L5; Owner Directive 2026-11-27):**
+  Bahasa Indonesia sehari-hari yang hangat, santai berisi, alami, dan teknis-akurat. Gunakan "kamu/rumahmu" dan negasi "tidak/bukan"; hindari "Anda", slang kasar, jargon berlebih, bahasa brosur, dan teks klise AI. Humor halus atau wit ringan boleh muncul secara kontekstual, opsional, tanpa merendahkan pembaca atau mengganggu substansi. Referensi Editorial Voice 3.0 L4/#10019 tetap sebagai benchmark tambahan, bukan default runtime.
 * **Kebijakan Bukti (*Evidence-First* & *Monetary Silence*):**
   * Dilarang mengarang klaim teknis, statistik, hasil uji lab, atau sumber fiktif.
   * **Monetary Silence:** Dilarang melempar estimasi harga/biaya tanpa riset empiris akurat.
@@ -59,8 +59,13 @@ Proyek ini terdiri dari 4 lapisan teknologi yang saling terhubung:
 * **Remote Container Hermes:**
   * Menjalankan daemon agent dengan init process `s6-overlay`.
   * Node.js v26.5.1 + Python 3 virtual environment (`/opt/hermes/.venv/`).
-  * Workspace data berada di `/opt/data/rancangloka`.
-  * MCP Bridge `rancangloka-hermes` menghubungkan Antigravity IDE ke container Hermes.
+  * **Infrastruktur Hosted Terverifikasi (SumoPod EU):**
+    * **Git Repository:** `/opt/data/rancangloka-runner` (Branch: `feat/jev-lokamedia-integration`, HEAD: `7ba7c058b9023e8cb0d9738871a07b8f7a86c467`).
+    * **Operational Workspace:** `/opt/data/rancangloka`.
+    * **Shared Memory:** `/opt/data/rancangloka/shared-memory` (tersinkronisasi via Syncthing).
+    * **Diagnostic Script:** `/opt/data/rancangloka-runner/scripts/diagnostic-sumopod-hermes.sh`.
+    * **Canary Files:** Wajib melindungi 2 berkas untracked `canary-10011` di hosted.
+  * MCP Bridge `rancangloka-hermes` menghubungkan Antigravity IDE ke container Hermes (akses web port 8765 dilindungi Cloudflare SumoPod edge).
 
 ---
 
@@ -85,19 +90,30 @@ Proyek ini terdiri dari 4 lapisan teknologi yang saling terhubung:
    * **Evaluasi Semantik Nyata Nadia:** Nadia wajib mengevaluasi naskah Joko secara semantik nyata. Revisi naskah wajib dilakukan oleh Joko.
    * **Pembelajaran Berkelanjutan:** Umpan balik editorial dan pelajaran yang dipetik wajib disimpan ke Primary & Second Brain agar performa Joko meningkat di masa depan.
    * **Invarian Fail-Stop:** Jika Joko tidak dapat mengeksekusi penulisan, sistem wajib **BERHENTI DAN MELAPOR (FAIL-STOP & REPORT)** kepada Owner. Dilarang menggantikan Joko dengan penulis tiruan.
-   * **Otorisasi Biaya API:** Seluruh pemanggilan model LLM berbayar wajib mendapatkan persetujuan pagu anggaran eksplisit dari Owner.
+   * **Kebijakan Biaya API (Owner, 2026-12-01):** Owner menyetujui pagu sebagai kebijakan. Pekerjaan standar dalam pagu yang berlaku dapat berjalan tanpa meminta persetujuan per artikel atau per tugas. Hermes mencadangkan biaya sebelum dispatch dan mencatat biaya per artikel dan per tahap, termasuk percobaan ulang. Pisahkan estimasi dari biaya yang sudah dikonfirmasi. Eskalasi bila tidak ada pagu yang berlaku atau dispatch akan melampaui pagu. Persetujuan publikasi mengikuti pengaturan publikasi yang berlaku. Pagu khusus #10037 tetap USD 0.13 total. Nominal pagu umum belum ditetapkan dalam keputusan ini.
 7. **Konsolidasi Final Editorial, Dua Benchmark & Kedaulatan Pembaca (DEC-10):**
-   * **Dua Benchmark Editorial Saling Melengkapi:** Golden Article #9993 (*Troubleshooting Guide*) dan Supplementary Benchmark #10019 (*Material Comparison & Decision Guide*, L4 Santai Berisi: *"Berisi seperti ahli, ngobrol seperti teman"*).
+   * **Benchmark & Default Suara Editorial:** Signature Editorial Voice V2 L5 (Owner Directive 2026-11-27) adalah default aktif; Golden Article #9993 (*Troubleshooting Guide*) dan Supplementary Benchmark #10019 (*Material Comparison & Decision Guide*, contoh L4) tetap melengkapi sebagai referensi mutu, bukan template atau pengganti default.
    * **Kedaulatan Evaluasi Pembaca Manusia:** Skor evaluator AI internal (Nadia/Rina) bersifat penasihat (*advisory*). Skor evaluator TIDAK BOLEH mengesampingkan evaluasi keterbacaan riil dari Owner / Chief Editor. Naskah revisi dengan skor 72/100 dikonfirmasi Owner lebih ringan, mengalir, dan nyaman dibaca dibanding draf sebelumnya. Dilarang menjadikan benchmark sebagai templat kaku atau menambah aturan penulisan mekanis baru.
    * **Invarian Media Visual MAA-V1 & Zero Broken Images:** MAA-V1 adalah otoritas tunggal penempatan media visual artikel (`components.inline_media.items`). Seluruh sintaks gambar Markdown mentah (`![...](slot_...)`) dari output Joko wajib dibersihkan secara otomatis oleh assembler agar tidak memicu broken image di browser. Naskah mentah model disimpan terpisah secara abadi (*immutable*) dari proyeksi naskah bersih hasil rakitan modular. Seluruh gambar wajib valid, decode sukses, dan 200 OK.
-8. **Invarian Sinkronisasi Tiga Lapisan & Cegah Silent Drift (DEC-23):**
-   * **`LOCAL_VERIFIED != STAGING_VERIFIED != HOSTED_RUNTIME_VERIFIED`**.
-   * Pekerjaan pengembangan (development task) yang memengaruhi operasional hosted Hermes TIDAK BOLEH dinyatakan selesai secara operasional (*operationally complete*) apabila runtime target di SumoPod masih menggunakan versi lama.
-   * Setiap perubahan yang memengaruhi operasional hosted Hermes wajib memiliki status pelacakan sinkronisasi dan verifikasi runtime terpisah:
-     - `LOCAL_VERIFIED`: Lulus typecheck, unit test, dan uji coba lokal.
-     - `STAGING_VERIFIED`: Berhasil dideploy dan tervalidasi pada Cloudflare Staging edge (`rancangloka-staging`).
-     - `HOSTED_RUNTIME_VERIFIED`: Kode sumber telah disinkronkan ke runner hosted Hermes (`/opt/data/rancangloka-runner`) dan diverifikasi lulus regression test di lingkungan SumoPod.
-   * **Observabilitas Dimas & Supervisi JEV:** Dimas (`telemetry_observer_jev`) memantau divergensi versi runtime hosted terhadap baseline staging/origin untuk memastikan JEV dan Owner mendapatkan sinyal telemetri peringatan dini jika runtime operasional tertinggal (*silent version drift prevention*).
+8. **Invarian Integritas Eksekusi Remote & Non-Ekuivalensi (EXEC-INTEGRITY):**
+   * **10 Prinsip Integritas Eksekusi:**
+     1. Dilarang mengklaim eksekusi remote tanpa bukti eksekusi nyata dari server.
+     2. `git push` membuktikan kode terkirim ke repository remote; BUKAN bukti kode aktif pada proses runtime kontainer.
+     3. Sinkronisasi Syncthing membuktikan berkas ada di disk; BUKAN bukti ingesti ke memori atau adopsi runtime.
+     4. Keberhasilan pengujian lokal BUKAN bukti keberhasilan runtime hosted.
+     5. Keberhasilan autentikasi membuktikan kredensial valid; BUKAN bukti eksekusi tugas agen.
+     6. Pembuatan skrip atau perintah BUKAN bukti bahwa skrip tersebut telah dieksekusi.
+     7. Respons LLM bukan bukti independen bahwa suatu pekerjaan teknis telah selesai dieksekusi.
+     8. Dilarang keras merekayasa/memalsukan respons staf, skor editorial, log runtime, hasil tes, atau laporan penyelesaian.
+     9. Dilarang menyembunyikan tes yang gagal, dilewati (*skipped*), atau timeout.
+     10. Dilarang melaporkan pekerjaan yang belum selesai sebagai selesai.
+   * **9 Status Eksekusi Wajib:** `PROPOSED`, `IMPLEMENTED`, `EXECUTED`, `TESTED`, `VERIFIED`, `UNVERIFIED`, `BLOCKED`, `FAILED`, `SKIPPED`.
+   * **Receipt Wajib untuk Klaim Selesai:** Setiap klaim remote completion wajib menyertakan receipt eksekusi autentik yang memuat server task ID (`task-...`), timestamp, status, dan exit code. Dokumen JSON lokal tanpa server task ID ditolak sebagai bukti eksekusi remote.
+   * **Topologi Port Dashboard & A2A:** Domain publik berakhiran `-8765` memetakan ke port internal `9119` (Hermes Web Dashboard UI). Port publik `8642` telah ditutup. Port `9900` adalah kanal A2A JSON-RPC terautentikasi resmi.
+   * **Status Native A2A V1:** `ACCEPTED & FROZEN` (Server Task `task-1a0af2c2f6e94142` terverifikasi). Dilarang membangun bridge baru, middleware redundan, atau memutar ulang uji infrastruktur yang telah sukses.
+9. **Invarian Sinkronisasi Produksi Cloudflare <-> GitHub (`CLOUDFLARE_GITHUB_SYNC`):**
+   * **Wajib Push Setelah Deploy:** Setiap deployment kode ke Cloudflare Workers produksi (`npm run deploy` / `npx wrangler deploy`) WAJIB diikuti `git commit` selektif dan `git push` ke repository GitHub (`origin/feat/jev-lokamedia-integration`) dalam sesi yang sama agar kondisi source code di GitHub selalu identik 1:1 dengan yang aktif di Cloudflare untuk audit dan *rollback*.
+   * **Staging Selektif & Bebas Rahasia:** Sebelum `git commit`, AI agent wajib memindai diff untuk memastikan `.env`, API key/token, file sementara `.tmp-*`, cookies, atau log audit mentah tidak ikut ter-commit.
 
 ---
 
@@ -286,9 +302,15 @@ npm run build
 
 *Invarian Durabel Kling Omni Image Series & Coherent Multi-Angle Generation (2026-11-19): Milestone RANCANGLOKA_KLING_OMNI_IMAGE_SERIES_V1 menetapkan dukungan mode Image Series asli (result_type: 'series', series_amount: 2..9 via POST /v1/images/omni-image) pada adapter Kling Image 3.0 Omni (kling-image-adapter.ts) dan runner Hermes EU, menghasilkan beberapa sudut pandang foto editorial dari satu rumah yang sama dalam satu eksekusi terpadu. Perhitungan unit Kling strictly berbasis jumlah output gambar yang dihasilkan (OUTPUT_IMAGES_COUNT * 8 units pada 2K resolution = 24 units untuk 3 gambar). Anchor visual cover asli dilewatkan melalui image_list dan ditautkan dalam prompt dengan tag conditioning <<<image_1>>>. Mesin prompt terstruktur Budi (buildStructuredSeriesPrompt) membagi spesifikasi menjadi [IMMUTABLE ARCHITECTURE & EQUIPMENT - ALL 3 SHOTS] (topologi U-shape, kompor induksi tanam kaca datar, slim stainless hood, kabinet jati matte, countertop cream) dan [PANEL SEQUENCE SPECIFICATIONS] (Shot 1: Cooking perspective, Shot 2: Appliance & filtration detail, Shot 3: Windowless room ventilation perspective) disertai negative prompt tegas anti-perubahan peralatan. Nadia Series QA Gate (evaluateImageSeriesQualityGate) memverifikasi 6 dimensi mutlak: SAME_HOUSE_CONSISTENCY, FIXED_APPLIANCE_CONSISTENCY, SPATIAL_CONTINUITY, DISTINCT_CAMERA_ANGLES (menolak sudut pandang duplikat/redundant), ARTICLE_RELEVANCE, dan PHOTO_REALISM. Dilarang mengklaim kelulusan series dari metadata semata; seluruh panggilan API berbayar diblokir hingga otorisasi eksplisit Owner ($0.00 current spend).*
 
+*Invarian Durabel Kling Image 3.0 Production Execution & Self-Contained Review Packages (2026-11-21): Milestone RANCANGLOKA_BATCH2_EDITORIAL_AND_ART10013_KLING_VISUAL_PRODUCTION_COMPLETE menetapkan bahwa seluruh produksi kandidat visual Kling Image 3.0 (kling-v3) wajib mematuhi batas pagu kredit terotorisasi (8 units per 2K native 16:9 image, single pass, zero retries). Saldo akun Kling wajib diverifikasi secara pre-flight langsung dari live API (/v1/images/generations) dan konsumsi kredit dicatat dalam ledger provenance permanen. Setiap paket tinjauan visual (review contact sheet) yang disajikan ke Owner wajib bersifat mandiri (self-contained) dengan menyematkan pratinjau WebP resolusi tinggi sebagai Data URI Base64 (data:image/webp;base64,...), dilengkapi modal lightbox zoom interaktif, dan tautan langsung ke master PNG 2K asli, untuk mencegah kegagalan pemuatan gambar akibat path web-root absolut saat dibuka secara luring melalui protokol file:///. Verifikasi rendering dokumen review wajib dibuktikan secara nyata melalui tangkapan layar peramban Google Chrome headless berbasis Chrome DevTools Protocol (CDP). Seluruh aset visual hasil generasi tetap berada dalam batas isolasi APPROVAL-ONLY / UNBOUND (tanpa mutasi database D1, tanpa binding ke artikel, tanpa pembaruan featured_image, dan tanpa publikasi) hingga terbit keputusan persetujuan resmi dari Owner.*
+
+*Invarian Durabel Object-First Editorial Visuals Policy v1.0 (2026-11-22): Milestone RANCANGLOKA_OBJECT_FIRST_VISUALS_V1 menetapkan bahwa RancangLoka adalah majalah arsitektur dan desain interior digital premium, bukan buku teks teknis atau presentasi bisnis. Default visual wajib mengutamakan fotografi objek/material fisik, detail konstruksi, dan ruang arsitektural yang fotorealistis. Pada bagian komparasi produk/material (misal SPC vs Vinyl LVP), visual wajib menampilkan sampel material fisik nyata yang diletakkan berdampingan (still-life fotografi makro) di bawah pencahayaan alami, bukan tabel perbandingan atau diagram infografis tertanam di dalam gambar. Gaya visual berikut dilarang keras secara default: infografis, tabel perbandingan gambar, slide presentasi, grafik dashboard gelap, panel antarmuka (UI), panah/callout/label berlebih, dan struktur material mustahil. Diagram atau skema teknis hanya diizinkan melalui otorisasi khusus Owner (token OWNER_AUTH_). Kebijakan ini ditegakkan di setiap peran redaksional: Budi (prompt compiling & negatives), Joko/Nadia (perumusan visual brief & storyboard), Rina (Photo-First QA & Visual Semantic Gate), Jefry (supervisi advisory independen ED-VISUAL-01), dan Sari (gerbang publikasi DoD Gate B B.6).*
+
 *Invarian Durabel Permanent Pre-Closing Visual Placement Rule v1.1 (2026-11-22): Milestone RANCANGLOKA_PERMANENT_PRE_CLOSING_VISUAL_RULE_ESTABLISHED menetapkan bahwa setiap artikel editorial RancangLoka wajib memiliki 1 visual khusus Object-First pra-penutup yang ditempatkan sebelum section closing/pertimbangan keputusan akhir (posisi before_heading pada sub-bab penutup). Visual ini wajib relevan dengan rangkuman pilihan, rekomendasi praktis, atau keputusan akhir hunian, dan dilarang menggunakan gambar dekoratif generik, diagram, tabel, atau infografis. Target minimum baku artikel baru: 1 cover hero + 3 inline pendukung + 1 pre-closing visual (total 5 visual per artikel). Kebijakan ini aktif secara default pada pipeline Budi, storyboard Nadia, anchor resolver, binding media, dan evaluasi Definition of Done Gate B.*
 
-*Dokumen ini diperbarui pada 22 November 2026 setelah penetapan RANCANGLOKA_PERMANENT_PRE_CLOSING_VISUAL_RULE_ESTABLISHED.*
+*Invarian Durabel Local Human Casting Policy v1.0 (Owner Directive, dipertegas 2026-12-29): Seluruh gambar editorial RancangLoka—baik cover maupun inline images—yang menampilkan karakter atau sosok manusia (penghuni rumah, keluarga, anak, lansia, tukang, arsitek, atau kontraktor) wajib menampilkan orang Indonesia / Asia Tenggara / Asia dengan busana, gestur, dan latar rumah Indonesia yang autentik. Dilarang menggunakan model default Barat / Kaukasia (`src/lib/editorial/local-human-casting-policy.ts`, Budi Prompt Engine, dan pipeline produksi).*
+
+*Dokumen ini diperbarui pada 22 November 2026 setelah penetapan RANCANGLOKA_PERMANENT_PRE_CLOSING_VISUAL_RULE_ESTABLISHED (catatan penegasan Local Human Casting ditambahkan 29 Desember 2026).*
 
 ## 5. Aturan Operasional Sinkronisasi & Handoff (2026-11-14)
 

@@ -1,0 +1,42 @@
+[
+  {
+    "pass_number": 1,
+    "queries": [
+      "Kamar Mandi Tetap Lembap Meski Sudah Pakai Exhaust Fan: Kapasitas Fan, Jalur Udara Masuk, Durasi Operasi, atau Sumber Uap? kapasitas fan cfm debit udara",
+      "Kamar Mandi Tetap Lembap Meski Sudah Pakai Exhaust Fan: Kapasitas Fan, Jalur Udara Masuk, Durasi Operasi, atau Sumber Uap? jalur udara masuk makeup air undercut pintu ventilasi pasif",
+      "Kamar Mandi Tetap Lembap Meski Sudah Pakai Exhaust Fan: Kapasitas Fan, Jalur Udara Masuk, Durasi Operasi, atau Sumber Uap? durasi operasi timer humidistat ventilasi kamar mandi",
+      "Kamar Mandi Tetap Lembap Meski Sudah Pakai Exhaust Fan: Kapasitas Fan, Jalur Udara Masuk, Durasi Operasi, atau Sumber Uap? sumber uap rembesan pipa bocor kelembapan relatif exhaust fan"
+    ],
+    "missing_categories_before": [
+      "PLAUSIBLE_CAUSES",
+      "DIFFERENTIAL_DIAGNOSIS",
+      "INTERVENTION_MAPPING",
+      "LIMITATIONS_AND_FALSE_FIXES",
+      "ESCALATION_CONDITIONS",
+      "EMPIRICAL_RECOMMENDATION_SUPPORT"
+    ],
+    "candidates_discovered": 0,
+    "candidates_selected": 0,
+    "retrieval_attempts": 0,
+    "retrieval_successes": 0,
+    "retrieval_failures": 0,
+    "authentic_sources_added": 0,
+    "admissible_categories_before": [],
+    "admissible_categories_after": []
+  },
+  {
+    "pass_number": 2,
+    "queries": [
+      "Pass 2 targeted gap queries"
+    ],
+    "missing_categories_before": [],
+    "candidates_discovered": 0,
+    "candidates_selected": 0,
+    "retrieval_attempts": 0,
+    "retrieval_successes": 0,
+    "retrieval_failures": 0,
+    "authentic_sources_added": 0,
+    "admissible_categories_before": [],
+    "admissible_categories_after": []
+  }
+]

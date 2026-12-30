@@ -1,0 +1,142 @@
+{
+  "startedAt": "2026-10-06T09:08:47.863Z",
+  "completedAt": "2026-10-06T09:12:52.245Z",
+  "totalAttempted": 3,
+  "articles": [
+    {
+      "articleNumber": 1,
+      "topicId": "TOPIC_D_TILE_POPPING",
+      "topic": "Keramik Lantai Terangkat atau Popping: Analisis Pemuaian, Kualitas Perekat, dan Peran Movement Joint",
+      "family": "problem_solver",
+      "status": "RESEARCH_BLOCKED",
+      "research": {
+        "totalDiscovered": 1,
+        "selectedForRetrieval": 1,
+        "retrievalSuccess": 1,
+        "authenticSources": 1,
+        "totalPassages": 61,
+        "totalClaims": 62,
+        "retrievedDocs": [
+          {
+            "title": "Earth shelter",
+            "publisher": "Wikimedia Foundation",
+            "url": "https://en.wikipedia.org/wiki/Earth_shelter",
+            "source_origin": "LIVE_RETRIEVAL",
+            "status": "SOURCE_RETRIEVED_AND_VERIFIED"
+          }
+        ]
+      },
+      "evidenceQuality": null,
+      "joko": null,
+      "assertionAccountability": null,
+      "rina": null,
+      "humanReviewPackage": null,
+      "publicationReadiness": null,
+      "blockReason": "Pelanggaran rantai provenansi: Invalid provenance chain"
+    },
+    {
+      "articleNumber": 2,
+      "topicId": "TOPIC_H_LAMINATED_VS_TEMPERED",
+      "topic": "Kaca Laminated vs Tempered untuk Hunian: Perbandingan Karakteristik Keamanan, Kekuatan Benturan, dan Isolasi Suara",
+      "family": "comparison",
+      "status": "RESEARCH_BLOCKED",
+      "research": {
+        "totalDiscovered": 20,
+        "selectedForRetrieval": 12,
+        "retrievalSuccess": 4,
+        "authenticSources": 4,
+        "totalPassages": 227,
+        "totalClaims": 228,
+        "retrievedDocs": [
+          {
+            "title": "Skeletal atrophy and the problem of the differential diagnosis of conditions causing paralysis",
+            "publisher": "Coimbra University Press",
+            "url": "https://doi.org/10.14195/2182-7982_19_1",
+            "source_origin": "LIVE_RETRIEVAL",
+            "status": "SOURCE_RETRIEVED_AND_VERIFIED"
+          },
+          {
+            "title": "Infectious spondylodiscitis  –  a challenging problem of differential diagnosis between pyogenic and tuberculous aetiology",
+            "publisher": "Morressier",
+            "url": "https://doi.org/10.26226/morressier.56d5ba26d462b80296c95e92",
+            "source_origin": "LIVE_RETRIEVAL",
+            "status": "SOURCE_RETRIEVED_AND_VERIFIED"
+          },
+          {
+            "title": "Evaluation and implementation of large language model-based applications for electronic health records",
+            "publisher": "Maastricht University",
+            "url": "https://doi.org/10.26481/dis.20260608sc",
+            "source_origin": "LIVE_RETRIEVAL",
+            "status": "SOURCE_RETRIEVED_AND_VERIFIED"
+          },
+          {
+            "title": "Ajustements",
+            "publisher": "InVisu UAR 3103 (CNRS-INHA)",
+            "url": "https://doi.org/10.54390/modespratiques.99",
+            "source_origin": "LIVE_RETRIEVAL",
+            "status": "SOURCE_RETRIEVED_AND_VERIFIED"
+          }
+        ]
+      },
+      "evidenceQuality": null,
+      "joko": null,
+      "assertionAccountability": null,
+      "rina": null,
+      "humanReviewPackage": null,
+      "publicationReadiness": null,
+      "blockReason": "Pelanggaran rantai provenansi: Invalid provenance chain"
+    },
+    {
+      "articleNumber": 3,
+      "topicId": "TOPIC_O_SHADING_SYSTEMS",
+      "topic": "Memilih Sistem Shading Luar untuk Mengurangi Panas Rumah Tropis: Overhang, Louver, Awning, atau Secondary Skin",
+      "family": "system_decision",
+      "status": "RESEARCH_BLOCKED",
+      "research": {
+        "totalDiscovered": 13,
+        "selectedForRetrieval": 12,
+        "retrievalSuccess": 4,
+        "authenticSources": 4,
+        "totalPassages": 25,
+        "totalClaims": 26,
+        "retrievedDocs": [
+          {
+            "title": "Radiant and Convective Split of Internal Heat Gain in Buildings With Radiant Cooling Systems",
+            "publisher": "Applied Energy Innovation Institute (AEii)",
+            "url": "https://doi.org/10.46855/energy-proceedings-4483",
+            "source_origin": "LIVE_RETRIEVAL",
+            "status": "SOURCE_RETRIEVED_AND_VERIFIED"
+          },
+          {
+            "title": "An Evaluation of the Effectiveness of Behavioural Intervention Strategies Employed towards the Mitigation of HIV Risky Sexual Behaviour among Students in Institutions of Higher Learning in Western Kenya",
+            "publisher": "International Institute for Science, Technology and Education",
+            "url": "https://doi.org/10.7176/rhss/12-16-05",
+            "source_origin": "LIVE_RETRIEVAL",
+            "status": "SOURCE_RETRIEVED_AND_VERIFIED"
+          },
+          {
+            "title": "An Evaluation of the Effectiveness of Biomedical Intervention Strategies Employed towards the Mitigation of HIV Risky Sexual Behaviour among Students in Institutions of Higher Learning in Western Kenya",
+            "publisher": "International Institute for Science, Technology and Education",
+            "url": "https://doi.org/10.7176/alst/94-04",
+            "source_origin": "LIVE_RETRIEVAL",
+            "status": "SOURCE_RETRIEVED_AND_VERIFIED"
+          },
+          {
+            "title": "Complex Geometry Facades in Building Energy Simulations and Standards",
+            "publisher": "IBPSA-USA",
+            "url": "https://doi.org/10.26868/25746308.2014.3",
+            "source_origin": "LIVE_RETRIEVAL",
+            "status": "SOURCE_RETRIEVED_AND_VERIFIED"
+          }
+        ]
+      },
+      "evidenceQuality": null,
+      "joko": null,
+      "assertionAccountability": null,
+      "rina": null,
+      "humanReviewPackage": null,
+      "publicationReadiness": null,
+      "blockReason": "Pelanggaran rantai provenansi: Invalid provenance chain"
+    }
+  ]
+}

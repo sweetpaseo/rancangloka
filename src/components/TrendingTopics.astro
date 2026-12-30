@@ -7,22 +7,22 @@ const topics = [
   {
     title: 'Rekayasa Fasad Barat & Termal',
     img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=64&fm=webp&auto=format&fit=crop&q=55',
-    link: '/solusi?q=panas'
+    link: '/memilih-sistem-shading-luar-rumah-tropis'
   },
   {
-    title: 'Efek Cerobong Void Vertikal',
+    title: 'Denah Sejuk Lebar 5-6 Meter',
     img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=64&fm=webp&auto=format&fit=crop&q=55',
-    link: '/solusi?q=ventilasi'
+    link: '/menata-denah-rumah-lebar-5-6-meter-solusi-sirkulasi-bukaan-ruang-tengah-tidak-pengap'
   },
   {
-    title: 'Komparasi Kayu Ulin vs Jati',
+    title: 'Komparasi Material Bangunan',
     img: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=64&fm=webp&auto=format&fit=crop&q=55',
     link: '/komparasi'
   },
   {
-    title: 'Optimalisasi Lahan Sempit 36/60',
+    title: 'Optimalisasi Lahan Sempit',
     img: 'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?w=64&fm=webp&auto=format&fit=crop&q=55',
-    link: '/solusi?q=sempit'
+    link: '/solusi?problem=sempit'
   }
 ];
 ---
@@ -37,6 +37,7 @@ const topics = [
       {topics.map((t) => (
         <a
           href={t.link}
+          rel={t.link.includes('?') ? 'nofollow' : undefined}
           class="flex items-center gap-2.5 p-1 pr-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md hover:border-[#003366] dark:hover:border-blue-400 transition flex-shrink-0 group"
         >
           <img

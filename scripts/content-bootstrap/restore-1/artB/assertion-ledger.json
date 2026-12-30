@@ -1,0 +1,934 @@
+{
+  "entries": [
+    {
+      "assertion_id": "AST-001",
+      "article_span": "Sebelum memilih antara memasang peneduh matahari atau mengganti kusen, keluhan kusen aluminium yang terasa panas menyengat saat siang hari sering dihadapi pemilik rumah tanpa diagnosis yang cukup kuat.",
+      "char_start": 92,
+      "char_end": 293,
+      "span_hash": "e39b87e66b4f27afd5d86216dcba24792c97670ce3737431a50b1c1cacdbc48b",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-010"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-010)"
+    },
+    {
+      "assertion_id": "AST-002",
+      "article_span": "Sensasi panas saat disentuh di siang hari atau dingin saat malam berpendingin udara sering dihadapi tanpa diagnosis yang cukup kuat.",
+      "char_start": 294,
+      "char_end": 426,
+      "span_hash": "421fb7f624abeaebc5bae1d00ab5a36373f70e81dce44e7ac0622cc394468852",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-005"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_5"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-005)"
+    },
+    {
+      "assertion_id": "AST-003",
+      "article_span": "Perilaku tersebut adalah konsekuensi fisika dari konduktivitas profil logam aluminium serta keberadaan thermal bridge.",
+      "char_start": 427,
+      "char_end": 545,
+      "span_hash": "348502112fd6c8f3fefa0d5ae12c3c82cb12f8c9841070816be3ca36b66abc91",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-010",
+        "CLM-011",
+        "CLM-001",
+        "CLM-003",
+        "CLM-004"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_11",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_1",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_3",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_4"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Compound assertion all sub-propositions supported (CLM-010, CLM-011, CLM-001, CLM-003, CLM-004)"
+    },
+    {
+      "assertion_id": "AST-004",
+      "article_span": "Sebelum mengeluarkan biaya perbaikan, membedakan penyebabnya sangat penting untuk menghindari pemborosan.",
+      "char_start": 547,
+      "char_end": 652,
+      "span_hash": "c845e4ace902365883ac91ec2da037f6b50ec56f3de08304b86e059b427f4cf5",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-011"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_11"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-011)"
+    },
+    {
+      "assertion_id": "AST-005",
+      "article_span": "Memasang kanopi peneduh tidak akan mengatasi konduksi suhu udara luar jika malam hari kusen tetap dingin.",
+      "char_start": 653,
+      "char_end": 758,
+      "span_hash": "8bbcad3dd1bc83e9836dafff11d0d7799f01c7467f4410cb90863794d4279a88",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-010"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-010)"
+    },
+    {
+      "assertion_id": "AST-006",
+      "article_span": "Pilihan perbaikan sebaiknya mengikuti sumber masalah rambatan kalor, bukan sekadar mengatasi gejala tanpa menyentuh sumbernya.",
+      "char_start": 759,
+      "char_end": 885,
+      "span_hash": "73cac563154d13cb1bb86b65b45893109560e6d19f4366655ff3f034783da08c",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-005"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_5"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-005)"
+    },
+    {
+      "assertion_id": "AST-007",
+      "article_span": "Langkah awal penelusuran kondisi ruangan membantu membaca fenomena termal pada kusen aluminium serta memisahkan radiasi dari konduksi profil logam.",
+      "char_start": 887,
+      "char_end": 1034,
+      "span_hash": "5fd923e001dd6e29d5447c8c204d577bc9d27420e97c8ae7a38924599c3800e0",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-011",
+        "CLM-010",
+        "CLM-038",
+        "CLM-054",
+        "CLM-002"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_11",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10",
+        "psg_SRC_OPEN_WIKI_BUILDING_INSULATION_38",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_2"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Compound assertion all sub-propositions supported (CLM-011, CLM-010, CLM-038, CLM-054, CLM-002)"
+    },
+    {
+      "assertion_id": "AST-008",
+      "article_span": "Untuk memahaminya, thermal bridge adalah area pada konstruksi selubung bangunan yang memiliki perpindahan panas jauh lebih tinggi dibandingkan material di sekelilingnya, menciptakan jalur hambatan terendah bagi perpindahan panas.",
+      "char_start": 1091,
+      "char_end": 1320,
+      "span_hash": "d0ea9499f28a4c97947ab16b34fa1bb75307b34c7f639fa091a27af10e39e79f",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_CONNECTIVE: Frasa penghubung / transisi narasi"
+    },
+    {
+      "assertion_id": "AST-009",
+      "article_span": "Perpindahan panas pada bangunan terjadi melalui tiga mekanisme fisik utama: konveksi, radiasi, dan konduksi, di mana thermal bridge merambat melalui jalur konduksi.",
+      "char_start": 1322,
+      "char_end": 1486,
+      "span_hash": "28969e0ce44c0acf47b61d16e122eaba1c6c96dcc1f9a2737405f237a468b489",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-002",
+        "CLM-010",
+        "CLM-001",
+        "CLM-005",
+        "CLM-016"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_2",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_1",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_5",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_16"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Compound assertion all sub-propositions supported (CLM-002, CLM-010, CLM-001, CLM-005, CLM-016)"
+    },
+    {
+      "assertion_id": "AST-010",
+      "article_span": "Laju perpindahan panas bergantung pada konduktivitas termal material dan perbedaan suhu pada kedua sisi kusen.",
+      "char_start": 1487,
+      "char_end": 1597,
+      "span_hash": "3ce3068145b0863a542f08c4ccc8edb16014783f58d4fe6437f75f0bb567ab2c",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-010"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-010)"
+    },
+    {
+      "assertion_id": "AST-011",
+      "article_span": "Sebagai gambaran nyata bagi pemilik rumah, logam aluminium menyerap panas luar dan menyalurkannya ke dalam ruangan dengan sangat cepat layaknya sendok logam yang dicelupkan ke dalam air panas.",
+      "char_start": 1599,
+      "char_end": 1791,
+      "span_hash": "24dc26b07b9395e5a8f48ef80acd0527673ad46b62536e5feaafe5bc477e66a3",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-010"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-010)"
+    },
+    {
+      "assertion_id": "AST-012",
+      "article_span": "Ketika pendingin ruangan dinyalakan untuk mendinginkan ruangan, perbedaan suhu antara udara luar yang panas terik dan udara dalam yang sejuk menjadi semakin lebar, sehingga laju rambatan kalor konduksi pada kusen aluminium berlangsung semakin intensif.",
+      "char_start": 1792,
+      "char_end": 2044,
+      "span_hash": "182a7702066713485ed76ceb4b1e9fcee2f42871ba2ee2e8a85643e10b90dc7c",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-010"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-010)"
+    },
+    {
+      "assertion_id": "AST-013",
+      "article_span": "Aluminium memiliki konduktivitas termal yang tinggi dibanding banyak material selubung bangunan, sehingga profil yang menerus dari sisi luar ke dalam dapat membentuk jalur thermal bridge.",
+      "char_start": 2046,
+      "char_end": 2233,
+      "span_hash": "e0b85cf3ec682dabfd896ae337bcad87c43eb2707e117287e4e50c7d4e2f97db",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-010"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-010)"
+    },
+    {
+      "assertion_id": "AST-014",
+      "article_span": "Bukaan jendela dan selubung dinding tanpa insulasi memadai dapat menjadi salah satu jalur kebocoran termal dan perolehan panas radiasi matahari pada bangunan.",
+      "char_start": 2234,
+      "char_end": 2392,
+      "span_hash": "ad804f9bef14774c4a969fb4e7ce3c1f0c554770e61de124608e9e53bebc7a11",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-037"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_BUILDING_INSULATION_37"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-037)"
+    },
+    {
+      "assertion_id": "AST-015",
+      "article_span": "Pada bangunan berpendingin udara, keberadaan thermal bridge memicu peningkatan konsumsi energi pendinginan juga kondensasi kelembapan di sepanjang kusen hingga ketidaknyamanan termal penghuni.",
+      "char_start": 2394,
+      "char_end": 2586,
+      "span_hash": "c4c2a7465f4b9ccfd62ccbf49735bb07eaff7ccdc87da6c475f732700366fd57",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-011"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_11"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-011)"
+    },
+    {
+      "assertion_id": "AST-016",
+      "article_span": "Titik rawan thermal bridge pada selubung bangunan umumnya terjadi pada sambungan pertemuan antara elemen konstruksi, khususnya sambungan kusen jendela ke dinding bata.",
+      "char_start": 2588,
+      "char_end": 2755,
+      "span_hash": "3314f098ae0f634f9ee6be63650e1243c0cdc1456dca7054be9db5a7b1641849",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-005"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_5"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-005)"
+    },
+    {
+      "assertion_id": "AST-017",
+      "article_span": "Untuk memahaminya, pisahkan dua fenomena fisik berikut dalam investigasi rumah Anda:",
+      "char_start": 2822,
+      "char_end": 2906,
+      "span_hash": "c3f66a8381897bd59315ebff0c79f99db6489d6df3e6c89e3fca204d60f44bba",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_CONNECTIVE: Frasa penghubung / transisi narasi"
+    },
+    {
+      "assertion_id": "AST-018",
+      "article_span": "Pada bukaan yang terpapar langsung, radiasi matahari dapat menjadi salah satu beban panas terbesar yang masuk melalui kaca atau memanaskan elemen selubung bangunan.",
+      "char_start": 2942,
+      "char_end": 3106,
+      "span_hash": "a0754bb8c745910878ed24cc2826f7e447af636aeaa2dcb401a13df452d279b3",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-038"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_BUILDING_INSULATION_38"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-038)"
+    },
+    {
+      "assertion_id": "AST-019",
+      "article_span": "Berikut adalah ciri khas masalah radiasi matahari: kusen terasa panas menyengat hanya pada jendela yang terpapar sorotan sinar matahari langsung.",
+      "char_start": 3108,
+      "char_end": 3253,
+      "span_hash": "0c195c2d8d8e3f868081d2f9a632542a6b669341744bd67df58fd4168249c44e",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_CONNECTIVE: Frasa penghubung / transisi narasi"
+    },
+    {
+      "assertion_id": "AST-020",
+      "article_span": "Bila kusen berada di area naungan, penggantian profil kusen belum tentu diperlukan.",
+      "char_start": 3254,
+      "char_end": 3337,
+      "span_hash": "ab2b2746a8d1df57509855e675bb9e928fb400c3bfefedf49bd48bcc3ca3393d",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-010"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-010)"
+    },
+    {
+      "assertion_id": "AST-021",
+      "article_span": "Mekanisme konduksi merupakan jalur perpindahan panas utama yang bekerja terus menerus selama terdapat perbedaan suhu.",
+      "char_start": 3379,
+      "char_end": 3496,
+      "span_hash": "8b1ec286ae5f65b16c14fd740867875c1a612884e6a80f9226aad7e45b376519",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-010"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-010)"
+    },
+    {
+      "assertion_id": "AST-022",
+      "article_span": "Energi panas merambat melalui konduksi material selubung bukaan dengan konduktivitas termal tinggi.",
+      "char_start": 3497,
+      "char_end": 3596,
+      "span_hash": "aa028be6b5daea930c2e6c95beffec1c6294464583e8311c0083d450a80b322c",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-010"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-010)"
+    },
+    {
+      "assertion_id": "AST-023",
+      "article_span": "Karena itu, penurunan suhu permukaan pada thermal bridge kusen tetap perlu diwaspadai karena dapat memicu kondensasi kelembapan udara ruangan.",
+      "char_start": 3598,
+      "char_end": 3740,
+      "span_hash": "07fbf8a67480d9f9be6da2815409c5e123702c8db00cc2b4325b88e3e098ded6",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-011"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_11"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-011)"
+    },
+    {
+      "assertion_id": "AST-024",
+      "article_span": "Riset ilmiah mutakhir yang dipublikasikan dalam Nature Scientific Reports (2025) memaparkan pendekatan orisinal analisis thermal bridge pada sambungan kusen jendela ke dinding menggunakan kecerdasan buatan.",
+      "char_start": 3802,
+      "char_end": 4008,
+      "span_hash": "70d0e67688aae241a6afb2fdc88e18e3fa85d471754d32546d94ca44c7c70595",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-SUP-B-01"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_SCHOLAR_NATURE_2025_1"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-SUP-B-01)"
+    },
+    {
+      "assertion_id": "AST-025",
+      "article_span": "Dalam kajian ilmiah tersebut, metodologi kalkulasi numerik diselaraskan dengan standar internasional EN ISO 10211, yang mengatur tata cara perhitungan numerik perpindahan panas dan jembatan termal pada selubung bangunan.",
+      "char_start": 4010,
+      "char_end": 4230,
+      "span_hash": "4f13f3d579047315f12da8bddb657095338d547b7185d3ac569768bea926e46b",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-SUP-B-02"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_SCHOLAR_NATURE_2025_2"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-SUP-B-02)"
+    },
+    {
+      "assertion_id": "AST-026",
+      "article_span": "Menurut dokumentasi teknis Lawrence Berkeley National Laboratory (LBNL THERM), pemodelan termal dua dimensi berbasis metode elemen hingga menganalisis konduksi dan radiasi pada geometri rumit produk fenestrasi kusen jendela dan dinding.",
+      "char_start": 4232,
+      "char_end": 4468,
+      "span_hash": "becd73bc8991e06f61a67afe09d5b81289915ec943b4cb4d5400f6cff7000307",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-SUP-B-03"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_INST_LBNL_THERM_1"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-SUP-B-03)"
+    },
+    {
+      "assertion_id": "AST-027",
+      "article_span": "Pemodelan akurat terhadap efek thermal bridge sangat penting untuk memprediksi konsumsi energi bangunan secara keseluruhan karena aliran panas bersifat multidimensi.",
+      "char_start": 4470,
+      "char_end": 4635,
+      "span_hash": "7ce1cece2ed261f70a063c62b2f5f36bc5b72c8e09ff0c61bc606acbe7cfcdb3",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-016"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_16"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-016)"
+    },
+    {
+      "assertion_id": "AST-028",
+      "article_span": "Berikut adalah perbandingan pilihan penanganan beserta kompromi teknisnya:",
+      "char_start": 4688,
+      "char_end": 4762,
+      "span_hash": "a7a8bf0ebbb085ceafdabb720daa9a56d6911fa33a9d2e4785449227a6895015",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_CONNECTIVE: Frasa penghubung / transisi narasi"
+    },
+    {
+      "assertion_id": "AST-029",
+      "article_span": "Terdapat metode terbukti untuk mereduksi jembatan termal tergantung lokasi konstruksi.",
+      "char_start": 4764,
+      "char_end": 4850,
+      "span_hash": "f6d12231c4e51358365eb09c669ec9864e0bee855e66aac8df3a216afccedda7",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-012"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_12"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-012)"
+    },
+    {
+      "assertion_id": "AST-030",
+      "article_span": "Beban radiasi matahari langsung pada bukaan jendela dapat dihalau dengan peneduh surya eksternal.",
+      "char_start": 4891,
+      "char_end": 4988,
+      "span_hash": "18d327980f00978a4657e42d42ec704de6a55a6b9121ac480c915db92d0d704a",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-038"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_BUILDING_INSULATION_38"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-038)"
+    },
+    {
+      "assertion_id": "AST-031",
+      "article_span": "Secara pertimbangan praktis, rancangan kanopi horizontal efektif untuk sudut datang matahari tinggi di siang hari, sedangkan kisi vertikal lebih tepat untuk sudut rendah di sisi timur atau barat.",
+      "char_start": 4989,
+      "char_end": 5184,
+      "span_hash": "fc0a0bbecf434e550127fe514c2d996ca9e46ee0f9470ef7783ef61c903e2f1e",
+      "classification": "EDITORIAL_INFERENCE",
+      "supporting_claim_ids": [
+        "CLM-001",
+        "CLM-005",
+        "CLM-010"
+      ],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "EDITORIAL_INFERENCE_POLICY",
+      "reason": "EDITORIAL_INFERENCE_DECISION_FRAMING: Kerangka komparasi keputusan praktis tanpa introducing proposisi teknis baru",
+      "derived_from_claim_ids": [
+        "CLM-001",
+        "CLM-005",
+        "CLM-010"
+      ],
+      "inference_reason": "EDITORIAL_INFERENCE_DECISION_FRAMING: Kerangka komparasi keputusan praktis tanpa introducing proposisi teknis baru"
+    },
+    {
+      "assertion_id": "AST-032",
+      "article_span": "Secara pertimbangan praktis, peneduh eksternal menuntut biaya konstruksi fasad tambahan dan tidak mengubah konduktivitas alami logam aluminium.",
+      "char_start": 5185,
+      "char_end": 5328,
+      "span_hash": "191b9ae852c935cd33dd1889f9717e33bd907fec8bb23d3b0248f8b3d6c744f3",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-010"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-010)"
+    },
+    {
+      "assertion_id": "AST-033",
+      "article_span": "[Baca juga: rekayasa ventilasi silang alami untuk rumah tropis yang lebih nyaman](/rekayasa-ventilasi-silang-alami-untuk-rumah-tropis-yang-lebih-nyaman)",
+      "char_start": 5330,
+      "char_end": 5482,
+      "span_hash": "317ece2f5451d61a61f17b8792d05095a0ea4c6f25aed78da584d5e53f159dc0",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_NAVIGATION: Label navigasi atau format blok kutipan"
+    },
+    {
+      "assertion_id": "AST-034",
+      "article_span": "Mengurangi perpindahan panas dapat dilakukan dengan memasang kusen berpengaman pemutus termal (thermal break) dari bahan berkonduktivitas rendah.",
+      "char_start": 5543,
+      "char_end": 5688,
+      "span_hash": "30902988874202b440c63c58de49a43adebf5658d6f991189ab6856d167d112c",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-015"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_15"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-015)"
+    },
+    {
+      "assertion_id": "AST-035",
+      "article_span": "Pemilihan profil kusen yang tepat membantu kenyamanan termal dan akustik bangunan.",
+      "char_start": 5689,
+      "char_end": 5771,
+      "span_hash": "8cd130c3f7077b6a16b3edb88cdcafcf2888a71167c4b0e49e22dfe286fb5ad0",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-054"
+      ],
+      "supporting_passage_ids": [],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-054)"
+    },
+    {
+      "assertion_id": "AST-036",
+      "article_span": "Secara pertimbangan praktis, kusen dengan thermal break memiliki harga material yang lebih tinggi serta membutuhkan keterampilan aplikator yang teliti.",
+      "char_start": 5772,
+      "char_end": 5923,
+      "span_hash": "5e3b159457c9159b4f16f85f5e6b0e67f2b726f3f9bab07636290cd44197dce6",
+      "classification": "EDITORIAL_INFERENCE",
+      "supporting_claim_ids": [
+        "CLM-001",
+        "CLM-003",
+        "CLM-004"
+      ],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "EDITORIAL_INFERENCE_POLICY",
+      "reason": "EDITORIAL_INFERENCE_DECISION_FRAMING: Kerangka komparasi keputusan praktis tanpa introducing proposisi teknis baru",
+      "derived_from_claim_ids": [
+        "CLM-001",
+        "CLM-003",
+        "CLM-004"
+      ],
+      "inference_reason": "EDITORIAL_INFERENCE_DECISION_FRAMING: Kerangka komparasi keputusan praktis tanpa introducing proposisi teknis baru"
+    },
+    {
+      "assertion_id": "AST-037",
+      "article_span": "Pemeriksaan teknis thermal bridge pada bangunan dapat dilakukan menggunakan termografi inframerah pasif sesuai standar ISO 6781 untuk memetakan kebocoran panas.",
+      "char_start": 5976,
+      "char_end": 6136,
+      "span_hash": "5d9a5572ecf6684c1ad715ef2a238a60066ef96c5a1ef7a8562bdf8dc0f7bf3b",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-003"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_3"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-003)"
+    },
+    {
+      "assertion_id": "AST-038",
+      "article_span": "Secara pertimbangan praktis, survei termografi inframerah memerlukan peralatan kamera khusus dan evaluasi oleh tenaga ahli atau teknisi bangunan berpengalaman.",
+      "char_start": 6137,
+      "char_end": 6296,
+      "span_hash": "6247322509b46de7e78d28b247b8bbb5e0c2815742ae1983a2adf625d560f73c",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-003"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_3"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-003)"
+    },
+    {
+      "assertion_id": "AST-039",
+      "article_span": "**Jika kusen terasa sangat panas hanya saat tersorot matahari langsung:** indikasinya lebih mengarah pada beban radiasi surya; prioritaskan pemasangan kisi peneduh luar atau kanopi sebelum mengganti kusen.",
+      "char_start": 6339,
+      "char_end": 6544,
+      "span_hash": "0d628c566c268074a31f09b773d3bd36be716d73f309625bbb6b0187bc7d27e5",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-038"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_BUILDING_INSULATION_38"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-038)"
+    },
+    {
+      "assertion_id": "AST-040",
+      "article_span": "**Jika kusen tetap panas meski tidak terkena matahari langsung:** periksa suhu udara luar, jalur konduksi profil, dan detail sambungan kusen-dinding sebelum mempertimbangkan penggantian sistem.",
+      "char_start": 6547,
+      "char_end": 6740,
+      "span_hash": "e3f84b1c59926043a3f1ceb93d5caf9eaccee260d51537d83c743487464c0d69",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-010",
+        "CLM-038",
+        "CLM-011",
+        "CLM-005",
+        "CLM-001"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10",
+        "psg_SRC_OPEN_WIKI_BUILDING_INSULATION_38",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_11",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_5",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_1"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Compound assertion all sub-propositions supported (CLM-010, CLM-038, CLM-011, CLM-005, CLM-001)"
+    },
+    {
+      "assertion_id": "AST-041",
+      "article_span": "**Jika kusen aluminium di kamar ber-AC mengeluarkan butiran embun di sepanjang profilnya:** kondisi ini dapat mengindikasikan suhu permukaan profil turun mendekati titik embun.",
+      "char_start": 6743,
+      "char_end": 6919,
+      "span_hash": "669fb60f8337f7ef1167462e8782b2f935cc016b02ab43d6f60541ea75852c33",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-011"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_11"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-011)"
+    },
+    {
+      "assertion_id": "AST-042",
+      "article_span": "Periksa kelembapan relatif ruangan, suhu permukaan kusen, dan kemungkinan jalur thermal bridge sebelum menentukan tindakan perbaikan.",
+      "char_start": 6920,
+      "char_end": 7053,
+      "span_hash": "8ad017df229607f109f2bfbe5415e3df2cdb46137eecb9cf2331639d4601c3d6",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-011",
+        "CLM-010",
+        "CLM-005",
+        "CLM-038",
+        "CLM-001"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_11",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_5",
+        "psg_SRC_OPEN_WIKI_BUILDING_INSULATION_38",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_1"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Compound assertion all sub-propositions supported (CLM-011, CLM-010, CLM-005, CLM-038, CLM-001)"
+    },
+    {
+      "assertion_id": "AST-043",
+      "article_span": "**Jika area panas atau dingin terkonsentrasi di sekeliling sambungan dinding dan kusen:** periksa kontinuitas insulasi, rongga, sealant, dan detail pemasangan; perbaikan harus mengikuti kondisi sambungan yang ditemukan.",
+      "char_start": 7056,
+      "char_end": 7275,
+      "span_hash": "a19565d647788b4b0138a20f20afc5ec1245cd19b0f6f9568a2360249138c583",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-005",
+        "CLM-010",
+        "CLM-011",
+        "CLM-SUP-B-01",
+        "CLM-001"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_5",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_11",
+        "psg_SRC_SCHOLAR_NATURE_2025_1",
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_1"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Compound assertion all sub-propositions supported (CLM-005, CLM-010, CLM-011, CLM-SUP-B-01, CLM-001)"
+    },
+    {
+      "assertion_id": "AST-044",
+      "article_span": "**Jika ruangan tetap terasa panas sementara profil kusen relatif sejuk:** evaluasi perolehan panas melalui bidang kaca dan paparan matahari sebelum menyimpulkan kusen sebagai penyebab utama.",
+      "char_start": 7278,
+      "char_end": 7468,
+      "span_hash": "85f6ed254fcbc1a55ac7736984000c2fc58240f6d9eca1e3e47bb647543f8daf",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-038"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_BUILDING_INSULATION_38"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-038)"
+    },
+    {
+      "assertion_id": "AST-045",
+      "article_span": "Periksa lokasi dan waktu kemunculan sensasi panas pada profil kusen: apakah bertepatan dengan paparan matahari langsung atau tetap panas di area teduh.",
+      "char_start": 7529,
+      "char_end": 7680,
+      "span_hash": "dbe87b6602a4312bcf488f0821bc4aa2c3f1bdbc8c212a9fd8e335a5b37ea3cf",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_PROCEDURAL_ACTION: Panduan langkah inspeksi / daftar periksa fisik mandiri tanpa asersi fakta teknis baru"
+    },
+    {
+      "assertion_id": "AST-046",
+      "article_span": "Catat waktu dan kondisi paparan sinar matahari untuk memetakan arah paparan surya dominan pada fasad rumah.",
+      "char_start": 7684,
+      "char_end": 7791,
+      "span_hash": "e4e569173e67ddc01c81eafe5f8b6ce7a8140daf8f7e05eb48c15f4997358ea3",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_PROCEDURAL_ACTION: Panduan langkah inspeksi / daftar periksa fisik mandiri tanpa asersi fakta teknis baru"
+    },
+    {
+      "assertion_id": "AST-047",
+      "article_span": "Periksa kondisi fisik sambungan antara kusen dan dinding: cari adanya celah terbuka, plesteran retak, atau sealant yang getas.",
+      "char_start": 7795,
+      "char_end": 7921,
+      "span_hash": "bd11aad1e346dbb8e12f39198e8f7d66bc1dce36ee8b2947905c3266446e0ca2",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_PROCEDURAL_ACTION: Panduan langkah inspeksi / daftar periksa fisik mandiri tanpa asersi fakta teknis baru"
+    },
+    {
+      "assertion_id": "AST-048",
+      "article_span": "Periksa kondisi permukaan profil aluminium terhadap tanda embun, noda air, atau keausan di sekitar baut pengikat.",
+      "char_start": 7925,
+      "char_end": 8038,
+      "span_hash": "79b2521811f0ed2697ad9aee1c2e3b5ffe138dc93e845a02b7793376f7fd7344",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_PROCEDURAL_ACTION: Panduan langkah inspeksi / daftar periksa fisik mandiri tanpa asersi fakta teknis baru"
+    },
+    {
+      "assertion_id": "AST-049",
+      "article_span": "Bandingkan jendela yang bermasalah dengan bukaan lain yang memiliki orientasi serupa di rumah Anda.",
+      "char_start": 8042,
+      "char_end": 8141,
+      "span_hash": "677a46784cd5c57b4a0eced7d3e33145dcbbca8857ccdf484e28572da4d27bae",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_PROCEDURAL_ACTION: Panduan langkah inspeksi / daftar periksa fisik mandiri tanpa asersi fakta teknis baru"
+    },
+    {
+      "assertion_id": "AST-050",
+      "article_span": "Tanyakan konfigurasi profil kusen kepada aplikator mengenai keberadaan thermal break dan metode sambungan ke dinding bata.",
+      "char_start": 8145,
+      "char_end": 8267,
+      "span_hash": "54aa703ee697ac1cff2d7a79d3ee11e1f907f1503c6b7837c2cfe3c51e792de2",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-005"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_5"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-005)"
+    },
+    {
+      "assertion_id": "AST-051",
+      "article_span": "Konsultasikan kepada konsultan independen atau aplikator berpengalaman sebelum menyetujui penggantian kusen total.",
+      "char_start": 8271,
+      "char_end": 8385,
+      "span_hash": "866b1c1b984690aff9b715d334a49546cfe0543dfc261e8d699fdb2092917080",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_PROCEDURAL_ACTION: Panduan langkah inspeksi / daftar periksa fisik mandiri tanpa asersi fakta teknis baru"
+    },
+    {
+      "assertion_id": "AST-052",
+      "article_span": "Sebelum mengeluarkan biaya besar, diagnosis singkat terhadap sumber panas matahari dan konduksi profil jauh lebih berguna daripada langsung mengganti material kusen.",
+      "char_start": 8414,
+      "char_end": 8579,
+      "span_hash": "bf9bb705160ddaa96f97ec24bff30ab0794a6cddb1b18ade3e32f6b195736492",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-010"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-010)"
+    },
+    {
+      "assertion_id": "AST-053",
+      "article_span": "Karena itu, penanganan thermal bridge pada kusen aluminium tetap perlu didasarkan pada pemisahan penyebab fisik secara cermat.",
+      "char_start": 8580,
+      "char_end": 8706,
+      "span_hash": "fc612f0bd2c8f1b2402728d5613362a95f933d4a2d797c59af4a67cd95bb18c5",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-010"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_BRIDGE_10"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-010)"
+    }
+  ],
+  "metrics": {
+    "total_article_spans": 53,
+    "substantive_assertion_count": 42,
+    "evidence_backed_count": 40,
+    "editorial_inference_count": 2,
+    "non_claim_prose_count": 11,
+    "joko_declared_mapping_count": 0,
+    "auto_reconciled_mapping_count": 42,
+    "semantic_verifier_mapping_count": 40,
+    "unresolved_assertion_count": 0,
+    "not_entailed_count": 0,
+    "uncertain_count": 2
+  },
+  "unresolved_spans": [],
+  "is_complete": true,
+  "errors": []
+}

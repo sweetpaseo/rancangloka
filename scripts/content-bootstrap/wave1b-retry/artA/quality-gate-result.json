@@ -1,0 +1,912 @@
+{
+  "passed": true,
+  "topic": "Jendela Berkondensasi: Kelembapan Ruangan, Suhu Permukaan Kaca, Ventilasi, atau Thermal Bridge?",
+  "source_evaluations": {},
+  "cleaned_sources": {},
+  "claim_evaluations": {},
+  "author_safe_claims": [
+    {
+      "claim_id": "CLM-001",
+      "statement": "Architectural glass is glass that is used as a building material. It is most typically used as transparent glazing material in the building envelope, including windows in the external walls. Glass is also used for internal partitions and as an architectural feature. When used in buildings, glass is often of a safety type, which include reinforced, toughened and laminated glasses.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_1"
+      ]
+    },
+    {
+      "claim_id": "CLM-002",
+      "statement": "1226: \"Broad Sheet\" first produced in Sussex. 1330: \"Crown glass\" for art work and vessels first produced in Rouen, France. \"Broad Sheet\" also produced. Both were also supplied for export. 1500s: A method of making mirrors out of plate glass was developed by Venetian glassmakers on the island of Murano, who covered the back of the glass with a mercury-tin amalgam, obtaining near-perfect and undistorted reflection.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_2"
+      ]
+    },
+    {
+      "claim_id": "CLM-003",
+      "statement": "1620s: \"Blown plate\" first produced in London. Used for mirrors and coach plates. 1678: \"Crown glass\" first produced in London. This process dominated until the 19th century. 1843: An early form of \"float glass\" invented by Henry Bessemer, pouring glass onto liquid tin. Expensive and not a commercial success.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_3"
+      ]
+    },
+    {
+      "claim_id": "CLM-004",
+      "statement": "1874: Tempered glass is developed by Francois Barthelemy Alfred Royer de la Bastie (1830–1901) of Paris, France, by quenching almost molten glass in a heated bath of oil or grease. 1888: Machine-rolled glass introduced, allowing patterns. 1898: Wired-cast glass first commercially produced by Pilkington for use where safety or security was an issue.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_4"
+      ]
+    },
+    {
+      "claim_id": "CLM-005",
+      "statement": "1959: Float glass launched in UK. Invented by Sir Alastair Pilkington.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_5"
+      ]
+    },
+    {
+      "claim_id": "CLM-006",
+      "statement": "Glass casting is the process in which glass objects are cast by directing molten glass into a mould where it solidifies. The technique has been used since the Egyptian period. Modern cast glass is formed by a variety of processes such as kiln casting, or casting into sand, graphite or metal moulds. Cast glass windows, albeit with poor optical qualities, began to appear in the most important buildings in Rome and the most luxurious villas of Herculaneum and Pompeii.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_6"
+      ]
+    },
+    {
+      "claim_id": "CLM-007",
+      "statement": "One of the earliest methods of glass window manufacture was the crown glass method. Hot blown glass was cut open opposite the pipe, then rapidly spun on a table before it could cool. Centrifugal force shaped the hot globe of glass into a round, flat sheet. The sheet would then be broken off the pipe and trimmed to form a rectangular window to fit into a frame. At the center of a piece of crown glass, a thick remnant of the original blown bottle neck would remain, hence the name \"bullseye\". Optic",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_7"
+      ]
+    },
+    {
+      "claim_id": "CLM-008",
+      "statement": "In this manufacturing process, glass is blown into a cylindrical iron mould. The ends are cut off and a cut is made down the side of the cylinder. The cut cylinder is then placed in an oven where the cylinder unrolls into a flat glass sheets.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_8"
+      ]
+    },
+    {
+      "claim_id": "CLM-009",
+      "statement": "Drawn Sheet glass was made by dipping a leader into a vat of molten glass then pulling that leader straight up while a film of glass hardened just out of the vat – this is known as the Fourcault process. This film or ribbon was pulled up continuously held by tractors on both edges while it cooled. After 12 metres or so it was cut off the vertical ribbon and tipped down to be further cut. This glass is clear but has thickness variations due to small temperature changes just out of the vat as it w",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_9"
+      ]
+    },
+    {
+      "claim_id": "CLM-010",
+      "statement": "In 1838, James Hartley was granted a patent for Hartley's Patent Rolled Plate, manufactured by a new cast glass process. The glass is taken from the furnace in large iron ladles, which are carried upon slings running on overhead rails; from the ladle the glass is thrown upon the cast-iron bed of a rolling-table; and is rolled into sheet by an iron roller, the process being similar to that employed in making plate-glass, but on a smaller scale. The sheet thus rolled is roughly trimmed while hot a",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_10"
+      ]
+    },
+    {
+      "claim_id": "CLM-011",
+      "statement": "The polished plate glass process starts with sheet or rolled plate glass. This glass is dimensionally inaccurate and often created visual distortions. These rough panes were ground flat and then polished clear. This was a fairly expensive process. Before the float process, mirrors were plate glass as sheet glass had visual distortions that were akin to those seen in amusement park or funfair mirrors. In 1918 the Belgian engineer Emil Bicheroux improved the plate glass manufacturing by pouring mo",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_11"
+      ]
+    },
+    {
+      "claim_id": "CLM-012",
+      "statement": "The elaborate patterns found on figured (or 'Cathedral') rolled-plate glass are produced in a similar fashion to the rolled plate glass process except that the plate is cast between two rollers, one of which carries a pattern. On occasion, both rollers can carry a pattern. The pattern is impressed upon the sheet by a printing roller which is brought down upon the glass as it leaves the main rolls while still soft. This glass shows a pattern in high relief. The glass is then annealed in a lehr. T",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_12"
+      ]
+    },
+    {
+      "claim_id": "CLM-013",
+      "statement": "Ninety percent of the world's flat glass is produced by the float glass process invented in the 1950s by Sir Alastair Pilkington of Pilkington Glass, in which molten glass is poured onto one end of a molten tin bath. The glass floats on the tin, and levels out as it spreads along the bath, giving a smooth face to both sides. The glass cools and slowly solidifies as it travels over the molten tin and leaves the tin bath in a continuous ribbon. The glass is then annealed by cooling in an oven call",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_13"
+      ]
+    },
+    {
+      "claim_id": "CLM-014",
+      "statement": "Toughened (or tempered) glass is made from standard Float Glass to create an impact resistant, safety glass. Broken float glass yields sharp, hazardous shards. The toughening process introduces tensions between internal and external surfaces to increase its strength and ensure in the case of breakages the glass shatters into small, harmless pieces of glass. The cut glass panels are put into a toughening furnace. Here the glass panels are heated to upward of 600 degrees C and then the surfaces ar",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_14"
+      ]
+    },
+    {
+      "claim_id": "CLM-015",
+      "statement": "Prism glass is architectural glass which bends light. It was frequently used around the turn of the 20th century to provide natural light to underground spaces and areas far from windows. Prism glass can be found on sidewalks, where it is known as vault lighting, in windows, partitions, and canopies, where it is known as prism tiles, and as deck prisms, which were used to light spaces below deck on sailing ships. It could be highly ornamented; Frank Lloyd Wright created over forty different desi",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_15"
+      ]
+    },
+    {
+      "claim_id": "CLM-016",
+      "statement": "Glass block, also known as glass brick, is an architectural element made from glass used in areas where privacy or visual obscuration is desired while admitting light, such as underground parking garages, washrooms, and municipal swimming baths. Glass block was originally developed in the early 1900s to provide natural light in industrial factories.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_16"
+      ]
+    },
+    {
+      "claim_id": "CLM-017",
+      "statement": "Annealed glass is glass without internal stresses caused by heat treatment, i.e., rapid cooling, or by toughening or heat strengthening. Glass becomes annealed if it is heated above a transition point then allowed to cool slowly, without being quenched. Float glass is annealed during the process of manufacture. However, most toughened glass is made from float glass that has been specially heat-treated. Annealed glass breaks into large, jagged shards that can cause serious injury and is considere",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_17"
+      ]
+    },
+    {
+      "claim_id": "CLM-018",
+      "statement": "Laminated glass is manufactured by bonding two or more layers of glass together with an interlayer, such as PVB, under heat and pressure, to create a single sheet of glass. When broken, the interlayer keeps the layers of glass bonded and prevents it from breaking apart. The interlayer can also give the glass a higher sound insulation rating. There are several types of laminated glasses manufactured using different types of glass and interlayers which produce different results when broken. Lamina",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_18"
+      ]
+    },
+    {
+      "claim_id": "CLM-019",
+      "statement": "Tempered laminated glass is designed to shatter into small pieces, preventing possible injury. When both pieces of glass are broken it produces a \"wet blanket\" effect and it will fall out of its opening. Heat strengthened laminated glass is stronger than annealed, but not as strong as tempered. It is often used where security is a concern. It has a larger break pattern than tempered, but because it holds its shape (unlike the \"wet blanket\" effect of tempered laminated glass) it remains in the op",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_19"
+      ]
+    },
+    {
+      "claim_id": "CLM-020",
+      "statement": "Heat-strengthened glass, or tempered glass, is glass that has been heat treated to induce surface compression, but not to the extent of causing it to \"dice\" on breaking in the manner of tempered glass. On breaking, heat-strengthened glass breaks into sharp pieces that are typically somewhat smaller than those found on breaking annealed glass, and is intermediate in strength between annealed and toughened glasses. Heat-strengthened glass can take a strong direct hit without shattering, but has a",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_20"
+      ]
+    },
+    {
+      "claim_id": "CLM-021",
+      "statement": "Chemically strengthened glass is a type of glass that has increased strength. When broken it still shatters in long pointed splinters similar to float (annealed) glass. For this reason, it is not considered a safety glass and must be laminated if a safety glass is required. Chemically strengthened glass is typically six to eight times the strength of annealed glass. The glass is chemically strengthened by submerging the glass in a bath containing a potassium salt (typically potassium nitrate) at",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_21"
+      ]
+    },
+    {
+      "claim_id": "CLM-022",
+      "statement": "Chemically strengthened glass was used on some fighter aircraft canopies.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_22"
+      ]
+    },
+    {
+      "claim_id": "CLM-023",
+      "statement": "Glass coated with a low-emissivity substance can reflect radiant infrared energy, encouraging radiant heat to remain on the same side of the glass from which it originated, while letting visible light pass. This often results in more efficient windows because radiant heat originating from indoors in winter is reflected back inside, while infrared heat radiation from the sun during summer is reflected away, keeping it cooler inside.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_23"
+      ]
+    },
+    {
+      "claim_id": "CLM-024",
+      "statement": "Electrically heatable glass is a relatively new product, which helps to find solutions while designing buildings and vehicles. The idea of heating glass is based on usage of energy-efficient low-emissive glass that is generally simple silicate glass with special metallic oxides coating. Heatable glass can be used in all kinds of standard glazing systems, made of wood, plastic, aluminum or steel.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_24"
+      ]
+    },
+    {
+      "claim_id": "CLM-025",
+      "statement": "A recent (2001 Pilkington Glass) innovation is so-called self-cleaning glass, aimed at building, automotive and other technical applications. A nanometre-scale coating of titanium dioxide on the outer surface of glass introduces two mechanisms which lead to the self-cleaning property. The first is a photo-catalytic effect, in which ultra-violet rays catalyse the breakdown of organic compounds on the window surface; the second is a hydrophilic effect in which water is attracted to the surface of",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_25"
+      ]
+    },
+    {
+      "claim_id": "CLM-026",
+      "statement": "Insulating glass, or double glazing, consists of a window or glazing element of two or more layers of glazing separated by a spacer along the edge and sealed to create a dead air space between the layers. This type of glazing has functions of thermal insulation and noise reduction. When the space is filled with an inert gas it is part of energy conservation sustainable architecture design for low energy buildings.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_26"
+      ]
+    },
+    {
+      "claim_id": "CLM-027",
+      "statement": "A 1994 innovation for insulated glazing is evacuated glass, which as yet is produced commercially only in Japan and China. The extreme thinness of evacuated glazing offers many new architectural possibilities, particularly in building conservation and historicist architecture, where evacuated glazing can replace traditional single glazing, which is much less energy-efficient. An evacuated glazing unit is made by sealing the edges of two glass sheets, typically by using a solder glass, and evacua",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_27"
+      ]
+    },
+    {
+      "claim_id": "CLM-028",
+      "statement": "Furthermore, because of the atmospheric pressure present on the outside of an evacuated glazing unit, its two glass sheets must somehow be held apart in order to prevent them flexing together and touching each other, which would defeat the object of evacuating the unit. The task of holding the panes apart is performed by a grid of spacers, which typically consist of small stainless steel discs that are placed around 20 mm apart. The spacers are small enough that they are visible only at very clo",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_28"
+      ]
+    },
+    {
+      "claim_id": "CLM-029",
+      "statement": "One type of heat reduction glass uses radiative cooling. This glass includes a 1.2 micron-thick transparent radiative cooler (TRC) layer of silica, alumina, and titanium oxide upon glass coated with contact lens polymer. The layer permits only visible light to cross, cutting buildings’ cooling costs by as much as one-third. The developers used machine learning and quantum computing to rapidly test models and identify the best alternative.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_29"
+      ]
+    },
+    {
+      "claim_id": "CLM-030",
+      "statement": "The most current building code enforced in most jurisdictions in the United States is the 2006 International Building Code (IBC, 2006). The 2006 IBC references for the 2005 edition of the standard Minimum Design Loads for buildings and other Structures prepared by the American Society of Civil Engineers (ASCE, 2005) for its seismic provisions. ASCE 7-05 contains specific requirements for nonstructural components including requirements for architectural glass.",
+      "support_level": "VERIFIED",
+      "applicability": "JURISDICTION_SPECIFIC",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_30"
+      ]
+    },
+    {
+      "claim_id": "CLM-031",
+      "statement": "If incorrectly designed, concave surfaces with extensive amounts of glass can act as solar concentrators depending on the angle of the sun, potentially injuring people and damaging property.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_31"
+      ]
+    },
+    {
+      "claim_id": "CLM-034",
+      "statement": "Btu/(h⋅ft2⋅°F) Within this article, U-values are expressed in SI unless otherwise noted. To convert from SI to US customary values, divide by 5.678. Well-insulated parts of a building have a low thermal transmittance whereas poorly insulated parts of a building have a high thermal transmittance. Losses due to thermal radiation, thermal convection and thermal conduction are taken into account in the U-value. Although it has the same units as heat transfer coefficient, thermal transmittance is dif",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_TRANSMITTANCE_34"
+      ]
+    },
+    {
+      "claim_id": "CLM-045",
+      "statement": "Whilst calculation of thermal transmittance can readily be carried out with the help of software which is compliant with ISO 6946, a thermal transmittance calculation does not fully take workmanship into account and it does not allow for adventitious circulation of air between, through and around sections of insulation. To take the effects of workmanship-related factors fully into account it is necessary to carry out a thermal transmittance measurement. ISO 9869 describes how to measure the ther",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_TRANSMITTANCE_45"
+      ]
+    },
+    {
+      "claim_id": "CLM-049",
+      "statement": "Curtain walls are non-structural exterior building walls. They protect the interior of the building from the elements but since they carry no structural load beyond their own dead-load weight, they can be made of lightweight materials. They transfer lateral wind loads to the main building's structure through connections at floors or columns. Curtain walls may be designed as \"systems\" that integrate frame, wall panel, and weatherproofing materials. Steel frames have largely given way to aluminum",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__49"
+      ]
+    },
+    {
+      "claim_id": "CLM-050",
+      "statement": "The vast majority of ground-floor curtain walls are installed as long pieces (referred to as sticks) between floors vertically and between vertical members horizontally. Framing members may be fabricated in a shop, but installation and glazing is typically performed at the jobsite.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__50"
+      ]
+    },
+    {
+      "claim_id": "CLM-051",
+      "statement": "Very similar to a stick system, a ladder system has mullions which can be split and then either snapped or screwed together consisting of a half box and plate. This allows sections of curtain wall to be fabricated in a shop, effectively reducing the time spent installing the system onsite. The drawbacks of using such a system is reduced structural performance and visible joint lines down the length of each mullion.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__51"
+      ]
+    },
+    {
+      "claim_id": "CLM-052",
+      "statement": "Unitized curtain walls entail factory fabrication and assembly of panels and may include factory glazing. These completed units are installed on the building structure to form the building enclosure. Unitized curtain wall has the advantages of: speed; lower field installation costs; and quality control within an interior climate-controlled environment. The economic benefits are typically realized on large projects or in areas of high field labor rates.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__52"
+      ]
+    },
+    {
+      "claim_id": "CLM-053",
+      "statement": "A common feature in curtain wall technology, the rainscreen principle theorizes that equilibrium of air pressure between the outside and inside of the \"rainscreen\" prevents water penetration into the building. For example, the glass is captured between an inner and an outer gasket in a space called the glazing rebate. The glazing rebate is ventilated to the exterior so that the pressure on the inner and outer sides of the outer gasket is the same. When the pressure is equal across this gasket, w",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__53"
+      ]
+    },
+    {
+      "claim_id": "CLM-054",
+      "statement": "A curtain wall system must be designed to handle all loads imposed on it as well as keep air and water from penetrating the building envelope.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__54"
+      ]
+    },
+    {
+      "claim_id": "CLM-055",
+      "statement": "The loads imposed on the curtain wall are transferred to the building structure through the anchors which attach the mullions to the building. Dead load Dead load is defined as the weight of structural elements and the permanent features on the structure. In the case of curtain walls, this load is made up of the weight of the mullions, anchors and other structural components of the curtain wall, as well as the weight of the infill material. Additional dead loads imposed on the curtain wall may i",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__55"
+      ]
+    },
+    {
+      "claim_id": "CLM-056",
+      "statement": "Wind load Wind load is a normal force acting on the building as the result of wind blowing on the building. Wind pressure is resisted by the curtain wall system since it envelops and protects the building. Wind loads vary greatly throughout the world, with the largest wind loads being near the coast in hurricane-prone regions. For each project location, building codes specify the required design wind loads. Often, a wind tunnel study is performed on large or unusually-shaped buildings. A scale m",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__56"
+      ]
+    },
+    {
+      "claim_id": "CLM-057",
+      "statement": "Seismic loads in a curtain wall system are limited to the interstory drift induced on the building during an earthquake. In most situations, the curtain wall is able to naturally withstand seismic and wind induced building sway because of the space provided between the glazing infill and the mullion. In tests, standard curtain wall systems are typically able to withstand up to three inches (76 mm) of relative floor movement without glass breakage or water leakage. Snow load Snow loads and live l",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__57"
+      ]
+    },
+    {
+      "claim_id": "CLM-058",
+      "statement": "Thermal load Thermal loads are induced in a curtain wall system because aluminum has a relatively high coefficient of thermal expansion. This means that over the span of a couple of floors, the curtain wall will expand and contract some distance, relative to its length and the temperature differential. This expansion and contraction is accounted for by cutting horizontal mullions slightly short and allowing a space between the horizontal and vertical mullions. In unitized curtain wall, a gap is",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__58"
+      ]
+    },
+    {
+      "claim_id": "CLM-059",
+      "statement": "Accidental explosions and terrorist threats have brought on increased concern for the fragility of a curtain wall system in relation to blast loads. The bombing of the Alfred P. Murrah Federal Building in Oklahoma City, Oklahoma, has spawned much of the current research and mandates in regards to building response to blast loads. Currently, all new federal buildings in the U.S. and all U.S. embassies built on foreign soil must have some provision for resistance to bomb blasts. Since the curtain",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__59"
+      ]
+    },
+    {
+      "claim_id": "CLM-060",
+      "statement": "Air infiltration is the air which passes through the curtain wall from the exterior to the interior of the building. The air is infiltrated through the gaskets, through imperfect joinery between the horizontal and vertical mullions, through weep holes, and through imperfect sealing. The American Architectural Manufacturers Association (AAMA) is an industry trade group in the U.S. that has developed voluntary specifications regarding acceptable levels of air infiltration through a curtain wall.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__60"
+      ]
+    },
+    {
+      "claim_id": "CLM-061",
+      "statement": "Water penetration is defined as water passing from the exterior of the building to the interior of the curtain wall system. Sometimes, depending on the building specifications, a small amount of controlled water on the interior is deemed acceptable. Controlled water penetration is defined as water that penetrates beyond the inner most vertical plane of the test specimen, but has a designed means of drainage back to the exterior. AAMA Voluntary Specifications allow for controlled water penetratio",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__61"
+      ]
+    },
+    {
+      "claim_id": "CLM-062",
+      "statement": "One of the disadvantages of using aluminum for mullions is that its modulus of elasticity is about one-third that of steel. This translates to three times more deflection in an aluminum mullion compared to a similar steel section under a given load. Building specifications set deflection limits for perpendicular (wind-induced) and in-plane (dead load-induced) deflections. These deflection limits are not imposed due to strength capacities of the mullions. Rather, they are designed to limit deflec",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__62"
+      ]
+    },
+    {
+      "claim_id": "CLM-063",
+      "statement": "Deflection in curtain wall mullions also differs from deflection of the building structure, whether concrete, steel, or timber. Curtain wall anchors must be designed to allow differential movement between the building structure and the curtain wall.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__63"
+      ]
+    },
+    {
+      "claim_id": "CLM-064",
+      "statement": "Strength (or maximum usable stress) available to a particular material is not related to its material stiffness (the material property governing deflection); it is a separate criterion in curtain wall design and analysis. This often affects the selection of materials and sizes for design of the system. The allowable bending strength for certain aluminum alloys, such as those typically used in curtain wall framing, approaches the allowable bending strength of steel alloys used in building constru",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__64"
+      ]
+    },
+    {
+      "claim_id": "CLM-065",
+      "statement": "Relative to other building components, aluminum has a high heat transfer coefficient, meaning that aluminum is a very good conductor of heat. This translates into high heat loss through aluminum (or steel) curtain wall mullions. There are several ways to compensate for this heat loss, the most common way being the addition of thermal breaks. These are barriers between exterior metal and interior metal, usually made of polyvinyl chloride (PVC). These breaks provide a significant decrease in the t",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__65"
+      ]
+    },
+    {
+      "claim_id": "CLM-066",
+      "statement": "Thermally-broken mullions with double- or triple-glazed IGUs are often referred to as \"high-performance\" curtain walls. While these curtain wall systems are more energy-efficient than older, single-glazed versions, they are still significantly less efficient than opaque (solid) wall construction. For example, nearly all curtain wall systems, thermally-broken or otherwise, have a U-value of 0.2 or higher, which is equivalent to an R-value of 5 or lower.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__66"
+      ]
+    },
+    {
+      "claim_id": "CLM-067",
+      "statement": "Infills are the large panels in the curtain wall between mullions. They are typically glass but may be made up of nearly any exterior building element, including metal panels, louvers, and photovoltaic panels. Infills are also called spandrels or spandrel panels.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__67"
+      ]
+    },
+    {
+      "claim_id": "CLM-068",
+      "statement": "Float glass is by far the most common curtain wall glazing type. It can be manufactured in an almost infinite combination of color, thickness, and opacity. For commercial construction, the two most common thicknesses are 1⁄4 inch (6.4 mm) monolithic and 1 inch (25 mm) insulating glass. 1/4 inch glass is typically used only in spandrel areas, while insulating glass is used for the rest of the building (sometimes spandrel glass is specified as insulating glass as well). The 1 inch insulation glass",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__68"
+      ]
+    },
+    {
+      "claim_id": "CLM-069",
+      "statement": "Thin blocks (3 to 4 inches (76 to 102 millimetres)) of stone can be inset within a curtain wall system. The type of stone used is limited only by the strength of the stone and the ability to manufacture it in the proper shape and size. Common stone types used are: calcium silicate, granite, marble, travertine, limestone, and engineered stone. To reduce weight and improve strength, the natural stone may be attached to an aluminum honeycomb backing.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__69"
+      ]
+    },
+    {
+      "claim_id": "CLM-070",
+      "statement": "Metal panels can take various forms including stainless steel, aluminum plate; aluminum composite panels consisting of two thin aluminum sheets sandwiching a thin plastic interlayer; copper wall cladding, and panels consisting of metal sheets bonded to rigid insulation, with or without an inner metal sheet to create a sandwich panel. Other opaque panel materials include fiber-reinforced plastic (FRP) and terracotta. Terracotta curtain wall panels were first used in Europe, but only a few manufac",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__70"
+      ]
+    },
+    {
+      "claim_id": "CLM-071",
+      "statement": "A louver is provided in an area where mechanical equipment located inside the building requires ventilation or fresh air to operate. They can also serve as a means of allowing outside air to filter into the building to take advantage of favorable climatic conditions and minimize the usage of energy-consuming HVAC systems. Curtain wall systems can be adapted to accept most types of louver systems to maintain the same architectural sightlines and style while providing desired functionality.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__71"
+      ]
+    },
+    {
+      "claim_id": "CLM-072",
+      "statement": "Most curtain wall glazing is fixed, meaning that there is no access to the exterior of the building except through doors. However, windows or vents can be glazed into the curtain wall system as well, to provide required ventilation or operable windows. Nearly any window type can be made to fit into a curtain wall system.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__72"
+      ]
+    },
+    {
+      "claim_id": "CLM-073",
+      "statement": "Firestopping at the perimeter slab edge, which is a gap between the floor and the curtain wall, is essential to slow the passage of fire and combustion gases between floors. Spandrel areas must have non-combustible insulation at the interior face of the curtain wall. Some building codes require the mullion to be wrapped in heat-retarding insulation near the ceiling to prevent the mullions from melting and spreading the fire to the floor above. The firestop at the perimeter slab edge is considere",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__73"
+      ]
+    },
+    {
+      "claim_id": "CLM-074",
+      "statement": "Curtain walls and perimeter sealants require maintenance to maximize service life. Perimeter sealants, properly designed and installed, have a typical service life of 10 to 15 years. Removal and replacement of perimeter sealants require meticulous surface preparation and proper detailing. Aluminum frames are generally painted or anodized. Care must be taken when cleaning areas around anodized material as some cleaning agents will destroy the finish. Factory applied fluoropolymer thermoset coatin",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__74"
+      ]
+    },
+    {
+      "claim_id": "CLM-075",
+      "statement": "A window is an opening in a wall, door, roof, or vehicle that allows the exchange of light and sometimes allows the passage of sound and air. Modern windows are usually glazed, or covered in some other transparent or translucent material, a sash set in a frame in the opening. The sash and frame are also referred to as a window. Many glazed windows may be opened, to allow ventilation, or closed to exclude inclement weather. Windows may have a latch or similar mechanism to lock the window shut or",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_WINDOW_75"
+      ]
+    },
+    {
+      "claim_id": "CLM-085",
+      "statement": "A sash window is the traditional style of window in the United Kingdom, and many other places that were formerly colonized by the UK, with two parts (sashes) that overlap slightly and slide up and down inside the frame. The two parts are not necessarily the same size; where the upper sash is smaller (shorter) it is termed a cottage window. Currently, most new double-hung sash windows use spring balances to support the sashes, but traditionally, counterweights held in boxes on either side of the",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_WINDOW_85"
+      ]
+    },
+    {
+      "claim_id": "CLM-091",
+      "statement": "A pivot window is a window hung on one hinge on each of two opposite sides which allows the window to revolve when opened. The hinges may be mounted top and bottom (Vertically Pivoted) or at each jamb (Horizontally Pivoted). The window will usually open initially to a restricted position for ventilation and, once released, fully reverse and lock again for safe cleaning from inside. Modern pivot hinges incorporate a friction device to hold the window open against its weight and may have restricti",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_WINDOW_91"
+      ]
+    },
+    {
+      "claim_id": "CLM-093",
+      "statement": "A tilt and turn window can both tilt inwards at the top or open inwards from hinges at the side. This is the most common type of window in Germany, its country of origin. It is also widespread in many other European countries. In Europe, it is usual for these to be of the \"turn first\" type. i.e. when the handle is turned to 90 degrees the window opens in the side hung mode. With the handle turned to 180 degrees the window opens in bottom hung mode. Most usually in the UK the windows will be \"til",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_WINDOW_93"
+      ]
+    },
+    {
+      "claim_id": "CLM-127",
+      "statement": "Passive solar windows allow light and solar energy into a building while minimizing air leakage and heat loss. Properly positioning these windows in relation to sun, wind, and landscape—while properly shading them to limit excess heat gain in summer and shoulder seasons, and providing thermal mass to absorb energy during the day and release it when temperatures cool at night—increases comfort and energy efficiency. Properly designed in climates with adequate solar gain, these can even be a build",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_WINDOW_127"
+      ]
+    },
+    {
+      "claim_id": "CLM-144",
+      "statement": "Silicone is a widely used material in the aerospace industry due to its sealing properties, stability across an extreme temperature range, durability, sound dampening and anti-vibration qualities, and naturally flame retardant properties. Specially developed aerospace grades of silicone are stable from −70 to 220 °C, these grades can be used in the construction of gaskets for windows and cabin doors. During operation, aircraft go through large temperature fluctuations in a relatively short perio",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_SILICONE_144"
+      ]
+    },
+    {
+      "claim_id": "CLM-152",
+      "statement": "Liquid silicone can be used as a dry cleaning solvent, providing an alternative to the traditional chlorine-containing perchloroethylene (perc) solvent. The use of silicones in dry cleaning reduces the environmental effect of a typically high-polluting industry.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_SILICONE_152"
+      ]
+    },
+    {
+      "claim_id": "CLM-153",
+      "statement": "Electronic components are sometimes encased in silicone to increase stability against mechanical and electrical shock, radiation and vibration, a process called \"potting\". Silicones are used where durability and high performance are demanded of components under extreme environmental conditions, such as in space (satellite technology). They are selected over polyurethane or epoxy encapsulation when a wide operating temperature range is required (−65 to 315 °C). Silicones also have the advantage o",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_SILICONE_153"
+      ]
+    },
+    {
+      "claim_id": "CLM-155",
+      "statement": "Silicone is a popular alternative to traditional metals (such as silver and gold) with jewelry, specifically rings. Silicone rings are commonly worn in professions where metal rings can lead to injuries, such as electrical conduction and ring avulsions. During the mid-2010s, some professional athletes began wearing silicone rings as an alternative during games.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_SILICONE_155"
+      ]
+    },
+    {
+      "claim_id": "CLM-156",
+      "statement": "Silicone greases are used for many purposes, such as bicycle chains, airsoft gun parts, and a wide range of other mechanisms. Typically, a dry-set lubricant is delivered with a solvent carrier to penetrate the mechanism. The solvent then evaporates, leaving a clear film that lubricates but does not attract dirt and grit as much as an oil-based or other traditional \"wet\" lubricant. Silicone personal lubricants are also available for use in medical procedures or sexual activity.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_SILICONE_156"
+      ]
+    },
+    {
+      "claim_id": "CLM-157",
+      "statement": "Silicone is used in microfluidics, seals, gaskets, shrouds, and other applications requiring high biocompatibility. Additionally, the gel form is used in bandages and dressings, breast implants, testicle implants, pectoral implants, contact lenses, and a variety of other medical uses. Scar treatment sheets are often made of medical grade silicone due to its durability and biocompatibility. Polydimethylsiloxane (PDMS) is often used for this purpose, since its specific crosslinking results in a fl",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_SILICONE_157"
+      ]
+    },
+    {
+      "claim_id": "CLM-159",
+      "statement": "Two-part silicone systems are used as rubber molds to cast resins, foams, rubber, and low-temperature alloys. A silicone mold generally requires little or no mold-release or surface preparation, as most materials do not adhere to silicone. For experimental uses, ordinary one-part silicone can be used to make molds or to mold into shapes. If needed, common vegetable cooking oils or petroleum jelly can be used on mating surfaces as a mold-release agent. Silicone cooking molds used as bakeware do n",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_SILICONE_159"
+      ]
+    }
+  ],
+  "research_coverage": {
+    "evaluations": [
+      {
+        "question_id": "RQ-01",
+        "category": "PLAUSIBLE_CAUSES",
+        "question_text": "Apa mekanisme fisik, termal, atau struktural yang memicu masalah fisik pada kusen dan bukaan?",
+        "supporting_claim_ids": [
+          "CLM-017",
+          "CLM-023",
+          "CLM-034",
+          "CLM-053",
+          "CLM-057",
+          "CLM-058",
+          "CLM-060",
+          "CLM-061",
+          "CLM-065",
+          "CLM-075"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_17",
+          "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_23",
+          "psg_SRC_OPEN_WIKI_THERMAL_TRANSMITTANCE_34",
+          "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__53",
+          "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__57",
+          "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__58",
+          "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__60",
+          "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__61",
+          "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__65",
+          "psg_SRC_OPEN_WIKI_WINDOW_75"
+        ],
+        "supporting_source_ids": [
+          "SRC-OPEN-WIKI-ARCHITECTURAL_GLASS",
+          "SRC-OPEN-WIKI-THERMAL_TRANSMITTANCE",
+          "SRC-OPEN-WIKI-CURTAIN_WALL__ARCHITECTURE_",
+          "SRC-OPEN-WIKI-WINDOW"
+        ],
+        "support_result": "STRONGLY_COVERED",
+        "semantic_answer_reason": "SUPPORTED: Bukti memuat konsep subjek [glass] dan konsep kategori [cause, causes].",
+        "authority_sufficient": true
+      },
+      {
+        "question_id": "RQ-02",
+        "category": "DIFFERENTIAL_DIAGNOSIS",
+        "question_text": "Bagaimana cara membedakan berbagai kemungkinan penyebab atau jalur timbulnya masalah fisik di lapangan?",
+        "supporting_claim_ids": [
+          "CLM-012",
+          "CLM-019",
+          "CLM-058"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_12",
+          "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_19",
+          "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__58"
+        ],
+        "supporting_source_ids": [
+          "SRC-OPEN-WIKI-ARCHITECTURAL_GLASS",
+          "SRC-OPEN-WIKI-CURTAIN_WALL__ARCHITECTURE_"
+        ],
+        "support_result": "STRONGLY_COVERED",
+        "semantic_answer_reason": "PARTIAL: Terdapat keterkaitan konsep parsial [glass, pattern].",
+        "authority_sufficient": true
+      },
+      {
+        "question_id": "RQ-03",
+        "category": "INTERVENTION_MAPPING",
+        "question_text": "Bagaimana efektivitas Kelembapan Ruangan, Suhu Permukaan Kaca, Ventilasi, atau Thermal Bridge dalam menyelesaikan masing-masing akar penyebab yang teridentifikasi?",
+        "supporting_claim_ids": [
+          "CLM-018",
+          "CLM-023",
+          "CLM-024",
+          "CLM-025",
+          "CLM-026",
+          "CLM-027",
+          "CLM-028",
+          "CLM-053",
+          "CLM-068",
+          "CLM-069",
+          "CLM-071",
+          "CLM-073"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_18",
+          "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_23",
+          "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_24",
+          "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_25",
+          "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_26",
+          "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_27",
+          "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_28",
+          "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__53",
+          "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__68",
+          "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__69",
+          "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__71",
+          "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__73"
+        ],
+        "supporting_source_ids": [
+          "SRC-OPEN-WIKI-ARCHITECTURAL_GLASS",
+          "SRC-OPEN-WIKI-CURTAIN_WALL__ARCHITECTURE_"
+        ],
+        "support_result": "STRONGLY_COVERED",
+        "semantic_answer_reason": "SUPPORTED: Bukti memuat konsep subjek [glass] dan konsep kategori [prevents, insulation].",
+        "authority_sufficient": true
+      },
+      {
+        "question_id": "RQ-04",
+        "category": "LIMITATIONS_AND_FALSE_FIXES",
+        "question_text": "Apa keterbatasan material, batasan fisik, atau kekeliruan umum (solusi semu) saat menangani masalah fisik?",
+        "supporting_claim_ids": [
+          "CLM-065"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__65"
+        ],
+        "supporting_source_ids": [
+          "SRC-OPEN-WIKI-CURTAIN_WALL__ARCHITECTURE_"
+        ],
+        "support_result": "ADEQUATELY_COVERED",
+        "semantic_answer_reason": "PARTIAL: Terdapat keterkaitan konsep parsial [relative, heat loss].",
+        "authority_sufficient": true
+      },
+      {
+        "question_id": "RQ-05",
+        "category": "ESCALATION_CONDITIONS",
+        "question_text": "Kondisi atau tanda lapangan apa yang memerlukan pembongkaran, perbaikan sumber struktural, atau inspeksi ahli?",
+        "supporting_claim_ids": [
+          "CLM-026",
+          "CLM-061"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_26",
+          "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__61"
+        ],
+        "supporting_source_ids": [
+          "SRC-OPEN-WIKI-ARCHITECTURAL_GLASS",
+          "SRC-OPEN-WIKI-CURTAIN_WALL__ARCHITECTURE_"
+        ],
+        "support_result": "STRONGLY_COVERED",
+        "semantic_answer_reason": "SUPPORTED: Bukti memuat konsep subjek [glass, glazing, window] dan konsep kategori [air space].",
+        "authority_sufficient": true
+      },
+      {
+        "question_id": "RQ-06",
+        "category": "EMPIRICAL_RECOMMENDATION_SUPPORT",
+        "question_text": "Bukti empiris, pengujian standar, atau prinsip sains bangunan apa yang mendasari urutan prioritas rekomendasi?",
+        "supporting_claim_ids": [
+          "CLM-014",
+          "CLM-024",
+          "CLM-030",
+          "CLM-057",
+          "CLM-061",
+          "CLM-069"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_14",
+          "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_24",
+          "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_30",
+          "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__57",
+          "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__61",
+          "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__69"
+        ],
+        "supporting_source_ids": [
+          "SRC-OPEN-WIKI-ARCHITECTURAL_GLASS",
+          "SRC-OPEN-WIKI-CURTAIN_WALL__ARCHITECTURE_"
+        ],
+        "support_result": "STRONGLY_COVERED",
+        "semantic_answer_reason": "SUPPORTED: Bukti memuat konsep subjek [glass] dan konsep kategori [standard, standards].",
+        "authority_sufficient": true
+      }
+    ],
+    "all_categories_adequate": true,
+    "missing_categories": []
+  },
+  "production_gate": {
+    "passed": true,
+    "gate_status": "PASS",
+    "uncovered_categories": [],
+    "insufficient_authority_categories": [],
+    "reason": "Seluruh 6 kategori pertanyaan riset kanonikal tercakup dengan bukti author-safe dan otoritas memadai."
+  },
+  "diversity_metrics": {
+    "retrieved_source_count": 5,
+    "independent_domain_count": 1,
+    "relevant_source_count": 5,
+    "authoritative_relevant_source_count": 2,
+    "independent_relevant_evidence_stream_count": 1,
+    "relevant_source_role_count": 2,
+    "topic_concentration_risk": "CRITICAL",
+    "unique_publishers": [
+      "Wikimedia Foundation"
+    ],
+    "unique_relevant_publishers": [
+      "Wikimedia Foundation"
+    ]
+  }
+}

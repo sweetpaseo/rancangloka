@@ -1,6 +1,6 @@
 (() => {
   const CHATGPT_DOM_ADAPTER_VERSION = 1;
-  if (globalThis.__lokamediaChatGptProvider?.version === CHATGPT_DOM_ADAPTER_VERSION) {
+  if (globalThis.__lokamediaChatGptProvider?.version === CHATGPT_DOM_ADAPTER_VERSION && typeof globalThis.__lokamediaChatGptProvider.insertPromptOnly === 'function') {
     void globalThis.__lokamediaChatGptProvider.handshake();
     return;
   }
@@ -188,6 +188,21 @@
     const normActual = actual.replace(/\r\n/g, '\n').replace(/\s+/g, ' ');
     const normExpected = expected.replace(/\r\n/g, '\n').replace(/\s+/g, ' ');
     return normActual.includes(normExpected) || normActual.slice(0, 80) === normExpected.slice(0, 80);
+  }
+
+  function insertPromptOnly(prompt, root = (typeof document !== 'undefined' ? document : null)) {
+    const text = String(prompt || '').trim();
+    if (!text) return { ok: false, error: 'PROMPT_EMPTY' };
+    const caps = detect(root);
+    if (caps.auth_state === 'AUTH_REQUIRED') return { ok: false, error: 'AUTH_REQUIRED' };
+    const composer = first(COMPOSER_SELECTORS, root);
+    if (!composer.element || !caps.capabilities.COMPOSER_EDITABLE) return { ok: false, error: 'COMPOSER_UNAVAILABLE' };
+    const existingText = String(composer.element.innerText || composer.element.value || '').trim();
+    if (existingText) return { ok: false, error: 'COMPOSER_NOT_EMPTY' };
+    setComposerValue(composer.element, text);
+    if (!verifyComposerContent(composer.element, text)) return { ok: false, error: 'PROMPT_INSERTION_VERIFICATION_FAILED' };
+    composer.element.focus?.();
+    return { ok: true, inserted: true, submitted: false };
   }
 
   async function waitForSendControl(container, timeoutMs = 3000) {
@@ -504,7 +519,30 @@
       }
     }
 
-    // Priority 2: DOM Binary (data: URL or blob: URL)
+    // Priority 2: Let the extension service worker fetch the browser-visible image.
+    // This uses the extension's declared host permissions and the existing ChatGPT session,
+    // avoiding page-origin CORS restrictions on an image that is already rendered in the tab.
+    if (src.startsWith('https://')) {
+      const fetched = await send('CHATGPT_FETCH_IMAGE_BYTES', { src });
+      if (fetched?.ok && fetched.data_url) {
+        return {
+          data_url: fetched.data_url,
+          mime: fetched.mime || 'image/png',
+          width: imgElement.naturalWidth || 1024,
+          height: imgElement.naturalHeight || 768,
+          byte_size: fetched.byte_size || 0,
+          sha256: null,
+          provenance: 'EXTENSION_FETCHED_RENDERED_IMAGE',
+          is_canonical_original: true
+        };
+      }
+      if (fetched?.error === 'IMAGE_HOST_NOT_PERMITTED') {
+        throw new Error(`IMAGE_HOST_PERMISSION_REQUIRED: ${fetched.host || 'unknown'}`);
+      }
+      if (fetched?.error) throw new Error(fetched.error);
+    }
+
+    // Priority 3: DOM Binary (data: URL or blob: URL)
     if (src.startsWith('data:')) {
       const mime = src.slice(5, src.indexOf(';')) || 'image/png';
       const base64 = src.split(',')[1] || '';
@@ -759,8 +797,33 @@
     }
   }
 
+  async function captureChatGptBlobUrl(sourceUrl, root = (typeof document !== 'undefined' ? document : null)) {
+    if (!root?.location || !String(sourceUrl || '').startsWith('blob:https://chatgpt.com/')) {
+      return { ok: false, error: 'CHATGPT_BLOB_URL_INVALID' };
+    }
+    if (root.location.origin !== 'https://chatgpt.com' && root.location.href !== sourceUrl) {
+      return { ok: false, error: 'CHATGPT_BLOB_CONTEXT_MISMATCH' };
+    }
+    try {
+      const image = root.querySelector?.('img') || null;
+      const capture = await imageToDataUrl({
+        currentSrc: sourceUrl,
+        src: sourceUrl,
+        naturalWidth: image?.naturalWidth || 0,
+        naturalHeight: image?.naturalHeight || 0
+      });
+      return { ok: true, ...capture, source_url_type: 'chatgpt_blob' };
+    } catch (error) {
+      return { ok: false, error: String(error?.message || error || 'CHATGPT_BLOB_CAPTURE_FAILED') };
+    }
+  }
+
   async function controlledCaptureLatest(message = {}, root = (typeof document !== 'undefined' ? document : null)) {
     if (!root) return { ok: false, error: 'ROOT_MISSING' };
+    const pageUrl = String(root.location?.href || '');
+    if (pageUrl.startsWith('blob:https://chatgpt.com/')) {
+      return captureChatGptBlobUrl(pageUrl, root);
+    }
     const allImgs = getAllImages(root);
     if (allImgs.length === 0) {
       return { ok: false, error: 'NO_IMAGE_CANDIDATE_FOUND' };
@@ -815,6 +878,10 @@
       sendResponse({ ok: true, capabilities: detect(), session_id: sessionId });
       return true;
     }
+    if (message.type === 'CHATGPT_PROVIDER_INSERT_PROMPT') {
+      sendResponse(insertPromptOnly(message.prompt));
+      return true;
+    }
     if (message.type === 'CHATGPT_PROVIDER_CONTROLLED_SUBMIT') {
       void controlledSubmit(message).then(sendResponse).catch((error) => sendResponse({ ok: false, error: String(error?.message || error || 'SUBMIT_FAILED') }));
       return true;
@@ -827,6 +894,10 @@
       void controlledCaptureLatest(message).then(sendResponse).catch((error) => sendResponse({ ok: false, error: String(error?.message || error || 'CAPTURE_FAILED') }));
       return true;
     }
+    if (message.type === 'CHATGPT_PROVIDER_FETCH_BLOB') {
+      void captureChatGptBlobUrl(message.source_url).then(sendResponse).catch((error) => sendResponse({ ok: false, error: String(error?.message || error || 'CHATGPT_BLOB_CAPTURE_FAILED') }));
+      return true;
+    }
     return false;
   });
 
@@ -834,6 +905,7 @@
     version: CHATGPT_DOM_ADAPTER_VERSION,
     detect,
     handshake,
+    insertPromptOnly,
     fingerprintImg,
     getContainerFingerprint,
     getAllImages,

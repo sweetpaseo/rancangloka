@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-10-26T16:52:36.721Z",
+  "provider": "sumopod",
+  "actual_model": "gpt-5.6-luna",
+  "endpoint": "https://ai.sumopod.com/v1/chat/completions",
+  "generation_parameters": {
+    "temperature": 0.6,
+    "maxTokens": 8000,
+    "maxRetries": 0
+  },
+  "system_prompt_active": true,
+  "system_prompt_identity": "JOKO_SYSTEM_PROMPT_L4_SANTAI_BERISI",
+  "system_prompt_sha256": "8864e2de29a91f405d5ffaf204f96f6f3af03963d1ee5bc21e426c44ce26d4f1",
+  "input_prompt_sha256": "13b2a45a40957ee9be4f0e745076df61b2453bcf91d7dd5a28021f3e30918999",
+  "completion_status": "SUCCESS",
+  "latency_ms": 21128,
+  "token_usage": {
+    "promptTokens": 5833,
+    "completionTokens": 3303,
+    "totalTokens": 9136
+  },
+  "reported_cost": null,
+  "envelope_extracted": true,
+  "nadia_intervention": "NONE",
+  "rina_intervention": "NONE",
+  "raw_text_modifications": "NONE",
+  "raw_content_sha256": "3f528011a175d81bbb5dded505588816b395fad3e9f797e95265e78d64719d16"
+}

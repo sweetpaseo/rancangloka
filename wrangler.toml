@@ -1,7 +1,8 @@
 name = "rancangloka"
+account_id = "a8e6d11d45dc2d14fe49fe3b84958ee8"
 main = "src/worker.ts"
-assets = { directory = "dist" }
-compatibility_date = "2024-09-01"
+assets = { directory = "dist", binding = "ASSETS" }
+compatibility_date = "2024-11-01"
 compatibility_flags = ["nodejs_compat"]
 
 # Cloudflare Workers Caching (CONTENT_PROTECTION-1A)
@@ -45,6 +46,9 @@ MEDIA_WORKER_ENABLED = "true"
 # ==============================================================================
 [env.staging]
 name = "rancangloka-staging"
+account_id = "a8e6d11d45dc2d14fe49fe3b84958ee8"
+workers_dev = true
+assets = { directory = "dist", binding = "ASSETS" }
 compatibility_date = "2024-11-01"
 compatibility_flags = ["nodejs_compat"]
 

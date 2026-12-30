@@ -20,7 +20,8 @@ import {
   buildArticlePrompt,
   buildVisualPrompt,
   buildSmartRepairPrompt,
-  PROMPT_VERSION
+  PROMPT_VERSION,
+  LOKA_CATEGORIES
 } from './bridge-prompt-builder.js';
 import {
   saveSession,
@@ -33,6 +34,135 @@ import {
   listNotifications,
   markNotificationRead
 } from './bridge-storage.js';
+
+function escapePreviewHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+}
+
+function safePreviewUrl(value) {
+  try {
+    const url = new URL(String(value || ''));
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+  } catch (_) {
+    return '';
+  }
+}
+
+function renderEditorialReview(pkg, visualSlots) {
+  const tags = Array.isArray(pkg?.tags) ? pkg.tags.filter(Boolean) : [];
+  const takeaways = Array.isArray(pkg?.key_takeaways) ? pkg.key_takeaways.filter(Boolean) : [];
+  const faqs = Array.isArray(pkg?.faq) ? pkg.faq.filter(item => item?.question || item?.answer) : [];
+  const references = Array.isArray(pkg?.references) ? pkg.references.filter(item => item?.title || item?.url) : [];
+  const slots = Array.isArray(visualSlots) ? visualSlots : [];
+  const sections = [];
+  const section = (title, body) => '<div class="article-review-section"><strong>' + title + '</strong>' + body + '</div>';
+
+  if (tags.length) {
+    sections.push(section('Tag', '<div class="article-review-tags">' + tags.map(tag => '<span>' + escapePreviewHtml(tag) + '</span>').join('') + '</div>'));
+  }
+  if (takeaways.length) {
+    sections.push(section('Poin utama', '<ul>' + takeaways.map(item => '<li>' + escapePreviewHtml(item) + '</li>').join('') + '</ul>'));
+  }
+  if (faqs.length) {
+    sections.push(section('FAQ (' + faqs.length + ')', faqs.map(item => '<div class="article-review-faq"><b>' + escapePreviewHtml(item.question || '') + '</b><p>' + escapePreviewHtml(item.answer || '') + '</p></div>').join('')));
+  }
+  if (references.length) {
+    sections.push(section('Referensi (' + references.length + ')', '<ul>' + references.map(item => {
+      const safeUrl = safePreviewUrl(item.url);
+      const label = item.title || safeUrl || item.url || '';
+      const link = safeUrl ? '<a href="' + escapePreviewHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer">' + escapePreviewHtml(label) + '</a>' : escapePreviewHtml(label);
+      return '<li>' + link + (item.notes ? '<div class="article-review-note">' + escapePreviewHtml(item.notes) + '</div>' : '') + '</li>';
+    }).join('') + '</ul>'));
+  }
+  if (slots.length) {
+    sections.push(section('Rencana visual (' + slots.length + ' slot)', '<ul>' + slots.map(slot => '<li><b>' + escapePreviewHtml(slot.visual_id || slot.role || 'visual') + '</b> — ' + escapePreviewHtml(slot.alt_text || 'Alt text belum diisi') + '<div class="article-review-note">' + escapePreviewHtml(slot.target_dimensions || '') + (slot.caption ? ' · ' + escapePreviewHtml(slot.caption) : '') + '</div></li>').join('') + '</ul>'));
+  }
+  return '<details class="article-review-details"><summary>Ringkasan editorial dan materi pendukung</summary>' + sections.join('') + '</details>';
+}
+
+function renderPreviewInline(value) {
+  return escapePreviewHtml(value)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
+function isPreviewTableRow(line) {
+  return /^\s*\|.*\|\s*$/.test(line);
+}
+
+function previewTableCells(line) {
+  return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(cell => cell.trim());
+}
+
+function renderArticlePreview(markdown) {
+  const lines = String(markdown || '').replace(/\r\n/g, '\n').split('\n');
+  const blocks = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i].trim();
+    if (!line) { i += 1; continue; }
+
+    const heading = line.match(/^(#{1,6})\s+(.+)$/);
+    if (heading) {
+      const level = heading[1].length >= 3 ? 3 : 2;
+      blocks.push('<h' + level + '>' + renderPreviewInline(heading[2]) + '</h' + level + '>');
+      i += 1;
+      continue;
+    }
+
+    if (isPreviewTableRow(line) && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[i + 1])) {
+      const headers = previewTableCells(line);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && isPreviewTableRow(lines[i])) {
+        rows.push(previewTableCells(lines[i]));
+        i += 1;
+      }
+      const head = '<thead><tr>' + headers.map(cell => '<th>' + renderPreviewInline(cell) + '</th>').join('') + '</tr></thead>';
+      const body = '<tbody>' + rows.map(row => '<tr>' + headers.map((_, col) => '<td>' + renderPreviewInline(row[col] || '') + '</td>').join('') + '</tr>').join('') + '</tbody>';
+      blocks.push('<div class="article-preview-table-wrap"><table>' + head + body + '</table></div>');
+      continue;
+    }
+
+    const listMatch = line.match(/^([-*+]\s+|\d+[.)]\s+)/);
+    if (listMatch) {
+      const ordered = /^\d/.test(listMatch[1]);
+      const tag = ordered ? 'ol' : 'ul';
+      const items = [];
+      while (i < lines.length && new RegExp(ordered ? '^\\s*\\d+[.)]\\s+' : '^\\s*[-*+]\\s+').test(lines[i])) {
+        items.push('<li>' + renderPreviewInline(lines[i].replace(/^\s*(?:[-*+]\s+|\d+[.)]\s+)/, '')) + '</li>');
+        i += 1;
+      }
+      blocks.push('<' + tag + '>' + items.join('') + '</' + tag + '>');
+      continue;
+    }
+
+    if (line.startsWith('>')) {
+      const quote = [];
+      while (i < lines.length && /^\s*>/.test(lines[i])) {
+        quote.push(renderPreviewInline(lines[i].replace(/^\s*>\s?/, '')));
+        i += 1;
+      }
+      blocks.push('<blockquote>' + quote.join('<br>') + '</blockquote>');
+      continue;
+    }
+
+    const paragraph = [line];
+    i += 1;
+    while (i < lines.length && lines[i].trim() && !/^\s*(#{1,6}\s+|[-*+]\s+|\d+[.)]\s+|>)/.test(lines[i]) && !isPreviewTableRow(lines[i])) {
+      paragraph.push(lines[i].trim());
+      i += 1;
+    }
+    blocks.push('<p>' + renderPreviewInline(paragraph.join(' ')) + '</p>');
+  }
+
+  return blocks.join('');
+}
 
 export class BridgeUiManager {
   constructor({ container, apiClient, storage }) {
@@ -52,7 +182,8 @@ export class BridgeUiManager {
       referenceUrls: '',
       referenceText: '',
       targetAudience: 'Pemilik rumah tinggal tropis di Indonesia',
-      category: 'Material & Struktur',
+      category: '',
+      categoryId: 0,
       provider: 'chatgpt_plus',
       scheduleDate: '',
       scheduleTime: '10:00'
@@ -62,6 +193,7 @@ export class BridgeUiManager {
     this.activePackage = null;
     this.validationErrors = [];
     this.validationWarnings = [];
+    this.packageGatePassed = false;
     this.visualSlots = [
       {
         visual_id: 'cover_hero',
@@ -89,6 +221,19 @@ export class BridgeUiManager {
     this.currentJob = null;
     this.jobPollTimer = null;
     this.unreadNotifCount = 0;
+    this.visualPreviewUrls = new Map();
+  }
+
+  visualPreviewSrc(slot, index) {
+    if (slot?.candidate_blob instanceof Blob) {
+      const cached = this.visualPreviewUrls.get(index);
+      if (cached?.blob === slot.candidate_blob) return cached.url;
+      if (cached?.url) URL.revokeObjectURL(cached.url);
+      const url = URL.createObjectURL(slot.candidate_blob);
+      this.visualPreviewUrls.set(index, { blob: slot.candidate_blob, url });
+      return url;
+    }
+    return slot?.original_url || '';
   }
 
   async init() {
@@ -157,9 +302,9 @@ export class BridgeUiManager {
           <!-- Primary Navigation Tabs -->
           <nav class="studio-tabs">
             <button type="button" class="studio-tab-btn active" data-tab="brief">1. Brief</button>
-            <button type="button" class="studio-tab-btn" data-tab="content">2. Content</button>
-            <button type="button" class="studio-tab-btn" data-tab="visual">3. Visual</button>
-            <button type="button" class="studio-tab-btn" data-tab="jobs">4. Jobs</button>
+            <button type="button" class="studio-tab-btn" data-tab="content">2. Naskah</button>
+            <button type="button" class="studio-tab-btn" data-tab="visual">3. Gambar</button>
+            <button type="button" class="studio-tab-btn" data-tab="jobs">4. Status</button>
           </nav>
         </div>
 
@@ -174,6 +319,15 @@ export class BridgeUiManager {
   }
 
   switchTab(tabName) {
+    if (tabName === 'visual' && (!this.activePackage || !this.packageGatePassed)) {
+      tabName = 'content';
+      this.showToast(
+        this.activePackage
+          ? 'Perbaiki kesalahan validasi Gate A sebelum lanjut ke gambar.'
+          : 'Tempel, periksa, dan validasi naskah sebelum lanjut ke gambar.',
+        'warning'
+      );
+    }
     this.activeTab = tabName;
     const tabBtns = this.container.querySelectorAll('.studio-tab-btn');
     tabBtns.forEach(btn => {
@@ -217,10 +371,13 @@ export class BridgeUiManager {
   renderBriefTab() {
     return `
       <div class="studio-panel-tab">
+        <section class="studio-card" style="border-left:3px solid var(--accent);">
+          <strong>Langkah 1 dari 4 — Tentukan brief artikel</strong>
+          <div style="font-size:12px; margin-top:4px;">Isi topik, keyword utama, dan kategori. Pilih sudut pandang; referensi boleh ditambahkan kalau ada. Setelah itu tekan <b>Susun & Salin Prompt</b>, lalu kirim prompt ke ChatGPT atau Gemini.</div>
+        </section>
         <section class="studio-card">
           <div class="card-head">
-            <h3>Editorial Brief Builder</h3>
-            <span class="session-label">Session: ${this.productionId.slice(0, 14)}...</span>
+            <h3>Detail Artikel</h3>
           </div>
 
           <div class="studio-form-group">
@@ -229,23 +386,36 @@ export class BridgeUiManager {
           </div>
 
           <div class="studio-form-group">
-            <label>Focus Keyword (Primer) *</label>
+            <label>Keyword Utama *</label>
             <div style="display:flex; gap:6px;">
               <input type="text" id="brief-keyword" class="studio-input" placeholder="Misal: plafon drop ceiling gypsum" value="${this.brief.focusKeyword}">
-              <button type="button" id="btn-preflight-kw" class="btn-secondary btn-sm" title="Periksa kanibalisasi kata kunci">Preflight</button>
+              <button type="button" id="btn-preflight-kw" class="btn-secondary btn-sm" title="Cek apakah topik serupa sudah pernah dibahas">Cek topik</button>
             </div>
             <div id="preflight-status" style="font-size:11px; margin-top:4px; display:none;"></div>
           </div>
 
           <div class="studio-form-group">
-            <label>Sudut Pandang (Editorial Angle) *</label>
+            <label>Keyword Pendukung (opsional, satu per baris)</label>
+            <textarea id="brief-secondary-keywords" class="studio-textarea" rows="2" placeholder="Contoh: papan GRC; plafon tahan lembap">${escapePreviewHtml(this.brief.secondaryKeywords)}</textarea>
+          </div>
+
+          <div class="studio-form-group">
+            <label>Kategori Artikel *</label>
+            <select id="brief-category" class="studio-select">
+              <option value="">Pilih kategori RancangLoka</option>
+              ${LOKA_CATEGORIES.map(c => `<option value="${c.id}" ${Number(this.brief.categoryId) === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="studio-form-group">
+            <label>Sudut Artikel *</label>
             <select id="brief-angle" class="studio-select">
-              <option value="Problem Solving" ${this.brief.angle === 'Problem Solving' ? 'selected' : ''}>Problem Solving (Solusi Masalah Nyata)</option>
-              <option value="Practical Guide" ${this.brief.angle === 'Practical Guide' ? 'selected' : ''}>Practical Guide (Panduan Teknis A-Z)</option>
-              <option value="Material Comparison" ${this.brief.angle === 'Material Comparison' ? 'selected' : ''}>Material Comparison (Komparasi Bahan)</option>
-              <option value="Technical Insight" ${this.brief.angle === 'Technical Insight' ? 'selected' : ''}>Technical Insight (Analisis Struktur Mendalam)</option>
-              <option value="Architectural Inspiration" ${this.brief.angle === 'Architectural Inspiration' ? 'selected' : ''}>Architectural Inspiration (Estetika & Ruang)</option>
-              <option value="Owner Custom Angle" ${this.brief.angle === 'Owner Custom Angle' ? 'selected' : ''}>⭐ Owner Custom Angle (Bebas Alami)</option>
+              <option value="Problem Solving" ${this.brief.angle === 'Problem Solving' ? 'selected' : ''}>Mencari solusi masalah</option>
+              <option value="Practical Guide" ${this.brief.angle === 'Practical Guide' ? 'selected' : ''}>Panduan praktis</option>
+              <option value="Material Comparison" ${this.brief.angle === 'Material Comparison' ? 'selected' : ''}>Membandingkan bahan atau produk</option>
+              <option value="Technical Insight" ${this.brief.angle === 'Technical Insight' ? 'selected' : ''}>Penjelasan teknis</option>
+              <option value="Architectural Inspiration" ${this.brief.angle === 'Architectural Inspiration' ? 'selected' : ''}>Inspirasi desain dan ruang</option>
+              <option value="Owner Custom Angle" ${this.brief.angle === 'Owner Custom Angle' ? 'selected' : ''}>Arahan khusus dari saya</option>
             </select>
           </div>
 
@@ -259,11 +429,16 @@ export class BridgeUiManager {
 
           <div class="studio-form-group">
             <label>URL Referensi (Satu per baris)</label>
-            <textarea id="brief-ref-urls" class="studio-textarea" rows="2" placeholder="https://example.com/source1\nhttps://example.com/source2">${this.brief.referenceUrls}</textarea>
+            <textarea id="brief-ref-urls" class="studio-textarea" rows="2" placeholder="https://example.com/source1\nhttps://example.com/source2">${escapePreviewHtml(this.brief.referenceUrls)}</textarea>
           </div>
 
           <div class="studio-form-group">
-            <label>Platform AI Sasaran</label>
+            <label>Catatan Riset Terverifikasi (opsional)</label>
+            <textarea id="brief-reference-text" class="studio-textarea" rows="3" placeholder="Tempel ringkasan fakta, kutipan, atau data produk yang sudah diperiksa. Tandai bagian yang masih perlu diverifikasi.">${escapePreviewHtml(this.brief.referenceText)}</textarea>
+          </div>
+
+          <div class="studio-form-group">
+            <label>AI yang Dipakai</label>
             <select id="brief-provider" class="studio-select">
               <option value="chatgpt_plus" ${this.brief.provider === 'chatgpt_plus' ? 'selected' : ''}>ChatGPT Plus (Browser Composer)</option>
               <option value="gemini_advanced" ${this.brief.provider === 'gemini_advanced' ? 'selected' : ''}>Gemini Advanced (Google AI)</option>
@@ -273,7 +448,7 @@ export class BridgeUiManager {
 
           <div class="studio-action-row" style="margin-top:12px;">
             <button type="button" id="btn-generate-article-prompt" class="btn-primary" style="width:100%;">
-              ⚡ Susun &amp; Salin Prompt Editorial
+              ⚡ Siapkan Prompt Artikel
             </button>
           </div>
         </section>
@@ -281,13 +456,18 @@ export class BridgeUiManager {
         <!-- Prompt Modal / Preview Drawer -->
         <section id="prompt-preview-drawer" class="studio-card" style="display:none; margin-top:10px;">
           <div class="card-head">
-            <h4>Prompt Siap Kirim (${this.brief.provider})</h4>
+            <h4>Prompt Artikel Siap Dipakai</h4>
             <button type="button" id="btn-close-prompt-drawer" class="btn-sm btn-ghost">✕</button>
           </div>
           <textarea id="generated-prompt-text" class="studio-textarea prompt-box" readonly></textarea>
-          <div style="display:flex; gap:6px; margin-top:8px;">
-            <button type="button" id="btn-copy-prompt" class="btn-primary btn-sm" style="flex:1;">📋 Salin ke Clipboard</button>
-            <button type="button" id="btn-goto-content" class="btn-secondary btn-sm" style="flex:1;">Lanjut ke Content ➔</button>
+          <div style="font-size:11px; color:var(--muted); margin:7px 0 4px;">Masukkan ke kolom AI aktif (prompt belum dikirim):</div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-primary btn-sm btn-send-article-prompt" data-provider="chatgpt" style="flex:1;">Ke ChatGPT</button>
+            <button type="button" class="btn-secondary btn-sm btn-send-article-prompt" data-provider="gemini" style="flex:1;">Ke Gemini</button>
+          </div>
+          <div style="display:flex; gap:6px; margin-top:6px;">
+            <button type="button" id="btn-copy-prompt" class="btn-secondary btn-sm" style="flex:1;">📋 Salin Prompt</button>
+            <button type="button" id="btn-goto-content" class="btn-secondary btn-sm" style="flex:1;">Lanjut ke Langkah 2: Masukkan Naskah</button>
           </div>
         </section>
       </div>
@@ -300,23 +480,29 @@ export class BridgeUiManager {
   renderContentTab() {
     const pkg = this.activePackage;
     const hasPkg = Boolean(pkg);
+    const gatePassed = Boolean(this.packageGatePassed);
+    const visualSlots = Array.isArray(this.visualSlots) ? this.visualSlots : [];
 
     return `
       <div class="studio-panel-tab">
+        <section class="studio-card" style="border-left:3px solid var(--accent);">
+          <strong>Langkah 2 dari 4 — Masukkan dan periksa artikel</strong>
+          <div style="font-size:12px; margin-top:4px;">Tempel seluruh JSON jawaban AI, lalu tekan <b>Periksa & Validasi Naskah</b>. Kalau ada kesalahan, salin prompt perbaikan, kirim ke AI, lalu tempel hasil revisinya di sini.</div>
+        </section>
         <section class="studio-card">
           <div class="card-head">
-            <h3>Structured Package Parser</h3>
+            <h3>Masukkan Naskah dari AI</h3>
             <span class="session-label">${hasPkg ? 'Naskah Termuat' : 'Menunggu Tempel JSON'}</span>
           </div>
 
           <div class="studio-form-group">
-            <label>Tempel Output Kode JSON dari ChatGPT / Gemini</label>
+            <label>Tempel jawaban ChatGPT atau Gemini</label>
             <textarea id="raw-package-input" class="studio-textarea" rows="4" placeholder="Tempel blok \`\`\`json ... \`\`\` dari AI di sini..."></textarea>
           </div>
 
           <div class="studio-action-row">
             <button type="button" id="btn-parse-package" class="btn-secondary" style="flex:1;">🔍 Periksa &amp; Validasi Naskah</button>
-            <button type="button" id="btn-smart-repair" class="btn-warning" style="flex:1; display:${this.validationErrors.length > 0 ? 'block' : 'none'};">🛠️ Salin Prompt Smart Repair</button>
+            <button type="button" id="btn-smart-repair" class="btn-warning" style="flex:1; display:${this.validationErrors.length > 0 || this.validationWarnings.length > 0 ? 'block' : 'none'};">🛠️ Salin Prompt Perbaikan</button>
           </div>
 
           <!-- Validation Error / Warnings Banners -->
@@ -324,7 +510,7 @@ export class BridgeUiManager {
             <div class="banner-box banner-error">
               <strong>Gagal Memenuhi Standar Gate A:</strong>
               <ul style="margin:4px 0 0 16px; padding:0;">
-                ${this.validationErrors.map(e => `<li>${e}</li>`).join('')}
+                ${this.validationErrors.map(e => `<li>${escapePreviewHtml(e)}</li>`).join('')}
               </ul>
             </div>
           </div>
@@ -333,7 +519,7 @@ export class BridgeUiManager {
             <div class="banner-box banner-warning">
               <strong>Catatan Redaksi:</strong>
               <ul style="margin:4px 0 0 16px; padding:0;">
-                ${this.validationWarnings.map(w => `<li>${w}</li>`).join('')}
+                ${this.validationWarnings.map(w => `<li>${escapePreviewHtml(w)}</li>`).join('')}
               </ul>
             </div>
           </div>
@@ -344,20 +530,33 @@ export class BridgeUiManager {
         <section class="studio-card" style="margin-top:10px;">
           <div class="card-head">
             <h4>Preview Metadata &amp; Ringkasan</h4>
-            <span class="studio-badge ${this.validationErrors.length === 0 ? 'badge-success' : 'badge-danger'}">
-              ${this.validationErrors.length === 0 ? 'Siap Kirim' : 'Perlu Perbaikan'}
+            <span class="studio-badge ${gatePassed ? 'badge-success' : 'badge-danger'}">
+              ${gatePassed ? 'Gate A Lolos' : 'Perlu Perbaikan'}
             </span>
           </div>
           <div class="meta-details">
-            <div><strong>Judul:</strong> ${pkg.title} <span style="font-size:10px; color:var(--muted);">(${pkg.title.length} char)</span></div>
-            <div><strong>Slug:</strong> <code>${pkg.slug}</code></div>
-            <div><strong>Focus Keyword:</strong> <code>${pkg.focus_keyword}</code></div>
+            <div><strong>Judul:</strong> ${escapePreviewHtml(pkg.title)} <span style="font-size:10px; color:var(--muted);">(${pkg.title.length} karakter)</span></div>
+            <div><strong>Slug:</strong> <code>${escapePreviewHtml(pkg.slug)}</code></div>
+            <div><strong>Keyword Utama:</strong> <code>${escapePreviewHtml(pkg.focus_keyword)}</code></div>
+            <div><strong>Deskripsi:</strong> ${escapePreviewHtml(pkg.description || '--')}</div>
             <div><strong>Kata:</strong> ~${pkg.content_md ? pkg.content_md.split(/\s+/).filter(Boolean).length : 0} kata</div>
             <div><strong>Subbab H2:</strong> ${(pkg.content_md ? pkg.content_md.match(/^##\s+/gm) || [] : []).length} subbab</div>
           </div>
 
+          ${renderEditorialReview(pkg, visualSlots)}
+
+          <div class="article-preview-heading">
+            <strong>Preview Artikel</strong>
+            <span>${gatePassed ? 'Baca dulu, lalu pilih untuk lanjut' : 'Preview tetap tersedia; perbaiki catatan Gate A di atas'}</span>
+          </div>
+          <div class="article-reader-preview" aria-label="Preview isi artikel">
+            <h1>${escapePreviewHtml(pkg.title)}</h1>
+            ${renderArticlePreview(pkg.content_md) || '<p>Isi artikel belum ditemukan di paket ini.</p>'}
+          </div>
+
           <div style="margin-top:10px; display:flex; gap:6px;">
-            <button type="button" id="btn-goto-visual" class="btn-primary" style="flex:1;">Lanjut ke Visual Slots ➔</button>
+            <button type="button" id="btn-goto-visual" class="btn-primary" style="flex:1;" ${gatePassed ? '' : 'disabled aria-disabled="true" title="Selesaikan validasi Gate A sebelum lanjut."'}>Naskah sudah saya periksa — lanjut ke Gambar</button>
+            ${gatePassed ? '' : '<span class="article-review-blocked">Perbaiki kesalahan Gate A untuk membuka langkah berikutnya.</span>'}
           </div>
         </section>
         ` : ''}
@@ -373,20 +572,24 @@ export class BridgeUiManager {
 
     return `
       <div class="studio-panel-tab">
+        <section class="studio-card" style="border-left:3px solid var(--accent);">
+          <strong>Langkah 3 dari 4 — Isi slot gambar</strong>
+          <div style="font-size:12px; margin-top:4px;">Klik <b>ChatGPT</b> atau <b>Gemini</b> untuk mengisi prompt slot ke kolom AI aktif tanpa mengirimnya. Setelah gambar dibuat, gunakan <b>Fetch gambar</b> atau <b>Tempel gambar</b>. Keduanya tanpa memilih file dari komputer. Ulangi untuk cover, gambar inline, dan object-first; setelah siap, tekan <b>Kirim sebagai Draft</b>.</div>
+        </section>
         <section class="studio-card">
           <div class="card-head">
-            <h3>Visual Production Manager</h3>
+            <h3>Gambar Artikel</h3>
             <span class="session-label">${slots.filter(s => s.is_approved).length}/${slots.length} Disetujui</span>
           </div>
           <div style="font-size:11px; color:var(--muted); margin-bottom:10px;">
-            Aturan Visual: Cover Hero wajib 1315×660px (~2:1), gambar inline rasio 16:9 fotorealistik arsitektur tropis.
+            Urutan: cover 1315×660 → tiga gambar inline → satu object-first. Klik ChatGPT atau Gemini untuk mengisi prompt slot ke kolom AI aktif (belum dikirim), lalu gunakan Fetch atau Tempel untuk mengambil hasilnya.
           </div>
 
           <div class="slots-list">
             ${slots.map((slot, index) => `
               <div class="slot-card" data-index="${index}">
                 <div class="slot-header">
-                  <strong>${slot.role === 'cover_hero' ? 'Cover Hero (1315×660)' : `Inline Visual #${index} (16:9)`}</strong>
+                  <strong>${slot.role === 'cover_hero' ? 'Cover Hero (1315×660)' : slot.role === 'object_first' ? 'Object-First (16:9)' : `Inline Visual #${index} (16:9)`}</strong>
                   <label class="approval-toggle">
                     <input type="checkbox" class="slot-approval-chk" ${slot.is_approved ? 'checked' : ''} data-index="${index}">
                     <span>${slot.is_approved ? 'Disetujui' : 'Belum'}</span>
@@ -394,11 +597,11 @@ export class BridgeUiManager {
                 </div>
 
                 <div class="slot-body">
-                  <div class="slot-preview-box">
-                    ${slot.original_url ? `
-                      <img src="${slot.original_url}" alt="${slot.alt_text}" class="slot-img-preview">
+                  <div class="slot-preview-box" data-index="${index}" title="Tarik gambar dari ChatGPT ke kotak ini">
+                    ${this.visualPreviewSrc(slot, index) ? `
+                      <img src="${escapePreviewHtml(this.visualPreviewSrc(slot, index))}" alt="${escapePreviewHtml(slot.alt_text || '')}" class="slot-img-preview">
                     ` : `
-                      <div class="slot-placeholder">Belum Ada Gambar</div>
+                      <div class="slot-placeholder">Tarik gambar ke sini<br>atau gunakan Fetch / Tempel</div>
                     `}
                   </div>
 
@@ -407,11 +610,15 @@ export class BridgeUiManager {
                       <label style="font-size:10px;">Teks Alt (Wajib SEO)</label>
                       <input type="text" class="studio-input slot-alt-input" data-index="${index}" value="${slot.alt_text || ''}" placeholder="Deskripsi gambar untuk SEO">
                     </div>
-                    <div style="display:flex; gap:4px; margin-top:4px;">
-                      <button type="button" class="btn-secondary btn-sm btn-copy-slot-prompt" data-index="${index}" title="Salin prompt gambar untuk Kling / DALL-E / Midjourney">Copy Prompt</button>
-                      <button type="button" class="btn-secondary btn-sm btn-upload-slot" data-index="${index}">Unggah File</button>
+                    <div style="font-size:10px; color:var(--muted); margin:5px 0 3px;">Masukkan prompt ke kolom AI:</div>
+                    <div style="display:flex; gap:4px;">
+                      <button type="button" class="btn-secondary btn-sm btn-send-slot-prompt" data-index="${index}" data-provider="chatgpt" title="Isi kolom ChatGPT tanpa mengirim prompt">ChatGPT</button>
+                      <button type="button" class="btn-secondary btn-sm btn-send-slot-prompt" data-index="${index}" data-provider="gemini" title="Isi kolom Gemini tanpa mengirim prompt">Gemini</button>
                     </div>
-                    <input type="file" class="slot-file-input" data-index="${index}" accept="image/jpeg,image/png,image/webp" style="display:none;">
+                    <div style="display:flex; gap:4px; margin-top:4px;">
+                      <button type="button" class="btn-primary btn-sm btn-fetch-slot-image" data-index="${index}" title="Fetch gambar terbaru langsung dari tab ChatGPT yang aktif">Fetch gambar</button>
+                      <button type="button" class="btn-secondary btn-sm btn-paste-slot-image" data-index="${index}" title="Setelah klik kanan gambar ChatGPT dan pilih Copy image, tempelkan ke slot ini">Tempel gambar</button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -434,7 +641,7 @@ export class BridgeUiManager {
 
           <div class="studio-action-row" style="margin-top:12px;">
             <button type="button" id="btn-submit-studio-package" class="btn-primary" style="width:100%;" ${!this.activePackage ? 'disabled' : ''}>
-              🚀 Kirim ke Server Import Orchestrator
+              Kirim sebagai Draft (tidak langsung terbit)
             </button>
           </div>
         </section>
@@ -450,9 +657,13 @@ export class BridgeUiManager {
 
     return `
       <div class="studio-panel-tab">
+        <section class="studio-card" style="border-left:3px solid var(--accent);">
+          <strong>Langkah 4 dari 4 — Pantau hasil</strong>
+          <div style="font-size:12px; margin-top:4px;">Sesudah naskah dan visual dikirim dari langkah 3, status proses dan tautan preview draft akan muncul di sini. Artikel tetap draft; halaman ini tidak menerbitkannya.</div>
+        </section>
         <section class="studio-card">
           <div class="card-head">
-            <h3>Server Import Orchestrator</h3>
+            <h3>Status Import Artikel</h3>
             <button type="button" id="btn-start-new-article" class="btn-secondary btn-sm">Mulai Artikel Baru</button>
           </div>
 
@@ -492,7 +703,7 @@ export class BridgeUiManager {
             ` : ''}
           ` : `
             <div class="preview-placeholder">
-              Belum ada import job yang aktif. Kirim naskah dari tab Visual untuk memulai pemrosesan mandiri server.
+              Belum ada draft yang dikirim. Selesaikan langkah 1–3, lalu tekan tombol kirim di tab Gambar.
             </div>
           `}
         </section>
@@ -579,6 +790,12 @@ export class BridgeUiManager {
             this.brief.topic = sess.title || '';
             this.brief.focusKeyword = sess.focus_keyword || '';
             this.activePackage = sess.package || null;
+            const restoredValidation = this.activePackage
+              ? parseStructuredEditorialPackage(JSON.stringify(this.activePackage), this.productionId)
+              : null;
+            this.packageGatePassed = Boolean(restoredValidation?.isValid);
+            this.validationErrors = restoredValidation?.errors || [];
+            this.validationWarnings = restoredValidation?.warnings || [];
             this.visualSlots = sess.visual_slots || this.visualSlots;
             this.currentJob = sess.job || null;
             this.showToast('Sesi berhasil dimuat!');
@@ -718,6 +935,187 @@ export class BridgeUiManager {
     `;
   }
 
+  dataUrlToBlob(dataUrl) {
+    const [header, encoded] = String(dataUrl || '').split(',', 2);
+    const mime = header?.match(/^data:([^;]+)/)?.[1] || 'image/png';
+    if (!encoded) throw new Error('Gambar dari ChatGPT tidak memiliki data yang bisa dibaca.');
+    const binary = atob(encoded);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    return new Blob([bytes], { type: mime });
+  }
+
+  async uploadVisualBlob(index, blob, sourceLabel) {
+    const slot = this.visualSlots[index];
+    if (!slot) throw new Error('Slot gambar tidak ditemukan.');
+    if (!this.activePackage) throw new Error('Masukkan dan periksa naskah terlebih dahulu.');
+
+    if (!(blob instanceof Blob) || !String(blob.type || '').startsWith('image/')) throw new Error('Konten yang dipilih bukan gambar yang bisa dibaca.');
+    slot.candidate_blob = blob;
+    slot.candidate_source = sourceLabel;
+    slot.original_url = null;
+
+
+    slot.is_approved = true;
+    await saveSession({
+      production_id: this.productionId,
+      title: this.activePackage.title,
+      focus_keyword: this.activePackage.focus_keyword,
+      package: this.activePackage,
+      visual_slots: this.visualSlots
+    });
+    this.showToast(`Gambar ${slot.visual_id} sudah masuk ke slot. Lanjutkan ke gambar berikutnya.`, 'success');
+    this.switchTab('visual');
+  }
+
+  async sendToGeminiTab(tabId, message) {
+    let firstError = null;
+    try {
+      const response = await chrome.tabs.sendMessage(tabId, message);
+      if (response !== undefined) return response;
+    } catch (error) { firstError = error; }
+    if (!chrome.scripting?.executeScript) throw firstError || new Error('Gemini content script tidak merespons.');
+    await chrome.scripting.executeScript({ target: { tabId }, files: ['src/providers/gemini/content-script.js'] });
+    return chrome.tabs.sendMessage(tabId, message);
+  }
+
+  async sendPromptToProvider(prompt, provider, label = 'Prompt') {
+    const text = String(prompt || '').trim();
+    if (!text) throw new Error('Prompt belum tersedia. Siapkan prompt terlebih dahulu.');
+    const tabs = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+    const tab = tabs?.[0];
+    const isChatGpt = provider === 'chatgpt';
+    const matchesProvider = isChatGpt
+      ? String(tab?.url || '').startsWith('https://chatgpt.com/')
+      : String(tab?.url || '').startsWith('https://gemini.google.com/');
+    if (!tab?.id || !matchesProvider) {
+      throw new Error(`Buka tab percakapan ${isChatGpt ? 'ChatGPT' : 'Gemini'} yang ingin digunakan, lalu klik tombol ini lagi.`);
+    }
+    const request = {
+      provider: isChatGpt ? 'chatgpt' : 'gemini',
+      version: 1,
+      type: isChatGpt ? 'CHATGPT_PROVIDER_INSERT_PROMPT' : 'GEMINI_PROVIDER_INSERT_PROMPT',
+      prompt: text
+    };
+    const result = isChatGpt
+      ? await this.sendToChatGptTab(tab.id, request)
+      : await this.sendToGeminiTab(tab.id, request);
+    if (!result?.ok || result.submitted) {
+      const errorText = result?.error === 'COMPOSER_NOT_EMPTY'
+        ? 'Kolom AI masih berisi teks. Kosongkan dulu supaya teks yang ada tidak tertimpa.'
+        : result?.error === 'AUTH_REQUIRED'
+          ? `Kamu belum login ke ${isChatGpt ? 'ChatGPT' : 'Gemini'} di tab aktif.`
+          : result?.error === 'COMPOSER_UNAVAILABLE'
+            ? 'Kolom prompt AI belum ditemukan. Pastikan tab percakapan sudah terbuka.'
+            : result?.error || 'Prompt tidak berhasil dimasukkan ke kolom AI.';
+      throw new Error(errorText);
+    }
+    this.showToast(`${label} sudah masuk ke kolom ${isChatGpt ? 'ChatGPT' : 'Gemini'}; belum dikirim.`, 'success');
+  }
+
+  async sendVisualPromptToProvider(index, provider) {
+    const slot = this.visualSlots[index];
+    if (!slot) throw new Error('Slot gambar tidak ditemukan.');
+    await this.sendPromptToProvider(buildVisualPrompt(slot), provider, `Prompt ${slot.visual_id}`);
+  }
+
+  async sendArticlePromptToProvider(provider) {
+    const prompt = this.container.querySelector('#generated-prompt-text')?.value || '';
+    await this.sendPromptToProvider(prompt, provider, 'Prompt artikel');
+  }
+
+  async sendToChatGptTab(tabId, message) {
+    let firstError = null;
+    try {
+      const response = await chrome.tabs.sendMessage(tabId, message);
+      if (response !== undefined) return response;
+    } catch (error) { firstError = error; }
+    if (!chrome.scripting?.executeScript) throw firstError || new Error('ChatGPT content script tidak merespons.');
+    await chrome.scripting.executeScript({ target: { tabId }, files: ['src/providers/chatgpt/content-script.js'] });
+    return chrome.tabs.sendMessage(tabId, message);
+  }
+
+  async captureLatestChatGPTImage(index) {
+    const tabs = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+    const tab = tabs?.[0];
+    if (!tab?.id || !(String(tab.url || '').startsWith('https://chatgpt.com/') || String(tab.url || '').startsWith('blob:https://chatgpt.com/'))) {
+      throw new Error('Buka tab ChatGPT yang berisi gambar, lalu tekan Ambil dari ChatGPT.');
+    }
+    const captured = await this.sendToChatGptTab(tab.id, {
+      provider: 'chatgpt',
+      version: 1,
+      type: 'CHATGPT_PROVIDER_CAPTURE_LATEST'
+    });
+    if (!captured?.ok || !captured.data_url) {
+      throw new Error(captured?.error || 'Gambar terakhir ChatGPT belum bisa diambil.');
+    }
+    await this.uploadVisualBlob(index, this.dataUrlToBlob(captured.data_url), 'ChatGPT');
+  }
+
+  async pasteClipboardImage(index) {
+    if (!navigator.clipboard?.read) {
+      throw new Error('Clipboard belum bisa dibaca. Klik kanan gambar ChatGPT, pilih Copy image, lalu coba lagi.');
+    }
+    const items = await navigator.clipboard.read();
+    let imageBlob = null;
+    for (const item of items) {
+      const imageType = item.types.find(type => ['image/png', 'image/jpeg', 'image/webp'].includes(type));
+      if (imageType) {
+        imageBlob = await item.getType(imageType);
+        break;
+      }
+    }
+    if (!imageBlob) throw new Error('Belum ada gambar di clipboard. Klik kanan gambar ChatGPT lalu pilih Copy image.');
+    await this.uploadVisualBlob(index, imageBlob, 'clipboard');
+  }
+
+  async imageFromDrop(event) {
+    const transfer = event.dataTransfer;
+    const file = Array.from(transfer?.files || []).find(item => item.type?.startsWith('image/'))
+      || Array.from(transfer?.items || []).map(item => item.kind === 'file' ? item.getAsFile() : null).find(item => item?.type?.startsWith('image/'));
+    if (file) return file;
+    const html = transfer?.getData('text/html') || '';
+    const htmlSrc = html.match(/<img[^>]+src=["']([^"']+)["']/i)?.[1];
+    const raw = htmlSrc || transfer?.getData('text/uri-list')?.split(/\r?\n/).find(line => line && !line.startsWith('#')) || transfer?.getData('text/plain') || '';
+    if (!raw) throw new Error('Browser tidak memberikan data gambar. Klik kanan gambar ChatGPT → Copy image, lalu gunakan Tempel gambar.');
+    let url;
+    try { url = new URL(raw, 'https://chatgpt.com/'); } catch { throw new Error('Alamat gambar dari drag tidak valid.'); }
+    if (url.protocol === 'blob:') {
+      if (!raw.startsWith('blob:https://chatgpt.com/')) throw new Error('URL blob hanya didukung dari tab ChatGPT.');
+      const tabs = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+      const sourceTab = tabs?.[0];
+      if (!sourceTab?.id || !(String(sourceTab.url || '').startsWith('https://chatgpt.com/') || String(sourceTab.url || '').startsWith('blob:https://chatgpt.com/'))) {
+        throw new Error('Buka gambar atau percakapan sumber ChatGPT, lalu drag ulang ke slot.');
+      }
+      const captured = await this.sendToChatGptTab(sourceTab.id, {
+        provider: 'chatgpt', version: 1, type: 'CHATGPT_PROVIDER_FETCH_BLOB', source_url: url.href
+      });
+      if (!captured?.ok || !captured.data_url) throw new Error(`Gagal membaca blob gambar ChatGPT: ${captured?.error || 'respons kosong'}`);
+      return this.dataUrlToBlob(captured.data_url);
+    }
+    const allowed = url.protocol === 'https:' && (url.hostname === 'chatgpt.com' || url.hostname === 'googleusercontent.com' || url.hostname.endsWith('.googleusercontent.com'));
+    if (!allowed) throw new Error('Sumber drag harus gambar ChatGPT atau Google yang aman.');
+    const tabs = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+    const sourceTab = tabs?.[0];
+    if (!sourceTab?.id || !String(sourceTab.url || '').startsWith('https://chatgpt.com/')) {
+      throw new Error('Buka tab ChatGPT sumber gambar, lalu drag ulang ke slot.');
+    }
+    const fetched = await chrome.runtime.sendMessage({
+      id: crypto.randomUUID(),
+      provider: 'chatgpt',
+      type: 'CHATGPT_FETCH_IMAGE_BYTES',
+      version: 1,
+      tabId: sourceTab.id,
+      src: url.href
+    });
+    if (!fetched?.ok || !fetched.data_url) {
+      throw new Error(fetched?.error === 'IMAGE_HOST_NOT_PERMITTED'
+        ? `Host gambar ${fetched.host} belum diizinkan extension. Salin gambar lalu gunakan Tempel gambar.`
+        : `Gagal mengambil gambar dari browser: ${fetched?.error || 'respons kosong'}`);
+    }
+    return this.dataUrlToBlob(fetched.data_url);
+  }
+
   // -------------------------------------------------------------------
   // EVENT BINDINGS
   // -------------------------------------------------------------------
@@ -792,16 +1190,21 @@ export class BridgeUiManager {
         if (!this.brief.topic && !this.brief.focusKeyword) {
           return alert('Topik atau Focus Keyword wajib diisi.');
         }
+        if (!this.brief.categoryId) return alert('Pilih kategori artikel terlebih dahulu.');
 
         const promptText = buildArticlePrompt({
           topic: this.brief.topic,
           focusKeyword: this.brief.focusKeyword,
           angle: this.brief.angle,
           customAngleNotes: this.brief.customAngleNotes,
-          referenceUrls: this.brief.referenceUrls.split('\n').filter(Boolean),
+          secondaryKeywords: this.brief.secondaryKeywords.split(/\n|,/).map(value => value.trim()).filter(Boolean),
+          referenceUrls: this.brief.referenceUrls.split('\n').map(value => value.trim()).filter(Boolean),
+          referenceText: this.brief.referenceText,
           targetAudience: this.brief.targetAudience,
-          category: this.brief.category,
-          productionId: this.productionId
+          category: LOKA_CATEGORIES.find(c => c.id === Number(this.brief.categoryId))?.name ?? '',
+          categoryId: this.brief.categoryId,
+          productionId: this.productionId,
+          editorialContext: this.editorialContext
         });
 
         const drawer = this.container.querySelector('#prompt-preview-drawer');
@@ -809,9 +1212,25 @@ export class BridgeUiManager {
         if (drawer && textarea) {
           textarea.value = promptText;
           drawer.style.display = 'block';
-          navigator.clipboard.writeText(promptText);
-          this.showToast('⚡ Prompt berhasil disusun dan disalin ke clipboard!', 'success');
+          this.showToast('Prompt artikel siap. Pilih ChatGPT atau Gemini untuk memasukkannya ke kolom AI.', 'success');
         }
+      });
+
+      this.container.querySelectorAll('.btn-send-article-prompt').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const provider = btn.dataset.provider;
+          const label = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Memasukkan...';
+          try {
+            await this.sendArticlePromptToProvider(provider);
+          } catch (err) {
+            this.showToast(`Gagal memasukkan prompt artikel: ${err.message}`, 'warning');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = label;
+          }
+        });
       });
 
       this.container.querySelector('#btn-close-prompt-drawer')?.addEventListener('click', () => {
@@ -842,7 +1261,21 @@ export class BridgeUiManager {
         if (!raw.trim()) return alert('Tempel output dari ChatGPT/Gemini terlebih dahulu.');
 
         const parseResult = parseStructuredEditorialPackage(raw, this.productionId);
+        if (parseResult.pkg && this.brief.categoryId) {
+          // The selected editorial category is authoritative; ignore a model's accidental category drift.
+          parseResult.pkg.category_id = Number(this.brief.categoryId);
+        }
         this.activePackage = parseResult.pkg;
+        this.packageGatePassed = Boolean(parseResult.isValid);
+        if (this.activePackage?.visual_slots?.length) {
+          this.visualSlots = this.activePackage.visual_slots.map((slot, index) => ({
+            ...slot,
+            visual_id: slot.visual_id ?? (index === 0 ? 'cover_hero' : `inline_${index}`),
+            role: slot.role || (index === 0 ? 'cover_hero' : 'inline'),
+            is_approved: Boolean(slot.is_approved),
+            original_url: slot.original_url || null
+          }));
+        }
         this.validationErrors = parseResult.errors || [];
         this.validationWarnings = parseResult.warnings || [];
 
@@ -866,9 +1299,9 @@ export class BridgeUiManager {
       });
 
       smartRepairBtn?.addEventListener('click', () => {
-        const repairPrompt = buildSmartRepairPrompt(this.validationErrors, [], this.activePackage || {});
+        const repairPrompt = buildSmartRepairPrompt([...this.validationErrors, ...this.validationWarnings], [], this.activePackage || {}, this.editorialContext);
         navigator.clipboard.writeText(repairPrompt);
-        this.showToast('🛠️ Prompt Smart Repair disalin! Kirimkan ke AI untuk perbaikan terarah.', 'info');
+        this.showToast('🛠️ Prompt perbaikan disalin! Kirimkan ke AI untuk menindaklanjuti catatan redaksi.', 'info');
       });
 
       this.container.querySelector('#btn-goto-visual')?.addEventListener('click', () => {
@@ -898,45 +1331,74 @@ export class BridgeUiManager {
         });
       });
 
-      // Copy slot prompt
-      this.container.querySelectorAll('.btn-copy-slot-prompt').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.index);
-          const slot = this.visualSlots[idx];
-          if (slot) {
-            const prompt = buildVisualPrompt(slot);
-            navigator.clipboard.writeText(prompt);
-            this.showToast(`Prompt ${slot.visual_id} disalin!`, 'info');
+      // Fill the chosen provider's composer without submitting the prompt
+      this.container.querySelectorAll('.btn-send-slot-prompt').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const index = Number(btn.dataset.index);
+          const provider = btn.dataset.provider;
+          const label = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Memasukkan...';
+          try {
+            await this.sendVisualPromptToProvider(index, provider);
+          } catch (err) {
+            this.showToast(`Gagal memasukkan prompt: ${err.message}`, 'warning');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = label;
           }
         });
       });
 
-      // Upload file trigger
-      this.container.querySelectorAll('.btn-upload-slot').forEach(btn => {
+      // Copy the prompt for this specific visual slot
+      this.container.querySelectorAll('.btn-copy-slot-prompt').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.index);
-          const fileInput = this.container.querySelector(`.slot-file-input[data-index="${idx}"]`);
-          fileInput?.click();
+          const slot = this.visualSlots[idx];
+          if (!slot) return;
+          navigator.clipboard.writeText(buildVisualPrompt(slot));
+          this.showToast(`Prompt ${slot.visual_id} disalin.`, 'info');
         });
       });
 
-      // Handle file selection & upload to RancangLoka media ingress
-      this.container.querySelectorAll('.slot-file-input').forEach(inp => {
-        inp.addEventListener('change', async () => {
-          const idx = Number(inp.dataset.index);
-          const slot = this.visualSlots[idx];
-          const file = inp.files?.[0];
-          if (!file || !slot) return;
-
-          this.showToast(`Mengunggah ${slot.visual_id}...`, 'info');
+      // Fetch the latest assistant image from the active ChatGPT tab
+      this.container.querySelectorAll('.btn-fetch-slot-image').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
           try {
-            const res = await this.api.uploadAsset(file, slot.visual_id, slot.role, slot.alt_text, slot.caption);
-            slot.original_url = res.public_url;
-            slot.is_approved = true;
-            this.showToast(`✓ ${slot.visual_id} berhasil diunggah ke media ingress!`, 'success');
-            this.switchTab('visual');
+            await this.captureLatestChatGPTImage(Number(btn.dataset.index));
           } catch (err) {
-            alert(`Gagal unggah: ${err.message}`);
+            this.showToast(`Gagal mengambil gambar: ${err.message}`, 'warning');
+            btn.disabled = false;
+          }
+        });
+      });
+
+      // Paste a copied ChatGPT image directly into the selected visual slot
+      this.container.querySelectorAll('.btn-paste-slot-image').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          try {
+            await this.pasteClipboardImage(Number(btn.dataset.index));
+          } catch (err) {
+            this.showToast(`Gagal menempel gambar: ${err.message}`, 'warning');
+            btn.disabled = false;
+          }
+        });
+      });
+
+      this.container.querySelectorAll('.slot-preview-box').forEach(box => {
+        box.addEventListener('dragover', event => { event.preventDefault(); box.classList.add('slot-drop-active'); });
+        box.addEventListener('dragleave', () => box.classList.remove('slot-drop-active'));
+        box.addEventListener('drop', async event => {
+          event.preventDefault();
+          box.classList.remove('slot-drop-active');
+          const index = Number(box.dataset.index);
+          try {
+            const blob = await this.imageFromDrop(event);
+            await this.uploadVisualBlob(index, blob, 'drag-and-drop');
+          } catch (err) {
+            this.showToast(`Gagal memasukkan gambar: ${err.message}`, 'warning');
           }
         });
       });
@@ -958,7 +1420,20 @@ export class BridgeUiManager {
         this.showToast('Mengirimkan draf ke Server Orchestrator...', 'info');
 
         try {
-          const submitRes = await this.api.submitImportJob(this.activePackage);
+          const pending = this.visualSlots.filter(slot => slot.candidate_blob instanceof Blob && !slot.original_url);
+          for (let i = 0; i < pending.length; i += 1) {
+            const slot = pending[i];
+            this.showToast(`Mengunggah gambar ${i + 1}/${pending.length}: ${slot.visual_id}...`, 'info');
+            const uploaded = await this.api.uploadAsset(slot.candidate_blob, slot.visual_id, slot.role, slot.alt_text, slot.caption);
+            if (!uploaded?.public_url) throw new Error(`Server tidak mengembalikan URL untuk ${slot.visual_id}.`);
+            slot.original_url = uploaded.public_url;
+            await saveSession({ production_id: this.productionId, title: this.activePackage.title, focus_keyword: this.activePackage.focus_keyword, package: this.activePackage, visual_slots: this.visualSlots });
+          }
+          const payload = { ...this.activePackage, visual_slots: this.visualSlots.map(slot => {
+            const { candidate_blob, candidate_source, ...cleanSlot } = slot;
+            return cleanSlot;
+          }) };
+          const submitRes = await this.api.submitImportJob(payload);
           this.currentJob = submitRes.job;
 
           // Record notification
@@ -1002,7 +1477,8 @@ export class BridgeUiManager {
           referenceUrls: '',
           referenceText: '',
           targetAudience: 'Pemilik rumah tinggal tropis di Indonesia',
-          category: 'Material & Struktur',
+          category: '',
+          categoryId: 0,
           provider: 'chatgpt_plus',
           scheduleDate: '',
           scheduleTime: '10:00'
@@ -1034,10 +1510,14 @@ export class BridgeUiManager {
 
   syncBriefInputs() {
     this.brief.topic = this.container.querySelector('#brief-topic')?.value || '';
+    this.brief.categoryId = Number(this.container.querySelector('#brief-category')?.value || 0);
+    this.brief.category = LOKA_CATEGORIES.find(c => c.id === this.brief.categoryId)?.name || '';
     this.brief.focusKeyword = this.container.querySelector('#brief-keyword')?.value || '';
+    this.brief.secondaryKeywords = this.container.querySelector('#brief-secondary-keywords')?.value || '';
     this.brief.angle = this.container.querySelector('#brief-angle')?.value || 'Problem Solving';
     this.brief.customAngleNotes = this.container.querySelector('#brief-custom-angle')?.value || '';
     this.brief.referenceUrls = this.container.querySelector('#brief-ref-urls')?.value || '';
+    this.brief.referenceText = this.container.querySelector('#brief-reference-text')?.value || '';
     this.brief.provider = this.container.querySelector('#brief-provider')?.value || 'chatgpt_plus';
   }
 

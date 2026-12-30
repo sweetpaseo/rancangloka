@@ -1,0 +1,47 @@
+{
+  "knowledge_version": "RANCANGLOKA_EDITORIAL_KNOWLEDGE_V1",
+  "total_score": 100,
+  "decision": "HUMAN_WRITING_PASS",
+  "passed": true,
+  "dimensions": {
+    "sentence_rhythm": 20,
+    "specificity_detail": 15,
+    "contextual_relevance": 15,
+    "editorial_voice": 15,
+    "non_template_structure": 10,
+    "evidence_integration": 10,
+    "reader_perspective": 10,
+    "conclusion_originality": 5
+  },
+  "issues": [],
+  "strong_areas": [
+    "Pembuka langsung menyentuh konteks spesifik pembaca rumah",
+    "Alur antar-paragraf mengalir alami tanpa ketergantungan frasa transisi klise",
+    "Variasi panjang kalimat dinamis dan berirama hidup",
+    "Struktur bagian bervariasi secara proporsional sesuai kebutuhan penjelasan",
+    "Bahasa mengalir asli dalam bahasa Indonesia tanpa struktur terjemahan kaku",
+    "Kontekstual kuat terhadap kondisi tropis Indonesia (tropis, kelembapan, terik, ventilasi silang)",
+    "Terminologi teknis konsisten sesuai standar kanonikal RancangLoka",
+    "Integrasi dasar klaim teknis, prinsip fisika arsitektur, atau rujukan standar terjalin rapi"
+  ],
+  "evaluated_by": "editorial_qa_primary",
+  "evaluated_at": "2026-10-07T00:56:24.862Z",
+  "attempt_count": 0,
+  "max_attempts": 2,
+  "rewrite_brief": null,
+  "article_intent": "PROBLEM_SOLVING",
+  "article_intent_profile": {
+    "primary_intent": "PROBLEM_SOLVING",
+    "secondary_intents": [
+      "EXPLANATORY",
+      "COMPARISON"
+    ],
+    "confidence": "HIGH",
+    "reasons": [
+      "Subjudul mengandung pola pembandingan material/opsi",
+      "Judul membingkai masalah atau solusi perbaikan",
+      "Subjudul membahas diagnosis atau solusi masalah",
+      "Subjudul memuat struktur analisis atau prinsip teknis"
+    ]
+  }
+}

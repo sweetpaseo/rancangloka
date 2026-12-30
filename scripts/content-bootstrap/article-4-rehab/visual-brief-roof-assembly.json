@@ -1,0 +1,23 @@
+{
+  "visual_brief_id": "brief_art4_roof_section_v1",
+  "article_id": 4,
+  "canonical_slug": "perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis",
+  "content_section": "4. Beban Mati Struktural & 2. Kinerja Termal",
+  "visual_class": "STRUCTURAL_ASSEMBLY_COMPARISON",
+  "visual_goal": "Menjelaskan perbandingan potongan melintang teknis antara sistem atap genteng beton (kiri) dan sistem atap metal berinsulasi (kanan) di iklim tropis Indonesia",
+  "visual_truth_label": "EDITORIAL_CONCEPT_VISUAL",
+  "assigned_operator": "budi_lokamedia_worker_primary",
+  "technical_truth_to_preserve": [
+    "Genteng beton digambarkan pada sudut kemiringan lebih curam (25°-30°) dengan susunan reng bertingkat dan panah radiasi panas malam hari menuju loteng",
+    "Atap metal digambarkan pada sudut kemiringan lebih landai (3°-5°) dengan lembaran menerus, lapisan penahan radiasi aluminium foil, dan lapisan peredam insulasi",
+    "Perbandingan dimensi kuda-kuda dan beban mati (genteng beton lebih tebal dan masif, atap metal lebih ramping)",
+    "Dilarang memberi label foto lapangan nyata atau pengujian fisik tanpa bukti (wajib berlabel diagram konseptual editorial)"
+  ],
+  "misrepresentation_risks": [
+    "Jangan menggambarkan atap metal tanpa lapisan insulasi sebagai solusi sejuk",
+    "Jangan menggambarkan genteng beton pada kemiringan terlalu landai tanpa peringatan tempias air",
+    "Jangan menampilkan sambungan baut menembus permukaan pada sistem standing seam"
+  ],
+  "caption_intent": "Perbandingan potongan melintang sistem penutup atap genteng beton vs atap metal berinsulasi: perhatikan perbedaan sudut kemiringan, beban rangka penopang, dan penempatan lapisan penahan panas di iklim tropis.",
+  "alt_text_intent": "Diagram teknis potongan melintang atap rumah tropis membandingkan susunan genteng beton pada sudut curam dengan atap metal berinsulasi aluminium foil pada sudut landai."
+}

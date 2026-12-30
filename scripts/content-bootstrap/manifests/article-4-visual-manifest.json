@@ -1,0 +1,93 @@
+{
+  "manifest_version": "2.2.0",
+  "article_id": 4,
+  "article_slug": "perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis",
+  "approved_manuscript_sha256": "849251221a986701da4cf681e3f8ff2d08b04833115c7f6a661f59699808e257",
+  "content_hash": "849251221a986701da4cf681e3f8ff2d08b04833115c7f6a661f59699808e257",
+  "editorial_status": "LOCKED_AND_APPROVED",
+  "inline_visuals_status": "LOCKED_AND_APPROVED",
+  "cover_image_status": "LOCKED_AND_APPROVED",
+  "owner_cover_approval": "APPROVED",
+  "overall_visual_status": "LOCKED_AND_APPROVED",
+  "visual_items": [
+    {
+      "visual_id": "vis-art4-00-featured-cover",
+      "slot_key": "featured",
+      "role": "featured",
+      "asset_id": "ast_ef702415bb6c84ebc26d9647",
+      "media_type": "photograph",
+      "storytelling_class": "EDITORIAL_HERO",
+      "priority": "essential",
+      "placement": {
+        "position": "featured_hero_cover",
+        "target": "article_header"
+      },
+      "visual_purpose": "Foto fasad arsitektur editorial hunian tropis kontemporer yang memperlihatkan perpaduan realistis dua sistem atap berbeda pada sayap bangunan terpisah: atap genteng beton modular abu-abu arang pada sayap utama dan atap metal lembaran berusuk pada sayap samping.",
+      "caption": "Penerapan material atap pada hunian tropis kontemporer: genteng beton pada sayap utama memberikan massa termal dan peredam suara alami, berdampingan dengan atap metal lembaran berusuk pada sayap samping yang berbobot ringan.",
+      "alt_text": "Fasad hunian tropis kontemporer dua lantai memperlihatkan kombinasi atap genteng beton modular abu-abu arang pada sayap utama dan atap metal berusuk trapesium pada sayap samping",
+      "content_sha256": "ef702415bb6c84ebc26d9647a282385d241e161f45074287d46db6648bc1af79",
+      "filename": "ef702415bb6c84ebc26d9647a282385d241e161f45074287d46db6648bc1af79.webp",
+      "local_path": "public/media/images/ef702415bb6c84ebc26d9647a282385d241e161f45074287d46db6648bc1af79.webp",
+      "aspect_ratio": "16:9",
+      "width": 1200,
+      "height": 675,
+      "mime_type": "image/webp",
+      "size_bytes": 232596,
+      "review_status": "APPROVED",
+      "editorial_approval": "APPROVED"
+    },
+    {
+      "visual_id": "vis-art4-01-metal-vs-beton-comparison",
+      "slot_key": "inline_material_comparison_1",
+      "role": "inline",
+      "asset_id": "ast_2e821e348c9d8e1299606216",
+      "media_type": "photograph",
+      "storytelling_class": "COMPARATIVE_VISUAL",
+      "priority": "essential",
+      "placement": {
+        "target_heading_text": "1. Perbedaan Mendasar Bentuk Fisik dan Pemasangannya",
+        "position": "after_paragraph_containing",
+        "paragraph_anchor_phrase": "Perbedaan bentuk fisik ini—kepingan modular yang bertumpuk versus lembaran panjang menerus"
+      },
+      "visual_purpose": "Perbandingan visual nyata antara kepingan genteng beton modular tebal dan lembaran atap metal berprofil gelombang pada meja kerja bahan bangunan untuk memperjelas perbedaan fisik dan profil di bawah cahaya alami tropis.",
+      "caption": "Perbandingan fisik material penutup atap: kepingan genteng beton modular tebal (kiri) versus lembaran atap metal berprofil gelombang tipis (kanan) berdampingan di bawah cahaya alami tropis.",
+      "alt_text": "Perbandingan material kepingan genteng beton tebal modular dan lembaran atap metal bergelombang berdampingan di atas meja kerja kayu",
+      "content_sha256": "2e821e348c9d8e12996062169ed4f69cc0a6ab07ec142c0884c2a609bbbb42a9",
+      "filename": "2e821e348c9d8e12996062169ed4f69cc0a6ab07ec142c0884c2a609bbbb42a9.webp",
+      "local_path": "public/media/images/2e821e348c9d8e12996062169ed4f69cc0a6ab07ec142c0884c2a609bbbb42a9.webp",
+      "aspect_ratio": "16:9",
+      "width": 1200,
+      "height": 675,
+      "mime_type": "image/webp",
+      "size_bytes": 123900,
+      "review_status": "APPROVED",
+      "editorial_approval": "APPROVED"
+    },
+    {
+      "visual_id": "vis-art4-02-thermal-dynamics",
+      "slot_key": "inline_concept_diagram_1",
+      "role": "inline",
+      "asset_id": "ast_4ba662b1a2f24cea20cefb6c",
+      "media_type": "annotated_illustration",
+      "storytelling_class": "COMPARATIVE_VISUAL",
+      "priority": "essential",
+      "placement": {
+        "target_heading_text": "2. Kinerja Termal: Sifat Bahan vs Kenyamanan Nyata di Rumah",
+        "position": "after_heading"
+      },
+      "visual_purpose": "Ilustrasi potongan arsitektur menjelaskan dinamika termal rakitan atap tropis: perbedaan kapasitas simpan panas (thermal lag) genteng beton versus aliran pembuangan panas konveksi celah berventilasi atap metal.",
+      "caption": "Karakter termal rakitan atap tropis: Genteng beton menyerap radiasi siang bertahap dan menahan panas di dalam massa genteng (thermal lag), sedangkan atap metal lekas melepas panas permukaan namun mengandalkan celah ventilasi udara untuk membuang hawa panas sebelum menyentuh plafon.",
+      "alt_text": "Ilustrasi potongan arsitektur perbandingan dinamika perpindahan panas rakitan atap genteng beton dengan massa termal tebal versus atap metal tipis dengan celah udara berventilasi",
+      "content_sha256": "4ba662b1a2f24cea20cefb6c0abd867f5e3e461cd5716aa8134685e9202047f7",
+      "filename": "4ba662b1a2f24cea20cefb6c0abd867f5e3e461cd5716aa8134685e9202047f7.webp",
+      "local_path": "public/media/images/4ba662b1a2f24cea20cefb6c0abd867f5e3e461cd5716aa8134685e9202047f7.webp",
+      "aspect_ratio": "16:9",
+      "width": 1200,
+      "height": 675,
+      "mime_type": "image/webp",
+      "size_bytes": 86608,
+      "review_status": "APPROVED",
+      "editorial_approval": "APPROVED"
+    }
+  ]
+}

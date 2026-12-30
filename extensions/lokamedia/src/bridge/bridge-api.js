@@ -1,29 +1,59 @@
 /**
  * LokaBridge API Client Module
  * File: extensions/lokamedia/src/bridge/bridge-api.js
- * 
+ *
  * Handles authenticated communication with RancangLoka Shared Editorial Gateway
  * and LokaBridge Studio Import Orchestrator.
  */
+import { detectEnvironment } from '../constants.js';
 
 export class BridgeApiClient {
-  constructor({ baseUrl, deviceToken, environment = 'local', fetchImpl = globalThis.fetch } = {}) {
+  constructor({ baseUrl, deviceToken, environment = null, fetchImpl = globalThis.fetch } = {}) {
     this.baseUrl = String(baseUrl ?? '').replace(/\/+$/, '');
-    this.deviceToken = deviceToken;
-    this.environment = environment;
+    this.deviceToken = String(deviceToken ?? '').trim();
+    this.environment = environment ? String(environment).toLowerCase() : detectEnvironment(this.baseUrl);
     this.fetchImpl = fetchImpl;
+  }
+
+  assertEnvironmentConsistency() {
+    const detected = detectEnvironment(this.baseUrl);
+    if (this.environment !== detected) {
+      const error = new Error(`ENVIRONMENT_URL_MISMATCH: configured '${this.environment}' but target '${this.baseUrl}' resolves to '${detected}'`);
+      error.code = 'ENVIRONMENT_URL_MISMATCH';
+      error.status = 400;
+      throw error;
+    }
+  }
+
+  authHeaders() {
+    if (this.deviceToken) {
+      return { Authorization: `Bearer ${this.deviceToken}` };
+    }
+
+    if (this.environment === 'local') {
+      return {
+        'X-RL-Dev-Mode': 'tokenless',
+        'X-RL-Device-Id': 'dev_local_tokenless'
+      };
+    }
+
+    const error = new Error('DEVICE_TOKEN_REQUIRED: pilih token perangkat untuk environment staging/production.');
+    error.code = 'DEVICE_TOKEN_REQUIRED';
+    error.status = 401;
+    throw error;
   }
 
   headers(extra = {}) {
     return {
       'Content-Type': 'application/json',
       'X-LokaBridge-Version': '1.1.0',
-      ...(this.deviceToken ? { Authorization: `Bearer ${this.deviceToken}` } : { 'X-RL-Dev-Mode': 'tokenless', 'X-RL-Device-Id': 'dev_local_tokenless' }),
+      ...this.authHeaders(),
       ...extra
     };
   }
 
   async request(path, options = {}) {
+    this.assertEnvironmentConsistency();
     const url = `${this.baseUrl}${path}`;
     const customHeaders = options.headers || {};
     const isFormData = typeof globalThis.FormData !== 'undefined' && options.body instanceof globalThis.FormData;
@@ -31,15 +61,25 @@ export class BridgeApiClient {
     const reqHeaders = isFormData
       ? {
           'X-LokaBridge-Version': '1.1.0',
-          ...(this.deviceToken ? { Authorization: `Bearer ${this.deviceToken}` } : { 'X-RL-Dev-Mode': 'tokenless', 'X-RL-Device-Id': 'dev_local_tokenless' }),
+          ...this.authHeaders(),
           ...customHeaders
         }
       : this.headers(customHeaders);
 
-    const res = await this.fetchImpl(url, {
-      ...options,
-      headers: reqHeaders
-    });
+    // Window.fetch requires its native global receiver; calling it as this.fetchImpl()
+    // binds `this` to the API client and throws "Illegal invocation" in Chrome.
+    let res;
+    try {
+      res = await this.fetchImpl.call(globalThis, url, {
+        ...options,
+        headers: reqHeaders
+      });
+    } catch (cause) {
+      const err = new Error(`Koneksi gagal saat meminta ${path}. Periksa URL Gateway, koneksi, dan izin CORS. Detail: ${cause?.message || 'network error'}`);
+      err.code = 'BRIDGE_NETWORK_ERROR';
+      err.cause = cause;
+      throw err;
+    }
 
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {

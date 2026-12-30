@@ -58,8 +58,14 @@ function validateAndNormalizeJsonPackage(json, defaultProductionId) {
   if (!title) {
     errors.push("Field 'title' tidak boleh kosong.");
     missingFields.push('title');
-  } else if (title.length < 40 || title.length > 65) {
-    errors.push(`Panjang judul (${title.length} karakter) melanggar batas kanonikal SEO (40–65 karakter).`);
+  } else if (!/\?\s*$/.test(title)) {
+    errors.push('Judul wajib berupa pertanyaan pembaca yang alami dan diakhiri tanda tanya.');
+  }
+
+  const firstBodyHeading = contentMd.match(/^#{1,2}\s+([^\n]+)\s*$/);
+  const normalizeHeading = value => value.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim();
+  if (firstBodyHeading && normalizeHeading(firstBodyHeading[1]) === normalizeHeading(title)) {
+    errors.push('content_md diawali judul yang sudah tampil dari field title; hapus heading duplikat dan mulai dari paragraf pembuka.');
   }
 
   if (!focusKeyword) {
@@ -71,17 +77,8 @@ function validateAndNormalizeJsonPackage(json, defaultProductionId) {
     errors.push("Field 'content_md' tidak boleh kosong.");
     missingFields.push('content_md');
   } else {
-    // Word count
-    const words = contentMd.split(/\s+/).filter(Boolean).length;
-    if (words < 700) {
-      errors.push(`Panjang naskah (${words} kata) kurang dari syarat minimal 700 kata.`);
-    }
-
-    // Subheadings
-    const h2Count = (contentMd.match(/^##\s+/gm) || []).length;
-    if (h2Count < 3) {
-      errors.push(`Jumlah subbab H2 (${h2Count}) kurang dari batas minimal 3 subbab.`);
-    }
+    // Check editorial completeness by intent; material comparisons also have a minimum-depth floor.
+    // Heading counts remain flexible so the model does not pad the article.
 
     // Keyword in first & last sentence check (ED-SEO-01)
     if (focusKeyword) {
@@ -117,6 +114,55 @@ function validateAndNormalizeJsonPackage(json, defaultProductionId) {
     }
   }
 
+  if (contentMd) {
+    const articleBody = contentMd
+      .replace(/^#{1,6}\s+.*$/gm, '')
+      .replace(/```[\s\S]*?```/g, '')
+      .replace(/!\[.*?\]\(.*?\)/g, ' ')
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/<[^>]+>/g, ' ')
+      .trim();
+    const articleWordCount = articleBody.split(/\s+/).filter(Boolean).length;
+    const comparisonAngle = /comparison|perbandingan/i.test(String(json.editorial_angle || ''));
+
+    if (comparisonAngle && articleWordCount < 1200) {
+      errors.push(`Artikel perbandingan baru sekitar ${articleWordCount} kata; Gate A meminta minimal 1.200 kata isi yang substantif. Perluas analisis dan skenario keputusan, bukan pengulangan.`);
+    }
+    const absoluteMatches = [...articleBody.matchAll(/\b(?:sama sekali|selalu|pasti|mustahil|tidak mungkin|tidak akan pernah|sepenuhnya)\b/gi)];
+    const unqualifiedAbsoluteMatches = absoluteMatches.filter(match => {
+      const prior = articleBody.slice(Math.max(0, match.index - 140), match.index);
+      const sentencePrefix = prior.slice(Math.max(prior.lastIndexOf('.'), prior.lastIndexOf('?'), prior.lastIndexOf('!'), prior.lastIndexOf('\n')) + 1);
+      const warnsAgainstAssumption = /\b(?:jangan|hindari)\b[\s\S]{0,90}\b(?:menganggap|beranggapan|menyimpulkan|mengasumsikan)\b[\s\S]{0,45}$/i.test(sentencePrefix);
+      const explicitlyDeniesCertainty = /\b(?:tidak|bukan|belum)\s+(?:selalu|pasti)\b/i.test(sentencePrefix + match[0]);
+      const deniesInference = /\b(?:tidak|bukan|belum)\b[\s\S]{0,60}\b(?:bisa|dapat)\s+(?:menyimpulkan|menganggap|beranggapan|mengasumsikan)\b[\s\S]{0,45}$/i.test(sentencePrefix);
+      return !(warnsAgainstAssumption || explicitlyDeniesCertainty || deniesInference);
+    });
+    if (unqualifiedAbsoluteMatches.length > 0) {
+      errors.push('Naskah memuat ungkapan mutlak yang perlu diverifikasi. Periksa konteks dan sumber setiap klaim; jika tidak didukung, tulis ulang dengan batasan yang akurat.');
+    }
+    if (/pada akhirnya|mahkota juara|benteng pertahanan|jawabannya tidak sesederhana itu|sekilas(?:,|\s)/i.test(articleBody)) {
+      errors.push('Naskah memakai klise atau hiperbola yang bertentangan dengan gaya percakapan RancangLoka. Tulis ulang dengan kata sehari-hari dan penjelasan langsung.');
+    }
+    if (/\b(?:Anda|nggak|gak|enggak)\b/i.test(articleBody)) {
+      errors.push('Naskah melanggar Owner Lexicon. Gunakan sapaan “kamu” serta bentuk negasi “tidak/bukan”.');
+    }
+    if (!articleBody.includes('?')) {
+      errors.push('Badan artikel belum menunjukkan intonasi percakapan. Tambahkan setidaknya satu pertanyaan pembaca yang dijawab secara alami; jangan menambahkan tanda tanya secara dekoratif.');
+    }
+    const formalPhrases = articleBody.match(/\b(?:durabilitas|fluktuasi suhu|karakter fisik|karakteristik|konsekuensi|secara mendasar|pada dasarnya|di sisi lain|sebaliknya|oleh karena itu|dengan demikian|memegang peran|ketahanan alami|optimal|dipengaruhi oleh)\b/gi) || [];
+    if (formalPhrases.length >= 6) {
+      errors.push('Gate A gaya bahasa: diksi formal atau transisi template muncul berulang. Revisi agar terdengar seperti percakapan santai RancangLoka, dengan kata sehari-hari dan transisi yang bervariasi; pertahankan akurasi.');
+    } else if (formalPhrases.length >= 4) {
+      warnings.push('Diksi formal atau transisi template mulai berulang. Tulis ulang bagian terkait dengan kata sehari-hari dan alur yang terasa seperti percakapan; pertahankan akurasi.');
+    }
+    const proseSentences = articleBody.split(/(?<=[.!?])\s+/).filter(s => s.trim().split(/\s+/).length >= 8);
+    const avgSentenceWords = proseSentences.length
+      ? proseSentences.reduce((sum, s) => sum + s.trim().split(/\s+/).length, 0) / proseSentences.length
+      : 0;
+    if (avgSentenceWords > 30) {
+      warnings.push('Rata-rata kalimat terlalu panjang. Pecah hanya saat ada jeda gagasan yang alami, lalu variasikan ritme agar nyaman dibaca keras.');
+    }
+  }
   // Visual slots normalization
   const visualSlots = Array.isArray(json.visual_slots) && json.visual_slots.length > 0
     ? json.visual_slots.map((s, idx) => ({
@@ -150,6 +196,39 @@ function validateAndNormalizeJsonPackage(json, defaultProductionId) {
           alt_text: `Detail ${focusKeyword}`,
           caption: `Detail visual pendukung ${focusKeyword}.`,
           generation_prompt: `Close up detail of ${focusKeyword}, crisp texture, natural light.`,
+          original_url: null,
+          is_approved: false
+        },
+        {
+          visual_id: 'inline_2',
+          role: 'inline',
+          placement_anchor: '## 2.',
+          target_dimensions: '16:9',
+          alt_text: `Penerapan ${focusKeyword} pada area utama.`,
+          caption: `Contoh penerapan ${focusKeyword}.`,
+          generation_prompt: `Photorealistic Indonesian home showing ${focusKeyword} in use, natural light.`,
+          original_url: null,
+          is_approved: false
+        },
+        {
+          visual_id: 'inline_3',
+          role: 'inline',
+          placement_anchor: '## 3.',
+          target_dimensions: '16:9',
+          alt_text: `Detail tambahan ${focusKeyword}.`,
+          caption: `Detail lain yang membantu menjelaskan ${focusKeyword}.`,
+          generation_prompt: `Photorealistic explanatory view of ${focusKeyword} in an Indonesian home, natural light.`,
+          original_url: null,
+          is_approved: false
+        },
+        {
+          visual_id: 'object_first',
+          role: 'object_first',
+          placement_anchor: 'Bagian yang membahas objek utama',
+          target_dimensions: '16:9',
+          alt_text: `Foto objek nyata terkait ${focusKeyword}.`,
+          caption: `Objek utama yang dibahas dalam artikel.`,
+          generation_prompt: `Photorealistic close-up of the real object or material discussed: ${focusKeyword}, accurate visible texture, no text.`,
           original_url: null,
           is_approved: false
         }

@@ -1,0 +1,154 @@
+[
+  {
+    "timestamp": "2026-10-06T05:31:55.166Z",
+    "staff_id": "pipeline_supervisor",
+    "stage": "TOPIC_ACCEPTED",
+    "summary": "Topik editorial diterima: \"Kamar Mandi Tetap Lembap Meski Sudah Pakai Exhaust Fan: Kapasitas Fan, Jalur Udara Masuk, Durasi Operasi, atau Sumber Uap?\" (Keluarga: problem_solver)"
+  },
+  {
+    "timestamp": "2026-10-06T05:31:55.167Z",
+    "staff_id": "pipeline_supervisor",
+    "stage": "VISITOR_CONTEXT_GENERATED",
+    "summary": "Dynamic Visitor Pain berhasil disusun",
+    "data": {
+      "topic": "Kamar Mandi Tetap Lembap Meski Sudah Pakai Exhaust Fan: Kapasitas Fan, Jalur Udara Masuk, Durasi Operasi, atau Sumber Uap?",
+      "content_family": "problem_solver",
+      "primary_context": "CTX-02-DECISION-FORK",
+      "opening_angle": "DECISION_FORK",
+      "narrative_signature": "DECISION > TRADEOFF > QUESTION"
+    }
+  },
+  {
+    "timestamp": "2026-10-06T05:31:55.168Z",
+    "staff_id": "pipeline_supervisor",
+    "stage": "RESEARCH_QUESTIONS_GENERATED",
+    "summary": "Dynamic Research Questions disusun (6 pertanyaan)",
+    "data": {
+      "questions": [
+        {
+          "id": "RQ-01",
+          "cat": "PLAUSIBLE_CAUSES",
+          "text": "Apa mekanisme fisik, termal, atau struktural yang memicu kelembapan berlebih dan pertumbuhan jamur pada elemen bangunan?"
+        },
+        {
+          "id": "RQ-02",
+          "cat": "DIFFERENTIAL_DIAGNOSIS",
+          "text": "Bagaimana cara membedakan berbagai kemungkinan penyebab atau jalur timbulnya kelembapan berlebih dan pertumbuhan jamur di lapangan?"
+        },
+        {
+          "id": "RQ-03",
+          "cat": "INTERVENTION_MAPPING",
+          "text": "Bagaimana efektivitas Kapasitas Fan, Jalur Udara Masuk, Durasi Operasi, atau Sumber Uap dalam menyelesaikan masing-masing akar penyebab yang teridentifikasi?"
+        },
+        {
+          "id": "RQ-04",
+          "cat": "LIMITATIONS_AND_FALSE_FIXES",
+          "text": "Apa keterbatasan material, batasan fisik, atau kekeliruan umum (solusi semu) saat menangani kelembapan berlebih dan pertumbuhan jamur?"
+        },
+        {
+          "id": "RQ-05",
+          "cat": "ESCALATION_CONDITIONS",
+          "text": "Kondisi atau tanda lapangan apa yang memerlukan pembongkaran, perbaikan sumber struktural, atau inspeksi ahli?"
+        },
+        {
+          "id": "RQ-06",
+          "cat": "EMPIRICAL_RECOMMENDATION_SUPPORT",
+          "text": "Bukti empiris, pengujian standar, atau prinsip sains bangunan apa yang mendasari urutan prioritas rekomendasi?"
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-10-06T05:31:55.169Z",
+    "staff_id": "pipeline_supervisor",
+    "stage": "IRWAN_STARTED",
+    "summary": "Memulai riset real Irwan untuk topik: \"Kamar Mandi Tetap Lembap Meski Sudah Pakai Exhaust Fan: Kapasitas Fan, Jalur Udara Masuk, Durasi Operasi, atau Sumber Uap?\""
+  },
+  {
+    "timestamp": "2026-10-06T05:31:55.169Z",
+    "staff_id": "evidence_researcher_lead",
+    "stage": "RESEARCH_PASS_STARTED",
+    "summary": "Irwan memulai putaran riset pertama (Pass 1): eksplorasi dan pengambilan kandidat."
+  },
+  {
+    "timestamp": "2026-10-06T05:32:07.262Z",
+    "staff_id": "evidence_researcher_lead",
+    "stage": "SOURCE_DISCOVERY_COMPLETED",
+    "summary": "Pencarian sumber selesai: 0 kandidat ditemukan secara real-time."
+  },
+  {
+    "timestamp": "2026-10-06T05:32:07.262Z",
+    "staff_id": "evidence_researcher_lead",
+    "stage": "CANDIDATE_SELECTION_COMPLETED",
+    "summary": "Seleksi kandidat selesai: 0 kandidat diprioritaskan untuk pengunduhan."
+  },
+  {
+    "timestamp": "2026-10-06T05:32:07.262Z",
+    "staff_id": "evidence_researcher_lead",
+    "stage": "SOURCE_RETRIEVAL_COMPLETED",
+    "summary": "Pengunduhan sumber selesai: 0 dokumen diproses (0 terverifikasi, 2 tertahan paywall/portal)."
+  },
+  {
+    "timestamp": "2026-10-06T05:32:07.263Z",
+    "staff_id": "evidence_researcher_lead",
+    "stage": "GAP_DIRECTED_RESEARCH_STARTED",
+    "summary": "Irwan mengeksekusi putaran riset terarah kedua (Pass 2) untuk mengisi kategori bukti yang belum lengkap."
+  },
+  {
+    "timestamp": "2026-10-06T05:32:07.264Z",
+    "staff_id": "editorial_qa_primary",
+    "stage": "DOCUMENT_QUALITY_GATE",
+    "summary": "Pemeriksaan peran dan konten dokumen: 0 dokumen dievaluasi perannya secara semantik."
+  },
+  {
+    "timestamp": "2026-10-06T05:32:07.264Z",
+    "staff_id": "editorial_qa_primary",
+    "stage": "DOCUMENT_RELEVANCE_GATE",
+    "summary": "Pemeriksaan relevansi dokumen topik: 0 relevan, 0 di luar topik."
+  },
+  {
+    "timestamp": "2026-10-06T05:32:07.265Z",
+    "staff_id": "editorial_qa_primary",
+    "stage": "SOURCE_DIVERSITY_QUALITY_GATE",
+    "summary": "Audit diversitas sumber: 0 domain independen, 0 relevan, 0 aliran bukti relevan, Risiko konsentrasi: CRITICAL.",
+    "data": {
+      "retrieved_source_count": 0,
+      "independent_domain_count": 0,
+      "relevant_source_count": 0,
+      "authoritative_relevant_source_count": 0,
+      "independent_relevant_evidence_stream_count": 0,
+      "relevant_source_role_count": 0,
+      "topic_concentration_risk": "CRITICAL",
+      "unique_publishers": [],
+      "unique_relevant_publishers": []
+    }
+  },
+  {
+    "timestamp": "2026-10-06T05:32:07.265Z",
+    "staff_id": "editorial_qa_primary",
+    "stage": "SOURCE_AUTHENTICITY_GATE",
+    "summary": "Pemeriksaan autentisitas sumber: 0 live, 0 snapshot terverifikasi, 0 test fixture, 0 synthetic fixture (Total otoritas riil: 0, Sumber independen: 0, Risiko konsentrasi: CRITICAL).",
+    "data": {
+      "discovered_candidates_count": 0,
+      "selected_for_retrieval_count": 0,
+      "retrieval_attempt_count": 0,
+      "retrieval_success_count": 0,
+      "retrieval_failure_count": 0,
+      "content_extraction_failure_count": 0,
+      "paywall_count": 0,
+      "unsupported_content_type_count": 0,
+      "rejected_pre_retrieval_count": 0,
+      "live_retrieved_source_count": 0,
+      "verified_cached_snapshot_count": 0,
+      "test_fixture_source_count": 0,
+      "synthetic_fixture_source_count": 0,
+      "real_authoritative_source_count": 0,
+      "authentic_source_count": 0,
+      "independent_source_count": 0,
+      "source_class_count": 0,
+      "claim_source_relationship_count": 0,
+      "concentration_risk": "CRITICAL",
+      "sources": []
+    }
+  }
+]

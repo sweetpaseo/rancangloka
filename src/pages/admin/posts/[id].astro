@@ -81,6 +81,14 @@ if (article.key_takeaways) {
           Simpan Draft
         </button>
         <button
+          type="button"
+          id="btn-save-schedule"
+          class="rounded-xl bg-amber-50 border border-amber-300 px-4 py-2.5 text-xs font-bold text-amber-800 hover:bg-amber-100 transition flex items-center gap-1.5"
+        >
+          <span>⏰</span>
+          <span>Jadwalkan</span>
+        </button>
+        <button
           type="submit"
           id="btn-publish"
           class="rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-white hover:bg-primary-hover transition shadow-md shadow-primary/20 flex items-center gap-1.5"
@@ -990,12 +998,14 @@ if (article.key_takeaways) {
     });
 
     // Helper function to submit update with Visual Manifest synchronization
-    async function submitUpdate(targetStatus: 'published' | 'draft') {
+    async function submitUpdate(targetStatus: 'published' | 'draft' | 'scheduled') {
       const btnPublish = document.getElementById('btn-publish') as HTMLButtonElement;
       const btnDraft = document.getElementById('btn-save-draft') as HTMLButtonElement;
+      const btnSchedule = document.getElementById('btn-save-schedule') as HTMLButtonElement | null;
       
       btnPublish.disabled = true;
       btnDraft.disabled = true;
+      if (btnSchedule) btnSchedule.disabled = true;
       btnPublish.innerText = 'Menyimpan & Menyinkronkan Manifest...';
 
       const takeawaysRaw = takeawaysInput?.value || '';
@@ -1071,22 +1081,26 @@ if (article.key_takeaways) {
           alert(alertMsg);
           btnPublish.disabled = false;
           btnDraft.disabled = false;
+          if (btnSchedule) btnSchedule.disabled = false;
           btnPublish.innerText = '💾 Publish';
         } else if (res.status === 409) {
           alert(`⚠️ KONFLIK PENGEDITAN (409 Conflict):\n${data.message || 'Artikel telah diubah oleh sesi lain.'}`);
           btnPublish.disabled = false;
           btnDraft.disabled = false;
+          if (btnSchedule) btnSchedule.disabled = false;
           btnPublish.innerText = '💾 Publish';
         } else {
           alert(`Gagal menyimpan artikel: ${data.message || 'Cek koneksi database.'}`);
           btnPublish.disabled = false;
           btnDraft.disabled = false;
+          if (btnSchedule) btnSchedule.disabled = false;
           btnPublish.innerText = '💾 Publish';
         }
       } catch (err: any) {
         alert(`Terjadi kesalahan: ${err.message}`);
         btnPublish.disabled = false;
         btnDraft.disabled = false;
+        if (btnSchedule) btnSchedule.disabled = false;
         btnPublish.innerText = '💾 Publish';
       }
     }
@@ -1101,6 +1115,11 @@ if (article.key_takeaways) {
     const btnDraft = document.getElementById('btn-save-draft');
     btnDraft?.addEventListener('click', async () => {
       await submitUpdate('draft');
+    });
+
+    const btnSchedule = document.getElementById('btn-save-schedule');
+    btnSchedule?.addEventListener('click', async () => {
+      await submitUpdate('scheduled');
     });
   </script>
 </AdminLayout>

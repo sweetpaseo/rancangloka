@@ -142,6 +142,7 @@ export function formatExperienceAsMarkdown(record: OlciExperienceRecord): string
     `observed_at: "${record.observed_at}"`,
     `kind: "${record.kind}"`,
     `validation: "${record.validation}"`,
+    record.source_origin ? `source_origin: "${record.source_origin}"` : null,
     record.supersedes ? `supersedes: "${record.supersedes}"` : null,
     record.related_experiences && record.related_experiences.length > 0
       ? `related_experiences:\n${record.related_experiences.map(id => `  - "${id}"`).join('\n')}`

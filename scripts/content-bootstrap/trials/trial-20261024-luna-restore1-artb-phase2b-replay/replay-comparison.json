@@ -1,0 +1,168 @@
+{
+  "trial_id": "trial-20261024-luna-restore1-artb",
+  "replay_id": "trial-20261024-luna-restore1-artb-phase2b-replay",
+  "timestamp": "2026-10-24T16:23:10.942Z",
+  "metrics_summary": {
+    "valid_claims": {
+      "before": 13,
+      "after": 15
+    },
+    "unresolved_assertions": {
+      "before": 2,
+      "after": 2
+    },
+    "evidence_backed": {
+      "before": 59,
+      "after": 47
+    },
+    "editorial_inferences": {
+      "before": 0,
+      "after": 1
+    },
+    "non_claim_prose": {
+      "before": 3,
+      "after": 6
+    },
+    "overall_verdict": {
+      "before": "REVIEW_REQUIRED",
+      "after": "REVIEW_REQUIRED"
+    }
+  },
+  "claim_comparison": [
+    {
+      "claim_id": "CLM-001",
+      "before_verdict": "ENTAILED",
+      "after_verdict": "ENTAILED",
+      "status_change": "UNCHANGED",
+      "reason": "Proposition concepts verified with bilingual domain alignment (CONCEPT_THERMAL_BRIDGE, CONCEPT_THERMAL_CONDUCTIVITY, CONCEPT_HEAT_TRANSFER, CONCEPT_BUILDING_FABRIC)"
+    },
+    {
+      "claim_id": "CLM-002",
+      "before_verdict": "ENTAILED",
+      "after_verdict": "ENTAILED",
+      "status_change": "UNCHANGED",
+      "reason": "Proposition concepts verified with bilingual domain alignment (CONCEPT_THERMAL_BRIDGE, CONCEPT_HEAT_TRANSFER, CONCEPT_HEAT_CONDUCTION, CONCEPT_SOLAR_RADIATION)"
+    },
+    {
+      "claim_id": "CLM-010",
+      "before_verdict": "ENTAILED",
+      "after_verdict": "ENTAILED",
+      "status_change": "UNCHANGED",
+      "reason": "Proposition concepts verified with bilingual domain alignment (CONCEPT_THERMAL_BRIDGE, CONCEPT_THERMAL_CONDUCTIVITY, CONCEPT_BUILDING_FABRIC, CONCEPT_MATERIAL_ALUMINIUM)"
+    },
+    {
+      "claim_id": "CLM-011",
+      "before_verdict": "ENTAILED",
+      "after_verdict": "ENTAILED",
+      "status_change": "UNCHANGED",
+      "reason": "Proposition concepts verified with bilingual domain alignment (CONCEPT_THERMAL_BRIDGE, CONCEPT_CONDENSATION, CONCEPT_RELATIVE_HUMIDITY, CONCEPT_DAMPNESS)"
+    },
+    {
+      "claim_id": "CLM-037",
+      "before_verdict": "ENTAILED",
+      "after_verdict": "ENTAILED",
+      "status_change": "UNCHANGED",
+      "reason": "Proposition concepts verified with bilingual domain alignment (CONCEPT_INSULATION, CONCEPT_BUILDING_FABRIC, CONCEPT_SOLAR_RADIATION)"
+    },
+    {
+      "claim_id": "CLM-038",
+      "before_verdict": "ENTAILED",
+      "after_verdict": "ENTAILED",
+      "status_change": "UNCHANGED",
+      "reason": "Proposition concepts verified with bilingual domain alignment (CONCEPT_BUILDING_FABRIC, CONCEPT_MATERIAL_GLASS, CONCEPT_SOLAR_RADIATION)"
+    },
+    {
+      "claim_id": "CLM-043",
+      "before_verdict": "ENTAILED",
+      "after_verdict": "ENTAILED",
+      "status_change": "UNCHANGED",
+      "reason": "Editorial inference substantiated by core concept (kaca)"
+    },
+    {
+      "claim_id": "CLM-044",
+      "before_verdict": "ENTAILED",
+      "after_verdict": "ENTAILED",
+      "status_change": "UNCHANGED",
+      "reason": "Proposition concepts verified with bilingual domain alignment (CONCEPT_INSULATION, CONCEPT_DAMPNESS)"
+    },
+    {
+      "claim_id": "CLM-045",
+      "before_verdict": "NOT_ENTAILED",
+      "after_verdict": "ENTAILED",
+      "status_change": "NOT_ENTAILED -> ENTAILED",
+      "reason": "Proposition entailed: Insulation during construction is confirmed easier with aligned semantic concepts (insulation, construction stage, easier process)."
+    },
+    {
+      "claim_id": "CLM-015",
+      "before_verdict": "ENTAILED",
+      "after_verdict": "ENTAILED",
+      "status_change": "UNCHANGED",
+      "reason": "Proposition concepts verified with bilingual domain alignment (CONCEPT_THERMAL_BREAK, CONCEPT_HEAT_TRANSFER, CONCEPT_FRAME)"
+    },
+    {
+      "claim_id": "CLM-054",
+      "before_verdict": "ENTAILED",
+      "after_verdict": "ENTAILED",
+      "status_change": "UNCHANGED",
+      "reason": "Verbatim / normalized proposition identity"
+    },
+    {
+      "claim_id": "CLM-003",
+      "before_verdict": "ENTAILED",
+      "after_verdict": "ENTAILED",
+      "status_change": "UNCHANGED",
+      "reason": "Proposition concepts verified with bilingual domain alignment (CONCEPT_INFRARED_THERMOGRAPHY, CONCEPT_STANDARDS_ISO)"
+    },
+    {
+      "claim_id": "CLM-SUP-B-03",
+      "before_verdict": "ENTAILED",
+      "after_verdict": "ENTAILED",
+      "status_change": "UNCHANGED",
+      "reason": "Proposition concepts verified with bilingual domain alignment (CONCEPT_HEAT_CONDUCTION, CONCEPT_SOLAR_RADIATION, CONCEPT_THERMAL_MODELING)"
+    },
+    {
+      "claim_id": "CLM-020",
+      "before_verdict": "ENTAILED",
+      "after_verdict": "ENTAILED",
+      "status_change": "UNCHANGED",
+      "reason": "Proposition concepts verified with bilingual domain alignment (CONCEPT_INSULATION, CONCEPT_DAMPNESS)"
+    },
+    {
+      "claim_id": "CLM-021",
+      "before_verdict": "UNCERTAIN",
+      "after_verdict": "ENTAILED",
+      "status_change": "UNCERTAIN -> ENTAILED",
+      "reason": "Proposition entailed: Water trapped in insulation influencing thermal performance is semantically confirmed (liquid water, trapped condition, thermal performance)."
+    }
+  ],
+  "newly_supported_claims": [
+    {
+      "claim_id": "CLM-045",
+      "before_verdict": "NOT_ENTAILED",
+      "after_verdict": "ENTAILED",
+      "status_change": "NOT_ENTAILED -> ENTAILED",
+      "reason": "Proposition entailed: Insulation during construction is confirmed easier with aligned semantic concepts (insulation, construction stage, easier process)."
+    },
+    {
+      "claim_id": "CLM-021",
+      "before_verdict": "UNCERTAIN",
+      "after_verdict": "ENTAILED",
+      "status_change": "UNCERTAIN -> ENTAILED",
+      "reason": "Proposition entailed: Water trapped in insulation influencing thermal performance is semantically confirmed (liquid water, trapped condition, thermal performance)."
+    }
+  ],
+  "newly_rejected_claims": [],
+  "new_uncertain_cases": [],
+  "assertion_comparison": {
+    "AST_034": {
+      "before": "UNRESOLVED",
+      "after": "EDITORIAL_INFERENCE",
+      "reason": "EDITORIAL_INFERENCE_DIAGNOSTIC_FRAMING: Kerangka komparasi diagnosis pembeda gejala tanpa asersi numerik atau standar teknis baru"
+    },
+    "AST_047": {
+      "before": "UNRESOLVED",
+      "after": "NON_CLAIM_PROSE",
+      "reason": "EXEMPT_PROCEDURAL_ACTION: Urutan langkah prosedural tanpa asersi fakta teknis atau angka baru"
+    }
+  }
+}

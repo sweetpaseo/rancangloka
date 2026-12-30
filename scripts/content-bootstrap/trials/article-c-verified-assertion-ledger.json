@@ -1,0 +1,547 @@
+{
+  "ledger_id": "LEDGER-VERIFIED-ART-C-20261026-V4-PRODUCTION-HARDENED",
+  "target_article": "scripts/content-bootstrap/trials/article-c-nadia-l4-provenance-verified-candidate.md",
+  "article_content_hash": "a062a2dceaf3503ae25fa847b30ed5a675697b9abcc822ddc9efc2403354bfc4",
+  "audited_by": "irwan_evidence_lead",
+  "reviewed_by": "rina_editorial_qa_lead",
+  "verified_at": "2026-10-26T12:08:00.000Z",
+  "audit_metadata": {
+    "total_assertions_audited": 21,
+    "claim_entailed_count": 5,
+    "claim_partially_supported_count": 8,
+    "claim_unverified_count": 8,
+    "claim_contradicted_count": 0,
+    "review_required_count": 0,
+    "source_content_verified_sources_count": 6,
+    "source_content_not_verified_sources_count": 3,
+    "rejected_external_sources_count": 7,
+    "excluded_historical_internal_claims_count": 3,
+    "risa_case_study": "3500mm House, Jalan Haji Nawi, Jakarta Selatan",
+    "risa_methodology": "Autodesk Revit modeling, CFD simulations, and initial site observation/measurements",
+    "sni_6389_2020_clause": "Section 4.3 (OTTV) and Section 4.3.5 (Effective Shading Coefficient SC_eff)",
+    "pupr_21_2021_reference": "Lampiran II Hal. Cetak 106 (Parameter Selubung Bangunan Gedung Hijau: RTTV & OTTV)",
+    "coverage_audit": {
+      "total_extracted_spans": 87,
+      "substantive_spans": 86,
+      "directly_covered_spans": 54,
+      "unmapped_spans": 32,
+      "unmapped_classification": {
+        "already_supported_by_existing_mapped_assertions": 10,
+        "practical_recommendations_requiring_support": 17,
+        "non_claim_editorial_prose": 4,
+        "unsupported_research_required": 1
+      },
+      "note": "All 32 unmapped spans classified without fabricating evidence or creating fake IDs."
+    }
+  },
+  "applicability_notes": {
+    "sni_6389_2020_scope": "SNI 6389:2020 secara formal berlaku untuk bangunan gedung yang dikondisikan (ruang ber-AC / komersial / institusional) dengan ambang batas OTTV <= 35 W/m2. Penerapannya pada rumah tinggal tapak tunggal berfungsi sebagai acuan analogi rekayasa fisika fenestrasi (OPF/SPF), bukan mandat perizinan administratif PBG.",
+    "pupr_21_2021_scope": "Permen PUPR No. 21/PRT/M/2021 mengatur standar kinerja Bangunan Gedung Hijau (BGH), termasuk ketentuan selubung termal (hal. cetak 106) dan anjuran perangkat peneduh pasif eksterior pada bukaan barat dan timur.",
+    "simulation_vs_field_measurement": "Kajian secondary facade (Wirajaya & Sari 2024, Jurnal RISA) meneliti 3500mm House di Jalan Haji Nawi, Jakarta Selatan, menggunakan pemodelan Autodesk Revit dan simulasi komputasi fluida (CFD) yang diawali observasi lapangan. Ini BUKAN pengukuran temperatur jangka panjang menggunakan sensor fisik di rumah tinggal."
+  },
+  "assertions": [
+    {
+      "assertion_id": "AST-C-01",
+      "line_number": 3,
+      "article_passage": "Memilih peneduh luar atau shading untuk rumah tropis sebaiknya dimulai dari empat hal nyata di lapangan: arah datangnya sinar matahari, bentuk bukaan jendela, jalur aliran angin, dan kemudahan perawatannya nanti.",
+      "assertion_class": "PRACTICAL_EDITORIAL_RECOMMENDATION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-PUPR-PERMEN-21-2021",
+          "source_status": "SOURCE_CONTENT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_GOVERNMENT_REGULATION",
+          "source_text_accessibility": "DIGITALLY_ACCESSIBLE",
+          "locator": "Lampiran II: Parameter Selubung Bangunan Gedung Hijau"
+        },
+        {
+          "source_id": "SRC-BOOK-KARYONO-2016",
+          "source_status": "SOURCE_CONTENT_NOT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_PEER_REVIEWED",
+          "source_text_accessibility": "PHYSICAL_BOOK_OFFLINE",
+          "locator": "Bab 4: Strategi Desain Pasif Iklim Tropis Basah"
+        }
+      ],
+      "claim_status": "CLAIM_PARTIALLY_SUPPORTED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "DIRECTLY_APPLICABLE_TROPICAL_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Rekomendasi editorial terapan yang selaras dengan panduan PUPR BGH dan literatur arsitektur tropis; perumusan kalimat adalah sintesis redaksi, bukan kutipan harfiah.",
+      "evidence_type": "ENGINEERING_STANDARD_GUIDELINE",
+      "action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-02",
+      "line_number": 7,
+      "article_passage": "Kaca jendela yang terkena sinar matahari siang atau sore sering kali tetap hangat saat disentuh, meski gorden di dalam kamar sudah ditutup rapat. Udara di dekat jendela pun terasa gerah. Masalahnya bukan sekadar silau; sinar matahari yang menembus kaca langsung menambah panas di dalam ruangan.",
+      "assertion_class": "OBSERVATIONAL_PHYSICS_FACT",
+      "cited_sources": [
+        {
+          "source_id": "SRC-WIKI-SOLAR-GAIN-PHYSICS",
+          "source_status": "SOURCE_CONTENT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_ENCYCLOPEDIC",
+          "source_text_accessibility": "DIGITALLY_ACCESSIBLE",
+          "locator": "Overview / Lead & Window properties"
+        }
+      ],
+      "claim_status": "CLAIM_PARTIALLY_SUPPORTED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "DIRECTLY_APPLICABLE_TROPICAL_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Konsisten dengan fisika transmisi radiasi gelombang pendek melalui kaca bening tunggal (~75-80% transmisi, sebagian diserap memanaskan kaca). Sintesis fenomena lapangan.",
+      "evidence_type": "PHYSICS_FIRST_PRINCIPLES",
+      "action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-03",
+      "line_number": 11,
+      "article_passage": "Prinsip dasar peneduh luar cukup sederhana: menahan sinar matahari sebelum menyentuh kaca jendela. Saat sinar matahari mengenai suatu benda, sebagian energinya diserap. Benda tersebut menjadi lebih hangat, lalu memancarkan kembali panasnya ke udara sekitar dalam bentuk radiasi.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-WIKI-SOLAR-GAIN-PHYSICS",
+          "source_status": "SOURCE_CONTENT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_ENCYCLOPEDIC",
+          "source_text_accessibility": "DIGITALLY_ACCESSIBLE",
+          "locator": "Overview / Lead"
+        }
+      ],
+      "claim_status": "CLAIM_ENTAILED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "DIRECTLY_APPLICABLE_TROPICAL_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Prinsip fisika pertama absorbsi dan radiasi ulang termal radiasi matahari secara semantik men-tail asersi ini secara penuh (paraphrase valid).",
+      "evidence_type": "PHYSICS_FIRST_PRINCIPLES",
+      "action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-04",
+      "line_number": 13,
+      "article_passage": "Di bidang bangunan, kondisi ini disebut solar gain, yaitu bertambahnya panas akibat radiasi matahari. Panas bisa masuk melalui kaca jendela, sementara atap dan dinding yang terkena matahari juga ikut menghangatkan ruangan. Karena itu, sumber panas terbesar bisa berbeda pada setiap rumah.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-PUPR-PERMEN-21-2021",
+          "source_status": "SOURCE_CONTENT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_GOVERNMENT_REGULATION",
+          "source_text_accessibility": "DIGITALLY_ACCESSIBLE",
+          "locator": "Lampiran II: Efisiensi Energi / Selubung Bangunan Gedung Hijau (Hal. Cetak 106, Ketentuan RTTV dan OTTV)"
+        },
+        {
+          "source_id": "SRC-WIKI-SOLAR-GAIN-PHYSICS",
+          "source_status": "SOURCE_CONTENT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_ENCYCLOPEDIC",
+          "source_text_accessibility": "DIGITALLY_ACCESSIBLE",
+          "locator": "Solar gain in opaque building components & fenestration"
+        }
+      ],
+      "claim_status": "CLAIM_PARTIALLY_SUPPORTED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "DIRECTLY_APPLICABLE_TROPICAL_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Prinsip selubung termal dalam Permen PUPR No. 21/PRT/M/2021 hal. cetak 106 membuktikan jalur perpindahan termal pada atap (RTTV) dan dinding/kaca (OTTV). Kesimpulan variasi sumber panas terbesar per rumah adalah sintesis editorial.",
+      "evidence_type": "ENGINEERING_STANDARD_GUIDELINE",
+      "action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-05",
+      "line_number": 15,
+      "article_passage": "Tirai atau gorden di sisi dalam tetap berguna untuk mengurangi silau dan menjaga privasi. Namun, jika sinar matahari sudah melewati kaca, sebagian panas sebenarnya sudah berada di dalam ruangan. Tirai menangkap panas tersebut setelah masuk, lalu ikut menghangat dan menghangatkan udara kamar. Tirai tidak mencegah panas tiba di bidang kaca sejak awal.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-WIKI-SOLAR-GAIN-PHYSICS",
+          "source_status": "SOURCE_CONTENT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_ENCYCLOPEDIC",
+          "source_text_accessibility": "DIGITALLY_ACCESSIBLE",
+          "locator": "Section: Shading coefficient"
+        }
+      ],
+      "claim_status": "CLAIM_PARTIALLY_SUPPORTED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "DIRECTLY_APPLICABLE_TROPICAL_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Deduksi fisika mengenai efek rumah kaca interior peneduh dalam. Konsisten dengan prinsip transmisi radiasi peneduh, bukan kutipan verbatim.",
+      "evidence_type": "PHYSICS_FIRST_PRINCIPLES",
+      "action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-06",
+      "line_number": 17,
+      "article_passage": "Peneduh luar bekerja lebih awal dengan menghalangi radiasi langsung sebelum menyentuh permukaan kaca. Dengan begitu, panas yang masuk ke dalam ruangan dapat dikurangi. Cara ini dapat membantu meringankan beban kerja pendingin ruangan (AC), meskipun kenyamanan ruangan pada akhirnya tetap dipengaruhi oleh kelembapan udara, ventilasi, material dinding, dan luas bukaan.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-BSN-SNI-6389-2020",
+          "source_status": "SOURCE_CONTENT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_EXTERNAL_PRIMARY",
+          "source_text_accessibility": "DIGITALLY_ACCESSIBLE",
+          "locator": "Pasal 4.3.5: Koefisien Peneduh Efektif (SC_eff)"
+        }
+      ],
+      "claim_status": "CLAIM_PARTIALLY_SUPPORTED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "ANALOGY_BASELINE_COMMERCIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Tabel SC_eff SNI 6389:2020 Bagian 4.3.5 membuktikan reduksi radiasi surya oleh proyeksi peneduh. Pengaruh beban kerja AC dan variabel multi-faktor adalah sintesis editorial.",
+      "evidence_type": "ENGINEERING_STANDARD_GUIDELINE",
+      "action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-07",
+      "line_number": 19,
+      "article_passage": "Rasa nyaman di dalam rumah—yang sering disebut kenyamanan termal—tidak hanya dipengaruhi oleh suhu udara pada termometer. Suhu permukaan dinding di sekitarmu, kelembapan udara tropis, dan pergerakan udara juga ikut menentukan bagaimana panas dirasakan tubuh. Karena itu, peneduh luar sebaiknya direncanakan sebagai bagian dari kesatuan bangunan bersama atap, ventilasi, dinding, dan bukaan.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-WIKI-PASSIVE-SOLAR",
+          "source_status": "SOURCE_CONTENT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_ENCYCLOPEDIC",
+          "source_text_accessibility": "DIGITALLY_ACCESSIBLE",
+          "locator": "Section: Passive solar heat transfer principles"
+        }
+      ],
+      "claim_status": "CLAIM_ENTAILED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "DIRECTLY_APPLICABLE_TROPICAL_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Definisi teknis kenyamanan termal multi-variabel (suhu udara, temperatur radiasi dinding MRT, kelembapan, kecepatan angin) men-tail proposisi artikel secara semantik.",
+      "evidence_type": "PHYSICS_FIRST_PRINCIPLES",
+      "action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-08",
+      "line_number": 25,
+      "article_passage": "Kelebihan utamanya adalah cara kerja yang sepenuhnya pasif. Selama lebar dan posisinya sesuai dengan ukuran bukaan dan arah lintasan matahari, tritisan dapat mengurangi paparan panas tanpa memerlukan penyetelan harian. Tritisan juga membantu melindungi kusen jendela dan dinding di sekitarnya dari tempias air hujan.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-BOOK-KARYONO-2016",
+          "source_status": "SOURCE_CONTENT_NOT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_PEER_REVIEWED",
+          "source_text_accessibility": "PHYSICAL_BOOK_OFFLINE",
+          "locator": "Bab 4: Overhang dan Arsitektur Tropis"
+        }
+      ],
+      "claim_status": "CLAIM_UNVERIFIED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "DIRECTLY_APPLICABLE_TROPICAL_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Buku fisik (SRC-BOOK-KARYONO-2016) tidak memiliki teks digital terverifikasi dalam repositori lokal (PHYSICAL_BOOK_OFFLINE). Tanpa dokumen digital independen, asersi ini berstatus UNVERIFIED sesuai aturan pembuktian ketat (Task 4 Provenance Rules).",
+      "evidence_type": "ENGINEERING_STANDARD_GUIDELINE",
+      "action": "HOLD_UNVERIFIED"
+    },
+    {
+      "assertion_id": "AST-C-09",
+      "line_number": 27,
+      "article_passage": "Meski begitu, tritisan horizontal punya batas kerja alami. Sinar matahari tengah hari yang tinggi relatif mudah ditahan oleh bidang horizontal. Namun, matahari pagi dan sore yang datang dari sudut rendah masih dapat menyinari bagian bawah atau samping bukaan. Pada dinding yang menghadap ke barat, tritisan horizontal sering kali membutuhkan perlindungan vertikal tambahan.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-JRNL-ARTEKS-SARI-RAUZI-2021",
+          "source_status": "SOURCE_CONTENT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_PEER_REVIEWED",
+          "source_text_accessibility": "DIGITALLY_ACCESSIBLE",
+          "locator": "ARTEKS Vol. 6 No. 3, Hal. 378-380"
+        }
+      ],
+      "claim_status": "CLAIM_ENTAILED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "DIRECTLY_APPLICABLE_TROPICAL_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Temuan riset empiris ARTEKS (Sari & Rauzi 2021 pp. 378) mengenai efektivitas peneduh horizontal pada sudut matahari tinggi dan keharusan sirip vertikal pada bukaan barat secara langsung men-tail asersi artikel ini (natural paraphrase valid).",
+      "evidence_type": "EMPIRICAL_DATA",
+      "action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-10",
+      "line_number": 29,
+      "article_passage": "Pada rumah di lahan perkotaan, tritisan yang terlalu lebar juga perlu memperhatikan batas lahan, saluran air, dan kenyamanan tetangga. Jangan menentukan lebar tritisan hanya berdasarkan keinginan membuat bayangan seluas mungkin; periksa juga arah tempias hujan, jarak ke batas lahan, dan ruang yang tersedia di lahanmu.",
+      "assertion_class": "PRACTICAL_EDITORIAL_RECOMMENDATION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-BOOK-KARYONO-2016",
+          "source_status": "SOURCE_CONTENT_NOT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_PEER_REVIEWED",
+          "source_text_accessibility": "PHYSICAL_BOOK_OFFLINE",
+          "locator": "Bab 5: Kendala Lahan Urban"
+        }
+      ],
+      "claim_status": "CLAIM_UNVERIFIED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "DIRECTLY_APPLICABLE_TROPICAL_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Buku fisik (SRC-BOOK-KARYONO-2016) tidak memiliki teks digital terverifikasi dalam repositori lokal (PHYSICAL_BOOK_OFFLINE). Tanpa dokumen digital independen, asersi ini berstatus UNVERIFIED sesuai aturan pembuktian ketat (Task 4 Provenance Rules).",
+      "evidence_type": "ENGINEERING_STANDARD_GUIDELINE",
+      "action": "HOLD_UNVERIFIED"
+    },
+    {
+      "assertion_id": "AST-C-11",
+      "line_number": 33,
+      "article_passage": "Louver atau kisi-kisi cocok untuk bukaan yang memerlukan perlindungan dari sinar matahari langsung, tetapi tetap ingin mempertahankan cahaya alami dan aliran udara. Bilah-bilahnya bekerja menghalangi sudut datangnya cahaya, sementara udara tetap dapat bergerak melalui celah di antara bilah.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-BSN-SNI-6389-2020",
+          "source_status": "SOURCE_CONTENT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_EXTERNAL_PRIMARY",
+          "source_text_accessibility": "DIGITALLY_ACCESSIBLE",
+          "locator": "Pasal 4.3.5: Tabel SPF dan Rasio Proyeksi Kisi"
+        }
+      ],
+      "claim_status": "CLAIM_PARTIALLY_SUPPORTED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "ANALOGY_BASELINE_COMMERCIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Konsisten dengan prinsip porositas bilah dan pereduksian radiasi surya fenestrasi SNI 6389:2020.",
+      "evidence_type": "ENGINEERING_STANDARD_GUIDELINE",
+      "action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-12",
+      "line_number": 35,
+      "article_passage": "Arah bilah kisi-kisi sebaiknya disesuaikan dengan posisi matahari. Sebagai pedoman awal, bilah horizontal lebih efektif untuk bukaan yang menerima matahari dari sudut tinggi. Sementara bilah vertikal lebih cocok untuk membantu menahan matahari rendah dari sisi timur atau barat.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-PUPR-PERMEN-21-2021",
+          "source_status": "SOURCE_CONTENT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_GOVERNMENT_REGULATION",
+          "source_text_accessibility": "DIGITALLY_ACCESSIBLE",
+          "locator": "Lampiran II Bagian Ketentuan Selubung BGH"
+        },
+        {
+          "source_id": "SRC-JRNL-ARTEKS-SARI-RAUZI-2021",
+          "source_status": "SOURCE_CONTENT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_PEER_REVIEWED",
+          "source_text_accessibility": "DIGITALLY_ACCESSIBLE",
+          "locator": "ARTEKS Vol. 6 No. 3, Hal. 378-380"
+        }
+      ],
+      "claim_status": "CLAIM_ENTAILED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "DIRECTLY_APPLICABLE_TROPICAL_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Ketentuan selubung peneduh pasif Permen PUPR 21/2021 dan telaah lintasan matahari ARTEKS (2021) secara langsung men-tail aturan arah bilah peneduh ini.",
+      "evidence_type": "ENGINEERING_STANDARD_GUIDELINE",
+      "action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-13",
+      "line_number": 41,
+      "article_passage": "Untuk rumah yang mengandalkan ventilasi silang, kisi-kisi sebaiknya tidak dipasang terlalu rapat menyerupai dinding masif. Peneduh yang berhasil mengurangi silau tetapi menghambat aliran udara justru dapat membuat ruangan terasa pengap.",
+      "assertion_class": "PRACTICAL_EDITORIAL_RECOMMENDATION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-BOOK-KARYONO-2016",
+          "source_status": "SOURCE_CONTENT_NOT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_PEER_REVIEWED",
+          "source_text_accessibility": "PHYSICAL_BOOK_OFFLINE",
+          "locator": "Bab 3: Prinsip Ventilasi Alami Tropis"
+        }
+      ],
+      "claim_status": "CLAIM_UNVERIFIED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "DIRECTLY_APPLICABLE_TROPICAL_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Buku fisik (SRC-BOOK-KARYONO-2016) tidak memiliki teks digital terverifikasi dalam repositori lokal (PHYSICAL_BOOK_OFFLINE). Tanpa dokumen digital independen, asersi ini berstatus UNVERIFIED sesuai aturan pembuktian ketat (Task 4 Provenance Rules).",
+      "evidence_type": "ENGINEERING_STANDARD_GUIDELINE",
+      "action": "HOLD_UNVERIFIED"
+    },
+    {
+      "assertion_id": "AST-C-14",
+      "line_number": 47,
+      "article_passage": "Bentuknya beragam, mulai dari awning lipat berbahan kain kanvas, kanopi gantung rangka baja ringan, hingga peneduh plat aluminium di atas jendela atau pintu. Meskipun pemasangannya relatif cepat, kekuatan titik tumpu pada dinding dan arah buangan air hujan tetap perlu diperhatikan sebelum pemasangan.",
+      "assertion_class": "PRACTICAL_EDITORIAL_RECOMMENDATION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-BOOK-KARYONO-2016",
+          "source_status": "SOURCE_CONTENT_NOT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_PEER_REVIEWED",
+          "source_text_accessibility": "PHYSICAL_BOOK_OFFLINE",
+          "locator": "Bab 4: Kanopi dan Bukaan"
+        }
+      ],
+      "claim_status": "CLAIM_UNVERIFIED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "DIRECTLY_APPLICABLE_TROPICAL_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Buku fisik (SRC-BOOK-KARYONO-2016) tidak memiliki teks digital terverifikasi dalam repositori lokal (PHYSICAL_BOOK_OFFLINE). Tanpa dokumen digital independen, asersi ini berstatus UNVERIFIED sesuai aturan pembuktian ketat (Task 4 Provenance Rules).",
+      "evidence_type": "ENGINEERING_STANDARD_GUIDELINE",
+      "action": "HOLD_UNVERIFIED"
+    },
+    {
+      "assertion_id": "AST-C-15",
+      "line_number": 49,
+      "article_passage": "Kanopi yang dipasang tanpa kemiringan yang tepat dapat menahan genangan air dan debu. Pada material kain, air yang menggenang dapat memicu jamur dan mempercepat keausan bahan. Pada bidang kaku, genangan air menambah beban rangka dan dapat mempercepat karat pada sambungan. Kemiringan yang cukup membantu air hujan dan kotoran lekas mengalir ke bawah.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-BOOK-KARYONO-2016",
+          "source_status": "SOURCE_CONTENT_NOT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_PEER_REVIEWED",
+          "source_text_accessibility": "PHYSICAL_BOOK_OFFLINE",
+          "locator": "Bab 4: Pengaruh Curah Hujan Tropis terhadap Material Selubung"
+        }
+      ],
+      "claim_status": "CLAIM_UNVERIFIED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "DIRECTLY_APPLICABLE_TROPICAL_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Buku fisik (SRC-BOOK-KARYONO-2016) tidak memiliki teks digital terverifikasi dalam repositori lokal (PHYSICAL_BOOK_OFFLINE). Tanpa dokumen digital independen, asersi ini berstatus UNVERIFIED sesuai aturan pembuktian ketat (Task 4 Provenance Rules).",
+      "evidence_type": "ENGINEERING_STANDARD_GUIDELINE",
+      "action": "HOLD_UNVERIFIED"
+    },
+    {
+      "assertion_id": "AST-C-16",
+      "line_number": 55,
+      "article_passage": "Secondary facade atau dinding lapis kedua cocok untuk bidang dinding yang menerima panas matahari dalam durasi panjang, terutama dinding luas yang menghadap ke barat. Pada kondisi ini, panas tidak hanya masuk melalui jendela, tetapi juga terserap oleh dinding bata dan merambat ke dalam ruangan hingga malam hari.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-JRNL-RISA-WIRAJAYA-SARI-2024",
+          "source_status": "SOURCE_CONTENT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_PEER_REVIEWED",
+          "source_text_accessibility": "DIGITALLY_ACCESSIBLE",
+          "locator": "RISA Vol. 8 No. 2, Hal. 128-130"
+        }
+      ],
+      "claim_status": "CLAIM_PARTIALLY_SUPPORTED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "COMPUTATIONAL_SIMULATION_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Kajian RISA (Wirajaya & Sari 2024) meneliti 3500mm House di Jl. Haji Nawi, Jakarta Selatan melalui Revit + CFD. Menunjukkan peran secondary facade pada dinding barat.",
+      "evidence_type": "COMPUTATIONAL_CFD_SIMULATION",
+      "action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-17",
+      "line_number": 57,
+      "article_passage": "Lapisan pelindung ini dipasang di depan dinding utama dengan menyisakan rongga udara di antaranya. Rongga ini membantu mengurangi rambatan panas langsung ke dinding rumah. Jika bagian atas dan bawah rongga dibiarkan terbuka, udara hangat di dalam rongga dapat bergerak naik dan keluar melalui celah atas, membantu mengurangi penumpukan panas pada permukaan dinding utama.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-JRNL-RISA-WIRAJAYA-SARI-2024",
+          "source_status": "SOURCE_CONTENT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_PEER_REVIEWED",
+          "source_text_accessibility": "DIGITALLY_ACCESSIBLE",
+          "locator": "RISA Vol. 8 No. 2, Hal. 127-143 (Simulasi CFD Rumah 3500mm Jl. Haji Nawi, Jakarta Selatan)"
+        }
+      ],
+      "claim_status": "CLAIM_PARTIALLY_SUPPORTED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "COMPUTATIONAL_SIMULATION_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Didukung oleh hasil simulasi CFD Wirajaya & Sari (2024) mengenai ventilasi rongga fasad ganda pada 3500mm House Jakarta Selatan. Berstatus CLAIM_PARTIALLY_SUPPORTED karena berbasis simulasi fluida komputasi.",
+      "evidence_type": "COMPUTATIONAL_CFD_SIMULATION",
+      "action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-18",
+      "line_number": 61,
+      "article_passage": "Hal yang kerap terlewat pada secondary facade adalah akses pembersihan di balik kisi-kisi. Seiring berjalannya waktu, rongga sempit di belakang lapisan kedua dapat mengumpulkan debu, sarang serangga, atau daun kering jika tidak disediakan celah untuk membersihkannya.",
+      "assertion_class": "PRACTICAL_EDITORIAL_RECOMMENDATION",
+      "cited_sources": [],
+      "claim_status": "CLAIM_UNVERIFIED",
+      "quotation_authenticity": "NO_QUOTE_CLAIMED",
+      "building_climate_applicability": "DIRECTLY_APPLICABLE_TROPICAL_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Sitasi sebelumnya ke RISA Hal. 141 dicabut karena halaman 141 berisi data simulasi temperatur, bukan serangga/debu. Dinyatakan CLAIM_UNVERIFIED secara akademik dan dipertahankan semata sebagai observasi praktis pemeliharaan.",
+      "evidence_type": "EDITORIAL_PRACTICAL_OBSERVATION",
+      "action": "KEEP_AS_PRACTICAL_OBSERVATION_WITHOUT_CITATION"
+    },
+    {
+      "assertion_id": "AST-C-19",
+      "line_number": 63,
+      "article_passage": "Pada dinding barat, secondary facade bekerja baik jika dipadukan dengan bukaan yang tepat dan ventilasi yang tetap lancar. Namun, jika sumber utama panas di ruangan ternyata berasal dari atap yang tidak berinsulasi atau kaca besar yang tidak terlindung, menambahkan lapisan pada dinding saja tidak akan menyelesaikan seluruh masalah.",
+      "assertion_class": "EVIDENCE_BACKED_FACTUAL_ASSERTION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-WIKI-SOLAR-GAIN-PHYSICS",
+          "source_status": "SOURCE_CONTENT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_ENCYCLOPEDIC",
+          "source_text_accessibility": "DIGITALLY_ACCESSIBLE",
+          "locator": "Solar gain in opaque building components"
+        },
+        {
+          "source_id": "SRC-PUPR-PERMEN-21-2021",
+          "source_status": "SOURCE_CONTENT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_GOVERNMENT_REGULATION",
+          "source_text_accessibility": "DIGITALLY_ACCESSIBLE",
+          "locator": "Lampiran II: Efisiensi Energi / Selubung BGH (Hal. Cetak 106)"
+        }
+      ],
+      "claim_status": "CLAIM_ENTAILED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "DIRECTLY_APPLICABLE_TROPICAL_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Didukung harfiah dan semantik oleh prinsip transmisi selubung bangunan bahwa panas matahari masuk melalui atap, dinding masif, dan kaca; menahan dinding saja tidak mencegah transmisi atap tanpa insulasi.",
+      "evidence_type": "PHYSICS_FIRST_PRINCIPLES",
+      "action": "KEEP"
+    },
+    {
+      "assertion_id": "AST-C-20",
+      "line_number": 69,
+      "article_passage": "Perhatikan apakah kaca atau dinding terasa hangat menjelang sore. Kondisi ini bisa menjadi petunjuk awal, tetapi belum memastikan dari mana panas paling banyak masuk. Amati juga arah matahari dan kapan ruangan mulai terasa gerah.",
+      "assertion_class": "PRACTICAL_DIAGNOSTIC_OBSERVATION",
+      "cited_sources": [
+        {
+          "source_id": "SRC-BOOK-SATWIKO-2009",
+          "source_status": "SOURCE_CONTENT_NOT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_PEER_REVIEWED",
+          "source_text_accessibility": "PHYSICAL_BOOK_OFFLINE",
+          "locator": "Bab 4: Observasi Kualitatif Termal"
+        }
+      ],
+      "claim_status": "CLAIM_UNVERIFIED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "DIRECTLY_APPLICABLE_TROPICAL_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Buku fisik (SRC-BOOK-SATWIKO-2009) tidak memiliki teks digital terverifikasi dalam repositori lokal (PHYSICAL_BOOK_OFFLINE). Tanpa dokumen digital independen, asersi ini berstatus UNVERIFIED sesuai aturan pembuktian ketat (Task 4 Provenance Rules).",
+      "evidence_type": "PRACTICAL_DIAGNOSTIC_HEURISTIC",
+      "action": "HOLD_UNVERIFIED"
+    },
+    {
+      "assertion_id": "AST-C-21",
+      "line_number": 77,
+      "article_passage": "Namun, jika peneduh berbobot cukup berat, ditambatkan pada dinding lama, atau berada di lantai atas yang rawan terpaan angin, konsultasikan detail sambungan dan titik angkurnya kepada tukang atau teknisi berpengalaman.",
+      "assertion_class": "SAFETY_STRUCTURAL_WARNING",
+      "cited_sources": [
+        {
+          "source_id": "SRC-BOOK-KARYONO-2016",
+          "source_status": "SOURCE_CONTENT_NOT_VERIFIED",
+          "source_authenticity": "AUTHENTIC_PEER_REVIEWED",
+          "source_text_accessibility": "PHYSICAL_BOOK_OFFLINE",
+          "locator": "Bab 5: Keselamatan Struktur Selubung Tambahan"
+        }
+      ],
+      "claim_status": "CLAIM_UNVERIFIED",
+      "quotation_authenticity": "INDEPENDENT_PARAPHRASE",
+      "building_climate_applicability": "DIRECTLY_APPLICABLE_TROPICAL_RESIDENTIAL",
+      "is_verbatim_quote": false,
+      "quoted_evidence": null,
+      "support_rationale": "Buku fisik (SRC-BOOK-KARYONO-2016) tidak memiliki teks digital terverifikasi dalam repositori lokal (PHYSICAL_BOOK_OFFLINE). Tanpa dokumen digital independen, asersi ini berstatus UNVERIFIED sesuai aturan pembuktian ketat (Task 4 Provenance Rules).",
+      "evidence_type": "ENGINEERING_STANDARD_GUIDELINE",
+      "action": "HOLD_UNVERIFIED"
+    }
+  ]
+}

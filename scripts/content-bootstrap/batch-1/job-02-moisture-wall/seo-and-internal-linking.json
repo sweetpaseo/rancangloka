@@ -1,0 +1,48 @@
+{
+  "seo_metadata": {
+    "title": "Dinding Rembes dan Cat Menggelembung: Cara Membedakan Masalah Talang, Plesteran, dan Kelembapan Tanah",
+    "meta_title": "Dinding Rembes dan Cat Menggelembung: Panduan Diagnosis Tuntas | RancangLoka",
+    "meta_description": "Cat dinding rumah menggelembung dan mengelupas berulang? Kenali perbedaan ciri fisik rembesan talang atap, tempias plesteran luar, dan naiknya air tanah.",
+    "canonical_slug": "dinding-rembes-dan-cat-menggelembung-cara-membedakan-masalah-talang-plesteran-kelembapan-tanah",
+    "primary_keywords": [
+      "dinding rembes",
+      "cat menggelembung",
+      "rising damp air tanah",
+      "plesteran trasram",
+      "bocoran talang air",
+      "efloresensi garam dinding"
+    ],
+    "secondary_keywords": [
+      "cat melepuh",
+      "tempias plesteran retak rambut",
+      "mengatasi dinding lembap",
+      "campuran trasram kedap air",
+      "flashing atap bocor"
+    ],
+    "search_intent": "Informational & Practical Problem-Solving (Homeowner Troubleshooting)"
+  },
+  "internal_links": {
+    "outbound_proposals": [
+      {
+        "anchor_text": "solusi penataan dinding dan bukaan",
+        "target_url": "/solusi",
+        "context_section": "Bab 6: Skenario Keputusan Nyata"
+      },
+      {
+        "anchor_text": "perbedaan penutup atap",
+        "target_url": "/komparasi",
+        "context_section": "Bab 3: Bocoran Talang Air dan Flashing Atap"
+      }
+    ],
+    "inbound_targets_recommended": [
+      {
+        "source_slug": "jendela-berkondensasi-kelembapan-suhu-kaca-ventilasi-thermal-bridge",
+        "anchor_context": "kelembapan dinding dan rembesan kapiler"
+      },
+      {
+        "source_slug": "perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis",
+        "anchor_context": "risiko rembesan pada dinding pertemuan atap dan flashing"
+      }
+    ]
+  }
+}

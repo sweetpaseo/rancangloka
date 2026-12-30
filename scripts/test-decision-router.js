@@ -71,7 +71,8 @@ async function run() {
       'model_routing',
       'rewrite_routing',
       'retry_routing',
-      'media_planning'
+      'media_planning',
+      'editorial_quality_supervision'
     ]);
     assert.deepStrictEqual(MODEL_ROUTES, [
       'skip_llm',

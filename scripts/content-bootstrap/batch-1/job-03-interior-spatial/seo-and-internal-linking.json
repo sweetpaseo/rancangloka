@@ -1,0 +1,48 @@
+{
+  "seo_metadata": {
+    "title": "Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi dan Bukaan agar Ruang Tengah Tidak Pengap",
+    "meta_title": "Denah Rumah Lebar 5-6 Meter: Cara Mengatasi Ruang Tengah Pengap | RancangLoka",
+    "meta_description": "Ruang tengah rumah klaster lebar 5–6 meter terasa pengap dan gelap? Pelajari cara menata sirkulasi udara dengan inner court, void tangga cerobong, dan sekat bernapas.",
+    "canonical_slug": "menata-denah-rumah-lebar-5-6-meter-solusi-sirkulasi-bukaan-ruang-tengah-tidak-pengap",
+    "primary_keywords": [
+      "denah rumah lebar 5 meter",
+      "denah rumah lebar 6 meter",
+      "ruang tengah pengap",
+      "sirkulasi udara rumah deret",
+      "taman dalam inner court",
+      "void tangga cerobong udara"
+    ],
+    "secondary_keywords": [
+      "ventilasi silang rumah sempit",
+      "open plan rumah tropis",
+      "sekat roster pembatas ruang",
+      "skylight ventilasi atap",
+      "renovasi pekarangan belakang"
+    ],
+    "search_intent": "Informational & Architectural Solution (Layout Planning & Ventilation Fix)"
+  },
+  "internal_links": {
+    "outbound_proposals": [
+      {
+        "anchor_text": "komparasi material bukaan tropis",
+        "target_url": "/komparasi",
+        "context_section": "Bab 6: Skenario A"
+      },
+      {
+        "anchor_text": "solusi arsitektur",
+        "target_url": "/solusi",
+        "context_section": "Bab 6: Skenario C"
+      }
+    ],
+    "inbound_targets_recommended": [
+      {
+        "source_slug": "ventilasi-alami-rumah-tropis-tanpa-ac",
+        "anchor_context": "penataan denah dan bukaan kaveling sempit"
+      },
+      {
+        "source_slug": "kusen-aluminium-vs-upvc-untuk-rumah-tropis-di-indonesia",
+        "anchor_context": "bukaan jendela kaca menghadap inner court"
+      }
+    ]
+  }
+}

@@ -204,6 +204,9 @@ export const GET: APIRoute = async ({ params, locals, request }) => {
       // Use no-cache, must-revalidate so clients revalidate once the derivative is uploaded.
       headers.set('Cache-Control', 'no-cache, must-revalidate');
       headers.set('X-RL-Derivative-Fallback', 'true');
+      if (isThumbnailFallback) {
+        headers.set('X-RL-Thumbnail-Fallback', 'true');
+      }
     } else {
       headers.set('Cache-Control', 'public, max-age=31536000, immutable');
     }

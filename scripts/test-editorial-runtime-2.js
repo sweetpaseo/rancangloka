@@ -23,6 +23,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createTestGrant } from './fixtures/test-paid-authorization-fixture.mjs';
 
 import {
   parseGroundedDraftEnvelope,
@@ -57,6 +58,10 @@ async function main() {
   const evPackPath = path.resolve('scripts/dryrun/evidence-pack.json');
   assert.ok(fs.existsSync(evPackPath), 'evidence-pack.json must exist');
   const evPack = JSON.parse(fs.readFileSync(evPackPath, 'utf8'));
+
+// Deterministic paid-execution grant bound to the runtime fixture topic.
+const grantKey = createTestGrant({ topic: 'Atap Metal Terasa Panas: Apakah Insulasi Foil Cukup atau Perlu Ventilasi Atap?', focusKeyword: '' });
+const freshGrant = () => createTestGrant({ topic: 'Atap Metal Terasa Panas: Apakah Insulasi Foil Cukup atau Perlu Ventilasi Atap?', focusKeyword: '', publicKeyPem: grantKey.publicKeyPem, privateKey: grantKey.privateKey });
 
   const baseJobInput = {
     taskId: 'task_test_joko_runtime_02',
@@ -291,10 +296,11 @@ async function main() {
     const provider = new EditorialLlmProvider({
       apiKey: 'test-key',
       fetchFn: mockFetch,
+      authorizationPublicKeyPem: grantKey.publicKeyPem,
       maxRetries: 0
     });
 
-    const result = await executeEditorialDraftJob(baseJobInput, { providerInstance: provider });
+    const result = await executeEditorialDraftJob(baseJobInput, { providerInstance: provider, paidAuthorizationToken: freshGrant().token });
     assert.strictEqual(result.status, 'BLOCKED');
     assert.strictEqual(result.finalDecision, 'EVIDENCE_GROUNDING_REVIEW_REQUIRED');
     assert.strictEqual(result.humanStopGateStatus, 'OPERATOR_INTERVENTION_REQUIRED');
@@ -379,10 +385,11 @@ Sebelum membeli material atau menyewa tukang, lakukan pengecekan mandiri:
     const provider = new EditorialLlmProvider({
       apiKey: 'test-key',
       fetchFn: mockFetch,
+      authorizationPublicKeyPem: grantKey.publicKeyPem,
       maxRetries: 0
     });
 
-    const result = await executeEditorialDraftJob(baseJobInput, { providerInstance: provider });
+    const result = await executeEditorialDraftJob(baseJobInput, { providerInstance: provider, paidAuthorizationToken: freshGrant().token });
     assert.strictEqual(result.status, 'COMPLETED');
     assert.strictEqual(result.finalDecision, 'HUMAN_WRITING_PASS');
     assert.strictEqual(result.publicationStatus, 'DRAFT');
@@ -398,18 +405,26 @@ Sebelum membeli material atau menyewa tukang, lakukan pengecekan mandiri:
 
   await test('13. Final safety invariants strictly preserved (AUTO_PUBLISH=OFF, publishingAuthority=0, DRAFT)', async () => {
     const mockFetch = async () => new Response(JSON.stringify({
-      choices: [{ message: { content: '{"article_markdown": "test", "claim_usage": [], "unsupported_claim_candidates": []}' } }]
+      choices: [{ message: { content: '{"article_markdown": "# Apakah Ini Cukup?\\n\\nKonten uji untuk invariant.", "claim_usage": [], "unsupported_claim_candidates": []}' } }]
     }), { status: 200, headers: { 'Content-Type': 'application/json' } });
 
     const provider = new EditorialLlmProvider({
       apiKey: 'test-key',
       fetchFn: mockFetch,
+      authorizationPublicKeyPem: grantKey.publicKeyPem,
       maxRetries: 0
     });
 
-    const result = await executeEditorialDraftJob(baseJobInput, { providerInstance: provider });
+    const result = await executeEditorialDraftJob(baseJobInput, { providerInstance: provider, paidAuthorizationToken: freshGrant().token });
     assert.strictEqual(result.publicationStatus, 'DRAFT');
-    assert.strictEqual(result.humanStopGateStatus, 'HUMAN_REVIEW_REQUIRED');
+    // The invariant under test is that publication is never automatic: some human
+    // stop gate must be reached. A minimal fixture draft may be held by the
+    // curiosity policy (OPERATOR_INTERVENTION_REQUIRED) or reach normal human
+    // review (HUMAN_REVIEW_REQUIRED); both are non-publishing gates.
+    assert.ok(
+      ['HUMAN_REVIEW_REQUIRED', 'OPERATOR_INTERVENTION_REQUIRED'].includes(result.humanStopGateStatus),
+      `Expected a human stop gate, got ${result.humanStopGateStatus}`
+    );
   });
 
   console.log(`\n🎉 All ${passed} tests in EDITORIAL-RUNTIME-2 passed successfully!`);

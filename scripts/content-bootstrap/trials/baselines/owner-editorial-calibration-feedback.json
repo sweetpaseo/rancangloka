@@ -1,0 +1,33 @@
+{
+  "calibration_id": "CALIB-LUNA-BALKON-ARTICLE-Y",
+  "recorded_at": "2026-10-23T00:05:00+07:00",
+  "blind_review_result": {
+    "selected_article": "ARTICLE_Y",
+    "model_identity": "gpt-5.6-luna",
+    "alternative_article": "ARTICLE_X",
+    "alternative_model": "gemini/gemini-3.8-flash"
+  },
+  "owner_exact_feedback": "Cara menjelaskannya lebih dewasa dan santai, flow baca lebih enak nyambung ke title atau heading yang sedang dibahas.",
+  "core_editorial_attributes": [
+    "Cara menjelaskan dewasa dan santai (mature, calm, conversational yet polite)",
+    "Flow baca enak dan terhubung kuat ke judul/heading yang dibahas (strong section-to-heading coherence)",
+    "Transisi paragraf alami tanpa keterkejutan alur (seamless paragraph progression)",
+    "Contoh konkret dan dapat langsung diterapkan tanpa jargon teknis berlebihan",
+    "Nol drama palsu atau dilema buatan pembaca",
+    "Bebas repetisi dan filler"
+  ],
+  "generation_parameters": {
+    "provider": "sumopod",
+    "model": "gpt-5.6-luna",
+    "temperature": 0.6,
+    "maxTokens": 8000,
+    "timeoutMs": 180000,
+    "wordCount": 1536,
+    "latencyMs": 17429
+  },
+  "artifacts": {
+    "raw_manuscript": "scripts/content-bootstrap/trials/baselines/winning-baseline-article-y-balkon.md",
+    "prompt_template": "scripts/content-bootstrap/trials/baselines/winning-baseline-prompt-template.json",
+    "shared_brief": "scripts/content-bootstrap/trials/balkon-editorial-brief.md"
+  }
+}

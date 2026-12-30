@@ -2,6 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getDb, getAllArticles, getAllCategories, getSiteSettings } from '../lib/db';
 
+if (!Boolean((import.meta as any).env?.DEV)) {
+  return new Response('Not Found', {
+    status: 404,
+    headers: {
+      'X-Robots-Tag': 'noindex, nofollow'
+    }
+  });
+}
+
 const db = await getDb(Astro.locals);
 const [articles, categories, siteSettings] = await Promise.all([
   getAllArticles(db, 10, 0, 'published'),

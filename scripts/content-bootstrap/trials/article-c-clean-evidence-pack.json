@@ -1,0 +1,177 @@
+{
+  "evidence_pack_id": "EP-ART-C-SHADING-TROPIS-2026-V1",
+  "topic": "Memilih Sistem Shading Luar untuk Rumah Tropis: Overhang, Louver, Awning, atau Secondary Facade?",
+  "article_topic": "Shading Eksterior Rumah Tropis",
+  "canonical_slug": "memilih-sistem-shading-luar-rumah-tropis",
+  "version": "1.0.0-CLEAN",
+  "compiled_at": "2026-10-26T11:06:00.000Z",
+  "audited_by": "irwan_evidence_lead",
+  "reviewed_by": "rina_editorial_qa_lead",
+  "climate_context": {
+    "zone": "TROPICAL_HUMID_EQUATORIAL",
+    "latitude": "6° LU - 11° LS (Indonesia)",
+    "solar_geometry": "High noon solar elevation near zenith; low solar elevation morning (east) and afternoon (west).",
+    "atmospheric_characteristics": "High relative humidity (70-90%), significant diffuse sky radiation, heavy seasonal rainfall with wind-driven rain."
+  },
+  "verified_sources": [
+    {
+      "source_id": "SRC-BSN-SNI-6389-2020",
+      "source_type": "OFFICIAL_NATIONAL_STANDARD",
+      "authority_level": "PRIMARY_STATUTORY_STANDARD",
+      "title": "SNI 6389:2020: Konservasi energi selubung bangunan pada bangunan gedung",
+      "publisher_or_institution": "Badan Standardisasi Nasional (BSN)",
+      "year": 2020,
+      "canonical_url": "https://akses-sni.bsn.go.id/",
+      "relevance": "Standar nasional mutakhir untuk efisiensi energi selubung bangunan di Indonesia. Mengatur perhitungan koefisien peneduh efektif (SC_eff) berbasis Overhang Projection Factor (OPF) dan Sidefin Projection Factor (SPF), serta batas maksimum OTTV 35 W/m²."
+    },
+    {
+      "source_id": "SRC-BSN-SNI-03-6389-2000",
+      "source_type": "OFFICIAL_NATIONAL_STANDARD",
+      "authority_level": "HISTORICAL_NATIONAL_STANDARD",
+      "title": "SNI 03-6389-2000: Konservasi energi selubung bangunan pada bangunan gedung",
+      "publisher_or_institution": "Badan Standardisasi Nasional (BSN)",
+      "year": 2000,
+      "canonical_url": "https://pesta.bsn.go.id/",
+      "relevance": "Rujukan historis untuk ambang batas OTTV 45 W/m² yang telah diperbarui oleh SNI 6389:2020 menjadi 35 W/m²."
+    },
+    {
+      "source_id": "SRC-PUPR-PERMEN-21-2021",
+      "source_type": "OFFICIAL_GOVERNMENT_REGULATION",
+      "authority_level": "PRIMARY_STATUTORY_REGULATION",
+      "title": "Peraturan Menteri PUPR No. 21/PRT/M/2021 tentang Penilaian Kinerja Bangunan Gedung Hijau",
+      "publisher_or_institution": "Kementerian Pekerjaan Umum dan Perumahan Rakyat (PUPR)",
+      "year": 2021,
+      "canonical_url": "https://jdih.pu.go.id/detail-dokumen/2890/1",
+      "relevance": "Rekomendasi resmi penyediaan elemen peneduh pasif eksterior pada bukaan fenestrasi yang menghadap timur dan barat untuk mengurangi perolehan panas radiasi surya."
+    },
+    {
+      "source_id": "SRC-JRNL-ARTEKS-SARI-RAUZI-2021",
+      "source_type": "PEER_REVIEWED_JOURNAL",
+      "authority_level": "ACADEMIC_PEER_REVIEWED",
+      "title": "An evaluation of shading device in tropics utilising the sun-path diagram",
+      "authors": [
+        "Laina Hilma Sari",
+        "Era Nopera Rauzi"
+      ],
+      "journal": "ARTEKS: Jurnal Teknik Arsitektur",
+      "volume": "6",
+      "issue": "3",
+      "pages": "373-382",
+      "year": 2021,
+      "doi": "10.30822/arteks.v6i3.877",
+      "canonical_url": "https://journal.unwira.ac.id/ARTEKS/en/article/view/877",
+      "relevance": "Bukti empiris diagram lintasan matahari tropis: peneduh horizontal unggul pada orientasi utara-selatan (elevasi matahari tinggi), sirip vertikal unggul pada orientasi barat-timur (elevasi matahari rendah)."
+    },
+    {
+      "source_id": "SRC-JRNL-RISA-WIRAJAYA-SARI-2024",
+      "source_type": "PEER_REVIEWED_JOURNAL",
+      "authority_level": "ACADEMIC_PEER_REVIEWED",
+      "title": "Double Skin Facade Optimization for Thermal Comfort in Long Building",
+      "authors": [
+        "Luke Sidharta Wirajaya",
+        "Wulani Enggar Sari"
+      ],
+      "journal": "Riset Arsitektur (RISA)",
+      "volume": "8",
+      "issue": "2",
+      "pages": "127-143",
+      "year": 2024,
+      "doi": "10.26593/risa.v8i02.7868.127-143",
+      "canonical_url": "https://journal.unpar.ac.id/index.php/risa/article/view/7868",
+      "relevance": "Kajian kinerja termal fasad sekunder berventilasi: keberadaan rongga udara terbuka di atas dan bawah memicu pelepasan panas secara konvektif (efek cerobong alami) dan menurunkan suhu permukaan dinding utama."
+    },
+    {
+      "source_id": "SRC-BOOK-KARYONO-2016",
+      "source_type": "ACADEMIC_TEXTBOOK",
+      "authority_level": "ACADEMIC_AUTHORITATIVE",
+      "title": "Arsitektur Tropis: Bentuk, Teknologi, Kenyamanan, dan Penggunaan Energi",
+      "author": "Tri Harso Karyono",
+      "publisher": "Erlangga",
+      "year": 2016,
+      "canonical_url": "https://erlangga.co.id/",
+      "relevance": "Prinsip arsitektur tropis lembap Indonesia: fungsi ganda overstek/tritisan untuk perlindungan radiasi surya dan tempias hujan monsun (wind-driven rain), kanopi modular, dan ventilasi silang."
+    },
+    {
+      "source_id": "SRC-BOOK-SATWIKO-2009",
+      "source_type": "ACADEMIC_TEXTBOOK",
+      "authority_level": "ACADEMIC_AUTHORITATIVE",
+      "title": "Fisika Bangunan",
+      "author": "Prasasto Satwiko",
+      "publisher": "Penerbit ANDI Yogyakarta",
+      "year": 2009,
+      "canonical_url": "https://andipublisher.com/",
+      "relevance": "Prinsip geometri surya khatulistiwa (lintang 6° LU - 11° LS), radiasi langsung vs baur, perpindahan panas radiasi melalui kaca, dan parameter kenyamanan termal (suhu udara, radiasi permukaan, kelembapan, kecepatan angin)."
+    },
+    {
+      "source_id": "SRC-BMKG-GAW-2022",
+      "source_type": "OFFICIAL_GOVERNMENT_CLIMATE_DATA",
+      "authority_level": "PRIMARY_METEOROLOGICAL_DATA",
+      "title": "Pengamatan Radiasi Surya Global dan Baur Stasiun Pemantau Atmosfer Global (GAW) Bukit Kototabang",
+      "publisher_or_institution": "Badan Meteorologi, Klimatologi, dan Geofisika (BMKG)",
+      "year": 2022,
+      "canonical_url": "https://gawbkt.id/",
+      "relevance": "Data empiris iklim tropis basah: radiasi baur (diffuse sky radiation) menyumbang porsi besar dari radiasi surya yang diterima permukaan bumi akibat tutupan awan dan uap air."
+    },
+    {
+      "source_id": "SRC-WIKI-SOLAR-GAIN-PHYSICS",
+      "source_type": "SECONDARY_PHYSICS_REFERENCE",
+      "authority_level": "SECONDARY_EDUCATIONAL",
+      "title": "Solar gain",
+      "publisher_or_institution": "Wikimedia Foundation",
+      "canonical_url": "https://en.wikipedia.org/wiki/Solar_gain",
+      "relevance": "Definisi fisika fundamental mengenai solar heat gain: pertambahan energi termal pada ruang atau material karena penyerapan radiasi matahari."
+    }
+  ],
+  "rejected_and_purged_sources": [
+    {
+      "source_identifier": "https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird",
+      "title": "Lockheed SR-71 Blackbird",
+      "rejection_reason": "IRRELEVANT_MILITARY_AEROSPACE: Terambil karena kata kunci naif; sama sekali tidak terkait peneduh bangunan rumah tinggal."
+    },
+    {
+      "source_identifier": "https://doi.org/10.1016/j.nexres.2026.101511",
+      "title": "Predictive maintenance optimization in wind turbines...",
+      "rejection_reason": "IRRELEVANT_WIND_TURBINE: Terambil karena kata kunci angin/beban mekanis; membahas turbin angin, bukan bangunan rumah."
+    },
+    {
+      "source_identifier": "https://doi.org/10.26226/m.632358ecf30377bc3baf6a58",
+      "title": "Design and Simulation of Active External Trailing-Edge Flaps for Wind Turbine Blades...",
+      "rejection_reason": "IRRELEVANT_AERODYNAMICS: Membahas trailing-edge flap pada bilah turbin angin."
+    },
+    {
+      "source_identifier": "https://doi.org/10.1016/0038-092x(57)90080-4",
+      "title": "An occulting device for shading the pyrheliometer from the direct radiation of the sun",
+      "rejection_reason": "IRRELEVANT_LAB_INSTRUMENTATION: Membahas peneduh alat ukur radiasi pyrheliometer tahun 1957."
+    },
+    {
+      "source_identifier": "https://doi.org/10.25088/complexsystems.18.3.287",
+      "title": "Implementing Cellular Automata for Dynamically Shading a Building Facade",
+      "rejection_reason": "EXPERIMENTAL_COMPUTATIONAL: Kajian teoretis simulasi seluler automata tanpa penerapan rumah tinggal tropis praktis."
+    },
+    {
+      "source_identifier": "https://doi.org/10.52202/065147-0245",
+      "title": "Research on Environmental Performance-driven Facade Solar-Shading Optimization: A Case Study of the Office Building in Chengdu",
+      "rejection_reason": "COMMERCIAL_SUBTROPICAL: Studi gedung perkantoran tinggi di Chengdu (iklim subtropis empat musim China)."
+    },
+    {
+      "source_identifier": "https://doi.org/10.1088/1755-1315/1629/1/012025",
+      "title": "Hyperbolic-paraboloid Brise-soleil: Shading Devices of the Anglo-Thai Building (1966-1969), Bangkok...",
+      "rejection_reason": "COMMERCIAL_HERITAGE: Sejarah arsitektur gedung perkantoran komersial tahun 1960-an."
+    },
+    {
+      "source_identifier": "CLM-048 in Wikipedia Passive solar building design (Roof-angle glass and skylights)",
+      "title": "Passive solar building design - Skylights / Roof-angle glass",
+      "rejection_reason": "TEMPERATE_HEATING_MISMATCH: Membahas refleksi kaca atap miring pada matahari rendah musim dingin (winter sun) di negara empat musim."
+    },
+    {
+      "source_identifier": "CLM-037 in Wikipedia Passive solar building design (Trombe walls)",
+      "title": "Passive solar building design - Thermal storage (Trombe) walls",
+      "rejection_reason": "TEMPERATE_HEATING_MISMATCH: Membahas kaca ganda dan dinding penyimpan panas Trombe untuk memanaskan ruangan di iklim dingin."
+    },
+    {
+      "source_identifier": "CLM-768 derived from CLM-001 and CLM-003",
+      "title": "Editorial Recommendation CLM-768",
+      "rejection_reason": "DERIVED_FROM_BLOCKED_CLAIMS: Diturunkan dari klaim mentah yang diblokir oleh author-safety rules tanpa rujukan primer independen."
+    }
+  ]
+}

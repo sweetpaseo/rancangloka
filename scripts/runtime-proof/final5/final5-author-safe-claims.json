@@ -1,0 +1,1133 @@
+{
+  "metrics": {
+    "total_claims": 112,
+    "allowed_for_authoring_count": 112,
+    "blocked_count": 0,
+    "qualified_count": 1,
+    "recommendation_count": 1,
+    "research_required_count": 0,
+    "jurisdiction_blocked_count": 0,
+    "source_provenance_blocked_count": 0,
+    "semantic_support_blocked_count": 0
+  },
+  "claims": [
+    {
+      "claim_id": "CLM-001",
+      "statement": "Cari analisis, penelitian, akademisi... Home Ekonomi",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_1"
+      ]
+    },
+    {
+      "claim_id": "CLM-002",
+      "statement": "Pendidikan + Budaya Politik + Masyarakat Sains + Teknologi",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_2"
+      ]
+    },
+    {
+      "claim_id": "CLM-003",
+      "statement": "s Dapatkan nawala Disiplin ilmiah, gaya jurnalistik",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_3"
+      ]
+    },
+    {
+      "claim_id": "CLM-004",
+      "statement": "Lingkungan Pendidikan + Budaya Politik + Masyarakat",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_4"
+      ]
+    },
+    {
+      "claim_id": "CLM-005",
+      "statement": "Bernard/Shutterstock Lebih baik berolahraga di pagi hari atau sore hari? Diterbitkan: November 27, 2023 11.54am WIB",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_5"
+      ]
+    },
+    {
+      "claim_id": "CLM-006",
+      "statement": "https://theconversation.com/lebih-baik-berolahraga-di-pagi-hari-atau-sore-hari-218439 https://theconversation.com/lebih-baik-berolahraga-di-pagi-hari-atau-sore-hari-218439 Link copied",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_6"
+      ]
+    },
+    {
+      "claim_id": "CLM-007",
+      "statement": "X (Twitter) Print article Gaya hidup saat ini telah membuat kita menghilangkan aktivitas fisik yang biasa dilakukan oleh kakek-nenek kita, seperti bekerja di ladang. Lebih buruk lagi, kita telah menggantinya dengan aktivitas yang tidak banyak bergerak seperti menonton TV di sofa.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_7"
+      ]
+    },
+    {
+      "claim_id": "CLM-008",
+      "statement": "Hal ini telah menyebabkan masalah yang mengkhawatirkan di Spanyol: dalam 30 tahun terakhir, kejadian penyakit seperti diabetes dan kolesterol meningkat dua kali lipat, menurut data European Health Survey 2020 . Peningkatan yang mengkhawatirkan ini memaksa kita untuk memikirkan kembali gaya hidup kita dan mencari solusi yang terjangkau untuk meningkatkan kesehatan kita. Salah satu solusi ini, yang dapat dijangkau oleh semua orang, sangat sederhana dan efektif: berolahraga! Saat ini, olahraga dian",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_8"
+      ]
+    },
+    {
+      "claim_id": "CLM-009",
+      "statement": "Sebuah pertanyaan yang wajar muncul: apakah berolahraga pada pagi hari sama bermanfaatnya dengan berolahraga pada sore hari? Pertanyaan ini telah menjadi topik yang sangat menarik dalam komunitas ilmiah.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_9"
+      ]
+    },
+    {
+      "claim_id": "CLM-010",
+      "statement": "Dalam beberapa tahun terakhir, bukti ilmiah telah terkumpul yang membandingkan efek olahraga pagi hari versus olahraga sore hari. Sebuah meta-analisis baru-baru ini mengevaluasi efek gabungan dari 9 penelitian yang melibatkan total 450 orang. Hasilnya menunjukkan bahwa olahraga pada sore hari lebih bermanfaat bagi kesehatan jantung.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_10"
+      ]
+    },
+    {
+      "claim_id": "CLM-011",
+      "statement": "Kesimpulan ini diperoleh setelah mengamati penurunan yang lebih besar dalam kadar trigliserida darah setelah berolahraga pada sore hari. Aktivitas fisik pada sore hari juga merupakan pilihan terbaik untuk menurunkan tekanan darah pada orang dengan tekanan darah tinggi . Selain itu, pada penderita diabetes tipe 2, olahraga pada sore hari lebih efektif dalam mengontrol kadar gula darah . Penting untuk dicatat bahwa penelitian ini masih sangat baru, dan perlu ditegaskan bahwa olahraga selalu berman",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_11"
+      ]
+    },
+    {
+      "claim_id": "CLM-012",
+      "statement": "Ada juga penelitian yang menunjukkan bahwa olahraga pada malam hari mungkin memiliki efek yang sedikit lebih nyata pada penurunan berat badan . Selain itu, aktivitas fisik pada penghujung hari tampaknya dapat mengurangi nafsu makan . Namun, sangat penting untuk memahami bahwa olahraga saja bukanlah strategi terbaik untuk menurunkan berat badan . Jadi, jika tujuan utama kita adalah mengurangi berat badan, olahraga harus dibarengi dengan penyesuaian nutrisi, kapan pun waktunya. Apabila berencana b",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_12"
+      ]
+    },
+    {
+      "claim_id": "CLM-013",
+      "statement": "Untuk memastikan tidur yang nyenyak, disarankan untuk memberikan jeda waktu setidaknya dua jam antara olahraga berat pada malam hari dan waktu tidur . Hal ini berkontribusi pada istirahat malam yang lebih efektif dan lebih sehat, yang sangat penting bagi orang yang sulit tidur. Rahma Sekar Andini dari Universitas Negeri Malang menerjemahkan artikel ini dari bahasa Spanyol . Artikel ini pertama kali terbit dalam bahasa Spanish",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_13"
+      ]
+    },
+    {
+      "claim_id": "CLM-014",
+      "statement": "Rafael A Casuso , Manuel Barea Rodríguez , Pablo Galán López , Universidad Loyola Andalucía",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_14"
+      ]
+    },
+    {
+      "claim_id": "CLM-015",
+      "statement": "Rafael A Casuso Profesor Investigador en Ciencias de la Salud, Universidad Loyola Andalucía",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_15"
+      ]
+    },
+    {
+      "claim_id": "CLM-016",
+      "statement": "Manuel Barea Rodríguez Universidad Loyola Andalucía Pablo Galán López",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_16"
+      ]
+    },
+    {
+      "claim_id": "CLM-017",
+      "statement": "Profesor Adjunto. Investigador sobre hábitos saludables en diferentes poblaciones, Universidad Loyola Andalucía",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_17"
+      ]
+    },
+    {
+      "claim_id": "CLM-018",
+      "statement": "Para penulis tidak bekerja, menjadi konsultan, memiliki saham atau menerima dana dari perusahaan atau organisasi mana pun yang akan mengambil untung dari artikel ini, dan telah mengungkapkan bahwa ia tidak memiliki afiliasi di luar afiliasi akademis yang telah disebut di atas.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_18"
+      ]
+    },
+    {
+      "claim_id": "CLM-019",
+      "statement": "Universidad Loyola Andalucía memberikan dana sebagai anggota The Conversation ES. Lihat semua mitra",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_19"
+      ]
+    },
+    {
+      "claim_id": "CLM-020",
+      "statement": "Jumlah pembaca The Conversation sebanyak 18 juta pengguna setiap bulan, dan melalui Creative Commons republikasi menjangkau 42 juta pembaca.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_20"
+      ]
+    },
+    {
+      "claim_id": "CLM-021",
+      "statement": "Tulis artikel dan bergabung dengan komunitas akademisi dan peneliti yang terus tumbuh dengan lebih dari 234.200 dari 5.629 lembaga. Daftar sekarang Editorial Policies",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_21"
+      ]
+    },
+    {
+      "claim_id": "CLM-022",
+      "statement": "Standar komunitas Panduan republikasi Analisis data",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_0_22"
+      ]
+    },
+    {
+      "claim_id": "CLM-023",
+      "statement": "Skip to main content Skip to main navigation menu Skip to site footer",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_1_23"
+      ]
+    },
+    {
+      "claim_id": "CLM-024",
+      "statement": "/ Vol. 5 No. 1 (2026): JERA : Journal of Engineering Research and Application /",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_1_24"
+      ]
+    },
+    {
+      "claim_id": "CLM-025",
+      "statement": "Articles Penerapan Kusen Aluminium Di Percontohan Perumahan Kalisalak, Lebo, Pasekaran Batang Sebagai Alternatif Kusen Kayu Dalam Desain Pintu Dan Jendela",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_1_25"
+      ]
+    },
+    {
+      "claim_id": "CLM-026",
+      "statement": "Selamat Sri University DOI: https://doi.org/10.51792/v59wng70",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_1_26"
+      ]
+    },
+    {
+      "claim_id": "CLM-027",
+      "statement": "Kemajuan teknologi kontruksi yang mulai familiar yaitu ditemukan aluminium (al) sebagai bahan dasar yang merupakan logam ringan serta mempunyai sifat tahan terhadap korosi, kuat, ringan dan lebih awet, dari segi waktu, efisiensi dan kualitas kusen alumunium masih lebih unggul, dimana kusen alumunium dipastikan anti rayap, perawatannya pun lebih mudah dan lebih tahan lama. Disisi lain merupakan kemajuan bahan aluminium sebagai kusen juga memiliki beberapa problem teknis pemasangan. Penilitian ini",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_1_27"
+      ]
+    },
+    {
+      "claim_id": "CLM-028",
+      "statement": "Vol. 5 No. 1 (2026): JERA : Journal of Engineering Research and Application Section Articles",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_1_28"
+      ]
+    },
+    {
+      "claim_id": "CLM-029",
+      "statement": "License Copyright (c) 2026 Wahyudiono This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License .",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_1_29"
+      ]
+    },
+    {
+      "claim_id": "CLM-030",
+      "statement": "Publication Ethics Review Guidelines Visitor Statistics",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_1_30"
+      ]
+    },
+    {
+      "claim_id": "CLM-031",
+      "statement": "Fakultas Teknik & Rekayasa, Universitas Selamat Sri. Jl. Soekarno - Hatta Km. 03 Jambearum, Kecamatan Patebon, Kabupaten Kendal, Jawa Tengah CP : 08974832224",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_1_31"
+      ]
+    },
+    {
+      "claim_id": "CLM-032",
+      "statement": "Skip to main content Skip to main navigation menu Skip to site footer",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_32"
+      ]
+    },
+    {
+      "claim_id": "CLM-033",
+      "statement": "Vol. 6 No. 3 (2026): Bima Abdi: Jurnal Pengabdian Masyarakat / Articles",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_33"
+      ]
+    },
+    {
+      "claim_id": "CLM-034",
+      "statement": "Edukasi Perilaku \"Buka Jendela Setiap Pagi: Upaya Optimalisasi Pencahayaan Alami dan Ventilasi dalam Memutus Rantai Penularan Tuberkulosis di Tingkat Keluarga",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_34"
+      ]
+    },
+    {
+      "claim_id": "CLM-035",
+      "statement": "Wa Rina Politeknik Kesehatan Kemenkes Maluku Cut Mutia Tatisina",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_35"
+      ]
+    },
+    {
+      "claim_id": "CLM-036",
+      "statement": "Politeknik Kesehatan Kemenkes Maluku DOI: https://doi.org/10.53299/ba-jpm.v6i3.4676",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_36"
+      ]
+    },
+    {
+      "claim_id": "CLM-037",
+      "statement": "Keywords: edukasi kesehatan lingkungan, tuberkulosis, perilaku membuka jendela",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_37"
+      ]
+    },
+    {
+      "claim_id": "CLM-038",
+      "statement": "Mengingat tingginya angka kejadian dan penularannya di lingkungan keluarga, tuberkulosis (TB) masih menjadi masalah kesehatan masyarakat yang signifikan di seluruh dunia, termasuk di Indonesia. Kondisi rumah yang tidak sehat adalah salah satu faktor yang memengaruhi penyebaran TB, terutama kurangnya ventilasi dan pencahayaan alami. Tujuan dari kegiatan pengabdian kepada masyarakat ini adalah untuk meningkatkan kesadaran masyarakat tentang pentingnya membuka jendela setiap pagi untuk memaksimalka",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_38"
+      ]
+    },
+    {
+      "claim_id": "CLM-039",
+      "statement": "Ausa Naila, H., Pebriyanto, N., & Dwi Indarti, F. (2025, October 23). Rumah Sehat: Optimalisasi Pencahayaan Serta Ventilasi Alami Pada Rumah Bagi Kesehatan Dan Produktivitas Penghuni Healthy. Chu, C.-R. (n.d.). An Integrated Model for Wind-Driven Ventilation of Buildings. Dana, H. F. S., Ariani, D. S., & Harahap, R. S. (2024). Determinasi Faktor Lingkungan Mikro Terhadap Sebaran Kasus Tuberkulosis Paru di Kota Dumai: Studi cross-sectional. SEHATI: Jurnal Kesehatan, 4(1), 49–56. https://doi.org/1",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_39"
+      ]
+    },
+    {
+      "claim_id": "CLM-040",
+      "statement": "IKP. (2023, April 3). Negeri Laha Jadi Desa Peduli TBC – Stunting di Maluku. Pemkot Ambon. https://ambon.go.id/negeri-laha-jadi-desa-peduli-tbc-stunting-di-maluku/ Kemenkes. (2025, April 11). Indonesia’s Movement to End TB. Kementerian Kesehatan RI. https://kemkes.go.id/eng/indonesias-movement-to-end-tb Lestiyaningsih, T. (2021). Hubungan Lingkungan Fisik Rumah Dengan KejadianTuberculosis Paru. Ruwa Jurai: Jurnal Kesehatan Lingkungan, 14(2), 78. https://doi.org/10.26630/rj.v14i2.2207",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_40"
+      ]
+    },
+    {
+      "claim_id": "CLM-041",
+      "statement": "Listiyani, A. A., & Yudhastuti, R. (2025). Hubungan Pencahayaan Dan Ventilasi Terhadap Kejadian Tuberculosis Pulmonum: Literature Review. PREPOTIF: Jurnal Kesehatan Masyarakat, 9, 1834–1843. Majampoh, N. O., Akili, H. R., & Joseph, B. S. , W. (2019). Hubungan Antara Pencahayaan Alami Dan Kepadatan Hunian Dengan Kejadian Tuberkulosis Paru Di Wilayah Kerja Puskesmas Rainis Kecamatan Rainis Kabupaten Talaud. Jurnal Kesehatan Masyarakat, 8(7). Melsasail, I. (2023, August 26). Ingin Tahu Kondisi TBC",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_41"
+      ]
+    },
+    {
+      "claim_id": "CLM-042",
+      "statement": "Meriyanti, K. A. T. N., & Sudiadnyana, W. I. (2018). Hubungan Sanitasi Rumah Dengan Kejadian Tuberkulosis Paru Di Wilayah Kerja Puskesmas II Denpasar Barat. Jurnal Kesehatan Lingkungan, 8(1), 9–12. Nasution, A. Z. F., & Freesia, A. (2025). Hubungan Kondisi Ventilasi Rumah Dengan Kejadian TB Paru Di Wilayah Kerja Puskemas Tanjung Morawa. Ibu Sina: Jurnal Kedokteran Dan Kesehatan Fakultas Kedokteran Universitas Islam Sumatra Utara, 24(1). Nurany, H., Raharjo, M., Adi, M. S., Lingkungan, D. K., & M",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_42"
+      ]
+    },
+    {
+      "claim_id": "CLM-043",
+      "statement": "Yulia, P. C., Tahitu, R., Soumena, Z. R., Sapteno, L., Djoko, W. S., & Hehanussa, Z. (2025). Terapi Pencegahan Tuberkulosis Sebagai Upaya Pencegahan Penularan Infeksi Tuberkulosis. Jurnal Medika Malahayati, 9(2). Rizkaningsih. (2023). Hubungan Kondisi Fisik Lingkungan Rumah dengan Kejadian TBC (Tuberculosis). Jurnal Promotif Preventif, 6(2), 335–343. http://journal.unpacti.ac.id/index.php/JPP Sapriana, Sasmita Hanum, & Mustafa. (2024). Rekonstruksi Ventilasi Rumah Dengan Kasus Tuberkulosis (TBC)",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_43"
+      ]
+    },
+    {
+      "claim_id": "CLM-044",
+      "statement": "Sari, D., Windusari, Y., & Hasyim, H. (2024). Faktor Risiko Kondisi Fisik Rumah yang Mendukung Kejadian Tuberkulosis Paru di Indonesia. Ranah Research: Jurnal of Multidisciplinary Research and Development, 6(6), 2852–2863. https://doi.org/10.38035/rrj.v6i6 Simatupang, M. M., Tjahjani, S., Utami, B., & Hermawati, E. (2019). Analisis Pengaruh Berbagi Ruangan Tidur Terhadap Gejala Tb Pada Kontak Serumah Penderita. Jurnal Bidang Ilmu Kesehatan, (2), 176–190. http://ejournal.urindo.ac.id/index.php/ke",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_44"
+      ]
+    },
+    {
+      "claim_id": "CLM-045",
+      "statement": "Tarigan, A. D., & Heryanti, E. (2021). Perbedaan Kelembaban, Kepadatan Hunian, Ventilasi Rumah terhadap Kejadian Infeksi Saluran Pernafasan Akut pada Balita. Jurnal Health Sains, 2(7), 871–876. https://doi.org/10.46799/jhs.v2i7.218 WHO. (2020). WHO Operational Handbook on Tuberculosis Module 1: Prevention Infection Prevention and Control. WHO. (2025). Global Tuberculosis Report 2025.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_45"
+      ]
+    },
+    {
+      "claim_id": "CLM-046",
+      "statement": "2026-07-14 How to Cite Rina, W., &#38; Tatisina, C. M. (2026). Edukasi Perilaku \"Buka Jendela Setiap Pagi: Upaya Optimalisasi Pencahayaan Alami dan Ventilasi dalam Memutus Rantai Penularan Tuberkulosis di Tingkat Keluarga. Bima Abdi: Jurnal Pengabdian Masyarakat , 6 (3), 1281–1292. https://doi.org/10.53299/ba-jpm.v6i3.4676",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_46"
+      ]
+    },
+    {
+      "claim_id": "CLM-047",
+      "statement": "IEEE Download Citation Endnote/Zotero/Mendeley (RIS)",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_47"
+      ]
+    },
+    {
+      "claim_id": "CLM-048",
+      "statement": "BibTeX Issue Vol. 6 No. 3 (2026): Bima Abdi: Jurnal Pengabdian Masyarakat",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_48"
+      ]
+    },
+    {
+      "claim_id": "CLM-049",
+      "statement": "Copyright (c) 2026 Bima Abdi: Jurnal Pengabdian Masyarakat This work is licensed under a Creative Commons Attribution 4.0 International License .",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_49"
+      ]
+    },
+    {
+      "claim_id": "CLM-050",
+      "statement": "FOCUS AND SCOPE PUBLICATION ETHICS OPEN ACCESS POLICY",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_50"
+      ]
+    },
+    {
+      "claim_id": "CLM-051",
+      "statement": "VISITORS View Bima Abdi Stats Ciptaan disebarluaskan di bawah Lisensi Creative Commons Atribusi 4.0 Internasional .",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_2_51"
+      ]
+    },
+    {
+      "claim_id": "CLM-052",
+      "statement": "Skip to main content Skip to main navigation menu Skip to site footer",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_52"
+      ]
+    },
+    {
+      "claim_id": "CLM-053",
+      "statement": "Jendela Hukum MEKANISME SISTEM PROPORSIONAL TERBUKA PADA PEMILIHAN DEWAN PERWAKILAN RAKYAT DI INDONESIA Feri Abraham",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_53"
+      ]
+    },
+    {
+      "claim_id": "CLM-054",
+      "statement": "Fakultas Hukum Universitas Muhammadiyah Cirebon Kukuh Sudarmanto Urip Giyono",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_54"
+      ]
+    },
+    {
+      "claim_id": "CLM-055",
+      "statement": "DOI: https://doi.org/10.24929/jjh.v11i1.3500 Keywords:",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_55"
+      ]
+    },
+    {
+      "claim_id": "CLM-056",
+      "statement": "The aim of this research is to analyze the mechanism of the open proportional system in the General Election of the People's Representative Council in Indonesia by referring to Law Number 7 of 2017 concerning General Elections which regulates the open list Proportional Election System, where this system can give rise to a polemic in the struggle for seats. in a very competitive parliament that has the effect of giving birth to an unhealthy model of competition between candidates that only aims t",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_56"
+      ]
+    },
+    {
+      "claim_id": "CLM-057",
+      "statement": "Aminuddin Ilmar, Hukum Tata Pemerintahan (Jakarta: Prenada Media Group, 2014) Asshiddique, Jimly, Menuju Negara Hukum Yang Demokratis (Jakarta: PT Bhuana Ilmu Populer, 2009) Basuki, Udiyo, ‘Parpol, Pemilu Dan Demokrasi: Dinamika Partai Politik Dalam Sistem",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_57"
+      ]
+    },
+    {
+      "claim_id": "CLM-058",
+      "statement": "Pemilihan Umum Di Indonesia Perspektif Demokrasi’, Kosmik Hukum, 20.2 (2020), 81 Dudi Warsudin Dkk, ‘Implikasi Penerapan Sistem Proporsional Terbuka Dalam Pemilihan Umum Terhadap Profesionalitas Anggota Legislatif Dan Kualitas Kaderisasi Partai Politik Dihubungkan Dengan Undang-Undang Nomor 7 Tahun 2017 Tentang Pemilihan Umum’, Justitia: Jurnal Ilmu Hukum Dan Humaniora, 9.2 (2022), 1109–10 Haboddin, Mohtar, ‘Menghadirkan Pemilih Pemula Cerdas Dalam Pemilu 2014’, Jurnal Transformative, 1.1 (2015)",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_58"
+      ]
+    },
+    {
+      "claim_id": "CLM-059",
+      "statement": "Indra Lorenly Nainggolan, Rahmat Saputra, ‘Perlunya Syarat Surat Keterangan Catatan Kepolisian Calon Anggota Legislatif Berdasarkan Prinsip Checks And Balances’, Jurnal USM Law Review, 6.1 (2023), 2–12 Moleong, Lexy J., Metodologi Penelitian Kualitatif (Bandung, 2004) Myron Weiner, Modernisasi Dinamika Pertumbuhan (Yogyakarta: UGM Press, 1980)",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_59"
+      ]
+    },
+    {
+      "claim_id": "CLM-060",
+      "statement": "Noviawati, Evi, ‘Perkembangan Politik Hukum Pemilihan Umum Di Indonesia’, Jurnal Ilmiah Galuh Justisi, 7.1 (2019), 75 Ofis Rikardo, ‘Penerapan Kedaulatan Rakyat Di Dalam Pemilihan Umum Di Indonesia Berdasarkan Undang-Undang Dasar Negara Republik Indonesia Tahun 1945’, Jurnal Hukum Sasana, 6.1 (2020), 51–71 Pramana, Setiya, Muhammad Junaidi, Zaenal Arifin, and Kadi Sukarna, ‘Kewenangan Kepolisian Negara Republik Indonesia Dalam Penanganan Kasus Keterlibatan Aparatur Sipil Negara Dalam Pemilihan U",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_60"
+      ]
+    },
+    {
+      "claim_id": "CLM-061",
+      "statement": "Rohman, M Najibur, and Daud Rismana, ‘Kebijakan Pemangkasan Struktur Birokrasi Di Indonesia’, Volksgeist: Jurnal Ilmu Hukum Dan Konstitusi, 4.2 (2021), 2021–2232 Septi Nur Wijayanti dan Nanik Prasetyoningsih, Politik Ketatanegaraan (Yogyakarta: Lab Hukum Fakultas Hukum UMY, 2009) Sigit Pamungkas, Perihal Pemilu (Yogyakarta: Laboratorium Jurusan Ilmu Pemerintah FISIPOL UGM, 2009)",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_61"
+      ]
+    },
+    {
+      "claim_id": "CLM-062",
+      "statement": "Silitonga, Novance, ‘Potensi Sistem Pemilu Memunculkan Perilaku Korupsi Di Indonesia’, Jurnal Communitarian, 4.1 (2022), 613–24 Siti Sinarsih, ‘Sistem Pemilu Proporsional Terbuka Terhadap Money Politic Di Indonesia’, Skripisi, 2020 Tanjung, Titony, ‘Mengenal Sistim Proporsional Terbuka Di Indonesia Menuju Pemilihan Umum Tahun 2024’, BULLET : Jurnal Multidisiplin Ilmu, 2.1 (2023), 125–33",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_62"
+      ]
+    },
+    {
+      "claim_id": "CLM-063",
+      "statement": "Warsudin, Dudi, and Hayatun Hamid, ‘Implikasi Penerapan Sistem Proporsional Terbuka Dalam Pemilihan Umum Terhadap Profesionalitas Anggota Legislatif Dan Kualitas Kaderisasi Partai Politik Dihubungkan Dengan Undang-Undang Nomor 7 Tahun 2017 Tentang Pemilihan Umum’, Jurna; Ilmu Hukum Dan Humaniora, 9.2 (2022), 1110–14 Widiastanto, Ari, Kadi Sukarna, Arif Hidayat, and Bambang Sadono, ‘Penegakan Hukum Terhadap Pelanggaran Politik Uang Pada Pemilu 2019’, Jurnal Usm Law Review, 4.1 (2021), 444",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_63"
+      ]
+    },
+    {
+      "claim_id": "CLM-064",
+      "statement": "Yahya Muhaimin Dkk, Kamus Istilah Politik (Jakarta: Mendikbud, 1985) PDF Published",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_64"
+      ]
+    },
+    {
+      "claim_id": "CLM-065",
+      "statement": "2024-04-25 Issue Vol 11 No 1 (2024): JENDELA HUKUM",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_65"
+      ]
+    },
+    {
+      "claim_id": "CLM-066",
+      "statement": "Section Jendela Hukum This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License .",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_66"
+      ]
+    },
+    {
+      "claim_id": "CLM-067",
+      "statement": "Penulis mempertahankan hak cipta dan memberikan jurnal hak publikasi pertama dengan karya yang dilisensikan secara bersamaan di bawah Creative Commons Attribution-NonCommercial 4.0 International License . Penulis diizinkan dan didorong untuk memposting karya mereka secara online (misalnya, di repositori institusional atau di situs web mereka) karena proses penyerahan tersebut dapat mengarah pada pertukaran yang produktif, serta kutipan karya yang diterbitkan lebih awal dan lebih besar. Abstract",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_67"
+      ]
+    },
+    {
+      "claim_id": "CLM-068",
+      "statement": "PDF downloaded = 653 times View My Stats Kantor Redaksi Jurnal Jendela Hukum, Fakultas Hukum Universitas Wiraraja, Jalan Raya Sumenep Pamekasan KM. 5 Patean Sumenep 69451.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_68"
+      ]
+    },
+    {
+      "claim_id": "CLM-069",
+      "statement": "Penerbit : Fakultas hukum Universitas Wiraraja Phone : +62 823-2519-9735 (Editorial Team) Email : jendelahukum@wiraraja.ac.id",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_69"
+      ]
+    },
+    {
+      "claim_id": "CLM-070",
+      "statement": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License . Main Sambil Santai Jackpot Datang Pemain Ini Bongkar Trik Scatter Efektif Modal Kecil Kemenangan Besar Scatter Ganda Membawa Puluhan Juta Dalam Sekejap",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_70"
+      ]
+    },
+    {
+      "claim_id": "CLM-071",
+      "statement": "Modal Pas Pasān Tak Jadi Masalah Strategi Tepat Bikin Kemenangan Fantastis Pengalaman Nyata Modal Mini Tembus Puluhan Juta Semua Berkat Timing Yang Tepat Retrigger Bertubi Tubi Sensasi Menang Besar Tanpa Henti Di Mahjong Ways",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_71"
+      ]
+    },
+    {
+      "claim_id": "CLM-072",
+      "statement": "Scatter Muncul Di Saat Tak Terduga Uang Mengalir Deras Dalam Hitungan Menit Scatter Tak Henti Retrigger Jalan Halus Cerita Pemain Raih Kemenangan Fantastis Turbo Off Aktif Jackpot Meluncur Cerita Nyata Pemain Yang Tidak Menyangka",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_72"
+      ]
+    },
+    {
+      "claim_id": "CLM-073",
+      "statement": "Turbo Off Scatter Ganda Kombinasi Ampuh Raih Jackpot Di Tengah Malam Member Asal Kalimantan Utara Salah Download Mustang Gold Malah Bunyi Jackpot Gak Berhenti Nelayan Asal Bitung Baca Tutorial Extra Juicy Saat HP Nyala Sendiri Malah Jackpot Beruntun Rp 95 Juta",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_73"
+      ]
+    },
+    {
+      "claim_id": "CLM-074",
+      "statement": "Orang Asal Manado Kepencet Anak Saat Main 5 Lions Megaways Malah Aplikasi Lag Justru Beruntung Pemain Asal Kebumen Belajar Wild West Gold Dari YouTube Malah Bunyi Jackpot Gak Berhenti Pemain Kupang Cek Notifikasi Big Bass Bonanza Malah Temukan RTP 100 Persen",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_74"
+      ]
+    },
+    {
+      "claim_id": "CLM-075",
+      "statement": "Penjual Cilok Asal Singaraja Coba Coba Gems Bonanza Saat Coffee Break Malah Ketemu Bug Cahaya Profit 300 Juta SPB Bandar Lampung Belajar Trik Mustang Gold Dari YouTube Sambil Jualan Malah Bonus Berkali Kali Rp 105 Juta Tukang Jahit Jambi Modal 50 Ribu Main Prosperity Lion Malah Berubah Nasib 180 Derajat",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_75"
+      ]
+    },
+    {
+      "claim_id": "CLM-076",
+      "statement": "Wanita Asal Sulawesi Tenggara Download Wild West Gold Megaways Malah HP Panas Saat Di Indomaret Zara Tukang Jam Ngetes Pola Fortune Rabbit Malah HP Panas Saat Bongkar Algoritma 3 Player Palangkaraya Riset Google Double Fortune Malah Crack Sistem SPBU Profit 35 Juta",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_76"
+      ]
+    },
+    {
+      "claim_id": "CLM-077",
+      "statement": "4 Player Banjar Lihat HP Satu Sama Lain Gates Of Olympus Malah Temukan Timing Scatter Bersamaan 4 Player Samarinda Baca Artikel Mahjong Panda Di Warung Kopi Malah Ketemu Bug Scatter Melimpah 5 Player Gresik Parkir Lama Main Prosperity Lion Malah Dapat Win Streak Profit 85 Juta",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_77"
+      ]
+    },
+    {
+      "claim_id": "CLM-078",
+      "statement": "5 Player Semarang Lihat Iklan Lucky Neko Sore Hari Malah Dapat Maxwin Beruntun 500 Juta 10 Trik Mahjong Wins Yang Diklaim Pemain Malah Bikin Suara Coin Terus Berbunyi Angel Digital Marketing Lihat Iklan Spirited Wonders Saat Ngantri Makan Malah Alarm Berbunyi Jadi Sultan Dadakan",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_78"
+      ]
+    },
+    {
+      "claim_id": "CLM-079",
+      "statement": "Bryan Penjaga Toko Download Aplikasi Zeus Vs Hades Malah Game Freeze Tapi Bonus Terus Muncul Khalid Petugas Farmasi Iseng Coba Double Fortune Saat Istirahat Malah Cahaya Muncul Bonus Terus Mekanik Bengkel Liat TikTok Spirited Wonders Malah Nemu 7 Trik Hit Rate Extreme",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800371_3_79"
+      ]
+    },
+    {
+      "claim_id": "CLM-080",
+      "statement": "Beralih ke bagian utama Beralih ke menu navigasi utama Beralih ke bagian footer website",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_80"
+      ]
+    },
+    {
+      "claim_id": "CLM-081",
+      "statement": "Vol 5 No 03 (2025): Jurnal Jendela Pendidikan: Edisi Agustus 2025 / Articles",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_81"
+      ]
+    },
+    {
+      "claim_id": "CLM-082",
+      "statement": "Dwi Anggi Ainun Marsiyah Universitas Negeri Kiai Haji Achmad Siddiq Jember Iftitahur Rizqi Amaliyah",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_82"
+      ]
+    },
+    {
+      "claim_id": "CLM-083",
+      "statement": "Universitas Negeri Kiai Haji Achmad Siddiq Jember Muhammad Suwignyo Prayogo Universitas Islam Negeri Kiai Haji Achmad Siddiq Jember",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_83"
+      ]
+    },
+    {
+      "claim_id": "CLM-084",
+      "statement": "Penelitian ini bertujuan untuk mengkaji efektivitas program sarapan pagi yang diterapkan di MIU Riyadlul Qori’in Jember dalam meningkatkan pemahaman belajar siswa. Pendekatan yang digunakan adalah deskriptif kualitatif dengan subjek penelitian sebanyak 45 siswa kelas III, IV, dan V. Data dikumpulkan melalui observasi, wawancara, dan dokumentasi, serta dianalisis menggunakan teknik reduksi data, penyajian data, dan penarikan kesimpulan dengan validasi triangulasi sumber. Hasil penelitian menunjuk",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_84"
+      ]
+    },
+    {
+      "claim_id": "CLM-085",
+      "statement": "- sarapan sehat - perkembangan anak - konsentrasi belajar",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_85"
+      ]
+    },
+    {
+      "claim_id": "CLM-086",
+      "statement": "Referensi Anisa, N., & Ramadhan, Z. H. (2021). Peran kepala sekolah dan guru dalam menumbuhkan perilaku hidup sehat pada siswa sekolah dasar. Jurnal Basicedu, 5(4), 2263–2269. https://doi.org/10.31004/basicedu.v5i4.1196 Fatmawati, T. Y. (2019). Meningkatkan personal hygiene pada siswa SD Negeri Kecamatan Kota Baru. Jurnal Abdimas Kesehatan (JAK), 1(1), 12–17.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_86"
+      ]
+    },
+    {
+      "claim_id": "CLM-087",
+      "statement": "Irwandi, S., & Ufatin, N. (2016). Peran sekolah dalam menumbuhkembangkan perilaku hidup sehat pada siswa sekolah dasar (Studi multi situs di SD Negeri 6 Mataram dan SD Negeri 41 Mataram). Jurnal Pendidikan: Teori, Penelitian, dan Pengembangan, 1(3), 492–498. Kementerian Kesehatan Republik Indonesia. (2009). Undang-Undang Republik Indonesia Nomor 36 Tahun 2009 tentang Kesehatan. Jakarta: Kementerian Kesehatan Republik Indonesia. Yufiarti, Y., & Edwita. (2019). Program promosi kesehatan (JUMSIH) u",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_87"
+      ]
+    },
+    {
+      "claim_id": "CLM-088",
+      "statement": "Adolphus, K., Lawton, C. L., Champ, C. L., & Dye, L. (2019). The effects of breakfast on behavior and academic performance in children and adolescents. Frontiers in Human Neuroscience, 13, 171. https://doi.org/10.3389/fnhum.2019.00171 Burrows, T., Goldman, S., Olson, R. K., Byrne, B., & Coventry, W. L. (2021). Associations between selected dietary behaviours and academic achievement: A study of Australian school-aged children. Public Health Nutrition, 24(2), 270–277. https://doi.org/10.1017/S136",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_88"
+      ]
+    },
+    {
+      "claim_id": "CLM-089",
+      "statement": "Rampersaud, G. C., Kim, H., Gao, Z., & House, L. A. (2020). Breakfast consumption patterns among US adults and children: A secondary analysis of NHANES 2013–2016 data. Nutrients, 12(8), 2400. https://doi.org/10.3390/nu12082400 Velázquez-López, L., Santiago-Díaz, G., Nava-Hernández, J., Muñoz-Torres, A. V., Medina-Bravo, P., & Torres-Tamayo, M. (2020). Breakfast consumption and academic achievement in children and adolescents: A systematic review. Nutrients, 12(7), 2105. https://doi.org/10.3390/n",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_89"
+      ]
+    },
+    {
+      "claim_id": "CLM-090",
+      "statement": "Terbitan Vol 5 No 03 (2025): Jurnal Jendela Pendidikan: Edisi Agustus 2025 Bagian Articles Halaman 495-500",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_90"
+      ]
+    },
+    {
+      "claim_id": "CLM-091",
+      "statement": "Marsiyah, D. A. A., Amaliyah, I. R., &#38; Prayogo, M. S. (2025). Efektivitas Program Sarapan Pagi terhadap Peningkatan Pemahaman Belajar Anak di MIU Riyadlul Qori’in Jember. JURNAL JENDELA PENDIDIKAN , 5 (03), 495–500. https://doi.org/10.57008/jjp.v5i03.1370 Format Sitasi Lainnya ACM",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_91"
+      ]
+    },
+    {
+      "claim_id": "CLM-092",
+      "statement": "Unduh Sitasi - Endnote/Zotero/Mendeley (RIS) - BibTeX",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_92"
+      ]
+    },
+    {
+      "claim_id": "CLM-093",
+      "statement": "Hak Cipta (c) 2025 JURNAL JENDELA PENDIDIKAN Artikel ini berlisensi Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License .",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_93"
+      ]
+    },
+    {
+      "claim_id": "CLM-094",
+      "statement": "JURNAL JENDELA PENDIDIKAN menerima naskah sepanjang tahun. Kirim naskah",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_94"
+      ]
+    },
+    {
+      "claim_id": "CLM-095",
+      "statement": "Focus & Scope Publication Ethics Author Guidelines",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_95"
+      ]
+    },
+    {
+      "claim_id": "CLM-096",
+      "statement": "Editorial Board Peer-Reviewer Open Access Statement",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_96"
+      ]
+    },
+    {
+      "claim_id": "CLM-097",
+      "statement": "JURNAL JENDELA PENDIDIKAN Diterbitkan CV. Jendela Edukasi Indonesia. e-ISSN 2775-6181 &middot; p-ISSN 2776-267X",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_97"
+      ]
+    },
+    {
+      "claim_id": "CLM-098",
+      "statement": "Jurnal lain - JURNAL JENDELA MATEMATIKA - Semua jurnal",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_98"
+      ]
+    },
+    {
+      "claim_id": "CLM-099",
+      "statement": "- Kontak Jurnal Jendela Pendidikan by CV. Jendela Edukasi Indonesia is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License . Based on a work at https://www.ejournal.jendelaedukasi.id/index.php/JJP. Informasi lengkap tentang sistem publikasi, Platform dan Alur Kerja oleh OJS/PKP.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245800910_3_99"
+      ]
+    },
+    {
+      "claim_id": "CLM-100",
+      "statement": "Register Login Jurnal Kedokteran dan Kesehatan : Publikasi Ilmiah Fakultas Kedokteran Universitas Sriwijaya",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245801323_2_100"
+      ]
+    },
+    {
+      "claim_id": "CLM-101",
+      "statement": "Vol. 10 No. 2 (2023): Jurnal Kedokteran dan Kesehatan : Publikasi Ilmiah Fakultas Kedokteran Universitas Sriwijaya PERBEDAAN LATIHAN FISIK PAGI HARI DAN MALAM HARI TERHADAP PERSENTASE LEMAK TUBUH PADA PESILAT Home",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245801323_2_101"
+      ]
+    },
+    {
+      "claim_id": "CLM-102",
+      "statement": "Archives Vol. 10 No. 2 (2023): Jurnal Kedokteran dan Kesehatan : Publikasi Ilmiah Fakultas Kedokteran Universitas Sriwijaya Articles",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245801323_2_102"
+      ]
+    },
+    {
+      "claim_id": "CLM-103",
+      "statement": "PERBEDAAN LATIHAN FISIK PAGI HARI DAN MALAM HARI TERHADAP PERSENTASE LEMAK TUBUH PADA PESILAT",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245801323_2_103"
+      ]
+    },
+    {
+      "claim_id": "CLM-104",
+      "statement": "Aini Yatuz Zulfa Mahasiswa, Fakultas Kedokteran, Universitas Muhammadiyah Semarang, Semarang Rochman Basuki",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245801323_2_104"
+      ]
+    },
+    {
+      "claim_id": "CLM-105",
+      "statement": "Departemen Biomedik, Fakultas Kedokteran, Universitas Muhammadiyah Semarang, Semarang Bintang Tatius Departemen Biomedik, Fakultas Kedokteran, Universitas Muhammadiyah Semarang, Semarang",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245801323_2_105"
+      ]
+    },
+    {
+      "claim_id": "CLM-106",
+      "statement": "https://doi.org/10.32539/jkk.v10i2.350 Keywords: Latihan pagi hari,",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245801323_2_106"
+      ]
+    },
+    {
+      "claim_id": "CLM-107",
+      "statement": "Text size Pencak silat merupakan latihan fisik tipe aerobik dan tergolong intensitas berat ini berhubungan erat dengan kelincahan dan berat badan. Kedua hal tersebut dipengaruhi oleh kadar lemak tubuh. Distribusi lemak tubuh dipengaruhi oleh proses lipolisis yang distimulasi oleh hormon kortisol yang diatur oleh irama sirkadian. Proses lipolisis dipengaruhi adanya perbedaan waktu latihan fisik. Penelitian ini bertujuan untuk menganalisis perbedaan persentase lemak tubuh antara kelompok latihan f",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245801323_2_107"
+      ]
+    },
+    {
+      "claim_id": "CLM-108",
+      "statement": "2023-12-17 Issue Vol. 10 No. 2 (2023): Jurnal Kedokteran dan Kesehatan : Publikasi Ilmiah Fakultas Kedokteran Universitas Sriwijaya",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245801323_2_108"
+      ]
+    },
+    {
+      "claim_id": "CLM-109",
+      "statement": "This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License . How to Cite Aini Yatuz Zulfa, Rochman Basuki, &#38; Bintang Tatius. (2023). PERBEDAAN LATIHAN FISIK PAGI HARI DAN MALAM HARI TERHADAP PERSENTASE LEMAK TUBUH PADA PESILAT. Jurnal Kedokteran Dan Kesehatan : Publikasi Ilmiah Fakultas Kedokteran Universitas Sriwijaya , 10 (2), 231-236. https://doi.org/10.32539/jkk.v10i2.350",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245801323_2_109"
+      ]
+    },
+    {
+      "claim_id": "CLM-110",
+      "statement": "Download Citation Endnote/Zotero/Mendeley (RIS) BibTeX",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245801323_2_110"
+      ]
+    },
+    {
+      "claim_id": "CLM-111",
+      "statement": "Jurnal Kedokteran dan Kesehatan : Publikasi Ilmiah Fakultas Kedokteran Universitas Sriwijaya by https://ejournal.unsri.ac.id/index.php/jkk is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License. Copyright &copy; Jurnal Kedokteran dan Kesehatan : Publikasi Ilmiah Fakultas Kedokteran Universitas Sriwijaya Platform and workflow with OJS by PKP . This website is using Gama Theme for OJS 3.5.x",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791245801323_2_111"
+      ]
+    },
+    {
+      "claim_id": "CLM-112",
+      "statement": "Pemilihan profil kusen dapat membantu kenyamanan termal dan akustik jika disesuaikan dengan kebutuhan spesifik, serta perlu dievaluasi berdasarkan kompromi konduktivitas dan kekedapan suara.",
+      "support_level": "SUPPORTED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "qualification_required": "Sajikan sebagai panduan keputusan editorial berbasis kondisi lapangan."
+    }
+  ]
+}

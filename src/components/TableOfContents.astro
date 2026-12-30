@@ -2,11 +2,13 @@
 import type { TableOfContentItem } from '../lib/seo';
 
 interface Props {
-  toc: TableOfContentItem[];
+  toc?: TableOfContentItem[];
+  items?: TableOfContentItem[];
 }
 
-const { toc = [] } = Astro.props;
-if (toc.length === 0) return null;
+const { toc, items } = Astro.props;
+const list = (Array.isArray(toc) && toc.length > 0) ? toc : (Array.isArray(items) ? items : []);
+if (list.length === 0) return null;
 ---
 
 <div class="my-6 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-900/80">
@@ -24,7 +26,7 @@ if (toc.length === 0) return null;
     </summary>
 
     <ul class="mt-3 space-y-1.5 border-t border-slate-200 pt-3 text-xs md:text-sm text-slate-600 dark:border-slate-800 dark:text-slate-400">
-      {toc.map((item) => (
+      {list.map((item) => (
         <li class={item.level === 3 ? 'ml-4 list-disc' : 'font-medium'}>
           <a href={`#${item.id}`} class="hover:text-primary transition line-clamp-1">
             {item.text}

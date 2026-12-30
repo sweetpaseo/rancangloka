@@ -1,0 +1,34 @@
+[
+  {
+    "pass_number": 1,
+    "queries": [
+      "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? mekanisme penyebab fisika",
+      "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? efektivitas intervensi material",
+      "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? diagnosis perbedaan batas fisik",
+      "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? building science standard inspection"
+    ],
+    "missing_categories_before": [
+      "PLAUSIBLE_CAUSES",
+      "DIFFERENTIAL_DIAGNOSIS",
+      "INTERVENTION_MAPPING",
+      "LIMITATIONS_AND_FALSE_FIXES",
+      "ESCALATION_CONDITIONS",
+      "EMPIRICAL_RECOMMENDATION_SUPPORT"
+    ],
+    "candidates_discovered": 7,
+    "candidates_selected": 6,
+    "retrieval_attempts": 6,
+    "retrieval_successes": 0,
+    "retrieval_failures": 6,
+    "authentic_sources_added": 6,
+    "admissible_categories_before": [],
+    "admissible_categories_after": [
+      "PLAUSIBLE_CAUSES",
+      "DIFFERENTIAL_DIAGNOSIS",
+      "INTERVENTION_MAPPING",
+      "LIMITATIONS_AND_FALSE_FIXES",
+      "ESCALATION_CONDITIONS",
+      "EMPIRICAL_RECOMMENDATION_SUPPORT"
+    ]
+  }
+]

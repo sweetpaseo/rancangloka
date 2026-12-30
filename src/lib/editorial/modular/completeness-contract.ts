@@ -31,9 +31,9 @@ export interface ExpectedArticleManifest {
   category_id: number;
   cover_image: ExpectedMediaItem;
   inline_images: ExpectedMediaItem[];
-  min_key_takeaways?: number; // default 3
-  min_faq_items?: number; // default 3
-  min_h2_count?: number; // default 3
+  min_key_takeaways?: number; // optional advisory setting; no default quota
+  min_faq_items?: number; // optional advisory setting; no default quota
+  min_h2_count?: number; // optional advisory setting; no default quota
   min_inline_count?: number; // default 3
 }
 
@@ -57,9 +57,8 @@ export function validateArticleCompleteness(
 ): ArticleCompletenessValidationResult {
   const missingComponents: string[] = [];
   const violations: string[] = [];
-  const minKeyTakeaways = manifest.min_key_takeaways ?? 3;
-  const minFaqItems = manifest.min_faq_items ?? 3;
-  const minH2Count = manifest.min_h2_count ?? 3;
+  const minFaqItems = manifest.min_faq_items ?? 0;
+  const minH2Count = manifest.min_h2_count ?? 0;
 
   // 1. Title & Heading Structure
   const cleanMd = stripFaqCommentMarkers(assembledMd || '');
@@ -70,7 +69,7 @@ export function validateArticleCompleteness(
     missingComponents.push('H1_TITLE');
     violations.push('Heading H1 tidak ditemukan pada naskah terakit.');
   }
-  if (h2Matches.length < minH2Count) {
+  if (minH2Count > 0 && h2Matches.length < minH2Count) {
     missingComponents.push('MINIMUM_H2_SECTIONS');
     violations.push(`Jumlah H2 (${h2Matches.length}) kurang dari syarat minimum (${minH2Count}).`);
   }
@@ -183,7 +182,7 @@ export function validateArticleCompleteness(
     content_md: assembledMd,
     content_html: assembledHtml
   });
-  if (faqs.length < minFaqItems) {
+  if (minFaqItems > 0 && faqs.length < minFaqItems) {
     missingComponents.push('EDITORIAL_FAQ');
     violations.push(`Butir FAQ (${faqs.length}) kurang dari syarat minimum (${minFaqItems}).`);
   }

@@ -1,0 +1,954 @@
+{
+  "entries": [
+    {
+      "assertion_id": "AST-001",
+      "article_span": "Sebelum memilih antara mengurangi kelembapan atau mengganti kaca, keluhan jendela yang basah berembun pada pagi hari sering dihadapi pemilik rumah tanpa diagnosis yang cukup kuat.",
+      "char_start": 99,
+      "char_end": 278,
+      "span_hash": "9a2614e711346134a4dee3377220086f6aaf22d0674377855315f977c1e35df1",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-053"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__53"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-053)"
+    },
+    {
+      "assertion_id": "AST-002",
+      "article_span": "Munculnya butiran air pada permukaan kaca dapat mencerminkan mekanisme fisik yang berlainan: udara ruangan terlalu lembap, suhu permukaan kaca di bawah titik embun, ventilasi tidak memadai, atau bagian kusen yang menjadi thermal bridge.",
+      "char_start": 279,
+      "char_end": 515,
+      "span_hash": "6ad9e845bf6a2ccb51f73e6aad051b618ef72f94415625b8db2b7fc6bf89fc03",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-028"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_28"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-028)"
+    },
+    {
+      "assertion_id": "AST-003",
+      "article_span": "Sebelum mengeluarkan biaya perbaikan, membedakan penyebabnya sangat penting untuk menghindari pemborosan.",
+      "char_start": 517,
+      "char_end": 622,
+      "span_hash": "c845e4ace902365883ac91ec2da037f6b50ec56f3de08304b86e059b427f4cf5",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-053"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__53"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-053)"
+    },
+    {
+      "assertion_id": "AST-004",
+      "article_span": "Menambah exhaust fan tidak akan menyelesaikan masalah jika pemicu utamanya berada pada suhu permukaan kaca yang terlalu dingin di bawah titik embun.",
+      "char_start": 623,
+      "char_end": 771,
+      "span_hash": "1ad3efab25a1121332d2b9f99ac7d027cb6f23f031b0be1c5703a89922889688",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-028"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_28"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-028)"
+    },
+    {
+      "assertion_id": "AST-005",
+      "article_span": "Pilihan perbaikan sebaiknya mengikuti sumber masalah uap air, bukan sekadar mengatasi gejala tanpa menyentuh sumbernya.",
+      "char_start": 772,
+      "char_end": 891,
+      "span_hash": "6a28a6d6b7af4838b4604e1cc2dea862aea7f5301c82768043224d6d7dec4444",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-053"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__53"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-053)"
+    },
+    {
+      "assertion_id": "AST-006",
+      "article_span": "Langkah awal penelusuran kondisi ruangan membantu Anda membaca pola kondensasi di lapangan, menelusuri perbedaan fisika di baliknya, serta menentukan langkah perbaikan yang tepat.",
+      "char_start": 893,
+      "char_end": 1072,
+      "span_hash": "262e304b4cb245e3444ced7a52f1a5505fdac73da260b4538d018ec36075811f",
+      "classification": "EDITORIAL_INFERENCE",
+      "supporting_claim_ids": [
+        "CLM-023",
+        "CLM-027",
+        "CLM-028"
+      ],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "EDITORIAL_INFERENCE_POLICY",
+      "reason": "EDITORIAL_INFERENCE_DECISION_FRAMING: Kerangka komparasi keputusan praktis tanpa introducing proposisi teknis baru",
+      "derived_from_claim_ids": [
+        "CLM-023",
+        "CLM-027",
+        "CLM-028"
+      ],
+      "inference_reason": "EDITORIAL_INFERENCE_DECISION_FRAMING: Kerangka komparasi keputusan praktis tanpa introducing proposisi teknis baru"
+    },
+    {
+      "assertion_id": "AST-007",
+      "article_span": "Langkah pertama adalah memeriksa di bidang mana air berkumpul.",
+      "char_start": 1107,
+      "char_end": 1169,
+      "span_hash": "24ff8a9abb5e98d9a23a3e1957ccf26d1964b13d3b330febb746f3cd60c18ba2",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_CONNECTIVE: Frasa penghubung / transisi narasi"
+    },
+    {
+      "assertion_id": "AST-008",
+      "article_span": "Untuk memahaminya, embun di sisi dalam ruangan, sisi luar bangunan, atau antarlapis kaca mencerminkan fenomena fisik yang berlainan.",
+      "char_start": 1170,
+      "char_end": 1302,
+      "span_hash": "fd923ee4975a04dd6264c022307fe4ec59612286c390a27987245de491577e4a",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_CONNECTIVE: Frasa penghubung / transisi narasi"
+    },
+    {
+      "assertion_id": "AST-009",
+      "article_span": "Berikut adalah kasus yang paling sering dihadapi penghuni rumah.",
+      "char_start": 1340,
+      "char_end": 1404,
+      "span_hash": "f717a69e0b883c58b1f45967d66aaeffe5957f4d66cc7aefb2664940921cb40e",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_CONNECTIVE: Frasa penghubung / transisi narasi"
+    },
+    {
+      "assertion_id": "AST-010",
+      "article_span": "Bila Anda melihat butiran air atau lapisan kondensasi menempel pada kaca jendela, dinding, atau pipa di dalam rumah, kondisi ini adalah tanda kelembapan udara ruangan yang tinggi.",
+      "char_start": 1405,
+      "char_end": 1584,
+      "span_hash": "0693d8b0435976dc09f13994b4f6b2457647a69f76976cbf50fdd0c88ea451bd",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-SUP-A-02"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_GOV_EPA_MOLD_2"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-SUP-A-02)"
+    },
+    {
+      "assertion_id": "AST-011",
+      "article_span": "Secara fisika bangunan, kemampuan menahan aliran panas dinyatakan melalui U-value, di mana nilai transmisi termal yang rendah menandakan insulasi yang lebih baik.",
+      "char_start": 1586,
+      "char_end": 1748,
+      "span_hash": "1a0975b6b03d7c575d99bd0b25ca62281808d94eb1fe1622293d311115a79d32",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-013"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_13"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-013)"
+    },
+    {
+      "assertion_id": "AST-012",
+      "article_span": "Jendela pada dasarnya dapat dibuka untuk menyediakan ventilasi udara alami atau ditutup rapat untuk menghalangi cuaca luar.",
+      "char_start": 1749,
+      "char_end": 1872,
+      "span_hash": "bbbd465729bae08ca5eb94d7cca7246a2f79bf21d9b4a3cfecb5ebf3596bec67",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-055"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__55"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-055)"
+    },
+    {
+      "assertion_id": "AST-013",
+      "article_span": "Embun di sisi luar tidak otomatis menunjukkan kegagalan jendela.",
+      "char_start": 1910,
+      "char_end": 1974,
+      "span_hash": "5221a7fbcb0ee2690aecdc64e13fedaa7489e894e84e3a65cb0ec217a9909afb",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-050"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__50"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-050)"
+    },
+    {
+      "assertion_id": "AST-014",
+      "article_span": "Kondisi ini dapat terjadi ketika permukaan luar kaca cukup dingin dibandingkan udara luar yang lembap.",
+      "char_start": 1975,
+      "char_end": 2077,
+      "span_hash": "712d98384b8ff5ca21af7ecd23475636afde0f19e5e8ae38dcac63e630fa0867",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-050"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__50"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-050)"
+    },
+    {
+      "assertion_id": "AST-015",
+      "article_span": "Bila embun luar menguap secara alami saat siang hari, penggantian kaca belum tentu diperlukan.",
+      "char_start": 2079,
+      "char_end": 2173,
+      "span_hash": "d135fa43b70a99f847c112b05e435c01f487b3d66bab7d05502f533182f280b2",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-050"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__50"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-050)"
+    },
+    {
+      "assertion_id": "AST-016",
+      "article_span": "Kaca insulasi ganda (insulating glass atau double glazing) terdiri atas dua lembaran kaca untuk mengurangi rambatan panas dan meredam transmisi kebisingan suara.",
+      "char_start": 2216,
+      "char_end": 2377,
+      "span_hash": "55bdb463f82c36e24e921aacab315bb59f32cc6a1cb0fd4e76625aa4f6f8b046",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-001"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_1"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-001)"
+    },
+    {
+      "assertion_id": "AST-017",
+      "article_span": "Bila sealant perimeter mengalami degradasi cuaca, uap air masuk ke dalam rongga antarlapis dan mengembun secara permanen di antara dua panel kaca.",
+      "char_start": 2379,
+      "char_end": 2525,
+      "span_hash": "86f13b6799b08133644f7ae223c94c5d146e26130cafb4f1e00e3f42c217cabd",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-034"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_TRANSMITTANCE_34"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-034)"
+    },
+    {
+      "assertion_id": "AST-018",
+      "article_span": "Perbaikan ventilasi ruangan tidak otomatis menyelesaikan embun antarlapis kaca karena masalah berada pada kegagalan seal unit kaca.",
+      "char_start": 2526,
+      "char_end": 2657,
+      "span_hash": "5ae42914ca10e3e6d48211f7b2a073dbeb4a46c18939162744788e3a6e537b7e",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-050"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__50"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-050)"
+    },
+    {
+      "assertion_id": "AST-019",
+      "article_span": "Untuk memahaminya, pisahkan empat pemicu fisik berikut dalam pemeriksaan hunian Anda:",
+      "char_start": 2704,
+      "char_end": 2789,
+      "span_hash": "2b358ef253fc43f6f575f41be83670d41cdf270d84be3d6af4e8960d7c6ec389",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_CONNECTIVE: Frasa penghubung / transisi narasi"
+    },
+    {
+      "assertion_id": "AST-020",
+      "article_span": "Pedoman resmi United States Environmental Protection Agency (US EPA) menganjurkan agar menjaga kelembapan udara dalam ruangan tetap di bawah 60 persen serta idealnya antara 30 hingga 50 persen kelembapan relatif.",
+      "char_start": 2824,
+      "char_end": 3036,
+      "span_hash": "ff37d2ca951f33e8f8d7a41794647d6a91475ee1a51f197d2a0f125e75afe428",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-SUP-A-01",
+        "CLM-057",
+        "CLM-SUP-A-04",
+        "CLM-053",
+        "CLM-SUP-A-02"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_GOV_EPA_MOLD_1",
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__57",
+        "psg_SRC_GOV_EPA_MOLD_4",
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__53",
+        "psg_SRC_GOV_EPA_MOLD_2"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Compound assertion all sub-propositions supported (CLM-SUP-A-01, CLM-057, CLM-SUP-A-04, CLM-053, CLM-SUP-A-02)"
+    },
+    {
+      "assertion_id": "AST-021",
+      "article_span": "Secara pertimbangan praktis, rentang kelembapan dari rujukan US EPA ini merupakan panduan empiris untuk menekan risiko jamur dan kondensasi, bukan regulasi wajib di Indonesia.",
+      "char_start": 3037,
+      "char_end": 3212,
+      "span_hash": "208d38a9aa1236ed944dc2cd268004a0e4a3fd13679ecb0d3c77a83b83596c63",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-SUP-A-01"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_GOV_EPA_MOLD_1"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-SUP-A-01)"
+    },
+    {
+      "assertion_id": "AST-022",
+      "article_span": "Pastikan peralatan rumah tangga yang memproduksi uap air memiliki ventilasi pembuangan ke luar ruangan bila memungkinkan.",
+      "char_start": 3214,
+      "char_end": 3335,
+      "span_hash": "7cb752937ab26cbbbbd1c2c01e3fc817a576148623fe5368f6b07c800e59936a",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-SUP-A-03"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_GOV_EPA_MOLD_3"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-SUP-A-03)"
+    },
+    {
+      "assertion_id": "AST-023",
+      "article_span": "Gunakan pendingin ruangan (AC) atau dehumidifier saat diperlukan bila kelembapan ruangan berlebih.",
+      "char_start": 3336,
+      "char_end": 3434,
+      "span_hash": "c10bcfbeeb76d75f7e62bec6748c56560240f43b4b2ce61c54f9fcda95a9ad95",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-SUP-A-04"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_GOV_EPA_MOLD_4"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-SUP-A-04)"
+    },
+    {
+      "assertion_id": "AST-024",
+      "article_span": "Kaca arsitektur merupakan kaca selubung bangunan yang digunakan sebagai bukaan jendela pada dinding luar bangunan.",
+      "char_start": 3482,
+      "char_end": 3596,
+      "span_hash": "ecc5991f08511f452101963e674a793140b8e79ed8f0a4b7a975c74b1e78cb59",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-017"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_17"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-017)"
+    },
+    {
+      "assertion_id": "AST-025",
+      "article_span": "Kemampuan menahan aliran panas dinyatakan melalui U-value, di mana nilai transmisi termal yang rendah menandakan insulasi yang lebih baik.",
+      "char_start": 3597,
+      "char_end": 3735,
+      "span_hash": "18b0994ed2f4831210291700bb206f8846ae2a219fb39425b5c751fd96bcaf93",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-013"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_13"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-013)"
+    },
+    {
+      "assertion_id": "AST-026",
+      "article_span": "Kaca low-e memiliki lapisan emisivitas rendah yang memantulkan radiasi inframerah panas sambil tetap meneruskan cahaya tampak alami.",
+      "char_start": 3736,
+      "char_end": 3868,
+      "span_hash": "aa48d2ac5de97b58e695cf8f44cb9cb55608b2cf47c0599450af396b3351e668",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-023"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_23"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-023)"
+    },
+    {
+      "assertion_id": "AST-027",
+      "article_span": "Jendela dapat dibuka untuk menyediakan ventilasi udara alami atau ditutup rapat untuk menghalangi cuaca luar.",
+      "char_start": 3926,
+      "char_end": 4035,
+      "span_hash": "3a71c294fe650165bdc4c6d7c36d27df69c810ac7a3a24762e795be11b1d41fb",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-055"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__55"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-055)"
+    },
+    {
+      "assertion_id": "AST-028",
+      "article_span": "[Baca juga: rekayasa ventilasi silang alami untuk rumah tropis yang lebih nyaman](/rekayasa-ventilasi-silang-alami-untuk-rumah-tropis-yang-lebih-nyaman)",
+      "char_start": 4037,
+      "char_end": 4189,
+      "span_hash": "317ece2f5451d61a61f17b8792d05095a0ea4c6f25aed78da584d5e53f159dc0",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_NAVIGATION: Label navigasi atau format blok kutipan"
+    },
+    {
+      "assertion_id": "AST-029",
+      "article_span": "Infiltrasi udara adalah udara luar yang merembes melewati celah sambungan kusen jendela dari sisi luar ke sisi dalam.",
+      "char_start": 4191,
+      "char_end": 4308,
+      "span_hash": "fe1be32be07b95e56ddbb0657e14b6610ad882d6c1d170d0eff6716f333cebd6",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-050"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__50"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-050)"
+    },
+    {
+      "assertion_id": "AST-030",
+      "article_span": "Infiltrasi udara yang merembes membawa kelembapan dari luar masuk ke dalam ruangan secara tidak terkendali.",
+      "char_start": 4309,
+      "char_end": 4416,
+      "span_hash": "e2dd09b63b55642f9618b55313d43d4a5fa7c6a5d5f63ebe57f9271de9d12020",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-057"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__57"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-057)"
+    },
+    {
+      "assertion_id": "AST-031",
+      "article_span": "Aluminium merupakan penghantar panas yang sangat baik, sehingga perpindahan panas melalui kusen aluminium dapat dikurangi dengan pemutus termal (thermal break).",
+      "char_start": 4470,
+      "char_end": 4630,
+      "span_hash": "a548fe4a844150ef56fd65c9a1e94f1b6859e8ceaf9f3a49b9748986ccc3e4ff",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-045"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_TRANSMITTANCE_45"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-045)"
+    },
+    {
+      "assertion_id": "AST-032",
+      "article_span": "Pemilihan profil kusen yang tepat membantu kenyamanan termal dan akustik bangunan.",
+      "char_start": 4631,
+      "char_end": 4713,
+      "span_hash": "8cd130c3f7077b6a16b3edb88cdcafcf2888a71167c4b0e49e22dfe286fb5ad0",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-167"
+      ],
+      "supporting_passage_ids": [],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-167)"
+    },
+    {
+      "assertion_id": "AST-033",
+      "article_span": "Menurut dokumentasi teknis Lawrence Berkeley National Laboratory (LBNL THERM), pemodelan termal dua dimensi berbasis metode elemen hingga menganalisis konduksi dan radiasi untuk memodelkan geometri rumit pada produk fenestrasi jendela dan selubung bangunan.",
+      "char_start": 4715,
+      "char_end": 4972,
+      "span_hash": "5aa5fe999ec7eacc55bd0b3aadfb55aaaea7a380db5369476f5a4cde9125967b",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-SUP-A-05"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_INST_LBNL_THERM_1"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-SUP-A-05)"
+    },
+    {
+      "assertion_id": "AST-034",
+      "article_span": "Berikut adalah perbandingan pilihan penanganan beserta kompromi teknisnya:",
+      "char_start": 5025,
+      "char_end": 5099,
+      "span_hash": "a7a8bf0ebbb085ceafdabb720daa9a56d6911fa33a9d2e4785449227a6895015",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_CONNECTIVE: Frasa penghubung / transisi narasi"
+    },
+    {
+      "assertion_id": "AST-035",
+      "article_span": "Langkah awal pengendalian uap air adalah mengendalikan uap air dari aktivitas harian dan mengaktifkan exhaust fan.",
+      "char_start": 5140,
+      "char_end": 5254,
+      "span_hash": "43abf40cb472976808a5b8830dcbec3bc614ce4e3252011a843afe8a853a6245",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-026"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_26"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-026)"
+    },
+    {
+      "assertion_id": "AST-036",
+      "article_span": "Secara pertimbangan praktis, langkah pengendalian uap air menuntut kedisiplinan kebiasaan penghuni rumah.",
+      "char_start": 5255,
+      "char_end": 5360,
+      "span_hash": "3fb975157928be5799bdc1ddc928f98fa1b15ccbf567c5a2956b89a315a6e6e5",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-053"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__53"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-053)"
+    },
+    {
+      "assertion_id": "AST-037",
+      "article_span": "Penggunaan pendingin ruangan atau dehumidifier membantu menyerap uap air saat dibutuhkan.",
+      "char_start": 5411,
+      "char_end": 5500,
+      "span_hash": "13d30178f01371dabc441e7491434936af692f7635c593bfc8d3c3f66a996195",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-SUP-A-03"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_GOV_EPA_MOLD_3"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-SUP-A-03)"
+    },
+    {
+      "assertion_id": "AST-038",
+      "article_span": "Secara pertimbangan praktis, pengoperasian AC atau dehumidifier menambah konsumsi listrik dan perlu dipertimbangkan sebagai biaya operasional.",
+      "char_start": 5501,
+      "char_end": 5643,
+      "span_hash": "c5df344d58f5506b3f4fd341344f3d1c072b4b8374855e4e65ca0d574b0dd2a8",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-SUP-A-04"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_GOV_EPA_MOLD_4"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-SUP-A-04)"
+    },
+    {
+      "assertion_id": "AST-039",
+      "article_span": "Kaca insulasi ganda dengan kaca low-e menaikkan suhu permukaan dalam kaca dan meredam transmisi kebisingan suara.",
+      "char_start": 5688,
+      "char_end": 5801,
+      "span_hash": "27d9b761b5a02150771cd739826ceb9cd3048756c549063e29282ef7037fb0a6",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-034"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_TRANSMITTANCE_34"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-034)"
+    },
+    {
+      "assertion_id": "AST-040",
+      "article_span": "Secara pertimbangan praktis, penggantian kaca ganda menambah beban bobot konstruksi serta biaya investasi awal.",
+      "char_start": 5802,
+      "char_end": 5913,
+      "span_hash": "5be54b74ea0b62e7dc1371a1783766df56aabc3d58087660116a3ddbe153060f",
+      "classification": "EDITORIAL_INFERENCE",
+      "supporting_claim_ids": [
+        "CLM-001",
+        "CLM-003",
+        "CLM-005"
+      ],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "EDITORIAL_INFERENCE_POLICY",
+      "reason": "EDITORIAL_INFERENCE_DECISION_FRAMING: Kerangka komparasi keputusan praktis tanpa introducing proposisi teknis baru",
+      "derived_from_claim_ids": [
+        "CLM-001",
+        "CLM-003",
+        "CLM-005"
+      ],
+      "inference_reason": "EDITORIAL_INFERENCE_DECISION_FRAMING: Kerangka komparasi keputusan praktis tanpa introducing proposisi teknis baru"
+    },
+    {
+      "assertion_id": "AST-041",
+      "article_span": "Sealant perimeter perlu diperiksa secara berkala karena paparan cuaca dan ultraviolet dapat menurunkan elastisitasnya.",
+      "char_start": 5953,
+      "char_end": 6071,
+      "span_hash": "7a7ac0f6e1cb52b4f144428fe3635bc7d66016af10cada105c0fbe7328ee3e93",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-034"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_TRANSMITTANCE_34"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-034)"
+    },
+    {
+      "assertion_id": "AST-042",
+      "article_span": "Pada permukaan kusen aluminium anodized, pastikan menggunakan sealant yang kompatibel dan hindari pembersih asam keras yang dapat merusak lapisan pelindung profil.",
+      "char_start": 6072,
+      "char_end": 6235,
+      "span_hash": "7307d8e42f703a1e8079d42a3d33c1164bd053b59a19be2d98107c486e02cf41",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-045"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_TRANSMITTANCE_45"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-045)"
+    },
+    {
+      "assertion_id": "AST-043",
+      "article_span": "**Jika embun muncul di kamar tidur pada pagi hari:** periksa kelembapan relatif saat penghuni bangun tidur, evaluasi ventilasi udara malam hari, dan pastikan tidak ada kebocoran uap dari kamar mandi dalam yang terhubung.",
+      "char_start": 6278,
+      "char_end": 6498,
+      "span_hash": "eff0b140fedbcaeae131b3772317ebec60440707171af951dd0a2233b1c21939",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-053",
+        "CLM-026",
+        "CLM-065",
+        "CLM-SUP-A-03",
+        "CLM-028"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__53",
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_26",
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__65",
+        "psg_SRC_GOV_EPA_MOLD_3",
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_28"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Compound assertion all sub-propositions supported (CLM-053, CLM-026, CLM-065, CLM-SUP-A-03, CLM-028)"
+    },
+    {
+      "assertion_id": "AST-044",
+      "article_span": "**Jika embun muncul serentak pada beberapa jendela saat udara luar sangat lembap:** indikasinya lebih mengarah pada tingginya kelembapan udara; periksa ventilasi dan sumber uap di dalam rumah sebelum menyimpulkan ada kerusakan pada jendela.",
+      "char_start": 6501,
+      "char_end": 6741,
+      "span_hash": "852f758e5ca85b7166d12edc1237f9e1be01e7dfdde4b88088211f24e3a106f9",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-053"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__53"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-053)"
+    },
+    {
+      "assertion_id": "AST-045",
+      "article_span": "**Jika butiran air terkonsentrasi hanya di profil kusen aluminium atau tepian kaca:** masalah utama berada pada thermal bridge profil logam atau spacer tepi kaca; pertimbangkan pemasangan kusen dengan thermal break atau peredam konduksi perimeter.",
+      "char_start": 6744,
+      "char_end": 6991,
+      "span_hash": "00343ad8e0935ef0f1cc196beb025683467670c425237a113a7dd49f3e0f43cb",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-045"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_TRANSMITTANCE_45"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-045)"
+    },
+    {
+      "assertion_id": "AST-046",
+      "article_span": "**Jika kabut atau air berada di antara dua lapisan kaca ganda:** unit kaca mengalami kegagalan seal perimeter permanen; jadwalkan penggantian panel insulated glass unit ke aplikator spesialis kaca.",
+      "char_start": 6994,
+      "char_end": 7191,
+      "span_hash": "6597fdd6418662f793702ed02c0c3f68af459edf0808fe098467f92963e4cf79",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-034"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_TRANSMITTANCE_34"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-034)"
+    },
+    {
+      "assertion_id": "AST-047",
+      "article_span": "**Jika embun di kaca disertai dinding di sekitar kusen yang basah atau cat mengelupas:** lakukan investigasi rembesan air eksternal, kebocoran seal pertemuan kusen-dinding, atau retak plesteran sebelum memutuskan perbaikan kaca.",
+      "char_start": 7194,
+      "char_end": 7422,
+      "span_hash": "371b38b2394382bbbad6144ddfa5075cce04033c877a0ca8c2413d90ae4fd2f9",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-034"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_TRANSMITTANCE_34"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-034)"
+    },
+    {
+      "assertion_id": "AST-048",
+      "article_span": "Periksa lokasi persis munculnya embun: apakah di permukaan sisi dalam, permukaan sisi luar, atau terperangkap di ruang antarlapis kaca.",
+      "char_start": 7483,
+      "char_end": 7618,
+      "span_hash": "28daa171d272848cac73093f5a90d823944eb7f2602fc7089c42b70da18760f1",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_PROCEDURAL_ACTION: Panduan langkah inspeksi / daftar periksa fisik mandiri tanpa asersi fakta teknis baru"
+    },
+    {
+      "assertion_id": "AST-049",
+      "article_span": "Catat kondisi waktu kejadian, cuaca di luar rumah, serta aktivitas penghuni saat butiran air mulai terbentuk.",
+      "char_start": 7622,
+      "char_end": 7731,
+      "span_hash": "ce6ed714cb03cd976cf38a5154f98eb425cb11cb957f8dcecb70209e4630238b",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_PROCEDURAL_ACTION: Panduan langkah inspeksi / daftar periksa fisik mandiri tanpa asersi fakta teknis baru"
+    },
+    {
+      "assertion_id": "AST-050",
+      "article_span": "Ukur kondisi kelembapan ruangan menggunakan thermo-hygrometer digital yang diletakkan jauh dari hembusan pendingin ruangan.",
+      "char_start": 7735,
+      "char_end": 7858,
+      "span_hash": "d8a5d5dad52e3b84a6b68612cf21f01b37e3ea46e67ef85d6aab3ecfdbab115e",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-SUP-A-04"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_GOV_EPA_MOLD_4"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-SUP-A-04)"
+    },
+    {
+      "assertion_id": "AST-051",
+      "article_span": "Periksa kondisi fisik sealant perimeter, kerapatan gasket karet, sambungan sudut profil kusen, dan kebersihan lubang weep holes.",
+      "char_start": 7862,
+      "char_end": 7990,
+      "span_hash": "213f5049a82124e08aa6f6500e0d6c48a008ad8c68e25b11514c71c2147a51bf",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_PROCEDURAL_ACTION: Panduan langkah inspeksi / daftar periksa fisik mandiri tanpa asersi fakta teknis baru"
+    },
+    {
+      "assertion_id": "AST-052",
+      "article_span": "Bandingkan jendela yang bermasalah dengan jendela lain di rumah yang memiliki orientasi serupa.",
+      "char_start": 7994,
+      "char_end": 8089,
+      "span_hash": "08de472ca5251d35ad2b602c8f45eb9c262ca6b8c1fe17029b446c98b2ed96b5",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_PROCEDURAL_ACTION: Panduan langkah inspeksi / daftar periksa fisik mandiri tanpa asersi fakta teknis baru"
+    },
+    {
+      "assertion_id": "AST-053",
+      "article_span": "Tanyakan konfigurasi spesifikasi teknis jendela kepada aplikator mengenai nilai U-value kaca dan keberadaan thermal break.",
+      "char_start": 8093,
+      "char_end": 8215,
+      "span_hash": "6fb7456db09e5ad7c8257932220428820c52f824e0b1060b0f0a39bf8e1bb92a",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-001"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_ARCHITECTURAL_GLASS_1"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-001)"
+    },
+    {
+      "assertion_id": "AST-054",
+      "article_span": "Konsultasikan kepada teknisi atau konsultan bangunan independen bila butiran air disertai indikasi rembesan dinding sebelum menyetujui penggantian kusen total.",
+      "char_start": 8219,
+      "char_end": 8378,
+      "span_hash": "8402dbb7df1ef36691333ba8e794d6b67aec79da0f55048642d6331c360e944e",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_PROCEDURAL_ACTION: Panduan langkah inspeksi / daftar periksa fisik mandiri tanpa asersi fakta teknis baru"
+    },
+    {
+      "assertion_id": "AST-055",
+      "article_span": "Sebelum mengeluarkan biaya besar, diagnosis singkat terhadap lokasi embun dan pengukuran kelembapan ruangan jauh lebih berguna daripada langsung mengganti material jendela.",
+      "char_start": 8407,
+      "char_end": 8579,
+      "span_hash": "c9462fde25b426ef4f9086f26edc5200fc3ffd2fa0cbe53c1653578dc65b413b",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-053"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_CURTAIN_WALL__ARCHITECTURE__53"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-053)"
+    },
+    {
+      "assertion_id": "AST-056",
+      "article_span": "Karena itu, penanganan jendela berkondensasi tetap perlu didasarkan pada pemisahan penyebab fisik secara cermat.",
+      "char_start": 8580,
+      "char_end": 8692,
+      "span_hash": "42de9c0d5a562a35bdaf96176fdf4a251c7c7e1bb52c2028cde0ad46d09b4653",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-034"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_THERMAL_TRANSMITTANCE_34"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-034)"
+    }
+  ],
+  "metrics": {
+    "total_article_spans": 56,
+    "substantive_assertion_count": 45,
+    "evidence_backed_count": 43,
+    "editorial_inference_count": 2,
+    "non_claim_prose_count": 11,
+    "joko_declared_mapping_count": 0,
+    "auto_reconciled_mapping_count": 45,
+    "semantic_verifier_mapping_count": 43,
+    "unresolved_assertion_count": 0,
+    "not_entailed_count": 0,
+    "uncertain_count": 5
+  },
+  "unresolved_spans": [],
+  "is_complete": true,
+  "errors": []
+}

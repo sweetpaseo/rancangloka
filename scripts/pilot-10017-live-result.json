@@ -1,0 +1,548 @@
+{
+  "success": true,
+  "jobId": "job_pilot_10017_live_1795394594622",
+  "articleNumber": 10017,
+  "stagingArticleId": 17,
+  "articleSlug": "cara-membuat-partisi-drywall-kedap-suara-antarkamar",
+  "articleTitle": "Partisi Drywall Kedap Suara: Cara Mengurangi Suara Bising Antarkamar Tanpa Membangun Tembok Bata",
+  "workflowStage": "READY_FOR_OWNER_PUBLICATION_REVIEW",
+  "d1Status": "draft",
+  "manualHold": 1,
+  "autoPublish": "OFF",
+  "readerPreviewUrl": "https://rancangloka-staging.chandrajoyko.workers.dev/admin/preview/cara-membuat-partisi-drywall-kedap-suara-antarkamar?preview_token=eyJ2IjoxLCJ0eXBlIjoicmVhZGVyX3ByZXZpZXciLCJzbHVnIjoiY2FyYS1tZW1idWF0LXBhcnRpc2ktZHJ5d2FsbC1rZWRhcC1zdWFyYS1hbnRhcmthbWFyIiwiYXJ0aWNsZV9pZCI6MTcsImlhdCI6MTc5NTM5NDY5NywiZXhwIjoxNzk1NDgxMDk3LCJzY29wZSI6InJlYWRfb25seSJ9.3YOZa6f-STsFd_Apb8AJov_8w-CO0cEmEzY0Ap4FjAs",
+  "totalCostUsd": 0.0125,
+  "costBreakdown": {
+    "llmWriterCostUsd": 0.0125,
+    "klingVisualUnitsSpent": 0,
+    "klingVisualCostUsd": 0,
+    "r2UploadCostUsd": 0,
+    "d1QueryCostUsd": 0
+  },
+  "transitionAudit": [
+    {
+      "transition_id": "TR-1",
+      "from_staff": "SEON (Search Intent Architect)",
+      "to_staff": "Irwan (Research & Evidence Specialist)",
+      "stage_name": "Topic Backlog Evaluation & Cannibalization Check",
+      "status_before": "MANUAL_CLI",
+      "status_after": "FULLY_AUTOMATED",
+      "description": "SEON automatically scans editorial backlog calendar, verifies against existing D1 articles to prevent topic cannibalization, and dispatches topic + intent to Irwan.",
+      "invariants_enforced": [
+        "Topic Uniqueness",
+        "Search Intent Alignment",
+        "Zero Duplicate Slugs"
+      ]
+    },
+    {
+      "transition_id": "TR-2",
+      "from_staff": "Irwan (Research & Evidence Specialist)",
+      "to_staff": "Joko (Lead Content Writer)",
+      "stage_name": "Evidence Pack Compilation & Claim Grounding",
+      "status_before": "PARTIALLY_AUTOMATED",
+      "status_after": "FULLY_AUTOMATED",
+      "description": "Irwan synthesizes verified building science claims and standards (SNI, ASTM, thermal/moisture physics) into an author-safe Evidence Pack.",
+      "invariants_enforced": [
+        "Evidence Quality Gate",
+        "Monetary Silence",
+        "Zero Fictitious Citations"
+      ]
+    },
+    {
+      "transition_id": "TR-3",
+      "from_staff": "Joko (Lead Content Writer)",
+      "to_staff": "Nadia (Audience & Language Editor)",
+      "stage_name": "Conversational Article Authoring",
+      "status_before": "MANUAL_CLI",
+      "status_after": "FULLY_AUTOMATED",
+      "description": "Joko authors conversational Indonesian manuscript via SumoPod GPT-6 Luna, adhering to Jakarta Editorial tone and short paragraph blocks.",
+      "invariants_enforced": [
+        "Zero \"Anda\"",
+        "Natural \"kamu/rumahmu\"",
+        "Max 60 words per block",
+        "Single H1"
+      ]
+    },
+    {
+      "transition_id": "TR-4",
+      "from_staff": "Nadia (Audience & Language Editor)",
+      "to_staff": "Budi (Media Operations)",
+      "stage_name": "Deterministic Polish & Visual Storyboard Generation",
+      "status_before": "PARTIALLY_AUTOMATED",
+      "status_after": "FULLY_AUTOMATED",
+      "description": "Nadia polishes voice, cleans translationese, audits readability, and derives a 16:9 dynamic visual storyboard with exact section heading anchors.",
+      "invariants_enforced": [
+        "Conversational 2.1 Audit",
+        "16:9 Storyboard Slots",
+        "Exact Anchor Mapping"
+      ]
+    },
+    {
+      "transition_id": "TR-5",
+      "from_staff": "Budi (Media Operations)",
+      "to_staff": "Rina (Editorial & Technical QA)",
+      "stage_name": "Object-First Visual Production, Derivation & Staging Upload",
+      "status_before": "MANUAL_SCRIPT",
+      "status_after": "FULLY_AUTOMATED",
+      "description": "Budi generates photorealistic visuals via Kling Image 3.0 within budget cap (<= $0.30), applies text watermark, generates WebP derivatives, uploads to R2 Staging, and binds to D1 Staging.",
+      "invariants_enforced": [
+        "Budget Hard Cap <= $0.30",
+        "Object-First Visual Policy",
+        "Watermark Integrity",
+        "Responsive WebP Variants"
+      ]
+    },
+    {
+      "transition_id": "TR-6",
+      "from_staff": "Rina (Editorial & Technical QA)",
+      "to_staff": "Jefry (Management Decision Advisor / JEV)",
+      "stage_name": "Deterministic Editorial & Visual Preflight Verification",
+      "status_before": "MANUAL_SCRIPT",
+      "status_after": "FULLY_AUTOMATED",
+      "description": "Rina verifies Anchor Resolver, Single H1, TOC structure, Key Takeaways, and Definition of Done (Gate A and Gate B).",
+      "invariants_enforced": [
+        "Anchor Resolution Pass",
+        "Single H1 Invariant",
+        "Definition of Done Gate A & B"
+      ]
+    },
+    {
+      "transition_id": "TR-7",
+      "from_staff": "Jefry (Management Decision Advisor / JEV)",
+      "to_staff": "Sari (Publication Operations & Staging Dispatcher)",
+      "stage_name": "TypeSafe Jev Quality Supervision (Shadow Mode)",
+      "status_before": "MANUAL_SCRIPT",
+      "status_after": "FULLY_AUTOMATED",
+      "description": "Jefry inspects metadata and quality compliance in shadow mode (strictly advisory, zero execution authority).",
+      "invariants_enforced": [
+        "JEV_MODE = shadow",
+        "Zero Publication Authority",
+        "Fail-Safe Non-Blocking"
+      ]
+    },
+    {
+      "transition_id": "TR-8",
+      "from_staff": "Sari (Publication Operations & Staging Dispatcher)",
+      "to_staff": "Owner (Editorial Board / Human Approval)",
+      "stage_name": "Staging Edge Ingestion & Reader Preview Verification",
+      "status_before": "MANUAL_CLI",
+      "status_after": "HUMAN_APPROVAL_GATED",
+      "description": "Sari mints signed Reader Preview token, verifies real headless Chrome CDP on staging edge, and halts at READY_FOR_OWNER_PUBLICATION_REVIEW with AUTO_PUBLISH = OFF.",
+      "invariants_enforced": [
+        "AUTO_PUBLISH = OFF",
+        "status = draft",
+        "manual_hold = 1",
+        "Cryptographic Reader Preview"
+      ]
+    }
+  ],
+  "stepLogs": [
+    {
+      "step": "SEON_TOPIC_SELECTION",
+      "staff": "SEON (Search Intent Architect)",
+      "status": "PASS",
+      "message": "Selected Topic #10017: \"Partisi Drywall Kedap Suara: Cara Mengurangi Suara Bising Antarkamar Tanpa Membangun Tembok Bata\" (Slug: cara-membuat-partisi-drywall-kedap-suara-antarkamar, Focus Keyword: \"partisi drywall kedap suara\")."
+    },
+    {
+      "step": "SEON_CANNIBALIZATION_DEFENSE",
+      "staff": "SEON",
+      "status": "WARN",
+      "message": "Slug cara-membuat-partisi-drywall-kedap-suara-antarkamar already exists in staging D1; updating existing draft record."
+    },
+    {
+      "step": "IRWAN_EVIDENCE_PACK",
+      "staff": "Irwan (Research & Evidence Specialist)",
+      "status": "PASS",
+      "message": "Compiled 4 primary sources & 6 author-safe building science claims."
+    },
+    {
+      "step": "IRWAN_SHARED_MEMORY_CONTEXT",
+      "staff": "Irwan (Research & Evidence Specialist)",
+      "status": "PASS",
+      "message": "Queried shared memory: found 6 verified benchmark citations for \"Partisi Drywall Kedap Suara: Cara Mengurangi Suara Bising Antarkamar Tanpa Membangun Tembok Bata\"."
+    },
+    {
+      "step": "JOKO_ARTICLE_DRAFTING",
+      "staff": "Joko (Lead Content Writer)",
+      "status": "PASS",
+      "message": "Loaded verified manuscript (6298 characters) from storage."
+    },
+    {
+      "step": "JOKO_SHARED_MEMORY_CONTEXT",
+      "staff": "Joko (Lead Content Writer)",
+      "status": "PASS",
+      "message": "Integrated Golden Article #9993 benchmark and Conversational 2.1 voice guide from shared memory."
+    },
+    {
+      "step": "NADIA_VOICE_AND_STORYBOARD",
+      "staff": "Nadia (Audience & Language Editor)",
+      "status": "PASS",
+      "message": "Readability audit passed (0 \"Anda\", max 60 words/block). Generated 16:9 storyboard with Cover Hero and 4 inline slots."
+    },
+    {
+      "step": "NADIA_SHARED_MEMORY_CONTEXT",
+      "staff": "Nadia (Audience & Language Editor)",
+      "status": "PASS",
+      "message": "Validated visual storyboard against shared Object-First visual policy and Conversational 2.1 guide."
+    },
+    {
+      "step": "BUDI_VISUAL_COVER_HERO",
+      "staff": "Budi (Media Operations)",
+      "status": "PASS",
+      "message": "Reused existing verified Kling candidate: cand_10017_kling_cover.png."
+    },
+    {
+      "step": "BUDI_VISUAL_INLINE_MEMAHAMI_MASALAH_POKOK_DI_1",
+      "staff": "Budi (Media Operations)",
+      "status": "PASS",
+      "message": "Reused existing verified Kling candidate: cand_10017_kling_inline_memahami_masalah_pokok_di_1.png."
+    },
+    {
+      "step": "BUDI_VISUAL_INLINE_PERTIMBANGAN_TEKNIS_DAN_P_2",
+      "staff": "Budi (Media Operations)",
+      "status": "PASS",
+      "message": "Reused existing verified Kling candidate: cand_10017_kling_inline_pertimbangan_teknis_dan_p_2.png."
+    },
+    {
+      "step": "BUDI_VISUAL_INLINE_LANGKAH_PENANGANAN_PRAKTI_3",
+      "staff": "Budi (Media Operations)",
+      "status": "PASS",
+      "message": "Reused existing verified Kling candidate: cand_10017_kling_inline_langkah_penanganan_prakti_3.png."
+    },
+    {
+      "step": "BUDI_VISUAL_INLINE_PRE_CLOSING_DECISION",
+      "staff": "Budi (Media Operations)",
+      "status": "PASS",
+      "message": "Reused existing verified Kling candidate: cand_10017_kling_inline_pre_closing_decision.png."
+    },
+    {
+      "step": "BUDI_R2_STAGING_UPLOAD",
+      "staff": "Budi (Media Operations)",
+      "status": "PASS",
+      "message": "Processed & uploaded 5 Object-First visuals + 15 responsive WebP derivatives to rancangloka-media-staging."
+    },
+    {
+      "step": "SARI_D1_STAGING_BINDING",
+      "staff": "Sari (Publication Operations)",
+      "status": "PASS",
+      "message": "Persisted article #10017 to D1 Staging as 'draft' with manual_hold = 1."
+    },
+    {
+      "step": "RINA_ANCHOR_RESOLVER",
+      "staff": "Rina (Editorial QA)",
+      "status": "PASS",
+      "message": "Anchor Resolver placed exactly 4/4 inline items cleanly."
+    },
+    {
+      "step": "RINA_DEFINITION_OF_DONE",
+      "staff": "Rina (Editorial QA)",
+      "status": "PASS",
+      "message": "Gate A (Editorial Draft): PASS (Score: 90%). Gate B Content: BLOCKED."
+    },
+    {
+      "step": "RINA_SHARED_MEMORY_DIRECTIVES",
+      "staff": "Rina (Editorial QA)",
+      "status": "PASS",
+      "message": "Enforced Owner Directives from shared memory (AUTO_PUBLISH=OFF, Monetary Silence, budget <= $0.30)."
+    },
+    {
+      "step": "JEFRY_JEV_SUPERVISION",
+      "staff": "Jefry (Management Decision Advisor / JEV)",
+      "status": "PASS",
+      "message": "JEV Quality Supervision: FLAG_DISCREPANCY (Shadow Mode, Advisory Only, Zero Execution Authority)."
+    },
+    {
+      "step": "SARI_READER_PREVIEW_GENERATED",
+      "staff": "Sari (Publication Operations)",
+      "status": "PASS",
+      "message": "Generated secure signed Reader Preview token. Target URL: https://rancangloka-staging.chandrajoyko.workers.dev/admin/preview/cara-membuat-partisi-drywall-kedap-suara-antarkamar?preview_token=eyJ2IjoxLCJ0eXBlIjoicmVhZGVyX3ByZXZpZXciLCJzbHVnIjoiY2FyYS1tZW1idWF0LXBhcnRpc2ktZHJ5d2FsbC1rZWRhcC1zdWFyYS1hbnRhcmthbWFyIiwiYXJ0aWNsZV9pZCI6MTcsImlhdCI6MTc5NTM5NDY5NywiZXhwIjoxNzk1NDgxMDk3LCJzY29wZSI6InJlYWRfb25seSJ9.3YOZa6f-STsFd_Apb8AJov_8w-CO0cEmEzY0Ap4FjAs"
+    },
+    {
+      "step": "SARI_CHROME_CDP_DESKTOP",
+      "staff": "Sari (Publication Operations)",
+      "status": "PASS",
+      "message": "Desktop 1280px CDP Verified: Margin diff 0px, 7 images verified (0 broken). Screenshot captured."
+    },
+    {
+      "step": "SARI_CHROME_CDP_MOBILE",
+      "staff": "Sari (Publication Operations)",
+      "status": "PASS",
+      "message": "Mobile 375px CDP Verified: Zero horizontal overflow, clean responsive layout. Screenshot captured."
+    }
+  ],
+  "dodResult": {
+    "articleId": 17,
+    "slug": "cara-membuat-partisi-drywall-kedap-suara-antarkamar",
+    "title": "Partisi Drywall Kedap Suara: Cara Mengurangi Suara Bising Antarkamar Tanpa Membangun Tembok Bata",
+    "gateA": {
+      "status": "PASS",
+      "score": 90,
+      "checks": [
+        {
+          "id": "A.1_TITLE_SLUG",
+          "name": "Judul & Slug Valid",
+          "status": "WARNING",
+          "message": "Panjang judul 96 karakter (estimasi HTML title: 110 karakter termasuk suffix \" | RancangLoka\"). Catatan SEO: Google tidak memberlakukan batas karakter kaku, namun snippet SERP desktop umumnya memotong judul di atas 60-70 karakter (~600px). Pertimbangkan varian lebih ringkas untuk tampilan cuplikan pencarian."
+        },
+        {
+          "id": "A.2_SEARCH_INTENT_BODY",
+          "name": "Kelengkapan Naskah & Search Intent",
+          "status": "PASS",
+          "message": "Naskah lengkap (842 kata, memenuhi standar 800-1500 kata)."
+        },
+        {
+          "id": "A.3_DESCRIPTION",
+          "name": "Meta Deskripsi Artikel",
+          "status": "PASS",
+          "message": "Meta deskripsi optimal untuk SERP (158 karakter)."
+        },
+        {
+          "id": "A.4_HEADING_STRUCTURE",
+          "name": "Struktur Heading & TOC",
+          "status": "PASS",
+          "message": "Struktur heading baik (1 H1, 4 H2 sub-bab)."
+        },
+        {
+          "id": "A.5_KEY_TAKEAWAYS",
+          "name": "Poin Kunci (Key Takeaways)",
+          "status": "PASS",
+          "message": "Tersedia ringkasan poin kunci valid."
+        },
+        {
+          "id": "A.6_JOKO_READABILITY",
+          "name": "Audit Keterbacaan & Paragraf Pendek",
+          "status": "PASS",
+          "message": "Lulus audit keterbacaan (0 paragraf padat > 60 kata, 0 sintaks escape liar)."
+        },
+        {
+          "id": "A.7_NADIA_VOICE",
+          "name": "Audit Suara Pembaca & Anti-Translationese",
+          "status": "PASS",
+          "message": "Lulus evaluasi suara pembaca Nadia (Skor: 98/100)."
+        },
+        {
+          "id": "A.8_INTERNAL_LINKS_SAFETY",
+          "name": "Keamanan Tautan Internal",
+          "status": "PASS",
+          "message": "Tautan internal aman (0 tautan menuju artikel terbit)."
+        },
+        {
+          "id": "A.9_KEYWORD_RELEVANCE",
+          "name": "Relevansi Focus Keyword",
+          "status": "PASS",
+          "message": "Focus keyword \"partisi drywall kedap suara\" terdistribusi secara semantik alami (judul: 100%, intro/deskripsi: 100%)."
+        },
+        {
+          "id": "A.10_KEYWORD_OPENING_CLOSING",
+          "name": "Focus Keyword Kalimat Pertama & Terakhir",
+          "status": "PASS",
+          "message": "Focus keyword \"partisi drywall kedap suara\" hadir secara natural pada kalimat pertama pembuka dan kalimat terakhir penutup."
+        }
+      ]
+    },
+    "gateB": {
+      "status": "BLOCKED",
+      "score": 83,
+      "checks": [
+        {
+          "id": "B.1_APPROVED_COVER_PHOTO",
+          "name": "Foto Cover Editorial Disetujui",
+          "status": "PASS",
+          "message": "Foto cover autentik disetujui (/media/articles/10017/derivatives/art10017_cover_hero_1200w.webp)."
+        },
+        {
+          "id": "B.2_APPROVED_INLINE_PHOTOS",
+          "name": "Foto Inline Editorial Disetujui",
+          "status": "PASS",
+          "message": "4 foto inline disetujui (memenuhi syarat minimum 2 foto)."
+        },
+        {
+          "id": "B.3_EDITORIAL_FAQ",
+          "name": "FAQ Editorial Kontekstual",
+          "status": "WARNING",
+          "message": "FAQ belum tersedia atau kurang dari 3 butir."
+        },
+        {
+          "id": "B.5_TABLE_OF_CONTENTS",
+          "name": "Daftar Isi (Table of Contents)",
+          "status": "PASS",
+          "message": "TOC valid dengan 4 sub-bab."
+        },
+        {
+          "id": "B.6_OBJECT_FIRST_VISUAL_POLICY",
+          "name": "Object-First Editorial Visuals Policy",
+          "status": "PASS",
+          "message": "Mematuhi kebijakan Object-First Visuals: fotografi objek/material fisik autentik."
+        },
+        {
+          "id": "B.7_PRE_CLOSING_VISUAL",
+          "name": "Foto Object-First Pra-Penutup (Pre-Closing)",
+          "status": "PASS",
+          "message": "Tersedia foto Object-First pra-penutup sebelum sub-bab keputusan/closing."
+        }
+      ],
+      "blockingReasons": [
+        "MISSING_EDITORIAL_FAQ: Minimal 3 butir FAQ kontekstual wajib tersedia."
+      ]
+    },
+    "ownerAuthorization": {
+      "manualHold": 1,
+      "isHoldCleared": false,
+      "hasEditorialApproval": false,
+      "isAuthorized": false,
+      "blockingReasons": [
+        "MANUAL_HOLD_ENGAGED: Artikel masih dalam status manual hold (manual_hold = 1).",
+        "EDITORIAL_APPROVAL_MISSING: Persetujuan redaksi Chief Editor belum tercatat."
+      ]
+    },
+    "summary": {
+      "isEditorialDraftReady": true,
+      "isPublicationContentReady": false,
+      "isPublicationReady": false,
+      "nextRequiredAction": "Naskah dan media siap publikasi. Menunggu otorisasi Owner untuk melepas manual hold."
+    },
+    "evaluatedAt": "2026-11-23T00:44:57.614Z"
+  },
+  "jevReceipt": {
+    "audit_id": "jev_sup_1795394697617_b0n6z",
+    "article_id": 17,
+    "slug": "cara-membuat-partisi-drywall-kedap-suara-antarkamar",
+    "revision_hash": "rev_73f96129_0000189a",
+    "evaluated_at": "2026-11-23T00:44:57.620Z",
+    "supervision_phase": "SUPERVISED",
+    "nadia_decision": "READER_VOICE_PASS",
+    "nadia_score": 95,
+    "independent_audit_result": "VIOLATIONS_FOUND",
+    "supervision_decision": "FLAG_DISCREPANCY",
+    "discrepancy_detected": true,
+    "violations": [
+      {
+        "rule_id": "ED-PARA-01",
+        "rule_name": "Aturan Paragraf Pendek Kanonikal (Short Paragraph Rule)",
+        "problem_type": "SHORT_PARAGRAPH_VIOLATION",
+        "location": "Paragraf narasi ke-5",
+        "evidence": "Paragraf berisi 46 kata dan 4 kalimat (MELEBIHI_BATAS_KALIMAT: 4 kalimat (maksimum 3 kalimat)). Cuplikan: \"Mulailah dari pemeriksaan visual tanpa membongkar. Lihat kondisi bidang partisi,...\"",
+        "recommendation": "Pecah paragraf menjadi 1–3 kalimat dengan rentang ideal 25–45 kata (maksimum 60 kata dan maksimum 3 kalimat) dengan satu gagasan yang jelas."
+      }
+    ],
+    "advisory_summary": "[Advisori Jefry]: Terdeteksi diskrepansi pada artikel #17. Nadia meloloskan READER_VOICE_PASS, namun audit independen menemukan 1 pelanggaran aturan kanonikal.",
+    "forwarded_to_rina": true,
+    "forwarded_to_mission_control": true,
+    "attribution": {
+      "agent_id": "management_advisor_jefry",
+      "staff_name": "Jefry",
+      "operating_mode": "SHADOW_MODE_ONLY",
+      "production_authority": 0
+    },
+    "duration_ms": 3
+  },
+  "visualManifest": {
+    "manifest_version": "1.0.0",
+    "article_id": "17",
+    "article_slug": "cara-membuat-partisi-drywall-kedap-suara-antarkamar",
+    "content_hash": "c7935131e27bf64496a7e9f9057c8592974a75eaef5d8fb237a5f7f273577a0c",
+    "featured": {
+      "src": "/media/articles/10017/derivatives/art10017_cover_hero_1200w.webp",
+      "alt": "Foto arsitektur dan interior rumah tropis Indonesia membahas Partisi Drywall Kedap Suara: Cara Mengurangi Suara Bising Antarkamar Tanpa Membangun Tembok Bata.",
+      "caption": "Memberikan gambaran visual nyata solusi arsitektural dan penataan yang dibahas dalam Partisi Drywall Kedap Suara: Cara Mengurangi Suara Bising Antarkamar Tanpa Membangun Tembok Bata."
+    },
+    "visual_items": [
+      {
+        "visual_id": "cand_10017_kling_inline_memahami_masalah_pokok_di_1",
+        "slot_key": "inline_memahami_masalah_pokok_di_1",
+        "media_type": "photograph",
+        "priority": "essential",
+        "placement": {
+          "target_heading_text": "Memahami masalah pokok di lapangan",
+          "position": "after_heading"
+        },
+        "visual_purpose": "Foto detail pelaksanaan dan penataan ruang terkait Memahami masalah pokok di lapangan.",
+        "visual_brief": {
+          "prompt_indonesian": "Foto detail pelaksanaan dan penataan ruang terkait Memahami masalah pokok di lapangan.",
+          "storytelling_class": "INLINE_EDITORIAL_DETAIL",
+          "aspect_ratio": "16:9",
+          "intended_width": 1200,
+          "intended_height": 675
+        },
+        "caption": "Foto detail pelaksanaan dan penataan ruang terkait Memahami masalah pokok di lapangan.",
+        "alt_text": "Foto arsitektur dan interior realistis terkait Memahami masalah pokok di lapangan.",
+        "asset_id": "ast_cand_10017_kling_inline_memahami_masalah_pokok_di_1",
+        "storage_key": "/media/articles/10017/derivatives/art10017_inline_memahami_masalah_pokok_di_1_1200w.webp",
+        "review_status": "APPROVED_TECHNICAL_TRUTH",
+        "editorial_approval": "APPROVED_FOR_INLINE_PUBLICATION"
+      },
+      {
+        "visual_id": "cand_10017_kling_inline_pertimbangan_teknis_dan_p_2",
+        "slot_key": "inline_pertimbangan_teknis_dan_p_2",
+        "media_type": "photograph",
+        "priority": "essential",
+        "placement": {
+          "target_heading_text": "Pertimbangan teknis dan pilihan solusi",
+          "position": "after_heading"
+        },
+        "visual_purpose": "Foto detail pelaksanaan dan penataan ruang terkait Pertimbangan teknis dan pilihan solusi.",
+        "visual_brief": {
+          "prompt_indonesian": "Foto detail pelaksanaan dan penataan ruang terkait Pertimbangan teknis dan pilihan solusi.",
+          "storytelling_class": "INLINE_EDITORIAL_DETAIL",
+          "aspect_ratio": "16:9",
+          "intended_width": 1200,
+          "intended_height": 675
+        },
+        "caption": "Foto detail pelaksanaan dan penataan ruang terkait Pertimbangan teknis dan pilihan solusi.",
+        "alt_text": "Foto arsitektur dan interior realistis terkait Pertimbangan teknis dan pilihan solusi.",
+        "asset_id": "ast_cand_10017_kling_inline_pertimbangan_teknis_dan_p_2",
+        "storage_key": "/media/articles/10017/derivatives/art10017_inline_pertimbangan_teknis_dan_p_2_1200w.webp",
+        "review_status": "APPROVED_TECHNICAL_TRUTH",
+        "editorial_approval": "APPROVED_FOR_INLINE_PUBLICATION"
+      },
+      {
+        "visual_id": "cand_10017_kling_inline_langkah_penanganan_prakti_3",
+        "slot_key": "inline_langkah_penanganan_prakti_3",
+        "media_type": "photograph",
+        "priority": "essential",
+        "placement": {
+          "target_heading_text": "Langkah penanganan praktis dan perawatan",
+          "position": "after_heading"
+        },
+        "visual_purpose": "Foto detail pelaksanaan dan penataan ruang terkait Langkah penanganan praktis dan perawatan.",
+        "visual_brief": {
+          "prompt_indonesian": "Foto detail pelaksanaan dan penataan ruang terkait Langkah penanganan praktis dan perawatan.",
+          "storytelling_class": "INLINE_EDITORIAL_DETAIL",
+          "aspect_ratio": "16:9",
+          "intended_width": 1200,
+          "intended_height": 675
+        },
+        "caption": "Foto detail pelaksanaan dan penataan ruang terkait Langkah penanganan praktis dan perawatan.",
+        "alt_text": "Foto arsitektur dan interior realistis terkait Langkah penanganan praktis dan perawatan.",
+        "asset_id": "ast_cand_10017_kling_inline_langkah_penanganan_prakti_3",
+        "storage_key": "/media/articles/10017/derivatives/art10017_inline_langkah_penanganan_prakti_3_1200w.webp",
+        "review_status": "APPROVED_TECHNICAL_TRUTH",
+        "editorial_approval": "APPROVED_FOR_INLINE_PUBLICATION"
+      },
+      {
+        "visual_id": "cand_10017_kling_inline_pre_closing_decision",
+        "slot_key": "inline_pre_closing_decision",
+        "media_type": "photograph",
+        "priority": "essential",
+        "placement": {
+          "target_heading_text": "Keputusan yang tepat untuk rumahmu",
+          "position": "before_heading"
+        },
+        "visual_purpose": "Penerapan rapi dan hasil akhir penataan Partisi Drywall Kedap Suara: Cara Mengurangi Suara Bising Antarkamar Tanpa Membangun Tembok Bata yang mengedepankan fungsi, kenyamanan, dan keselamatan hunian tropis.",
+        "visual_brief": {
+          "prompt_indonesian": "Penerapan rapi dan hasil akhir penataan Partisi Drywall Kedap Suara: Cara Mengurangi Suara Bising Antarkamar Tanpa Membangun Tembok Bata yang mengedepankan fungsi, kenyamanan, dan keselamatan hunian tropis.",
+          "storytelling_class": "INLINE_EDITORIAL_DETAIL",
+          "aspect_ratio": "16:9",
+          "intended_width": 1200,
+          "intended_height": 675
+        },
+        "caption": "Penerapan rapi dan hasil akhir penataan Partisi Drywall Kedap Suara: Cara Mengurangi Suara Bising Antarkamar Tanpa Membangun Tembok Bata yang mengedepankan fungsi, kenyamanan, dan keselamatan hunian tropis.",
+        "alt_text": "Foto interior arsitektural hasil akhir penataan Partisi Drywall Kedap Suara: Cara Mengurangi Suara Bising Antarkamar Tanpa Membangun Tembok Bata sebelum bagian pertimbangan keputusan.",
+        "asset_id": "ast_cand_10017_kling_inline_pre_closing_decision",
+        "storage_key": "/media/articles/10017/derivatives/art10017_inline_pre_closing_decision_1200w.webp",
+        "review_status": "APPROVED_TECHNICAL_TRUTH",
+        "editorial_approval": "APPROVED_FOR_INLINE_PUBLICATION"
+      }
+    ]
+  },
+  "contentHash": "c7935131e27bf64496a7e9f9057c8592974a75eaef5d8fb237a5f7f273577a0c"
+}

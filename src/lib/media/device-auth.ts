@@ -13,7 +13,11 @@ export const ALLOWED_MEDIA_SCOPES = new Set([
   'media:attach',
   'media:device',
   'media:write:draft',
-  'media:reconcile'
+  'media:reconcile',
+  'bridge:read',
+  'bridge:draft:write',
+  'bridge:jobs',
+  'bridge:assets:upload'
 ]);
 
 export const FORBIDDEN_SCOPES = new Set([

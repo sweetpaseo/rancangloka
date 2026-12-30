@@ -1,0 +1,46 @@
+{
+  "matrix": [
+    {
+      "claim_id": "CLM-JOB02-01",
+      "source_id": "SRC-BRE-DIGEST-245",
+      "exact_source_section": "Section 2: The Rising Damp Mechanism & Equilibrium Factors",
+      "verification_method": "physical_law_and_empirical_field_measurement",
+      "qualification_note": "Batas universal 0,5–1,2 m dicabut; digantikan penjelasan keseimbangan dinamis pori, penguapan, dan garam."
+    },
+    {
+      "claim_id": "CLM-JOB02-02",
+      "source_id": "SRC-BRE-DIGEST-245",
+      "exact_source_section": "Section 3: Salt Contamination and Surface Evaporation Patterns",
+      "verification_method": "laboratory_evaporation_crystallization",
+      "qualification_note": "Efloresensi dikualifikasikan sebagai indikator pengamatan awal, bukan diagnosis mutlak; pipa bocor dan rembesan nat kamar mandi wajib disingkirkan."
+    },
+    {
+      "claim_id": "CLM-JOB02-03",
+      "source_id": "SRC-SNI-03-6861",
+      "exact_source_section": "Bagian Plesteran Luar dan Ketahanan Penetrasi Air Tempias",
+      "verification_method": "rain_penetration_mechanism",
+      "qualification_note": "Menghubungkan retak plesteran luar dengan penetrasi air melintang bertekanan angin."
+    },
+    {
+      "claim_id": "CLM-JOB02-04",
+      "source_id": "SRC-RILEM-II4",
+      "exact_source_section": "Water Infiltration Vector and Gravity Ingress",
+      "verification_method": "gravity_flow_tracing",
+      "qualification_note": "Mengidentifikasi pola aliran gravitasi atap/talang/flashing dari elevasi atas."
+    },
+    {
+      "claim_id": "CLM-JOB02-05",
+      "source_id": "SRC-BRE-DIGEST-245",
+      "exact_source_section": "Section 6: Remedial Traps and Internal Coating Failures",
+      "verification_method": "barrier_failure_mechanics",
+      "qualification_note": "Menjelaskan mekanisme tekanan uap dan jebakan air bila hanya melapis sisi dalam tanpa mematikan sumber luar."
+    },
+    {
+      "claim_id": "CLM-JOB02-06",
+      "source_id": "SRC-BRE-DIGEST-245",
+      "exact_source_section": "Section 5: Chemical DPC Systems and Limitations",
+      "verification_method": "remedial_technology_assessment",
+      "qualification_note": "Efektivitas injeksi kimia dinyatakan secara bersyarat sesuai porositas dan kejenuhan air bata."
+    }
+  ]
+}

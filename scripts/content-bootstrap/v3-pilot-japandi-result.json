@@ -1,0 +1,67 @@
+{
+  "article_id": 9992,
+  "topic": "Prinsip Desain Japandi: Memadukan Kesederhanaan Skandinavia dan Kehangatan Estetika Jepang",
+  "slug": "panduan-desain-interior-japandi-ruang-minimalis",
+  "status": "draft",
+  "stop_gate": "HUMAN_REVIEW_REQUIRED",
+  "word_count": 1544,
+  "reading_time_minutes": 8,
+  "content_hash": "5567e075cd856923c1cba58a04ce130fdff55a40afa727851d08c3ef4df82b16",
+  "author_identity": "Dewan Redaksi RancangLoka",
+  "editorial_formula": "Editorial Voice V3 (Answer First -> Natural Storytelling -> Useful Depth -> Practical Takeaways)",
+  "nadia_reader_voice": {
+    "evaluated_by": "audience_language_editor",
+    "decision": "READER_VOICE_PASS",
+    "overall_score": 100,
+    "blocking_issues_count": 0,
+    "revision_requests_count": 0,
+    "authority_boundaries_passed": true,
+    "claim_strength_preserved": true
+  },
+  "qa_result": {
+    "knowledge_version": "RANCANGLOKA_EDITORIAL_KNOWLEDGE_V1",
+    "total_score": 100,
+    "decision": "HUMAN_WRITING_PASS",
+    "passed": true,
+    "dimensions": {
+      "sentence_rhythm": 20,
+      "specificity_detail": 15,
+      "contextual_relevance": 15,
+      "editorial_voice": 15,
+      "non_template_structure": 10,
+      "evidence_integration": 10,
+      "reader_perspective": 10,
+      "conclusion_originality": 5
+    },
+    "issues": [],
+    "strong_areas": [
+      "Pembuka langsung menyentuh konteks spesifik pembaca rumah",
+      "Alur antar-paragraf mengalir alami tanpa ketergantungan frasa transisi klise",
+      "Variasi panjang kalimat dinamis dan berirama hidup",
+      "Struktur bagian bervariasi secara proporsional sesuai kebutuhan penjelasan",
+      "Bahasa mengalir asli dalam bahasa Indonesia tanpa struktur terjemahan kaku",
+      "Kontekstual kuat terhadap kondisi tropis Indonesia (terik, daun pintu, kayu solid, kayu jati)",
+      "Terminologi teknis konsisten sesuai standar kanonikal RancangLoka",
+      "Integrasi dasar klaim teknis, prinsip fisika arsitektur, atau rujukan standar terjalin rapi"
+    ],
+    "evaluated_by": "editorial_qa_primary",
+    "evaluated_at": "2026-10-22T12:16:00.000Z",
+    "attempt_count": 0,
+    "max_attempts": 2,
+    "rewrite_brief": null,
+    "article_intent": "EXPLANATORY",
+    "article_intent_profile": {
+      "primary_intent": "EXPLANATORY",
+      "secondary_intents": [
+        "PROBLEM_SOLVING"
+      ],
+      "confidence": "HIGH",
+      "reasons": [
+        "Subjudul membahas diagnosis atau solusi masalah",
+        "Judul mengindikasikan paparan konsep atau pemahaman",
+        "Subjudul memuat struktur analisis atau prinsip teknis"
+      ]
+    }
+  },
+  "preview_url": "http://localhost:4321/admin/preview/panduan-desain-interior-japandi-ruang-minimalis"
+}

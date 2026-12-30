@@ -1,6 +1,6 @@
 {
-  "checkpoint_date": "2026-10-31T07:11:00+07:00",
-  "schema_version": 1,
+  "extracted_at": "2026-11-02T08:41:41.792Z",
+  "description": "Deterministic local D1 SQLite snapshot for Batch 1 articles (#9993, #9999, #10000) with complete 9/9 canonical media bindings and valid editorial approval.",
   "articles": [
     {
       "id": 9993,
@@ -24,7 +24,7 @@
       "is_sponsored": 0,
       "disable_internal_links": 0,
       "published_at": null,
-      "updated_at": "2026-10-30 15:03:27",
+      "updated_at": "2026-11-02 08:40:52",
       "manual_hold": 0,
       "manual_hold_reason": null,
       "manual_hold_at": null,
@@ -52,7 +52,7 @@
       "is_sponsored": 0,
       "disable_internal_links": 0,
       "published_at": null,
-      "updated_at": "2026-10-30 18:17:26",
+      "updated_at": "2026-11-02 08:40:52",
       "manual_hold": 0,
       "manual_hold_reason": null,
       "manual_hold_at": null,
@@ -80,7 +80,7 @@
       "is_sponsored": 0,
       "disable_internal_links": 0,
       "published_at": null,
-      "updated_at": "2026-10-30 18:17:26",
+      "updated_at": "2026-11-02 08:40:52",
       "manual_hold": 0,
       "manual_hold_reason": null,
       "manual_hold_at": null,
@@ -113,6 +113,18 @@
       "updated_at": "2026-10-30 14:13:52"
     },
     {
+      "id": 40,
+      "article_id": 9993,
+      "asset_id": "ast_e196fbb21afe7d834ec0765e",
+      "role": "inline",
+      "slot_key": "inline_concept_diagram_1",
+      "is_active": 1,
+      "sort_order": 0,
+      "caption": "Diagram konseptual tiga arah perambatan kelembapan pada dinding rumah tropis: kapilaritas air tanah (rising damp) di bagian bawah dekat sloof, tempias air hujan pada retak plesteran eksterior di bagian tengah, dan kebocoran talang atau dak atap di bagian atas dekat plafon.",
+      "created_at": "2026-11-02 08:40:52",
+      "updated_at": "2026-11-02 08:40:52"
+    },
+    {
       "id": 35,
       "article_id": 9999,
       "asset_id": "ast_db5f74323a11edcbb93878e5",
@@ -135,6 +147,18 @@
       "caption": "Penataan sudut santai balkon mungil: Memadukan satu kursi lipat ringkas dengan teralis tanaman vertikal di dinding, membebaskan lantai tengah dan memastikan saluran pembuangan air (floor drain) di sudut tetap bebas hambatan.",
       "created_at": "2026-10-30 14:13:52",
       "updated_at": "2026-10-30 14:13:52"
+    },
+    {
+      "id": 41,
+      "article_id": 9999,
+      "asset_id": "ast_bc13efdd986ea3664f176d40",
+      "role": "inline",
+      "slot_key": "inline_concept_diagram_1",
+      "is_active": 1,
+      "sort_order": 0,
+      "caption": "Meja lipat kayu terpasang aman pada railing besi hitam balkon: Desain ramping tanpa kaki meja membebaskan ruang lantai dan menjaga koridor gerak leluasa di balkon berukuran terbatas.",
+      "created_at": "2026-11-02 08:40:52",
+      "updated_at": "2026-11-02 08:40:52"
     },
     {
       "id": 37,
@@ -235,6 +259,26 @@
       "provenance_json": "{\"candidate_id\":\"candidate-9993-flux-1-schnell-v3\",\"article_id\":9993,\"slot_key\":\"featured\",\"media_role\":\"featured_hero\",\"provider\":\"cloudflare_ai\",\"model\":\"@cf/black-forest-labs/flux-1-schnell\",\"prompt\":\"Photorealistic architectural documentary photograph of a modest, well-maintained, occupied Indonesian residential living room. The main subject is an ordinary painted cement-plaster wall with a localized, realistic moisture problem near its lower section. Show irregular slightly darkened damp stains, several small areas of visibly bubbled paint, subtle peeling paint edges, and mild paint discoloration concentrated near the floor. Most of the wall surface remains intact and clean. The damage should resemble a common household maintenance problem that has developed gradually, not structural destruction. Natural tropical daylight, realistic ceramic floor tiles, ordinary Indonesian home construction, accurate plaster texture, believable moisture patterns. Medium-close architectural photography, moisture symptoms clearly recognizable. No large holes, no exposed brickwork, no demolished plaster, no abandoned building, no catastrophic damage, no flooding, no mold infestation, no luxury staged interior, no CGI, no text, no watermark.\",\"source_artifact\":\"storage/experimental-media/candidate-9993-flux-1-schnell-v3.jpg\",\"content_hash\":\"11f40738777b8227d6a2c89638a3277cc9d2d3b5f70d372915b24cf092f0f569\",\"dimensions\":\"1024x1024\",\"width\":1024,\"height\":1024,\"mime_type\":\"image/jpeg\",\"byte_size\":515830,\"approved_by\":\"Chief Editor\",\"approved_at\":\"2026-10-30T07:00:23.757Z\",\"review_notes\":\"Disetujui via Inspeksi Visual Batch 1\",\"promoted_at\":\"2026-10-30T14:13:52.002Z\"}"
     },
     {
+      "asset_id": "ast_bc13efdd986ea3664f176d40",
+      "media_type": "image",
+      "source_type": "lokamedia_extension",
+      "storage_key": "storage/experimental-media/candidate-9999-s1-meja-gantung-railing-flux-v2.jpg",
+      "public_url": "/experimental-media/candidate-9999-s1-meja-gantung-railing-flux-v2.jpg",
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "file_size": 474199,
+      "sha256": "b6c7c1c4db046afbba91337e584583a7a7c31882b6c6d22c443ff3e8f3823b12",
+      "alt_text": "Meja lipat kayu yang menempel pada railing besi hitam di balkon rumah kecil, di atasnya terdapat cangkir kopi polos tanpa teks atau watermark.",
+      "status": "VALIDATED",
+      "created_at": "2026-11-02 08:40:52",
+      "role": "ARTICLE_PUBLIC_DERIVATIVE",
+      "upload_id": null,
+      "derivative_id": null,
+      "transform_id": null,
+      "provenance_json": "{\"candidate_id\":\"candidate-9999-s1-meja-gantung-railing-flux-v2\",\"article_id\":9999,\"slot_key\":\"inline_concept_diagram_1\",\"media_role\":\"supporting_s1\",\"provider\":\"cloudflare_ai\",\"model\":\"@cf/black-forest-labs/flux-1-schnell\",\"prompt\":\"Photorealistic architectural editorial photograph of a compact Indonesian residential balcony featuring a slim foldable wooden table securely attached to a black powder-coated steel railing. Focus on the actual table, its realistic mounting brackets, and the clear walking space remaining on the balcony. One plain ceramic coffee cup rests on the tabletop. Natural tropical morning daylight, authentic residential materials, realistic proportions, clean composition, editorial interior photography, no decorative graphics. Strictly no text, no typography, no labels, no captions, no letters, no numbers, no watermark, no infographic, no presentation overlay, no black translucent text box, no UI elements, no fake magazine layout, no gibberish characters.\",\"source_artifact\":\"storage/experimental-media/candidate-9999-s1-meja-gantung-railing-flux-v2.jpg\",\"content_hash\":\"b6c7c1c4db046afbba91337e584583a7a7c31882b6c6d22c443ff3e8f3823b12\",\"dimensions\":\"1024x1024\",\"width\":1024,\"height\":1024,\"mime_type\":\"image/jpeg\",\"byte_size\":474199,\"approved_by\":\"Chief Editor\",\"approved_at\":\"2026-10-30T23:45:15.965Z\",\"review_notes\":\"Terpilih untuk artikel via Inspeksi Visual\",\"promoted_at\":\"2026-11-02T08:40:52.428Z\"}"
+    },
+    {
       "asset_id": "ast_db5f74323a11edcbb93878e5",
       "media_type": "image",
       "source_type": "lokamedia_extension",
@@ -273,6 +317,26 @@
       "derivative_id": null,
       "transform_id": null,
       "provenance_json": "{\"candidate_id\":\"candidate-9999-s2-sudut-santai-tanaman-vertikal-flux\",\"article_id\":9999,\"slot_key\":\"inline_detail_close_up_1\",\"media_role\":\"supporting_s2\",\"provider\":\"cloudflare_ai\",\"model\":\"@cf/black-forest-labs/flux-1-schnell\",\"prompt\":\"Architectural photograph of a cozy compact reading corner on a 1.2x2.5 meter tropical residential balcony. In the corner sits one lightweight folding wooden canvas chair, next to a vertical wall planter trellis mounted with lush tropical pothos (sirih gading) and small ferns in neat terracotta pots. The clean tiled balcony floor shows an unobstructed corner floor drain. Warm golden afternoon sunlight filtering through, tranquil residential ambience, authentic Indonesian house context, no impossible spatial geometry, realistic plant proportions.\",\"source_artifact\":\"storage/experimental-media/candidate-9999-s2-sudut-santai-tanaman-vertikal-flux.jpg\",\"content_hash\":\"e2d226fe9d876dac9ad54dd6dc817774c61b194bc18b5101f31067077b032453\",\"dimensions\":\"1024x1024\",\"width\":1024,\"height\":1024,\"mime_type\":\"image/jpeg\",\"byte_size\":444257,\"approved_by\":\"Chief Editor\",\"approved_at\":\"2026-10-30T08:21:06.657Z\",\"review_notes\":\"Disetujui via Inspeksi Visual Batch 1\",\"promoted_at\":\"2026-10-30T14:13:52.023Z\"}"
+    },
+    {
+      "asset_id": "ast_e196fbb21afe7d834ec0765e",
+      "media_type": "image",
+      "source_type": "lokamedia_extension",
+      "storage_key": "storage/experimental-media/candidate-9993-s1-jalur-rembesan-svg.svg",
+      "public_url": "/experimental-media/candidate-9993-s1-jalur-rembesan-svg.svg",
+      "mime_type": "image/png",
+      "width": 1200,
+      "height": 675,
+      "file_size": 10280,
+      "sha256": "d54a04d03c0a4dc061a439db28bfa0215cdb5155cb4f59730d2fc1b677aae8b6",
+      "alt_text": "Diagram arsitektural potongan dinding memperlihatkan tiga jalur rembesan air: kapilaritas air tanah di bagian bawah, tempias hujan pada dinding luar di bagian tengah, dan kebocoran talang atap di bagian atas.",
+      "status": "VALIDATED",
+      "created_at": "2026-11-02 08:40:52",
+      "role": "ARTICLE_PUBLIC_DERIVATIVE",
+      "upload_id": null,
+      "derivative_id": null,
+      "transform_id": null,
+      "provenance_json": "{\"candidate_id\":\"candidate-9993-s1-jalur-rembesan-svg\",\"article_id\":9993,\"slot_key\":\"inline_concept_diagram_1\",\"media_role\":\"supporting_s1\",\"provider\":\"deterministic_svg\",\"model\":\"rancangloka-svg-engine-v1\",\"prompt\":\"Diagram potongan arsitektural dinding rumah 1 lantai di iklim tropis menunjukkan tiga vektor perambatan kelembapan: kapilaritas air tanah (rising damp) pada zona 0-80cm, tempias hujan pada retak plesteran zona 80-200cm, dan kebocoran talang dak atap pada zona >200cm.\",\"source_artifact\":\"storage/experimental-media/candidate-9993-s1-jalur-rembesan-svg.svg\",\"content_hash\":\"d54a04d03c0a4dc061a439db28bfa0215cdb5155cb4f59730d2fc1b677aae8b6\",\"dimensions\":\"1200x675\",\"width\":1200,\"height\":675,\"mime_type\":\"image/svg+xml\",\"byte_size\":10280,\"approved_by\":\"Chief Editor\",\"approved_at\":\"2026-10-30T23:45:10.630Z\",\"review_notes\":\"Terpilih untuk artikel via Inspeksi Visual\",\"promoted_at\":\"2026-11-02T08:40:52.418Z\"}"
     },
     {
       "asset_id": "ast_e9ce5d1b4bbbe89fded34810",
@@ -382,6 +446,15 @@
       "evaluated_at": "2026-10-30 23:45:57"
     },
     {
+      "id": 19,
+      "article_id": 10000,
+      "is_ready": 0,
+      "overall_status": "NOT_READY",
+      "content_hash": "906814941b4ee2218b14d30331cf655f090f2ca3385a754e83f2065e146a6371",
+      "snapshot_json": "{\"schema_version\":1,\"article_id\":10000,\"slug\":\"menata-denah-rumah-lebar-5-6-meter-solusi-sirkulasi-bukaan-ruang-tengah-tidak-pengap\",\"evaluated_at\":\"2026-10-30T01:04:26.438Z\",\"is_ready\":false,\"overall_status\":\"NOT_READY\",\"content_hash\":\"906814941b4ee2218b14d30331cf655f090f2ca3385a754e83f2065e146a6371\",\"media\":{\"asset_id\":null,\"status\":null,\"media_type\":null,\"alt_text\":null,\"has_alt_text\":false},\"approval\":{\"has_approval\":false,\"status\":null,\"approved_by\":null,\"approved_at\":null,\"approved_content_hash\":null,\"approved_asset_id\":null,\"content_hash_matched\":false,\"media_matched\":false},\"checks\":{\"article_integrity\":\"PASS\",\"editorial_guards\":\"PASS\",\"evidence_and_citations\":\"PASS\",\"visual_media\":\"FAIL\",\"human_approval\":\"FAIL\",\"publication_metadata\":\"PASS\"},\"policy\":{\"system_policy_pass\":false,\"human_approval_pass\":false},\"blockers\":[\"FEATURED_MEDIA_MISSING\",\"APPROVAL_MISSING\"]}",
+      "evaluated_at": "2026-10-30 01:04:26"
+    },
+    {
       "id": 18,
       "article_id": 9993,
       "is_ready": 0,
@@ -398,15 +471,6 @@
       "content_hash": "ef1b9fcff9f6ec827ea067fa2f2a48f86984d5dcbbd8201394668829ce1f58fa",
       "snapshot_json": "{\"schema_version\":1,\"article_id\":9999,\"slug\":\"7-ide-menata-balkon-rumah-kecil-agar-nyaman\",\"evaluated_at\":\"2026-10-29T17:04:24.131Z\",\"is_ready\":false,\"overall_status\":\"NOT_READY\",\"content_hash\":\"ef1b9fcff9f6ec827ea067fa2f2a48f86984d5dcbbd8201394668829ce1f58fa\",\"media\":{\"asset_id\":null,\"status\":null,\"media_type\":null,\"alt_text\":null,\"has_alt_text\":false},\"approval\":{\"has_approval\":false,\"status\":null,\"approved_by\":null,\"approved_at\":null,\"approved_content_hash\":null,\"approved_asset_id\":null,\"content_hash_matched\":false,\"media_matched\":false},\"checks\":{\"article_integrity\":\"PASS\",\"editorial_guards\":\"PASS\",\"evidence_and_citations\":\"PASS\",\"visual_media\":\"FAIL\",\"human_approval\":\"FAIL\",\"publication_metadata\":\"PASS\"},\"policy\":{\"system_policy_pass\":false,\"human_approval_pass\":false},\"blockers\":[\"FEATURED_MEDIA_MISSING\",\"APPROVAL_MISSING\"]}",
       "evaluated_at": "2026-10-29 17:04:24"
-    },
-    {
-      "id": 19,
-      "article_id": 10000,
-      "is_ready": 0,
-      "overall_status": "NOT_READY",
-      "content_hash": "906814941b4ee2218b14d30331cf655f090f2ca3385a754e83f2065e146a6371",
-      "snapshot_json": "{\"schema_version\":1,\"article_id\":10000,\"slug\":\"menata-denah-rumah-lebar-5-6-meter-solusi-sirkulasi-bukaan-ruang-tengah-tidak-pengap\",\"evaluated_at\":\"2026-10-30T01:04:26.438Z\",\"is_ready\":false,\"overall_status\":\"NOT_READY\",\"content_hash\":\"906814941b4ee2218b14d30331cf655f090f2ca3385a754e83f2065e146a6371\",\"media\":{\"asset_id\":null,\"status\":null,\"media_type\":null,\"alt_text\":null,\"has_alt_text\":false},\"approval\":{\"has_approval\":false,\"status\":null,\"approved_by\":null,\"approved_at\":null,\"approved_content_hash\":null,\"approved_asset_id\":null,\"content_hash_matched\":false,\"media_matched\":false},\"checks\":{\"article_integrity\":\"PASS\",\"editorial_guards\":\"PASS\",\"evidence_and_citations\":\"PASS\",\"visual_media\":\"FAIL\",\"human_approval\":\"FAIL\",\"publication_metadata\":\"PASS\"},\"policy\":{\"system_policy_pass\":false,\"human_approval_pass\":false},\"blockers\":[\"FEATURED_MEDIA_MISSING\",\"APPROVAL_MISSING\"]}",
-      "evaluated_at": "2026-10-30 01:04:26"
     }
   ]
 }

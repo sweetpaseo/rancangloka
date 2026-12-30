@@ -101,6 +101,7 @@ const siteUrl = siteSettings.site_url || 'https://rancangloka.com';
 
 // If Article Page
 let relatedArticles: any[] = [];
+let recentPublishedArticles: any[] = [];
 let planeALinks: any[] = [];
 let toc: any[] = [];
 let processedHtml = '';
@@ -124,7 +125,7 @@ const lcpPreload = articleCoverAttrs ? { src: articleCoverAttrs.src, srcset: art
 
 if (article) {
   articleFaqs = extractEditorialFaqs(article);
-  const [fetchedRelated, internalLinkCandidates, fetchedPlaneALinks] = await Promise.all([
+  const [fetchedRelated, internalLinkCandidates, fetchedPlaneALinks, fetchedLatest] = await Promise.all([
     getRelatedArticles(db, article.id, article.category_id, 8, {
       focusKeyword: article.focus_keyword,
       title: article.title,
@@ -132,7 +133,8 @@ if (article) {
       description: article.description
     }),
     getInternalLinkCandidates(db, 50),
-    getActivePlaneALinks(db, article.id).catch(() => [])
+    getActivePlaneALinks(db, article.id).catch(() => []),
+    getAllArticles(db, 12, 0, 'published')
   ]);
   planeALinks = fetchedPlaneALinks || [];
 
@@ -141,6 +143,16 @@ if (article) {
   const candidateRelated = (fetchedRelated || []).filter((art: any) => !planeATargetIds.has(art.id));
   const bacaJugaArticle = candidateRelated.length > 0 ? candidateRelated[0] : null;
   relatedArticles = candidateRelated.filter((art: any) => !bacaJugaArticle || art.id !== bacaJugaArticle.id).slice(0, 3);
+
+  const usedArticleIds = new Set<number>([
+    article.id,
+    ...planeATargetIds,
+    ...(bacaJugaArticle ? [bacaJugaArticle.id] : []),
+    ...relatedArticles.map((art: any) => art.id)
+  ]);
+  recentPublishedArticles = (fetchedLatest || [])
+    .filter((art: any) => !usedArticleIds.has(art.id))
+    .slice(0, 4);
 
   // Content Protection 1A: Derive deterministic cache tags and edge cache policy
   const cacheTags = getArticleCacheTags(article, { activePlaneALinks: planeALinks });
@@ -209,7 +221,7 @@ if (article) {
     name: article.author_name,
     avatar: article.author_avatar,
     role: article.author_role,
-    slug: article.author_slug || (article.author_name ? article.author_name.toLowerCase().replace(/\s+/g, '-') : 'redaksi')
+    slug: article.author_slug || (article.author_name ? article.author_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : 'dewan-redaksi-spasial')
   };
   jsonLdSchema = generateArticleSchema(article, siteUrl, authorObj, siteSettings);
 
@@ -233,6 +245,7 @@ if (article) {
     description="Maaf, halaman atau artikel yang Anda cari tidak ditemukan."
     categories={categories}
     siteSettings={siteSettings}
+    noindex={true}
   >
     <div class="max-w-3xl mx-auto my-16 text-center space-y-6">
       <div class="inline-flex h-24 w-24 items-center justify-center rounded-3xl bg-primary/10 text-primary text-5xl">
@@ -598,25 +611,51 @@ if (article) {
     <RelatedArticles articles={relatedArticles} />
   )}
 
-  <!-- 9. Next Action Loop / Decision Conversion CTA (Atlas T05) -->
+  <!-- 8b. Newly Published Discovery Module (Helps readers & crawlers reach fresh releases) -->
+  {recentPublishedArticles.length > 0 && (
+    <section class="editorial-container my-8" style="--max: 860px;" aria-label="Baru Terbit di RancangLoka">
+      <div class="pt-6 border-t border-[var(--line)]">
+        <div class="flex items-baseline justify-between mb-4">
+          <span class="meta">BARU TERBIT DI RANCANGLOKA</span>
+          <a href="/explore" class="text-xs font-bold text-[var(--primary)] hover:underline">
+            Semua Tulisan →
+          </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {recentPublishedArticles.map((recent) => (
+            <a
+              href={`/${recent.slug}`}
+              class="p-3.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--primary)] transition flex flex-col justify-between gap-1 group"
+            >
+              <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted)]">
+                {recent.category_name || 'Kajian'}
+              </span>
+              <span class="text-xs sm:text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--primary)] transition-colors leading-snug">
+                {recent.title}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 9. Next Action Loop / Editorial Reader Discovery -->
   <section class="editorial-container my-10 sm:my-14" style="--max: 860px;">
-    <div class="p-6 sm:p-10 rounded-2xl bg-[var(--wash)] border border-[var(--line)]">
-      <span class="meta">PANDUAN KEPUTUSAN</span>
+    <div class="p-6 sm:p-9 rounded-2xl bg-[var(--warm)] border border-[var(--line)]">
+      <span class="meta">EKSPLORASI REDAKSI</span>
       <h3 class="font-heading text-xl sm:text-2xl font-bold text-[var(--ink)] my-2">
-        Ingin Menerapkan Solusi Serupa Pada Rumahmu?
+        Lanjutkan Membaca Panduan Hunian Lainnya
       </h3>
       <p class="text-sm text-[var(--muted)] leading-relaxed mb-5 max-w-2xl">
-        Gunakan fitur Problem Solver kami untuk mencocokkan keluhan hunian atau bandingkan spesifikasi materialnya secara presisi.
+        Temukan pembahasan material bangunan, tata ruang, dan tips perawatan rumah tropis lainnya di arsip RancangLoka.
       </p>
       <div class="flex flex-wrap gap-3">
-        <a href="/solusi" class="btn">
-          ✦ Buka Problem Solver →
-        </a>
-        <a href="/komparasi" class="btn btn-secondary">
-          Bandingkan Material
+        <a href={`/category/${article.category_slug || 'arsitektur-renovasi'}`} class="btn">
+          Lihat Kategori {article.category_name || 'Terkait'} →
         </a>
         <a href="/explore" class="btn btn-secondary">
-          Jelajahi Arsip
+          Jelajahi Semua Artikel
         </a>
       </div>
     </div>

@@ -1,0 +1,185 @@
+{
+  "evidence_pack_id": "pack_task_editorial_runtime_final6",
+  "topic": "Kamar Mandi Tetap Lembap Meski Sudah Pakai Exhaust Fan: Kapasitas Fan, Jalur Udara Masuk, Durasi Operasi, atau Sumber Uap?",
+  "article_topic": "Kamar Mandi Tetap Lembap Meski Sudah Pakai Exhaust Fan: Kapasitas Fan, Jalur Udara Masuk, Durasi Operasi, atau Sumber Uap?",
+  "execution_type": "REAL_RUNTIME_EXECUTION",
+  "confidence_overall": "LOW",
+  "discovered_sources": [],
+  "retrieved_documents": [],
+  "blocked_sources": [
+    {
+      "source_id": "SRC-SNI-WATERPROOF",
+      "title": "SNI 03-6861.1-2002: Spesifikasi Bahan Bangunan Bagian A (Bahan Bangunan Bukan Logam)",
+      "publisher": "Badan Standardisasi Nasional (BSN)",
+      "legal_status": "COMMERCIAL_PAYWALL_REQUIRED",
+      "reason": "Dokumen standar nasional berbayar melalui portal resmi BSN; tidak dapat diakses tanpa lisensi institusi."
+    },
+    {
+      "source_id": "SRC-ASTM-D1059",
+      "title": "ASTM D1059 / C836: Standard Specification for Cold Liquid-Applied Elastomeric Waterproofing Membrane",
+      "publisher": "ASTM International",
+      "legal_status": "RESTRICTED_ACCESS_PORTAL",
+      "reason": "Standar uji spesifikasi industri tertahan di balik portal berbayar ASTM Compass."
+    }
+  ],
+  "stats": {
+    "total_retrieved_documents": 0,
+    "unique_retrieved_sources_count": 0,
+    "retrieved_documents_count": 0,
+    "claim_source_relationship_count": 0,
+    "unique_verified_source_ids": [],
+    "total_passages": 0,
+    "total_claims": 0,
+    "total_passage_objects": 0,
+    "unique_excerpt_count": 0,
+    "duplicate_passages_removed": 0,
+    "author_safe_metrics": {
+      "total_claims": 0,
+      "allowed_for_authoring_count": 0,
+      "blocked_count": 0,
+      "qualified_count": 0,
+      "recommendation_count": 0,
+      "research_required_count": 0,
+      "jurisdiction_blocked_count": 0,
+      "source_provenance_blocked_count": 0,
+      "semantic_support_blocked_count": 0
+    },
+    "authentic_source_count": 0,
+    "independent_source_count": 0,
+    "source_class_count": 0,
+    "concentration_risk": "CRITICAL",
+    "raw_concentration_risk": "CRITICAL",
+    "topic_concentration_risk": "CRITICAL",
+    "quality_diversity_metrics": {
+      "retrieved_source_count": 0,
+      "independent_domain_count": 0,
+      "relevant_source_count": 0,
+      "authoritative_relevant_source_count": 0,
+      "independent_relevant_evidence_stream_count": 0,
+      "relevant_source_role_count": 0,
+      "topic_concentration_risk": "CRITICAL",
+      "unique_publishers": [],
+      "unique_relevant_publishers": []
+    }
+  },
+  "claim_inventory": [],
+  "author_safe_claims": [],
+  "evidence_passages": [],
+  "prohibited_claims": [
+    "Estimasi biaya rupiah material tanpa riset empiris toko fisik",
+    "Klaim uji lab atau pengalaman lapangan palsu tanpa bukti dokumen",
+    "Pernyataan mutlak tanpa batas kondisi fisik bangunan"
+  ],
+  "quality_gate_result": {
+    "passed": false,
+    "topic": "Kamar Mandi Tetap Lembap Meski Sudah Pakai Exhaust Fan: Kapasitas Fan, Jalur Udara Masuk, Durasi Operasi, atau Sumber Uap?",
+    "source_evaluations": {},
+    "cleaned_sources": {},
+    "claim_evaluations": {},
+    "author_safe_claims": [],
+    "research_coverage": {
+      "evaluations": [
+        {
+          "question_id": "RQ-01",
+          "category": "PLAUSIBLE_CAUSES",
+          "question_text": "Apa mekanisme fisik, termal, atau struktural yang memicu kelembapan berlebih dan pertumbuhan jamur pada elemen bangunan?",
+          "supporting_claim_ids": [],
+          "supporting_passage_ids": [],
+          "supporting_source_ids": [],
+          "support_result": "NOT_COVERED",
+          "semantic_answer_reason": "Tidak ada klaim author-safe yang relevan menjawab pertanyaan riset ini.",
+          "authority_sufficient": false
+        },
+        {
+          "question_id": "RQ-02",
+          "category": "DIFFERENTIAL_DIAGNOSIS",
+          "question_text": "Bagaimana cara membedakan berbagai kemungkinan penyebab atau jalur timbulnya kelembapan berlebih dan pertumbuhan jamur di lapangan?",
+          "supporting_claim_ids": [],
+          "supporting_passage_ids": [],
+          "supporting_source_ids": [],
+          "support_result": "NOT_COVERED",
+          "semantic_answer_reason": "Tidak ada klaim author-safe yang relevan menjawab pertanyaan riset ini.",
+          "authority_sufficient": false
+        },
+        {
+          "question_id": "RQ-03",
+          "category": "INTERVENTION_MAPPING",
+          "question_text": "Bagaimana efektivitas Kapasitas Fan, Jalur Udara Masuk, Durasi Operasi, atau Sumber Uap dalam menyelesaikan masing-masing akar penyebab yang teridentifikasi?",
+          "supporting_claim_ids": [],
+          "supporting_passage_ids": [],
+          "supporting_source_ids": [],
+          "support_result": "NOT_COVERED",
+          "semantic_answer_reason": "Tidak ada klaim author-safe yang relevan menjawab pertanyaan riset ini.",
+          "authority_sufficient": false
+        },
+        {
+          "question_id": "RQ-04",
+          "category": "LIMITATIONS_AND_FALSE_FIXES",
+          "question_text": "Apa keterbatasan material, batasan fisik, atau kekeliruan umum (solusi semu) saat menangani kelembapan berlebih dan pertumbuhan jamur?",
+          "supporting_claim_ids": [],
+          "supporting_passage_ids": [],
+          "supporting_source_ids": [],
+          "support_result": "NOT_COVERED",
+          "semantic_answer_reason": "Tidak ada klaim author-safe yang relevan menjawab pertanyaan riset ini.",
+          "authority_sufficient": false
+        },
+        {
+          "question_id": "RQ-05",
+          "category": "ESCALATION_CONDITIONS",
+          "question_text": "Kondisi atau tanda lapangan apa yang memerlukan pembongkaran, perbaikan sumber struktural, atau inspeksi ahli?",
+          "supporting_claim_ids": [],
+          "supporting_passage_ids": [],
+          "supporting_source_ids": [],
+          "support_result": "NOT_COVERED",
+          "semantic_answer_reason": "Tidak ada klaim author-safe yang relevan menjawab pertanyaan riset ini.",
+          "authority_sufficient": false
+        },
+        {
+          "question_id": "RQ-06",
+          "category": "EMPIRICAL_RECOMMENDATION_SUPPORT",
+          "question_text": "Bukti empiris, pengujian standar, atau prinsip sains bangunan apa yang mendasari urutan prioritas rekomendasi?",
+          "supporting_claim_ids": [],
+          "supporting_passage_ids": [],
+          "supporting_source_ids": [],
+          "support_result": "NOT_COVERED",
+          "semantic_answer_reason": "Tidak ada klaim author-safe yang relevan menjawab pertanyaan riset ini.",
+          "authority_sufficient": false
+        }
+      ],
+      "all_categories_adequate": false,
+      "missing_categories": [
+        "PLAUSIBLE_CAUSES",
+        "DIFFERENTIAL_DIAGNOSIS",
+        "INTERVENTION_MAPPING",
+        "LIMITATIONS_AND_FALSE_FIXES",
+        "ESCALATION_CONDITIONS",
+        "EMPIRICAL_RECOMMENDATION_SUPPORT"
+      ]
+    },
+    "production_gate": {
+      "passed": false,
+      "gate_status": "RESEARCH_COVERAGE_QUALITY_INSUFFICIENT",
+      "uncovered_categories": [
+        "PLAUSIBLE_CAUSES",
+        "DIFFERENTIAL_DIAGNOSIS",
+        "INTERVENTION_MAPPING",
+        "LIMITATIONS_AND_FALSE_FIXES",
+        "ESCALATION_CONDITIONS",
+        "EMPIRICAL_RECOMMENDATION_SUPPORT"
+      ],
+      "insufficient_authority_categories": [],
+      "reason": "RESEARCH_COVERAGE_QUALITY_INSUFFICIENT: 6 kategori riset belum tercakup secara author-safe ([PLAUSIBLE_CAUSES, DIFFERENTIAL_DIAGNOSIS, INTERVENTION_MAPPING, LIMITATIONS_AND_FALSE_FIXES, ESCALATION_CONDITIONS, EMPIRICAL_RECOMMENDATION_SUPPORT]). Joko tetap diblokir demi integritas editorial."
+    },
+    "diversity_metrics": {
+      "retrieved_source_count": 0,
+      "independent_domain_count": 0,
+      "relevant_source_count": 0,
+      "authoritative_relevant_source_count": 0,
+      "independent_relevant_evidence_stream_count": 0,
+      "relevant_source_role_count": 0,
+      "topic_concentration_risk": "CRITICAL",
+      "unique_publishers": [],
+      "unique_relevant_publishers": []
+    }
+  }
+}

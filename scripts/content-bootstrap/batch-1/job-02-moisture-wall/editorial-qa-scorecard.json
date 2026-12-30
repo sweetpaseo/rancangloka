@@ -1,0 +1,63 @@
+{
+  "scorecard_id": "qa_scorecard_job02_moisture_wall_v2_repaired",
+  "job_id": "JOB-02-MOISTURE-WALL",
+  "topic": "TOPIC_MOISTURE_WALL",
+  "canonical_slug": "dinding-rembes-dan-cat-menggelembung-cara-membedakan-masalah-talang-plesteran-kelembapan-tanah",
+  "evaluated_at": "2026-10-17T18:55:00.000Z",
+  "evaluated_by": "rina_editorial_qa_primary",
+  "voice_evaluated_by": "nadia_audience_language_editor",
+  "evidence_evaluated_by": "irwan_evidence_researcher_lead",
+  "acceptance_threshold": 85.0,
+  "overall_score": 89.5,
+  "audit_remediation_status": "AUDIT_DEFICIENCIES_RESOLVED",
+  "status": "EDITORIAL_QA_PASSED_POST_AUDIT_CALIBRATED",
+  "gate_outcome": "ACCEPT_FINAL_CANDIDATE_FOR_HUMAN_APPROVAL",
+  "criteria_scores": {
+    "technical_accuracy": {
+      "weight_percent": 25,
+      "score_obtained": 22.0,
+      "max_score": 25.0,
+      "evaluation_notes": "Akurasi teknis dikalibrasi ketat. Klaim SNI 2847 untuk trasram dicabut. Batas universal rising damp 0,5–1,2 m digantikan hukum keseimbangan kapiler pori, evaporasi, dan garam. Sumber alternatif kebocoran pipa, celah nat lantai, dan kondensasi AC disertakan."
+    },
+    "reader_usefulness": {
+      "weight_percent": 25,
+      "score_obtained": 23.0,
+      "max_score": 25.0,
+      "evaluation_notes": "Sangat aplikatif dan terstruktur. Alur kerja diagnosis 6 tahap (Pengamatan → Hipotesis → Inspeksi → Konfirmasi → Perbaikan → Pengeringan) mencegah salah penanganan. Tabel indikator membedakan gejala awal dari langkah konfirmasi wajib."
+    },
+    "natural_indonesian_writing": {
+      "weight_percent": 20,
+      "score_obtained": 18.0,
+      "max_score": 20.0,
+      "evaluation_notes": "Bahasa Indonesia mengalir hangat, berwibawa, dan tidak menggurui khas Jakarta Editorial + Warm Advisory. Struktur kalimat pendek dan bebas slop AI."
+    },
+    "evidence_integrity": {
+      "weight_percent": 15,
+      "score_obtained": 13.5,
+      "max_score": 15.0,
+      "evaluation_notes": "Integritas bukti diperkuat pasca-audit. Misatribusi dicabut secara transparan di unresolvled claims report. Sitasi BRE Digest 245, SNI 03-6861, dan RILEM II.4 valid. Monetary silence terjaga."
+    },
+    "seo_and_information_architecture": {
+      "weight_percent": 10,
+      "score_obtained": 8.5,
+      "max_score": 10.0,
+      "evaluation_notes": "Struktur heading logis H1-H2-H3, slug kanonikal deskriptif, kata kunci terintegrasi secara proporsional."
+    },
+    "visual_specification_and_internal_links": {
+      "weight_percent": 5,
+      "score_obtained": 4.5,
+      "max_score": 5.0,
+      "evaluation_notes": "Visual brief potongan melintang dinding dan tautan kontekstual ke kurasi solusi berfungsi optimal."
+    }
+  },
+  "rejection_gates": {
+    "wrong_standard_or_regulatory_attribution": false,
+    "unsupported_universal_numerical_thresholds": false,
+    "symptoms_presented_as_confirmed_diagnosis": false,
+    "unsafe_renovation_instructions_without_structural_assessment": false,
+    "guaranteed_outcomes_from_conditional_principles": false,
+    "missing_primary_evidence_for_mandatory_requirements": false,
+    "prohibited_verdict_heading_present": false,
+    "all_gates_clear": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "brief_id": "vb_job03_spatial_layout_v1",
+  "topic": "TOPIC_INTERIOR_SPATIAL",
+  "target_artist": "budi_media_specialist",
+  "diagram_type": "architectural_isometric_spatial_cutaway",
+  "title": "Diagram Aliran Udara dan Pencahayaan Denah Rumah Lebar 6 Meter",
+  "aspect_ratio": "16:9",
+  "layout_description": "Potongan isometrik 3D rumah tinggal 1 dan 2 lantai dengan kaveling 6x15 meter yang membandingkan kondisi 'Rumah Lorong Tertutup' vs 'Rumah dengan Inner Court dan Void Cerobong'.",
+  "visual_comparisons": [
+    {
+      "scenario_name": "Kondisi Konvensional (Tertutup Rapat)",
+      "visual_markers": "Pekarangan belakang tertutup atap seng penuh, panah udara berhenti di ruang tamu depan, ruang keluarga gelap dengan tanda kantong udara panas terperangkap (stagnant heat bubble)"
+    },
+    {
+      "scenario_name": "Kondisi Optimal (Inner Court & Void Tangga)",
+      "visual_markers": "Bukaan taman kering terbuka 2x2 meter di tengah/belakang, berkas cahaya matahari alami menyinari ruang makan, panah angin biru mengalir lancar dari jendela depan melintasi ruang keluarga lalu keluar ke langit"
+    }
+  ],
+  "aesthetic_notes": "Gaya visual diagram arsitektur minimalis modern, latar belakang bersih, aksen panah sirkulasi udara biru muda sejuk dan aksen cahaya matahari kuning keemasan lembut."
+}

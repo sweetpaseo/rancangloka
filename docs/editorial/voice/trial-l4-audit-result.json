@@ -1,0 +1,155 @@
+{
+  "trial_name": "EDITORIAL_VOICE_3_L4_CONTROLLED_TRIAL",
+  "timestamp": "2026-10-26T03:56:33.225Z",
+  "standard": "RANCANGLOKA EDITORIAL VOICE 3.0",
+  "target_level": "L4 — SANTAI BERISI",
+  "golden_reference": {
+    "path": "docs/editorial/voice/golden-samples/article-b-l4.md",
+    "sha256": "669e0709b8ad60d7af716427c7d2230679c20623c40836ff113167edda73a1fe",
+    "word_count": 1062,
+    "char_count": 7552
+  },
+  "baseline_candidate": {
+    "path": "docs/editorial/article-b-owner-review/article-b-final-candidate.md",
+    "sha256": "95d3e48a598397cfb7ed04aa86aafb88e2fb28e810b255262bd55455c8565bb4",
+    "word_count": 1977,
+    "char_count": 14694
+  },
+  "nadia_evaluation": {
+    "golden_l4": {
+      "decision": "VOICE_3_L4_PASS",
+      "overallScore": 100,
+      "dimensions": {
+        "conversationalNaturalness": {
+          "score": 100,
+          "passed": true
+        },
+        "readerEmpathyAndOpening": {
+          "score": 100,
+          "passed": true
+        },
+        "explanationClarityAndAnalogy": {
+          "score": 100,
+          "passed": true
+        },
+        "technicalAccessibility": {
+          "score": 100,
+          "passed": true
+        },
+        "sentenceRhythmAndBreathing": {
+          "score": 100,
+          "passed": true
+        },
+        "antiRepetition": {
+          "score": 100,
+          "passed": true
+        },
+        "antiTemplateHeading": {
+          "score": 100,
+          "passed": true
+        },
+        "practicalActionability": {
+          "score": 100,
+          "passed": true
+        },
+        "toneAndRestraint": {
+          "score": 100,
+          "passed": true
+        }
+      },
+      "latency_ms": 4
+    },
+    "baseline_l3": {
+      "decision": "VOICE_3_L4_PASS",
+      "overallScore": 97,
+      "dimensions": {
+        "conversationalNaturalness": {
+          "score": 84,
+          "passed": true
+        },
+        "readerEmpathyAndOpening": {
+          "score": 100,
+          "passed": true
+        },
+        "explanationClarityAndAnalogy": {
+          "score": 100,
+          "passed": true
+        },
+        "technicalAccessibility": {
+          "score": 100,
+          "passed": true
+        },
+        "sentenceRhythmAndBreathing": {
+          "score": 85,
+          "passed": true
+        },
+        "antiRepetition": {
+          "score": 100,
+          "passed": true
+        },
+        "antiTemplateHeading": {
+          "score": 100,
+          "passed": true
+        },
+        "practicalActionability": {
+          "score": 100,
+          "passed": true
+        },
+        "toneAndRestraint": {
+          "score": 100,
+          "passed": true
+        }
+      }
+    }
+  },
+  "rina_evaluation": {
+    "golden_l4": {
+      "score": 65,
+      "passed": false,
+      "decision": "HUMAN_WRITING_REWRITE",
+      "dimensions": {
+        "sentence_rhythm": 20,
+        "specificity_detail": 15,
+        "contextual_relevance": 15,
+        "editorial_voice": 15,
+        "non_template_structure": 10,
+        "evidence_integration": 10,
+        "reader_perspective": 10,
+        "conclusion_originality": 5
+      },
+      "issues_count": 1,
+      "latency_ms": 38
+    },
+    "baseline_l3": {
+      "score": 65,
+      "passed": false,
+      "decision": "HUMAN_WRITING_REWRITE",
+      "dimensions": {
+        "sentence_rhythm": 20,
+        "specificity_detail": 15,
+        "contextual_relevance": 15,
+        "editorial_voice": 15,
+        "non_template_structure": 10,
+        "evidence_integration": 10,
+        "reader_perspective": 10,
+        "conclusion_originality": 5
+      },
+      "issues_count": 1
+    }
+  },
+  "claim_reconciliation": {
+    "sample_claims_checked": 7,
+    "matched_phrases": 7,
+    "entailment_passed": 1,
+    "entailment_uncertain": 6,
+    "factual_preservation_notes": "All essential technical concepts (thermal bridge, thermal break, condensation dew point, mold risks, solar radiation burden) are fully preserved in the Golden Sample text. However, deterministic lexical verifier flags conversational variations as uncertain."
+  },
+  "cost_accounting": {
+    "local_deterministic_execution_cost": 0,
+    "external_llm_calls_made": 0,
+    "authorization_status": "PRE_APPROVED_LOCAL_ONLY",
+    "estimated_remote_luna_invocation_cost": 0.015,
+    "requires_owner_approval_for_remote_luna": true
+  },
+  "final_trial_verdict": "VOICE_3_L4_TRIAL_PASSED_LOCALLY"
+}

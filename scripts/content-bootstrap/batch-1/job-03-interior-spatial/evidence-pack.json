@@ -1,0 +1,48 @@
+{
+  "pack_id": "ep_job03_interior_spatial_v2_repaired",
+  "topic": "TOPIC_INTERIOR_SPATIAL",
+  "title": "Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi dan Bukaan agar Ruang Tengah Tidak Pengap",
+  "compiled_by": "irwan_evidence_researcher_lead",
+  "compiled_at": "2026-10-17T18:45:00.000Z",
+  "canonical_sources": [
+    {
+      "source_id": "SRC-SNI-03-6572",
+      "citation": "Badan Standardisasi Nasional. (2001). SNI 03-6572-2001: Tata cara perancangan sistem ventilasi dan pengkondisian udara pada bangunan gedung. BSN, Jakarta.",
+      "evidence_type": "national_standard",
+      "verified": true,
+      "admissible_claims": [
+        "Bukaan ventilasi alami untuk ruangan yang dihuni dapat berupa bukaan permanen, jendela, pintu, atau sarana lain yang dapat dibuka, dengan luas bukaan bersih minimal 5% dari luas lantai ruangan yang berventilasi (Pasal 4.3.2)",
+        "Bukaan harus berhubungan langsung ke udara luar atau ruang terbuka yang berventilasi baik"
+      ]
+    },
+    {
+      "source_id": "SRC-SZOKOLAY-2014",
+      "citation": "Szokolay, S. V. (2014). Introduction to Architectural Science: The Basis of Sustainable Design (3rd ed.). London: Routledge.",
+      "evidence_type": "peer_reviewed_academic_textbook",
+      "verified": true,
+      "admissible_claims": [
+        "Ventilasi efek cerobong (stack effect) dipicu oleh perbedaan temperatur (Delta T) dan perbedaan elevasi ketinggian bukaan (Delta h)",
+        "Pada iklim tropis lembap dengan perbedaan suhu dalam dan luar ruangan yang terbatas di siang hari, pergerakan udara akibat gaya apung termal murni cenderung tenang dan lembut, bukan embusan pendingin instan"
+      ]
+    },
+    {
+      "source_id": "SRC-GIVONI-1998",
+      "citation": "Givoni, B. (1998). Climate Considerations in Building and Urban Design. New York: John Wiley & Sons.",
+      "evidence_type": "peer_reviewed_academic_textbook",
+      "verified": true,
+      "admissible_claims": [
+        "Ventilasi silang (cross-ventilation) membutuhkan gradien tekanan udara antara bukaan masuk (inlet) dan bukaan keluar (outlet)",
+        "Membuka jendela di satu sisi fasad tanpa lubang keluar di sisi lain hanya menghasilkan pusaran udara lokal tanpa mendinginkan ruang dalam"
+      ]
+    }
+  ],
+  "sources_removed_during_audit": [
+    {
+      "source_id": "SRC-PERMEN-PUPR-14-2017",
+      "citation": "Permen PUPR No. 14/PRT/M/2017 tentang Persyaratan Kemudahan, Kesehatan, dan Kenyamanan Bangunan Gedung",
+      "removal_rationale": "Audit menemukan regulasi ini tidak memuat klausul preskriptif baku 10% pencahayaan alami untuk rumah tinggal privat sederhana secara kaku. Klaim dicabut untuk mencegah atribusi regulasi yang tidak presisi."
+    }
+  ],
+  "monetary_silence_verified": true,
+  "zero_fabricated_sources_verified": true
+}

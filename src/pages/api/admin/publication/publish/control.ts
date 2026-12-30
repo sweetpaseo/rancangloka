@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getDb } from '../../../../../lib/db.ts';
+import { getArticleReadiness } from '../../../../../lib/publication/service.ts';
+import { getArticleReviewState } from '../../../../../lib/publication/editorial-review-service.ts';
 import {
   schedulePlanForExecution,
   publishNow,
@@ -75,10 +77,121 @@ export const POST: APIRoute = async ({ request, locals }) => {
       }
 
       case 'publish_now': {
-        const targetId = body.execution_id || body.plan_id;
+        let targetId = body.execution_id || body.plan_id;
+
+        // Support direct article_id dispatch from editorial review
+        if (!targetId && body.article_id) {
+          const articleId = Number(body.article_id);
+          if (!Number.isFinite(articleId)) {
+            return new Response(
+              JSON.stringify({ status: 'error', message: 'Invalid article_id parameter' }),
+              { status: 400, headers: { 'Content-Type': 'application/json' } }
+            );
+          }
+
+          // 1. Fresh revalidation of readiness (skipCache: true)
+          const readiness = await getArticleReadiness(db, articleId, { skipCache: true });
+          if (!readiness || !readiness.is_ready) {
+            return new Response(
+              JSON.stringify({
+                status: 'error',
+                errorClass: 'READINESS_NOT_READY',
+                message: 'Article is not ready for publication',
+                blockers: readiness?.blockers || []
+              }),
+              { status: 412, headers: { 'Content-Type': 'application/json' } }
+            );
+          }
+
+          // 1b. Fresh revalidation of decoupled editorial review state (all media slots)
+          const reviewState = await getArticleReviewState(db, articleId);
+          const isReviewPublishable = reviewState?.overall?.can_publish ?? false;
+          if (!reviewState || !isReviewPublishable) {
+            return new Response(
+              JSON.stringify({
+                status: 'error',
+                errorClass: 'EDITORIAL_APPROVAL_INCOMPLETE',
+                message: 'Article has incomplete editorial or media approvals',
+                blockers: reviewState?.overall?.blockers || []
+              }),
+              { status: 412, headers: { 'Content-Type': 'application/json' } }
+            );
+          }
+
+          // 2. Fresh revalidation of article status and content_hash
+          const article = await db
+            .prepare('SELECT id, status, content_hash FROM articles WHERE id = ? LIMIT 1')
+            .bind(articleId)
+            .first();
+
+          if (!article) {
+            return new Response(
+              JSON.stringify({ status: 'error', message: 'Article not found' }),
+              { status: 404, headers: { 'Content-Type': 'application/json' } }
+            );
+          }
+
+          if (article.status === 'published') {
+            return new Response(
+              JSON.stringify({ status: 'error', message: 'Article is already published' }),
+              { status: 409, headers: { 'Content-Type': 'application/json' } }
+            );
+          }
+
+          // 3. Resolve active plan or create manual dispatch plan
+          let activePlan = await db
+            .prepare("SELECT plan_id, content_hash FROM article_publication_plans WHERE article_id = ? AND plan_status = 'PLANNED' ORDER BY created_at DESC LIMIT 1")
+            .bind(articleId)
+            .first();
+
+          if (activePlan && activePlan.content_hash === article.content_hash) {
+            targetId = activePlan.plan_id;
+          } else {
+            const readinessRow = await db
+              .prepare("SELECT id FROM article_publication_readiness WHERE article_id = ? ORDER BY evaluated_at DESC, id DESC LIMIT 1")
+              .bind(articleId)
+              .first();
+
+            const readinessId = readinessRow?.id || 1;
+            const featuredAssetId = readiness.media?.asset_id || '';
+            const planRandomSuffix = Math.random().toString(36).substring(2, 10);
+            const planId = `plan_man_${planRandomSuffix}`;
+
+            await db
+              .prepare(`
+                INSERT INTO article_publication_plans (
+                  plan_id, article_id, readiness_id, content_hash, featured_asset_id,
+                  target_publish_at, target_publish_local, timezone, plan_status,
+                  planner_profile, planner_version, priority_score, slot_index,
+                  jitter_seconds, reason_codes, scheduling_mode
+                ) VALUES (
+                  ?, ?, ?, ?, ?,
+                  datetime('now'), 'MANUAL_PUBLISH_NOW', 'Asia/Jakarta', 'PLANNED',
+                  'MANUAL_DISPATCH', '1.0.0', 100.0, 1,
+                  0, '["OPERATOR_PUBLISH_NOW"]', 'editorial_signoff'
+                )
+              `)
+              .bind(planId, articleId, readinessId, article.content_hash, featuredAssetId)
+              .run();
+
+            targetId = planId;
+          }
+
+          if (!targetId) {
+            return new Response(
+              JSON.stringify({
+                status: 'error',
+                errorClass: 'PLANNING_FAILED',
+                message: 'Failed to create or resolve active publication plan for article'
+              }),
+              { status: 422, headers: { 'Content-Type': 'application/json' } }
+            );
+          }
+        }
+
         if (!targetId) {
           return new Response(
-            JSON.stringify({ status: 'error', message: 'Missing execution_id or plan_id for publish_now action' }),
+            JSON.stringify({ status: 'error', message: 'Missing execution_id, plan_id, or article_id for publish_now action' }),
             { status: 400, headers: { 'Content-Type': 'application/json' } }
           );
         }

@@ -1,0 +1,52 @@
+{
+  "articleId": "artB",
+  "title": "Thermal Bridge Kusen Aluminium: Mengapa Permukaan Kusen Terasa Sangat Panas atau Dingin?",
+  "slug": "thermal-bridge-kusen-aluminium-penyebab-panas-dingin-solusi",
+  "metaTitle": "Thermal Bridge Kusen: Penyebab & Solusi | RancangLoka",
+  "metaDescription": "Kusen aluminium terasa sangat panas atau berembun dingin? Pelajari penyebab thermal bridge, perbedaan radiasi vs konduksi, dan solusi praktisnya.",
+  "sha256": "66094cf52d2d10650b82141adace0cedc27fc9a3f63ae1f85e19a57c38d4e260",
+  "wordCount": 1126,
+  "rinaScore": 100,
+  "rinaDecision": "HUMAN_WRITING_PASS",
+  "unresolvedCount": 0,
+  "provenancePassed": true,
+  "cleanlinessPassed": true,
+  "metrics": {
+    "total_article_spans": 53,
+    "substantive_assertion_count": 42,
+    "evidence_backed_count": 40,
+    "editorial_inference_count": 2,
+    "non_claim_prose_count": 11,
+    "joko_declared_mapping_count": 0,
+    "auto_reconciled_mapping_count": 42,
+    "semantic_verifier_mapping_count": 40,
+    "unresolved_assertion_count": 0,
+    "not_entailed_count": 0,
+    "uncertain_count": 2
+  },
+  "internalLinks": [
+    "/rekayasa-ventilasi-silang-alami-untuk-rumah-tropis-yang-lebih-nyaman"
+  ],
+  "authenticSources": [
+    {
+      "source_id": "SRC-OPEN-WIKI-THERMAL_BRIDGE",
+      "source_classification": "ENCYCLOPEDIC_SECONDARY_SOURCE",
+      "publisher": "Wikimedia Foundation"
+    },
+    {
+      "source_id": "SRC-OPEN-WIKI-BUILDING_INSULATION",
+      "source_classification": "ENCYCLOPEDIC_SECONDARY_SOURCE",
+      "publisher": "Wikimedia Foundation"
+    },
+    {
+      "source_id": "SRC-SCHOLAR-NATURE-2025",
+      "source_classification": "PRIMARY_RESEARCH_DOCUMENT",
+      "publisher": "Nature Portfolio (Scientific Reports)"
+    },
+    {
+      "source_id": "SRC-INST-LBNL-THERM",
+      "source_classification": "OFFICIAL_INSTITUTIONAL_GUIDANCE",
+      "publisher": "Lawrence Berkeley National Laboratory (LBNL)"
+    }
+  ]
+}

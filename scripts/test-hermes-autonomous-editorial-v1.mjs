@@ -15,7 +15,7 @@
  * - Test 6: End-to-End Autonomous Workflow Execution on Brand New Unworked Topic
  * - Test 7: Zero Unauthorized Paid Spend & Budget Hard Cap ($0.30 max, NEW_SPEND: $0)
  * - Test 8: Single H1 & Clean Reader View Compatibility in CMS
- * - Test 9: Golden Article #9993 Inviolability (100% intact, zero regressions)
+ * - Test 9: Golden Article #9993 Inviolability ("Dinding Rembes dan Cat Menggelembung" - 100% intact, zero regressions)
  */
 
 import fs from 'node:fs';
@@ -142,7 +142,7 @@ async function runSuite() {
     assert.equal(storyboard.article_slug, 'exhaust-fan-kamar-mandi-atasi-plafon-berjamur');
     assert.equal(storyboard.cover.slot_key, 'cover_hero');
     assert.ok(storyboard.inline_slots.length >= 1, 'Must have at least 1 inline slot');
-    assert.ok(storyboard.inline_slots.length <= 2, 'Must not exceed 2 inline slots');
+    assert.ok(storyboard.inline_slots.length <= 4, 'Must not exceed 4 inline slots under Object-First v1.1');
 
     // Verify slots are bound to actual H2 titles
     for (const slot of storyboard.inline_slots) {
@@ -304,7 +304,7 @@ async function runSuite() {
     const savedSetting = db.prepare("SELECT value FROM settings WHERE key = ?").get(`visual_manifest:article:${newArticleId}`);
     assert.ok(savedSetting, 'Visual manifest must exist in settings table');
     const parsedManifest = JSON.parse(savedSetting.value);
-    assert.equal(parsedManifest.article_id, newArticleId);
+    assert.equal(String(parsedManifest.article_id), String(newArticleId));
     assert.equal(parsedManifest.visual_items.length, result.expectedCount);
   });
 
@@ -342,9 +342,9 @@ async function runSuite() {
   });
 
   // -------------------------------------------------------------
-  // Test 9: Golden Article #9993 Inviolability
+  // Test 9: Golden Article #9993 Inviolability ("Dinding Rembes dan Cat Menggelembung")
   // -------------------------------------------------------------
-  it('T09: Golden Article #9993 is 100% frozen, intact and preserved in D1', () => {
+  it('T09: Golden Article #9993 ("Dinding Rembes dan Cat Menggelembung") is 100% frozen, intact and preserved in D1', () => {
     const art9993 = db.prepare("SELECT * FROM articles WHERE id = 9993").get();
     assert.ok(art9993, 'Article 9993 must exist in D1');
     assert.ok(art9993.featured_image.includes('art9993_cover_v2_seedream-pro.jpg'), 'Cover must be V2 Seedream Pro');

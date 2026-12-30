@@ -40,3 +40,9 @@ state/staging/secrets/
 
 # Private media masters (stored in private R2, not committed to git)
 storage/masters/
+
+# Syncthing internal metadata, versions & conflicts
+.stfolder/
+.stversions/
+*.sync-conflict-*
+docs/shared-memory/

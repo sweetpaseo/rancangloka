@@ -143,7 +143,10 @@ export async function executeBudiMediaPipeline(
   const rootDir = options.rootDir || process.cwd();
   const maxBudget = options.maxBudgetUsd ?? 0.30;
   const allowPaid = Boolean(options.allowPaidGeneration);
-  const allowMock = options.allowMockWhenMissing ?? true;
+  // F-07: Mock media MUST be fail-closed. Mock generation requires explicit
+  // test/experimental opt-in (allowMockWhenMissing: true). Default is FALSE so
+  // a missing asset never silently becomes a fake "generated" candidate.
+  const allowMock = options.allowMockWhenMissing === true;
 
   const selectedProvider = options.provider || 'seedream';
   const isKling = selectedProvider === 'kling';

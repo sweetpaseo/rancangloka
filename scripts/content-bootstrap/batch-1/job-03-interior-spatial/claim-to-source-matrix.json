@@ -1,0 +1,39 @@
+{
+  "matrix": [
+    {
+      "claim_id": "CLM-JOB03-01",
+      "source_id": "SRC-SZOKOLAY-2014",
+      "exact_source_section": "Chapter 2: Thermal Comfort and Air Movement in Narrow Lots",
+      "verification_method": "architectural_spatial_analysis",
+      "qualification_note": "Menganalisis fenomena tunnel effect pada denah memanjang dengan bukaan satu sisi."
+    },
+    {
+      "claim_id": "CLM-JOB03-02",
+      "source_id": "SRC-SNI-03-6572",
+      "exact_source_section": "Pasal 4.3.2: Bukaan Ventilasi Alami Ruangan yang Dihuni",
+      "verification_method": "direct_code_verification",
+      "qualification_note": "Ketentuan minimal 5% dikutip harfiah, mencakup bukaan permanen, jendela, pintu, atau sarana lain yang dapat dibuka ke arah luar atau ruang terbuka."
+    },
+    {
+      "claim_id": "CLM-JOB03-03",
+      "source_id": "SRC-GIVONI-1998",
+      "exact_source_section": "Chapter 7: Ventilation and Indoor Comfort in Humid Tropics",
+      "verification_method": "pressure_differential_fluid_flow",
+      "qualification_note": "Menegaskan hukum mekanika fluida bahwa aliran udara membutuhkan gradien tekanan antara inlet dan outlet."
+    },
+    {
+      "claim_id": "CLM-JOB03-04",
+      "source_id": "SRC-SZOKOLAY-2014",
+      "exact_source_section": "Stack Ventilation Principles and Vertical Shafts",
+      "verification_method": "buoyancy_driven_flow_modeling",
+      "qualification_note": "Kinerja stack effect dijelaskan secara kualitatif berdasarkan gaya apung termal yang tenang dan keterbatasan Delta T di iklim tropis lembap, tanpa klaim numerik kecepatan absolut."
+    },
+    {
+      "claim_id": "CLM-JOB03-05",
+      "source_id": "SRC-SZOKOLAY-2014",
+      "exact_source_section": "Structural Considerations in Residential Remodeling",
+      "verification_method": "structural_integrity_audit",
+      "qualification_note": "Mewajibkan asesmen struktur sebelum membongkar dinding, melubangi dak, atau mengubah void tangga."
+    }
+  ]
+}

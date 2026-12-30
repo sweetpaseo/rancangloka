@@ -2,6 +2,24 @@
  * RancangLoka — Hermes Master Autonomous Editorial Orchestrator
  * Milestone: HERMES-AUTONOMOUS-EDITORIAL-PIPELINE-V1
  *
+ * ⚠️  STATUS (F-06 reconciliation, HERMES-STAFF-AUDIT-REMEDIATION-V1):
+ *   NON-CANONICAL / LEGACY per-article pilot orchestration.
+ *   This module is NOT the canonical production execution path. The canonical
+ *   path is `scripts/hermes-eu-autonomous-runner.mjs` →
+ *   `executeEditorialDraftJob` (src/lib/editorial/editorial-runtime.ts), with the
+ *   Maya+SEON topic gate (src/lib/editorial/maya-seon-topic-gate.ts).
+ *
+ *   This orchestrator remains intentionally reachable ONLY by legacy,
+ *   per-article pilot/diagnostic scripts (e.g. run-pilot-10016-live.mjs,
+ *   execute-article-*-pipeline.mjs). It is preserved (not deleted) per working-
+ *   tree protection. Do NOT activate it as a second concurrent orchestrator.
+ *   Unique reusable helpers (formatCleanEditorialCaption,
+ *   compileDynamicStoryboardVisualSlots, normalizeIrwanEvidencePack,
+ *   ensureCliEnvironment) may be reused by canonical code on a case-by-case
+ *   basis, but the full pipeline function `executeMasterAutonomousEditorialPipeline`
+ *   is NOT the production entrypoint.
+ *   See docs/HERMES_ORCHESTRATOR_RECONCILIATION.md for the full analysis.
+ *
  * Connects the full Hermes staff roster into one unified, end-to-end
  * autonomous editorial production pipeline:
  *

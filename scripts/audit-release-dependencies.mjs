@@ -54,7 +54,6 @@ function scanFile(file) {
   while ((match = importRegex.exec(content)) !== null) {
     const importPath = match[1] || match[2];
     if (importPath && importPath.startsWith('.')) {
-      if (importPath.includes('dist/') || importPath.includes('/dist/')) continue;
       const resolved = resolveImport(importPath, file);
       if (resolved) {
         const normalizedResolved = resolved.replace(/\\/g, '/');

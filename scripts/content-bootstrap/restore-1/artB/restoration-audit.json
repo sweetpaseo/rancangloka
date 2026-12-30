@@ -1,0 +1,47 @@
+[
+  {
+    "section": "Opening & Dilemma Framing",
+    "classification": "RESTORABLE_WITH_EXISTING_EVIDENCE",
+    "rationale": "Membingkai dilema keluhan kusen panas menyengat vs dingin dan membedakan radiasi vs konduksi."
+  },
+  {
+    "section": "Definisi Thermal Bridge & Konduktivitas Aluminium (> 200 W/m·K)",
+    "classification": "RESTORABLE_WITH_EXISTING_EVIDENCE",
+    "rationale": "Didukung definisi fisika termal dan sifat material aluminium dalam selubung bangunan."
+  },
+  {
+    "section": "Dua Jalur: Radiasi Matahari vs Konduksi Profil",
+    "classification": "RESTORABLE_WITH_EXISTING_EVIDENCE",
+    "rationale": "Didukung mekanisme perpindahan panas radiasi matahari dan konduksi material logam."
+  },
+  {
+    "section": "Sambungan Kusen-Dinding & Standar EN ISO 10211",
+    "classification": "RESTORABLE_WITH_NEW_EVIDENCE",
+    "rationale": "Didukung riset jurnal primer Nature Scientific Reports (2025) dan standar EN ISO 10211."
+  },
+  {
+    "section": "Pilihan Penanganan: Peneduh, Thermal Break, Sambungan",
+    "classification": "RESTORABLE_WITH_EXISTING_EVIDENCE",
+    "rationale": "Didukung prinsip pemutus termal poliamida, peneduh eksternal, dan tautan ventilasi silang."
+  },
+  {
+    "section": "Pemodelan Multidimensi LBNL THERM",
+    "classification": "RESTORABLE_WITH_NEW_EVIDENCE",
+    "rationale": "Didukung metodologi perpindahan panas 2 dimensi berbasis elemen hingga LBNL THERM."
+  },
+  {
+    "section": "Panduan 5 Skenario Hunian",
+    "classification": "RESTORABLE_WITH_EXISTING_EVIDENCE",
+    "rationale": "Inferensi editorial terapan untuk pengambilan keputusan lapangan pemilik rumah."
+  },
+  {
+    "section": "Daftar Periksa 7 Butir",
+    "classification": "RESTORABLE_WITH_EXISTING_EVIDENCE",
+    "rationale": "Langkah inspeksi fisik prosedural mandiri tanpa klaim fakta baru."
+  },
+  {
+    "section": "Kesimpulan & Rekomendasi",
+    "classification": "RESTORABLE_WITH_EXISTING_EVIDENCE",
+    "rationale": "Sintesis penutup redaksional yang seimbang."
+  }
+]

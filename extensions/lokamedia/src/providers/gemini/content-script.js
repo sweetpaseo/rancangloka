@@ -6,7 +6,7 @@
 
 (() => {
   const GEMINI_DOM_ADAPTER_VERSION = 1;
-  if (globalThis.__lokamediaGeminiProvider?.version === GEMINI_DOM_ADAPTER_VERSION) {
+  if (globalThis.__lokamediaGeminiProvider?.version === GEMINI_DOM_ADAPTER_VERSION && typeof globalThis.__lokamediaGeminiProvider.insertPromptOnly === 'function') {
     void globalThis.__lokamediaGeminiProvider.handshake();
     return;
   }
@@ -387,6 +387,22 @@
     return normActual.includes(normExpected) || normActual.slice(0, 80) === normExpected.slice(0, 80);
   }
 
+  function insertPromptOnly(prompt, root = (typeof document !== 'undefined' ? document : null)) {
+    const text = String(prompt || '').trim();
+    if (!text) return { ok: false, error: 'PROMPT_EMPTY' };
+    if (root?.location?.origin && root.location.origin !== 'https://gemini.google.com') return { ok: false, error: 'NOT_A_GEMINI_TAB' };
+    const caps = detect(root);
+    if (caps.auth_state === 'AUTH_REQUIRED') return { ok: false, error: 'AUTH_REQUIRED' };
+    const composer = firstMatch(root, GEMINI_SELECTORS.composer);
+    if (!composer.element || !caps.capabilities.COMPOSER_EDITABLE) return { ok: false, error: 'COMPOSER_UNAVAILABLE' };
+    const existingText = String(composer.element.innerText || composer.element.value || '').trim();
+    if (existingText) return { ok: false, error: 'COMPOSER_NOT_EMPTY' };
+    setComposerValue(composer.element, text);
+    if (!verifyComposerContent(composer.element, text)) return { ok: false, error: 'PROMPT_INSERTION_VERIFICATION_FAILED' };
+    composer.element.focus?.();
+    return { ok: true, inserted: true, submitted: false };
+  }
+
   async function waitForSendControl(root = (typeof document !== 'undefined' ? document : null), timeoutMs = 3000) {
     if (!root) return null;
     const findSend = () => {
@@ -687,6 +703,11 @@
         return true;
       }
 
+      if (message.type === 'GEMINI_PROVIDER_INSERT_PROMPT') {
+        sendResponse(insertPromptOnly(message.prompt));
+        return true;
+      }
+
       if (message.type === 'GEMINI_PROVIDER_CONTROLLED_SUBMIT') {
         void controlledSubmit(message)
           .then(sendResponse)
@@ -748,6 +769,7 @@
     detect,
     imageToDataUrl,
     handshake,
+    insertPromptOnly,
     controlledSubmit,
     observeGeneration,
     setComposerValue,

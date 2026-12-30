@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
-import { getDb, getAllArticles, getSiteSettings } from '../lib/db';
+import { getDb, getAllArticles, getSiteSettings } from '../lib/db.ts';
+import { ensureAbsoluteUrl } from '../lib/seo.ts';
 
 function escapeXml(unsafe: string) {
   return unsafe.replace(/[<>&'"]/g, (c) => {
@@ -25,7 +26,7 @@ export const GET: APIRoute = async ({ params, locals }) => {
     getSiteSettings(db)
   ]);
 
-  const siteUrl = settings.site_url || 'https://rancangloka.com';
+  const siteUrl = (settings.site_url || 'https://rancangloka.com').replace(/\/$/, '');
 
   const urls = articles
     .map((a) => {
@@ -35,9 +36,11 @@ export const GET: APIRoute = async ({ params, locals }) => {
       const lastmodTag = effectiveTime > 0 && !isNaN(effectiveTime)
         ? `\n    <lastmod>${new Date(effectiveTime).toISOString()}</lastmod>`
         : '';
-      const imageTag = a.featured_image
+      const rawImage = a.featured_image ? a.featured_image.trim() : '';
+      const absoluteImageUrl = rawImage ? ensureAbsoluteUrl(rawImage, siteUrl) : '';
+      const imageTag = absoluteImageUrl
         ? `\n    <image:image>
-      <image:loc>${escapeXml(a.featured_image)}</image:loc>
+      <image:loc>${escapeXml(absoluteImageUrl)}</image:loc>
       <image:title>${escapeXml(a.image_alt || a.title)}</image:title>
     </image:image>`
         : '';

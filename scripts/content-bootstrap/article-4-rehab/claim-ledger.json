@@ -1,0 +1,97 @@
+{
+  "ledger_id": "claim_ledger_art4_rehab_v4_final",
+  "article_id": 4,
+  "canonical_slug": "perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis",
+  "compiled_by": "irwan_evidence_researcher_lead",
+  "verified_by": "rina_editorial_qa_primary",
+  "claims": [
+    {
+      "claim_id": "CLM-ROOF-SNI-001",
+      "proposition": "Tabel C3.1-1 SNI 1727:2020 menetapkan Beban Mati Desain Minimum untuk komponen penutup atap 'Cement tile' sebesar 0,77 kN/m² (setara sekitar 78,5 kg/m²). Nilai ini adalah acuan batas desain rekayasa struktur, bukan penimbangan berat netto produk kering di pabrik.",
+      "verification_status": "VERIFIED_PRIMARY_STANDARD_PROVISION",
+      "source_id": "SRC-BSN-SNI-1727-2020",
+      "exact_citation_reference": "SNI 1727:2020 Bab C3 Tabel C3.1-1 baris 'Cement tile'",
+      "technical_domain": "STRUCTURAL_DEAD_LOAD"
+    },
+    {
+      "claim_id": "CLM-ROOF-SNI-002",
+      "proposition": "Tabel C3.1-1 SNI 1727:2020 menetapkan beban mati desain minimum untuk penutup dek metal (ketebalan 18 hingga 20 gauge) sebesar 0,07 hingga 0,14 kN/m² (setara sekitar 7 hingga 14 kg/m²).",
+      "verification_status": "VERIFIED_PRIMARY_STANDARD_PROVISION",
+      "source_id": "SRC-BSN-SNI-1727-2020",
+      "exact_citation_reference": "SNI 1727:2020 Bab C3 Tabel C3.1-1 baris 'Metal deck'",
+      "technical_domain": "STRUCTURAL_DEAD_LOAD"
+    },
+    {
+      "claim_id": "CLM-ROOF-SNI-003",
+      "proposition": "Mengganti jenis penutup atap memerlukan pertimbangan keselamatan dua arah: beralih ke material yang lebih berat (seperti genteng beton) meningkatkan beban gravitasi yang wajib dihitung kapasitas dukungnya, di mana bobot genteng saja tidak menjamin ketahanan angin tanpa pengikatan mekanis yang memadai; sedangkan beralih ke material yang lebih ringan (seperti atap metal) tidak otomatis aman karena rangka lama tetap harus diperiksa dari risiko pelapukan, karat, dan gaya angkat angin (wind uplift). Asesmen oleh profesional teknik sipil berkualifikasi berfungsi mengevaluasi kondisi aktual dan memitigasi risiko kegagalan struktural.",
+      "verification_status": "VERIFIED_COMPREHENSIVE_STRUCTURAL_ADVISORY",
+      "source_id": "SRC-BSN-SNI-1727-2020",
+      "exact_citation_reference": "Prinsip Rekayasa Struktur & Beban Angin SNI 1727:2020",
+      "technical_domain": "STRUCTURAL_SAFETY_AND_WIND_UPLIFT"
+    },
+    {
+      "claim_id": "CLM-ROOF-MET-TRIMDEK",
+      "proposition": "Berdasarkan lembar data teknis PT NS BlueScope Lysaght Indonesia, profil LYSAGHT® TRIMDEK® OPTIMA™ memiliki lebar efektif 1015 mm, tinggi gelombang 29 mm, pilihan ketebalan BMT 0,35 mm (massa nominal ± 3,56 kg/m²) dan 0,40 mm (massa nominal ± 4,08 kg/m²), sudut kemiringan atap minimum 3 derajat, dan dipasang menggunakan sekrup pengikat tembus dengan paking karet EPDM.",
+      "verification_status": "VERIFIED_MANUFACTURER_DATASHEET",
+      "source_id": "SRC-LYSAGHT-TRIMDEK-OPTIMA-2024",
+      "exact_citation_reference": "Brosur Teknis LYSAGHT® TRIMDEK® OPTIMA™ Indonesia (2024)",
+      "technical_domain": "MATERIAL_SPECIFICATION"
+    },
+    {
+      "claim_id": "CLM-ROOF-MET-KLIPLOK-OPT",
+      "proposition": "Berdasarkan lembar data teknis PT NS BlueScope Lysaght Indonesia, profil LYSAGHT® KLIP-LOK® OPTIMA™ memiliki lebar efektif 980 mm, tinggi gelombang 43 mm, pilihan ketebalan BMT 0,48 mm (massa nominal ± 5,23 kg/m²) dan 0,60 mm (massa nominal ± 6,94 kg/m²), sudut kemiringan atap minimum 2 derajat (tanpa sambungan melintang), dan menggunakan sistem klem penjepit tersembunyi tanpa sekrup tembus pada alur air.",
+      "verification_status": "VERIFIED_MANUFACTURER_DATASHEET",
+      "source_id": "SRC-LYSAGHT-KLIPLOK-OPTIMA-2024",
+      "exact_citation_reference": "Brosur Teknis LYSAGHT® KLIP-LOK® OPTIMA™ Indonesia (2024)",
+      "technical_domain": "MATERIAL_SPECIFICATION"
+    },
+    {
+      "claim_id": "CLM-ROOF-MET-KLIPLOK-406",
+      "proposition": "Berdasarkan lembar data teknis PT NS BlueScope Lysaght Indonesia, profil LYSAGHT® KLIP-LOK® 406 memiliki lebar efektif 406 mm, tinggi gelombang 41 mm, pilihan ketebalan BMT 0,40 mm (massa nominal ± 4,10 kg/m²) dan 0,45 mm (massa nominal ± 4,59 kg/m²), sudut kemiringan atap minimum 2 derajat, dan menggunakan sistem klem penjepit tersembunyi KL-406.",
+      "verification_status": "VERIFIED_MANUFACTURER_DATASHEET",
+      "source_id": "SRC-LYSAGHT-KLIPLOK-406-2024",
+      "exact_citation_reference": "Lembar Data Teknis LYSAGHT® KLIP-LOK® 406 Indonesia (2024)",
+      "technical_domain": "MATERIAL_SPECIFICATION"
+    },
+    {
+      "claim_id": "CLM-ROOF-BET-ELABANA-001",
+      "proposition": "Berdasarkan dokumentasi teknis BMI Monier Indonesia, varian genteng beton gelombang Monier Elabana Tropical memiliki dimensi nominal sekitar 420 x 330 mm, berat netto sekitar 4,1 hingga 4,2 kg per keping, kebutuhan luas sekitar 9,7 hingga 10 keping per meter persegi, dan menghasilkan massa netto keping genteng kering sekitar 40 hingga 42 kg/m².",
+      "verification_status": "VERIFIED_MANUFACTURER_DATASHEET",
+      "source_id": "SRC-BMI-MONIER-ELABANA-2024",
+      "exact_citation_reference": "Spesifikasi Teknis Monier Elabana Tropical Series (PT BMI Monier Indonesia)",
+      "technical_domain": "MATERIAL_SPECIFICATION"
+    },
+    {
+      "claim_id": "CLM-ROOF-BET-ELABANA-002",
+      "proposition": "Sudut kemiringan pemasangan genteng beton wajib merujuk secara ketat pada lembar petunjuk teknis resmi dari produsen profil genteng terkait guna memastikan kelancaran aliran air gravitasi dan mengantisipasi tampias hujan lebat tropis pada celah sambungan tumpang-tindih kepingan genteng.",
+      "verification_status": "VERIFIED_QUALIFIED_MANUFACTURER_GUIDANCE",
+      "source_id": "SRC-BMI-MONIER-ELABANA-2024",
+      "exact_citation_reference": "Spesifikasi Teknis & Panduan Pemasangan BMI Monier Indonesia",
+      "technical_domain": "ROOF_SLOPE_WATERPROOFING"
+    },
+    {
+      "claim_id": "CLM-ROOF-THM-CONCRETE-ASSEMBLY",
+      "proposition": "Penelitian perpindahan panas rakitan atap berbasis pelat beton di iklim tropis (seperti Tong et al., 2014 di Singapura) menunjukkan sifat fisik massa termal semen/beton yang menyerap dan menyimpan panas siang secara bertahap. Pada atap rumah tinggal, pelepasan panas simpanan material ini mempengaruhi suhu rongga loteng, sehingga ventilasi loteng yang mengalir berperan penting dalam membuang udara panas agar tidak mengendap di plafon kamar.",
+      "verification_status": "VERIFIED_INDIRECT_RESEARCH_ANALOG",
+      "source_id": "SRC-TONG-ENBUILD-2014",
+      "exact_citation_reference": "Tong et al., Energy and Buildings 76 (2014): 392-401",
+      "technical_domain": "THERMAL_PERFORMANCE"
+    },
+    {
+      "claim_id": "CLM-ROOF-THM-METAL-ASSEMBLY",
+      "proposition": "Kajian Čanda & Kopecký (2021) menunjukkan bahwa pada iklim tropis, pengendalian perpindahan panas penutup atap sangat dipengaruhi oleh adanya celah udara berventilasi (ventilated air gaps) di bawah penutup atap dan permukaan atap dengan reflektansi surya yang baik. Lapisan pemantul dan peredam panas merupakan strategi tambahan yang efektif untuk menekan fluks panas siang hari, bukan satu-satunya syarat tunggal yang mutlak.",
+      "verification_status": "VERIFIED_BUILDING_PHYSICS_RESEARCH",
+      "source_id": "SRC-CANDA-KOPECKY-2021",
+      "exact_citation_reference": "Čanda, P., & Kopecký, P., J. Phys.: Conf. Ser. 2069 (2021) 012202",
+      "technical_domain": "THERMAL_ASSEMBLY_PERFORMANCE"
+    },
+    {
+      "claim_id": "CLM-ROOF-CLM-001",
+      "proposition": "Curah hujan tropis dengan intensitas tinggi dan terpaan angin (tempias) di Indonesia menimbulkan getaran benturan air hujan pada penutup atap lembaran serta risiko rembesan air pada sambungan genteng jika kemiringan bidang atap tidak mencukupi atau jika detail sambungan terbuka.",
+      "verification_status": "VERIFIED_CLIMATE_BASELINE",
+      "source_id": "SRC-BMKG-IKLIM-2023",
+      "exact_citation_reference": "Laporan Karakteristik Curah Hujan BMKG Indonesia 2023",
+      "technical_domain": "CLIMATE_REALITY"
+    }
+  ]
+}

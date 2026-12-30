@@ -160,17 +160,33 @@ const customHeadScripts = siteSettings.custom_head_scripts || '';
       <script type="application/ld+json" set:html={JSON.stringify(jsonLdSchema)} />
     )}
 
-    <!-- Google Analytics (GA4) -->
+    <!-- Google Analytics (GA4 - Deferred after initial load/interaction for zero TBT impact) -->
     {siteSettings.google_analytics_id && (
-      <>
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${siteSettings.google_analytics_id}`}></script>
-        <script define:vars={{ gaId: siteSettings.google_analytics_id }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', gaId);
-        </script>
-      </>
+      <script is:inline define:vars={{ gaId: siteSettings.google_analytics_id }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', gaId);
+        (function() {
+          var loaded = false;
+          function loadGtag() {
+            if (loaded) return;
+            loaded = true;
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+            document.head.appendChild(s);
+          }
+          ['pointerdown', 'keydown', 'scroll'].forEach(function(evt) {
+            window.addEventListener(evt, loadGtag, { once: true, passive: true });
+          });
+          if (document.readyState === 'complete') {
+            setTimeout(loadGtag, 3500);
+          } else {
+            window.addEventListener('load', function() { setTimeout(loadGtag, 3500); }, { once: true });
+          }
+        })();
+      </script>
     )}
   </head>
 

@@ -1,0 +1,28 @@
+{
+  "manifest_version": "1.0.0",
+  "article_id": 9992,
+  "article_slug": "panduan-desain-interior-japandi-ruang-minimalis",
+  "featured": {
+    "src": "/experimental-media/candidates/art9992_cover_seedream-pro.jpg",
+    "alt": "Ruang tamu tenang bergaya Japandi memadukan sofa linen netral dan meja kopi kayu jati rendah bermandikan cahaya alami pagi.",
+    "caption": "Harmoni estetika Japandi: Perpaduan sofa berprofil rendah, kayu jati muda berpori alami, dan palet netral yang hangat."
+  },
+  "visual_items": [
+    {
+      "visual_id": "vis-9992-01-palet-warna-detail",
+      "slot_key": "inline_detail_close_up_1",
+      "media_type": "photorealistic",
+      "priority": "essential",
+      "placement": {
+        "target_heading_text": "Menata Palet Warna: Rumus 60-30-10 yang Menenangkan",
+        "position": "after_heading"
+      },
+      "src": "/experimental-media/candidates/art9992_inline_seedream-pro.jpg",
+      "storage_key": "/experimental-media/candidates/art9992_inline_seedream-pro.jpg",
+      "alt_text": "Detail sudut ruang tamu Japandi memperlihatkan palet warna seimbang antara dinding krem lembut, meja kayu bertekstur alami, dan lampu hitam doff.",
+      "caption": "Komposisi palet Japandi 60-30-10: Dinding putih hangat (60%), elemen kayu jati muda (30%), dan aksen hitam matte pada kap lampu (10%) menciptakan ruang yang tenang.",
+      "review_status": "APPROVED_TECHNICAL_TRUTH",
+      "editorial_approval": "APPROVED_FOR_INLINE_PUBLICATION"
+    }
+  ]
+}

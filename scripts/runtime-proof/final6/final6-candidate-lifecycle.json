@@ -1,0 +1,16 @@
+{
+  "total_candidates": 0,
+  "metrics": {
+    "discovered_candidates_count": 0,
+    "selected_for_retrieval_count": 0,
+    "retrieval_attempt_count": 0,
+    "retrieval_success_count": 0,
+    "retrieval_failure_count": 0,
+    "authentic_source_count": 0,
+    "content_extraction_failure_count": 0,
+    "paywall_count": 0,
+    "unsupported_content_type_count": 0,
+    "rejected_pre_retrieval_count": 0
+  },
+  "candidates": []
+}

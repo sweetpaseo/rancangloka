@@ -1,0 +1,57 @@
+{
+  "milestone": "CONTENT-EDITORIAL-RESTORE-1",
+  "executed_at": "2026-10-06T15:51:06.785Z",
+  "status": "CONTENT_EDITORIAL_RESTORE_PASS",
+  "articles": [
+    {
+      "articleId": "artA",
+      "title": "Jendela Berkondensasi: Kelembapan Ruangan, Suhu Permukaan Kaca, Ventilasi, atau Thermal Bridge?",
+      "slug": "jendela-berkondensasi-kelembapan-suhu-kaca-ventilasi-thermal-bridge",
+      "metaTitle": "Penyebab Jendela Berkondensasi dan Cara Mengatasinya | RancangLoka",
+      "metaDescription": "Jendela berembun bukan otomatis produk rusak. Pelajari 4 penyebab utama: kelembapan tinggi, suhu kaca dingin, ventilasi buruk, atau thermal bridge kusen.",
+      "wordCount": 1151,
+      "rinaScore": 100,
+      "rinaDecision": "HUMAN_WRITING_PASS",
+      "unresolvedCount": 0,
+      "provenancePassed": true,
+      "metrics": {
+        "total_article_spans": 55,
+        "substantive_assertion_count": 43,
+        "evidence_backed_count": 29,
+        "editorial_inference_count": 14,
+        "non_claim_prose_count": 12,
+        "joko_declared_mapping_count": 0,
+        "auto_reconciled_mapping_count": 43,
+        "semantic_verifier_mapping_count": 29,
+        "unresolved_assertion_count": 0,
+        "not_entailed_count": 0,
+        "uncertain_count": 28
+      }
+    },
+    {
+      "articleId": "artB",
+      "title": "Thermal Bridge Kusen Aluminium: Mengapa Permukaan Kusen Terasa Sangat Panas atau Dingin?",
+      "slug": "thermal-bridge-kusen-aluminium-panas-dingin",
+      "metaTitle": "Thermal Bridge Kusen Aluminium: Penyebab Panas dan Dingin | RancangLoka",
+      "metaDescription": "Kusen aluminium terasa panas menyengat atau dingin sekali? Pahami perbedaan radiasi matahari dan konduksi profil logam serta fungsi thermal break.",
+      "wordCount": 1138,
+      "rinaScore": 100,
+      "rinaDecision": "HUMAN_WRITING_PASS",
+      "unresolvedCount": 0,
+      "provenancePassed": true,
+      "metrics": {
+        "total_article_spans": 50,
+        "substantive_assertion_count": 39,
+        "evidence_backed_count": 30,
+        "editorial_inference_count": 9,
+        "non_claim_prose_count": 11,
+        "joko_declared_mapping_count": 0,
+        "auto_reconciled_mapping_count": 39,
+        "semantic_verifier_mapping_count": 30,
+        "unresolved_assertion_count": 0,
+        "not_entailed_count": 0,
+        "uncertain_count": 6
+      }
+    }
+  ]
+}

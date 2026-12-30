@@ -2,6 +2,70 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-30 (12:18 WIB) — INTEGRASI DIGEN AI HYBRID, ARTIKEL #275 & SERI EL NIÑO 2027 (`#276–#285`)
+
+- **Status Database Produksi (`rancangloka_db`):** Total **278 artikel aktif** (`75` `published` ID 4–81; `203` `scheduled` ID 82–285).
+- **Integrasi & Audit Multi-Model Digen AI:**
+  - Mengamankan `DIGEN_API_KEY` di `.env` (`--check` = `DIGEN AUTH OK`), memperbarui `src/lib/media/digen-image-adapter.ts` & `scripts/generate-digen-image.mjs` (prioritas `POST /assets/presigned-urls` dengan `asset_id` + `uri` + `providers`, retry download `400/403/404`, `AbortController` timeout SSE, pencatatan `credits_consumed`, `--install`), dan verifikasi `scripts/test-digen-image-adapter.mjs` (**`5/5 PASS`**).
+  - Menguji 6 model resmi Digen (`16:9` tanpa watermark): `krea-2` (`1` kredit, `1280×720`), `flux-3-image-klein` (`5` kredit, `1280×720`), `minimax-h3-image` (`20` kredit), `nanobanana` via `image_edit` (`20–40` kredit), `gpt-image` (`40` kredit), dan `moss-image` (`waiting` macet >3 menit, dibatalkan). Ditetapkan pola produksi **Hybrid Digen (`1 flux-3-image-klein` Cover + `4 krea-2` Inline ≈ `9,4` kredit/artikel)** melengkapi cadangan `fal.ai` (`Z-Image Turbo` `$0.005`/MP / `Seedream 5.0 Pro`) dan Antigravity Nano Banana.
+- **Produksi Artikel `#275` & Seri Khusus El Niño 2027 (`#276–#285`):**
+  - Menyelesaikan `#275` (`cara-memilih-tanaman-halaman-rumah-aman-pondasi`, `2027-07-11T10:15:00+07:00`, 5 aset AVIF R2 `HTTP 200`).
+  - Memproduksi & menjadwalkan 10 artikel seri khusus El Niño (`id = 276–285`, 50 aset `.avif` `1280×720` watermark transparan di R2, terverifikasi `has_h2=1, has_inline4=1, has_raw_md=0`) secara merata dalam format UTC sepanjang **`2026-12-30 13:00 WIB` – `2027-01-10 18:30 WIB`** guna memberi waktu *crawl* & indeks GSC sebelum puncak El Niño WMO Januari 2027 dan puncak panas BMKG Maret–April 2027 (`+1,4 °C`). Dokumen `docs/editorial/EL_NINO_2027_SERIES_PLAN.md` diperbarui ke `COMPLETED_SCHEDULED`.
+- **Safe Point:** `state/OFFLINE_CHECKPOINT_20261230_DIGEN_EL_NINO_SAFE_POINT.md`.
+
+## 2026-12-30 (10:04 WIB) — HOMEPAGE NEWS PORTAL REDESIGN, HIDE SOLUSI/KOMPARASI & LIGHTHOUSE 100 (`2965c14f`)
+
+- **Deployment Produksi:** `npm run deploy` sukses ke Cloudflare Workers (`https://rancangloka.chandrajoyko.workers.dev`, Version ID: `2965c14f-32ae-4665-9c54-d7e59596bfed`).
+- **Perombakan Homepage (`index.astro` & `global.css`):** Mengubah tampilan beranda menjadi format portal berita modern yang lembut & nyaman dibaca (`#FCFBF8` canvas hangat, grid 12-kolom Headline Utama + *Terbaru Hari Ini*, *Pilihan Editor*, feed *Kabar & Panduan Terkini* + sidebar *Banyak Dibaca* & *Fokus Ruangan*, 3 *Rubrik Kategori Tematik*, serta *Indeks Arsip* `20` tautan), dengan gambar `16:9` konsisten dan bebas horizontal overflow di mobile (`min-w-0`, `flex-wrap`).
+- **Menyembunyikan Fitur Belum Selesai dari Publik:** Menghapus seluruh tautan/blok **Problem Solver (`/solusi`)** dan **Komparasi Material (`/komparasi`)** dari `Header.astro`, `Footer.astro`, `index.astro`, `[slug].astro`, `explore.astro`, `category/[category].astro`, `search.astro`, dan `sitemap.astro`, serta memasang `X-Robots-Tag: noindex, nofollow` + `robotsDirective="noindex, nofollow"` pada kedua route tersebut.
+- **Optimasi Lighthouse 100 (`BaseLayout.astro`):** Menunda muat eksternal `gtag/js` Google Analytics hingga selesai muat / interaksi pertama pengguna dan menerapkan `loading="lazy"` pada thumbnail non-LCP. Terverifikasi **Lighthouse 13.9.1 Mobile: Performance `100`, Accessibility `100`, Best Practices `100`, SEO `100`**, serta 5 suite regression (`70` checks) PASS.
+
+## 2026-12-30 (08:53 WIB) — GSC SEO HYGIENE, CRAWL-PATH UPGRADES & DEPLOY (`31b088fa`)
+
+- **Deployment Produksi:** `npm run deploy` sukses ke Cloudflare Workers (`https://rancangloka.chandrajoyko.workers.dev`, Version ID: `31b088fa-dda8-4a9d-9133-d614792a6623`).
+- **Optimasi Crawl Path & Penemuan Artikel Baru:**
+  - `src/pages/category/[category].astro`: memfilter kategori langsung di query D1 (`limit 200`, tidak lagi terpotong 100 artikel global) dan mengarahkan alias `301` sebelum query DB.
+  - `src/pages/explore.astro`: `PAGE_SIZE = 100` dengan pagination `/explore?page=N`, menampilkan penuh seluruh `74` artikel aktif (termasuk `#13`, `#16`, `#19`, `#25`).
+  - `src/pages/index.astro`: menambahkan seksi ringan *Panduan & Referensi Hunian Lainnya* (`24` tautan teks -> total `36` artikel 1-klik dari Beranda).
+  - `src/pages/[slug].astro`: menambahkan blok *Baru Terbit di RancangLoka* (`4` rilis terbaru) di bawah setiap halaman artikel.
+- **Perbaikan Sektor `noindex` & Kebocoran Link Search/Kategori:**
+  - Membersihkan seluruh chip `/search?q=...` dan 4 kartu kategori alias (`/category/ruang`, `/category/taman-outdoor`) di `src/pages/index.astro` menjadi tautan kanonikal langsung.
+  - Mengganti trigger search di `Header.astro` menjadi `<button type="button" data-search-trigger>`, memperbaiki link kategori Header & Footer ke slug D1 resmi, menambahkan `rel="nofollow"` pada link `/search` di `Footer.astro` dan chip `/search?q=...` di `search.astro`.
+  - Memblokir akses `/typography-preview` di produksi (`404` + `X-Robots-Tag: noindex, nofollow` + `Disallow: /typography-preview` di `public/robots.txt`).
+- **Pembersihan Tautan ke Artikel Karantina `#6`:** Menambahkan filter `isQuarantined` pada `getActivePlaneALinks` (`src/lib/internal-link/service.ts`), menonaktifkan baris relasi ke `#6` di D1 (`status = 'STALE'`), dan membersihkan link `#6` dari `#7`, `#8`, `#13` (`0` sisa di D1 & HTML live).
+- **Perbaikan `5xx`/`404` Author & Canonical Duplicate (`explore`, `solusi`, `sitemap`):**
+  - Menambahkan `au.slug as author_slug` di `src/lib/db.ts`, `noindex={true}` pada template 404 (`[slug].astro`, `404.astro`), dan rute baru `src/pages/author/[slug].astro` (`200 OK` self-canonical + `301` redirect dari `/author/rancangloka-editorial-desk` ke `/author/dewan-redaksi-spasial`).
+  - Menambahkan `301` redirect pada `/explore?category=<valid>` menuju `/category/<slug>`, `301` redirect pada `/solusi?q=...` menuju `/solusi`, serta `rel="nofollow"` pada tombol `?problem=`, `ProblemDiscovery.astro`, `TrendingTopics.astro`, dan tautan XML di `sitemap.astro`.
+- **Verifikasi Regression & Live:** 5 suite regression (`70` checks: `test-content-quarantine.js`, `test-seo-date-pipeline.js`, `test-article-render-integrity.js`, `test-article-persistence.js`, `test-d1-read-hotfix.js`) lulus penuh dan respons live di `https://rancangloka.com` terverifikasi. Checkpoint terbaru: `state/OFFLINE_CHECKPOINT_20261230_GSC_SEO_HYGIENE_SAFE_POINT.md`.
+
+## 2026-12-30 (08:12 WIB) — GRAVY POST PIPELINE SAFE POINT (#257–#274), PEMBERSIHAN `"Penutup:"` & PANDUAN CODEX/OPENCODE
+
+- **Status Database Produksi (`rancangloka_db`):** Total **267 artikel** (`75` `published` ID 4–81; `192` `scheduled` ID 82–274 dengan jadwal tayang terakhir **`2027-07-10T10:15:00+07:00`**).
+- **Batch Produksi `#257`–`#274` (`18` Artikel Baru):** Seluruh artikel selesai diolah dengan standar Gravy Post Pipeline (`author_id = 3`, `status = 'scheduled'`, AVIF `1280x720` watermark transparan di R2, HTML ter-render bersih, Local Human Casting Policy, `>= 1.000` kata). Termasuk penggabungan baris CSV 68+69 menjadi `#270` (`kamus-istilah-arsitek-konstruksi-rumah-pemula`).
+- **Audit Heading `"Penutup:"` & Guard:** Menghapus prefix `"Penutup:"` dari `content_md` dan `content_html` pada 15 artikel (`#257`–`#271`) serta memasang validator `/^#{1,6}\s+Penutup\s*[:\-]/im` agar sub-judul penutup selalu mengalir alami.
+- **Verifikasi Auto-Publish Terjadwal:** Mengecek `promoteDueScheduledArticles(db)` di `src/lib/db.ts` (`#80` terbit `2026-12-28 11:53:55 UTC`; `#81` sesuai jadwal `2026-12-29 14:56:00 UTC` / `21:56 WIB`). Sistem berjalan normal.
+- **Peralihan Generator Gambar & Kendala Kuota `#275`:** Beralih dari `fal.ai` (`403 Exhausted balance`) ke subagent `image-generator` (Nano Banana) untuk `#272`–`#274`. Saat menyiapkan `#275` (baris 74: `Awas Rusak Pondasi! Cara Memilih Tanaman Halaman Rumah Aman`), kuota Nano Banana mencapai batas (`HTTP 429 RESOURCE_EXHAUSTED`, reset ~4 jam 36 menit); naskah lengkap `1.713` kata sudah siap di scratch `art275.json` menunggu gambar.
+- **Dokumentasi Lintas-Agen:** Menulis panduan lengkap jalur gambar dan skrip `publish-gravy-local.mjs` untuk Codex, ChatGPT, dan OpenCode di `docs/GRAVY_POST_PIPELINE_CODEX_OPENCODE.md`.
+- **Posisi Antrean CSV & Checkpoint:** Baris 1–73 selesai (skip baris 54 & 57); baris 74 (`#275`) berstatus draf naskah siap & menunggu reset gambar; baris 75 (`tips-mengurangi-polusi-rumah`) sudah dicek D1 + SERP dan siap dikonfirmasi Owner (tersisa baris 75–219 / `145` URL). Checkpoint tersimpan di `state/OFFLINE_CHECKPOINT_20261230_GRAVY_274_SAFE_POINT.md`.
+
+## 2026-12-29 (16:58 WIB) — GRAVY POST PIPELINE SAFE POINT (#229–#256), KATEGORI #13 & LOCAL HUMAN CASTING POLICY
+
+- **Status Database Produksi (`rancangloka_db`):** Total **249 artikel** tercatat (`74` `published` ID 4–80; `175` `scheduled` ID 81–256 dengan jadwal tayang hingga **22 Juni 2027 10:15 WIB**). Seluruh artikel baru menggunakan `author_id = 3`, HTML ter-render bersih, gambar R2 format `.avif` (`1280x720`) ber-watermark transparan `rancangloka.com`, dan zero defect (`{{inline}}`/`undefined`/`—`).
+- **Batch Produksi Terbaru (`#248`–`#256`, menyambung `#229`–`#247`):**
+  - `#248` (`tips-membuat-dinding-yang-kuat-tahan-gempa`, cat `8`, `2027-06-14`)
+  - `#249` (`kontrak-jasa-arsitek-termin-revisi-hak-klien`, cat `3`, `2027-06-15`)
+  - `#250` (`desain-lanskap-halaman-rumah-adem-rapi`, cat `7`, `2027-06-16`)
+  - `#251` (`syarat-aman-desain-rumah-sendiri-tanpa-arsitek`, cat `3`, `2027-06-17`)
+  - `#252` (`konsep-open-space-anti-bau-dapur-hemat-ac`, cat `1`, `2027-06-18`)
+  - `#253` (`bahaya-tiru-mentah-desain-rumah-tetangga-internet`, cat `3`, `2027-06-19`)
+  - `#254` (`desain-masjid-2-lantai-ramah-lansia-akustik`, cat `13`, `2027-06-20`)
+  - `#255` (`desain-universal-rumah-bangunan-aman-semua-usia`, cat `13`, `2027-06-21`)
+  - `#256` (`desain-masjid-mushola-modern-sejuk-terang`, cat `13`, `2027-06-22`)
+- **Kategori Baru #13:** Menambahkan kategori `Fasilitas Publik & Sosial` (`slug: fasilitas-publik-sosial`, `color_badge: #0284c7`) di D1 atas persetujuan Owner untuk menaungi arsitektur masjid/mushola, desain universal, dan ruang komunitas.
+- **Aturan Visual Baru (`Local Human Casting Policy`):** Diperbarui pada `AGENTS.md` root & `rancangloka-astro/AGENTS.md` serta shared-memory (`visual-policy-summary.md`, `editorial-directives.md`, `BUDI_ARCHITECTURAL_VISUAL_COMPETENCY_V1.md`). Seluruh visual cover maupun inline yang menampilkan manusia wajib menampilkan karakter ras Indonesia / Asia Tenggara / Asia.
+- **Posisi Antrean CSV (`arsitekhijau-sitemap-todo.csv`):** Baris 1–52 selesai ditangani (termasuk skip duplikat/non-relevan: #39, #40, #44, #46, #47, #48, #50). Posisi aman berikutnya: **baris ke-53** (`https://arsitekhijau.com/memilih-ukuran-tanah-lahan-rumah/`), tersisa 167 URL (baris 53–219).
+- **Keselamatan Produksi:** `AUTO_PUBLISH` dan publikasi langsung tetap tidak dijalankan tanpa persetujuan manusia; seluruh artikel baru berstatus `scheduled` dan media tersimpan aman di R2 `rancangloka-media`.
+
 ## 2026-12-01 — ROADMAP RECONCILIATION
 
 - V8 strategic feature freeze tetap ACTIVE. Pencarian pada owner-preference, shared-memory, meeting, architecture, dan state Markdown tidak menemukan daftar kanonikal V8 poin 1–6 beserta acceptance criteria; tidak ada poin yang dinyatakan diterima dan freeze tidak diangkat.

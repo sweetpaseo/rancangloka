@@ -1,0 +1,27 @@
+{
+  "brief_id": "vb_job02_moisture_diagnostics_v1",
+  "topic": "TOPIC_MOISTURE_WALL",
+  "target_artist": "budi_media_specialist",
+  "diagram_type": "technical_architectural_wall_cross_section",
+  "title": "Diagram Tiga Zona Rembesan Dinding Rumah Tropis",
+  "aspect_ratio": "16:9",
+  "layout_description": "Potongan melintang dinding bata 1 lantai yang memperlihatkan 3 zona titik rembesan air secara visual berdampingan dengan panah aliran dan label penjelas.",
+  "visual_zones": [
+    {
+      "zone_name": "Zona Atas (0–30 cm di bawah plafon)",
+      "cause": "Kebocoran talang atap / flashing seng dinding pembatas",
+      "visual_markers": "Panah air vertikal menetes dari talang cor atau sambungan flashing, noda basah lidah air merambat ke bawah dari sudut balok ring"
+    },
+    {
+      "zone_name": "Zona Tengah (Bidang bebas & sekeliling bukaan)",
+      "cause": "Tempias hujan horizontal (wind-driven rain) menembus retak rambut plesteran luar",
+      "visual_markers": "Panah angin dan air dari sisi luar menembus retakan mikro, noda bercak basah melingkar di tengah dinding dan bawah kusen"
+    },
+    {
+      "zone_name": "Zona Bawah (Lantai hingga maks 1,2 meter)",
+      "cause": "Kapilaritas air tanah (rising damp) melewati sloof tanpa lapisan trasram kedap air",
+      "visual_markers": "Panah kapiler naik dari tanah lembap melalui pori bata merah, cat menggelembung mendatar di atas plint, serbuk kristal garam putih (efloresensi)"
+    }
+  ],
+  "aesthetic_notes": "Gaya ilustrasi teknis editorial modern, garis bersih bergaya infografis arsitektur, warna latar netral hangat, aksen panah air biru lembut dan tanda serbuk garam putih beraksen kontras."
+}

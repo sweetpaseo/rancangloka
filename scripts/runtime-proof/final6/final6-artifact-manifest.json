@@ -1,0 +1,52 @@
+[
+  {
+    "filename": "final6-candidate-lifecycle.json",
+    "byte_size": 425,
+    "sha256": "631db9bdbabda2c422976456feb941adbd992f69f58531a7731617e7df1894d4"
+  },
+  {
+    "filename": "final6-document-quality.json",
+    "byte_size": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "filename": "final6-evidence-pack.json",
+    "byte_size": 8118,
+    "sha256": "92333bfed111847b862a753c2e36ff656572ced9073445453ea1500f817408ea"
+  },
+  {
+    "filename": "final6-execution-trace.json",
+    "byte_size": 6279,
+    "sha256": "c768c6aa72fbc4c01e82a307bec9090b57844cf1046c0b17b0c2c570b7d22fb2"
+  },
+  {
+    "filename": "final6-meta.json",
+    "byte_size": 1512,
+    "sha256": "b3c20be4f2a38f055b08f653d2a5be902feac22f0abdb3bb7700747a40e49a68"
+  },
+  {
+    "filename": "final6-research-passes.json",
+    "byte_size": 1681,
+    "sha256": "945e33f39ae94d8295dc64c67f29a718e682b73b4961e154abbde80297f7545b"
+  },
+  {
+    "filename": "final6-research-questions.json",
+    "byte_size": 2700,
+    "sha256": "c9098947e1a86465e0b244cfab72c0b8484b1b515c385921c2e9b548e3ba227a"
+  },
+  {
+    "filename": "final6-source-acquisition.json",
+    "byte_size": 682,
+    "sha256": "cb24bdffbec1087c29061b797056fe89b272eee7d44e90f769bd021ec872fb33"
+  },
+  {
+    "filename": "final6-source-diversity-quality.json",
+    "byte_size": 331,
+    "sha256": "615923952961fe8d7bcff6076b89dbf79d8dcad9644395c42ab18c58029d479c"
+  },
+  {
+    "filename": "final6-visitor-pain.json",
+    "byte_size": 4328,
+    "sha256": "6d4f4d05732578f61243b1108292fe46b88c30c6ac6fb6e03ea981db77724d4b"
+  }
+]

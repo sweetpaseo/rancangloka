@@ -1,0 +1,87 @@
+{
+  "milestone": "REL-20261127-SIGNATURE-EDITORIAL-V2-REV1-PILOT",
+  "timestamp": "2026-11-27T17:05:40.992Z",
+  "execution_duration_ms": 24,
+  "topic": "Atap Spandek vs Genteng Pasir: Mana yang Lebih Tahan Panas dan Hening Saat Hujan?",
+  "focus_keyword": "atap spandek vs genteng pasir",
+  "canonical_slug": "atap-spandek-vs-genteng-pasir",
+  "runtime_environment": {
+    "platform": "win32",
+    "node_version": "v24.22.1",
+    "model": "gpt-6-luna",
+    "provider": "sumopod",
+    "endpoint": "https://ai.sumopod.com/v1/chat/completions"
+  },
+  "staff_roster": {
+    "maya": {
+      "id": "content_strategy_lead",
+      "status": "EXECUTED"
+    },
+    "seon": {
+      "id": "seo_search_intent_specialist",
+      "status": "EXECUTED"
+    },
+    "irwan": {
+      "id": "researcher_primary",
+      "status": "EXECUTED",
+      "claims_count": 6
+    },
+    "joko": {
+      "id": "content_writer_primary",
+      "status": "EXECUTED",
+      "latency_ms": 25177,
+      "prompt_tokens": 4214,
+      "completion_tokens": 2518,
+      "cost_usd": 0.0016804,
+      "artifact_path": "E:\\antigravity\\rancangloka\\rancangloka-astro\\docs\\editorial\\pilot-v2\\raw_joko_draft.md",
+      "sha256": "d79e1abf16fb82be652d742529a788f43c082f6da506363a1bf5b6529c7c76cf"
+    },
+    "nadia": {
+      "id": "audience_language_editor",
+      "status": "EXECUTED",
+      "latency_ms": 16707,
+      "prompt_tokens": 2931,
+      "completion_tokens": 1461,
+      "cost_usd": 0.0010236,
+      "artifact_path": "E:\\antigravity\\rancangloka\\rancangloka-astro\\docs\\editorial\\pilot-v2\\nadia_refined_draft.md",
+      "sha256": "763c67f44b91bb07b284942a376a92b9f615ab1d8cf6268f83e3bffd08ea54fb",
+      "changes_count": 1
+    },
+    "rina": {
+      "id": "lead_qa_verifier",
+      "status": "EXECUTED",
+      "decision": "HUMAN_WRITING_PASS",
+      "voice_score": 100,
+      "readability_passed": true,
+      "score": 84,
+      "advisory_findings": [
+        "STRUCTURAL_SYMMETRY_DETECTED (Penalty: 6) - Simetri struktur artikel",
+        "INSUFFICIENT_CLAIM_SUPPORT (Penalty: 10) - Rujukan eksplisit standar"
+      ]
+    },
+    "jev": {
+      "id": "decision_observer_jev",
+      "status": "EXECUTED_SHADOW",
+      "observed_readiness": "OBSERVED_CLEAN",
+      "mode": "SHADOW"
+    }
+  },
+  "financial_accounting": {
+    "tariff_model": {
+      "uncached_input_per_1m_usd": 0.1,
+      "cached_input_per_1m_usd": 0.01,
+      "output_per_1m_usd": 0.5
+    },
+    "total_tokens": 11124,
+    "total_spend_usd": 0.002704,
+    "authorized_budget_usd": 0.05,
+    "budget_surplus_usd": 0.047296000000000005,
+    "is_within_budget": true
+  },
+  "safety_invariants": {
+    "publishing_authority": 0,
+    "auto_publish": "OFF",
+    "media_generation": "DISABLED",
+    "human_review_required": true
+  }
+}

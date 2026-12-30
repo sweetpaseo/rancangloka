@@ -228,16 +228,15 @@ export function evaluateArticleDoD(input: ArticleInputForDoD): ArticleDoDEvaluat
     message: ecpMessage
   });
 
-  // A.2 Search Intent First
+  // A.2 Search Intent First — completeness is judged by reader need, not word count.
   const wordCount = contentMd.split(/\s+/).filter(Boolean).length;
-  const hasSubstantiveBody = wordCount >= 700;
   checksA.push({
     id: 'A.2_SEARCH_INTENT_BODY',
     name: 'Kelengkapan Naskah & Search Intent',
-    status: hasSubstantiveBody ? 'PASS' : 'BLOCKED',
-    message: hasSubstantiveBody
-      ? `Naskah lengkap (${wordCount} kata, memenuhi standar 800-1500 kata).`
-      : `Naskah terlalu pendek (${wordCount} kata, minimal 700 kata).`
+    status: wordCount > 0 ? 'PASS' : 'BLOCKED',
+    message: wordCount > 0
+      ? `Naskah berisi ${wordCount} kata; kecukupan ditentukan oleh terpenuhinya intent pembaca, bukan batas kata tetap.`
+      : 'Naskah tidak memiliki isi.'
   });
 
   // A.3 Description — Google Guidance (Informative, Accurate, Non-Empty)
@@ -261,7 +260,7 @@ export function evaluateArticleDoD(input: ArticleInputForDoD): ArticleDoDEvaluat
   const markdownH1Matches = [...contentMd.matchAll(/^#\s+([^\n]+)/gm)];
   const h1Count = markdownH1Matches.length;
   const h2Count = (contentMd.match(/^##\s+[^\n]+/gm) || []).length;
-  const hasGoodStructure = h1Count <= 1 && h2Count >= 3;
+  const hasGoodStructure = h1Count <= 1;
 
   let headingConsistencyIssue: string | null = null;
   if (h1Count === 1 && title) {
@@ -281,7 +280,7 @@ export function evaluateArticleDoD(input: ArticleInputForDoD): ArticleDoDEvaluat
       id: 'A.4_HEADING_STRUCTURE',
       name: 'Struktur Heading & TOC',
       status: 'BLOCKED',
-      message: `Hierarki heading tidak seimbang (H1: ${h1Count}, H2: ${h2Count}). Minimal dibutuhkan 3 H2.`
+      message: `Jumlah H1 berlebih (${h1Count}). Gunakan hierarki heading yang sesuai isi, tanpa kuota H2.`
     });
   } else if (headingConsistencyIssue) {
     checksA.push({
@@ -295,18 +294,18 @@ export function evaluateArticleDoD(input: ArticleInputForDoD): ArticleDoDEvaluat
       id: 'A.4_HEADING_STRUCTURE',
       name: 'Struktur Heading & TOC',
       status: 'PASS',
-      message: `Struktur heading baik (1 H1, ${h2Count} H2 sub-bab).`
+      message: `Hierarki heading valid (H1: ${h1Count}, H2: ${h2Count}); jumlah subbab mengikuti kebutuhan isi.`
     });
   }
 
   // A.5 Key Takeaways
   let hasKeyTakeaways = false;
   if (Array.isArray(input.key_takeaways)) {
-    hasKeyTakeaways = input.key_takeaways.length >= 3;
+    hasKeyTakeaways = input.key_takeaways.some((item: unknown) => String(item || '').trim().length > 0);
   } else if (typeof input.key_takeaways === 'string') {
     try {
       const parsed = JSON.parse(input.key_takeaways);
-      hasKeyTakeaways = Array.isArray(parsed) && parsed.length >= 3;
+      hasKeyTakeaways = Array.isArray(parsed) && parsed.some((item: unknown) => String(item || '').trim().length > 0);
     } catch (_) {}
   }
   checksA.push({
@@ -314,8 +313,8 @@ export function evaluateArticleDoD(input: ArticleInputForDoD): ArticleDoDEvaluat
     name: 'Poin Kunci (Key Takeaways)',
     status: hasKeyTakeaways ? 'PASS' : 'WARNING',
     message: hasKeyTakeaways
-      ? `Tersedia ringkasan poin kunci valid.`
-      : `Poin kunci belum tersedia atau kurang dari 3 butir.`
+      ? `Tersedia intisari yang berisi.`
+      : `Intisari tidak tersedia; tambahkan hanya jika membantu pembaca.`
   });
 
   // Clean prose markdown by removing embedded FAQ/media comment markers before prose audit
@@ -713,38 +712,36 @@ export function evaluateArticleDoD(input: ArticleInputForDoD): ArticleDoDEvaluat
     content_md: contentMd,
     content_html: input.content_html
   });
-  const hasFaqs = faqs.length >= 3;
+  const hasFaqs = faqs.length > 0;
   checksB.push({
     id: 'B.3_EDITORIAL_FAQ',
     name: 'FAQ Editorial Kontekstual',
-    status: hasFaqs ? 'PASS' : 'WARNING',
+    status: hasFaqs ? 'PASS' : 'NOT_APPLICABLE',
     message: hasFaqs
-      ? `Tersedia ${faqs.length} butir FAQ kontekstual.`
-      : `FAQ belum tersedia atau kurang dari 3 butir.`
+      ? `Tersedia ${faqs.length} FAQ kontekstual yang relevan.`
+      : 'FAQ tidak diperlukan jika pertanyaan lanjutan sudah terjawab di badan artikel.'
   });
-  if (!hasFaqs) {
-    blockingReasonsB.push('MISSING_EDITORIAL_FAQ: Minimal 3 butir FAQ kontekstual wajib tersedia.');
-  }
 
-  // B.5 Key Takeaways presence
-  if (!hasKeyTakeaways) {
-    blockingReasonsB.push('MISSING_KEY_TAKEAWAYS: Minimal 3 butir poin kunci wajib tersedia.');
-  }
+  // Key takeaways and TOC are optional reader aids, never fixed publication quotas.
+  checksB.push({
+    id: 'B.4_KEY_TAKEAWAYS',
+    name: 'Intisari Artikel',
+    status: hasKeyTakeaways ? 'PASS' : 'NOT_APPLICABLE',
+    message: hasKeyTakeaways
+      ? 'Intisari tersedia dan dapat membantu pembaca.'
+      : 'Intisari opsional; tambahkan hanya jika memberi manfaat nyata.'
+  });
 
-  // B.6 Table of Contents presence
   const tocItems = input.content_html ? extractTableOfContents(input.content_html) : [];
-  const hasToc = tocItems.length >= 2 || h2Count >= 2;
+  const hasToc = tocItems.length > 0;
   checksB.push({
     id: 'B.5_TABLE_OF_CONTENTS',
     name: 'Daftar Isi (Table of Contents)',
-    status: hasToc ? 'PASS' : 'WARNING',
+    status: hasToc ? 'PASS' : 'NOT_APPLICABLE',
     message: hasToc
-      ? `TOC valid dengan ${tocItems.length || h2Count} sub-bab.`
-      : `TOC belum memenuhi syarat minimal 2 sub-bab.`
+      ? `Daftar isi tersedia untuk ${tocItems.length} sub-bab.`
+      : 'Daftar isi opsional; gunakan sesuai panjang dan struktur artikel.'
   });
-  if (!hasToc) {
-    blockingReasonsB.push('MISSING_TABLE_OF_CONTENTS: Minimal 2 sub-bab heading H2 untuk daftar isi.');
-  }
 
   // B.6 Object-First Editorial Policy (No unauthorized infographics/tables in visual manifest)
   let objectFirstViolation = false;
@@ -905,7 +902,10 @@ export function evaluateArticleDoD(input: ArticleInputForDoD): ArticleDoDEvaluat
   }
 
   const isGateBPass = blockingReasonsB.length === 0;
-  const scoreB = Math.round((checksB.filter(c => c.status === 'PASS').length / checksB.length) * 100);
+  const scoredChecksB = checksB.filter(c => c.status !== 'NOT_APPLICABLE');
+  const scoreB = scoredChecksB.length
+    ? Math.round((scoredChecksB.filter(c => c.status === 'PASS').length / scoredChecksB.length) * 100)
+    : 100;
 
   // --------------------------------------------------------------------------
   // OWNER AUTHORIZATION (Independent Safety Mechanism)
@@ -1141,4 +1141,60 @@ export async function evaluateArticleDoDFromDb(
     },
     published_slugs_whitelist: options?.publishedSlugsWhitelist
   });
+}
+
+// ============================================================================
+// TEXT-ONLY EDITORIAL ACCEPTANCE (Gate A projection)
+// Milestone: STAFF-CAPABILITY-COMPLETION-1
+//
+// This is NOT a competing DoD framework. It is a thin projection over the SAME
+// canonical evaluator (evaluateArticleDoD) that exposes ONLY Gate A
+// (EDITORIAL DRAFT READY). It exists so the text-only pilot can assert
+// "is this manuscript editorially acceptable?" WITHOUT requiring media,
+// publication, or Owner authorization — exactly as Gate A was designed.
+//
+// Invariants preserved:
+//   - Media availability NEVER blocks text-only acceptance (Gate B is ignored).
+//   - Owner authorization (manual_hold) is NOT part of text acceptance.
+//   - The Gate A rule set itself is unchanged: it is delegated verbatim.
+// ============================================================================
+
+export interface TextOnlyEditorialAcceptance {
+  accepted: boolean;
+  basis: 'GATE_A_ONLY_TEXT_ACCEPTANCE';
+  gateAStatus: 'PASS' | 'BLOCKED';
+  gateAScore: number;
+  checks: GateCheckItem[];
+  blockingReasons: string[];
+  /** Explicit: media is intentionally out of scope for this projection. */
+  mediaRequired: false;
+  publicationRequired: false;
+  note: string;
+}
+
+/**
+ * Evaluate a manuscript for TEXT-ONLY editorial acceptance by delegating to the
+ * canonical Article DoD evaluator and projecting Gate A only.
+ */
+export function evaluateTextOnlyEditorialAcceptance(
+  input: ArticleInputForDoD
+): TextOnlyEditorialAcceptance {
+  const full = evaluateArticleDoD(input);
+  const blockingReasons = full.gateA.checks
+    .filter((c) => c.status === 'BLOCKED')
+    .map((c) => `${c.id}: ${c.message}`);
+
+  return {
+    accepted: full.gateA.status === 'PASS',
+    basis: 'GATE_A_ONLY_TEXT_ACCEPTANCE',
+    gateAStatus: full.gateA.status,
+    gateAScore: full.gateA.score,
+    checks: full.gateA.checks,
+    blockingReasons,
+    mediaRequired: false,
+    publicationRequired: false,
+    note:
+      'Gate A (EDITORIAL DRAFT READY) only. Media (Gate B) and Owner authorization ' +
+      '(manual_hold) are intentionally NOT evaluated for text-only acceptance.'
+  };
 }

@@ -1,0 +1,164 @@
+{
+  "manifest_id": "STAGING_ART10000_20261115",
+  "project": "RancangLoka Production Staging Preparation",
+  "generated_at": "2026-11-15T15:57:30+07:00",
+  "safety_invariants": {
+    "auto_publish": "OFF",
+    "target_status": "DRAFT",
+    "jev_mode": "shadow",
+    "production_authority": 0,
+    "production_d1_mutations_executed": 0,
+    "production_r2_mutations_executed": 0,
+    "human_approval_required": true
+  },
+  "article": {
+    "local_id": 10000,
+    "slug": "menata-denah-rumah-lebar-5-6-meter-solusi-sirkulasi-bukaan-ruang-tengah-tidak-pengap",
+    "title": "Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi, Bukaan, dan Ruang Tengah Tidak Pengap",
+    "target_status": "draft",
+    "content_hash": "511b568bd310760ea708f4c4b1d4e279ea0b09a56b1945f58afe8c3275e4f380",
+    "revision_hash": "rev_5ca19bc6_0000364a",
+    "focus_keyword": "denah rumah lebar 5–6 meter",
+    "reading_time_minutes": 10,
+    "category": {
+      "name": "Interior & Tata Ruang",
+      "slug": "interior-design",
+      "production_category_id": 1
+    },
+    "author": {
+      "name": "RancangLoka Editorial Desk",
+      "slug": "dewan-redaksi-spasial",
+      "production_author_id": 3
+    },
+    "key_takeaways": [
+      "Ruang tengah lebih mudah mendapat udara segar jika jalur sirkulasi dirancang menerus sejak awal, bukan mengandalkan sekat masif tertutup.",
+      "Inner court, void tangga, dan sekat roster berfungsi optimal saat dipadukan dengan bukaan atas (stack effect) untuk melepas udara panas plafon.",
+      "SNI 6572-2:2024 Pasal 6.5.1 menetapkan luas bukaan ventilasi alami minimal 5% dari luas lantai ruang atau 0,5 m² untuk hunian.",
+      "Hindari membobok dinding yang berpotensi memuat kolom praktis atau instalasi pipa air tanpa berkonsultasi dengan ahli struktur."
+    ]
+  },
+  "qa_provenance": {
+    "irwan": {
+      "role": "evidence_researcher_lead",
+      "decision": "PASS",
+      "evidence_grounding": [
+        "SNI 6572-2:2024 Pasal 6.5.1 (minimal luas bukaan ventilasi alami 5% luas lantai ruang atau 0,5 m²)",
+        "CIBSE Guide A & ASHRAE Handbook (reduksi debit aliran udara 30%–50% pada kasa nyamuk kawat)",
+        "Praktik modularitas spasial: dimensi inner court 1,5 × 2 meter (3 m² grid struktur modul 3 meter)",
+        "Zero fictitious statutory exception clauses"
+      ]
+    },
+    "joko": {
+      "role": "content_writer_primary",
+      "model": "GPT-6 Luna (Hermes EU)",
+      "decision": "PASS",
+      "tone": "Editorial Voice L4 — Santai Berisi",
+      "pronouns": "100% kamu/rumahmu (0 kata 'Anda' dalam narasi)",
+      "keyword_placement": "First sentence and last sentence exact match"
+    },
+    "nadia": {
+      "role": "audience_language_editor",
+      "decision": "READER_VOICE_PASS",
+      "overall_score": 100,
+      "density_warnings": 0,
+      "blocking_issues": 0,
+      "revision_requests": 0,
+      "warm_advisory_handoff": "PASS"
+    },
+    "rina": {
+      "role": "editorial_qa_primary",
+      "decision": "HUMAN_WRITING_PASS",
+      "total_score": 100,
+      "issues_count": 0,
+      "technical_truth_and_consistency": "VERIFIED"
+    },
+    "jefry": {
+      "role": "management_advisor_jefry",
+      "audit_id": "jev_sup_1794733021192_wxflr",
+      "supervision_decision": "CONFIRM_PASS",
+      "discrepancy_detected": false,
+      "violations_count": 0,
+      "canonical_rules_evaluated": [
+        "ED-VOICE-01",
+        "ED-VOICE-02",
+        "ED-SEO-01",
+        "ED-STRUCT-01",
+        "ED-FORMAT-01",
+        "ED-PARA-01"
+      ]
+    },
+    "short_paragraph_audit": {
+      "rule_id": "ED-PARA-01",
+      "status": "PASS",
+      "total_narrative_paragraphs": 32,
+      "violating_paragraphs": 0,
+      "longest_paragraph_words": 58,
+      "max_sentences_per_paragraph": 3
+    }
+  },
+  "media_assets": {
+    "featured": {
+      "slot": "featured",
+      "status": "BLOCKED_PENDING_OWNER_CHATGPT_ASSET",
+      "old_cover_prohibited": "candidate-10000-sdxl-lightning.jpg",
+      "required_action": "Owner to provide new editorial image file generated in ChatGPT. Image must be processed into WebP responsive variants and uploaded to R2 rancangloka-media."
+    },
+    "supporting": [
+      {
+        "slot": "inline_comparative_visual_1",
+        "type": "svg",
+        "file": "candidate-10000-s1-denah-konseptual-inner-court-svg.svg",
+        "status": "READY_LOCAL",
+        "needs_production_upload": true
+      },
+      {
+        "slot": "inline_section_detail_1",
+        "type": "svg",
+        "file": "candidate-10000-s2-potongan-void-stack-ventilation-svg.svg",
+        "status": "READY_LOCAL",
+        "needs_production_upload": true
+      }
+    ]
+  },
+  "readiness_projection_prerequisites": {
+    "target_queue": "Antrean Persetujuan Manusia (Menunggu / PENDING)",
+    "queue_url": "https://rancangloka.com/admin/approvals",
+    "required_d1_record": {
+      "table": "article_publication_readiness",
+      "is_ready": 0,
+      "overall_status": "BLOCKED_BY_APPROVAL",
+      "staff_gates": {
+        "irwan": "PASS",
+        "joko": "PASS",
+        "nadia": "PASS",
+        "rina": "PASS"
+      },
+      "checks": {
+        "irwan": "PASS",
+        "joko": "PASS",
+        "audience_voice": "PASS",
+        "editorial_qa": "PASS",
+        "article_integrity": "PASS",
+        "visual_media": "PASS",
+        "human_approval": "PENDING"
+      },
+      "blockers": ["APPROVAL_MISSING"]
+    }
+  },
+  "execution_plan": [
+    "Step 1: Receive the ChatGPT new cover image file from owner.",
+    "Step 2: Generate WebP derivatives (480, 640, 960, 1200) and compute SHA-256.",
+    "Step 3: Upload cover variants and supporting SVGs to Cloudflare R2 rancangloka-media.",
+    "Step 4: Register media in production D1 media_assets (status: VALIDATED).",
+    "Step 5: Insert article into production D1 articles table with status DRAFT.",
+    "Step 6: Insert active featured binding into production D1 article_media.",
+    "Step 7: Insert readiness record into production D1 article_publication_readiness (blockers: ['APPROVAL_MISSING']).",
+    "Step 8: Verify Article appears in production approval queue (https://rancangloka.com/admin/approvals) with status Menunggu.",
+    "Step 9: Chief Editor / Owner opens https://rancangloka.com/admin/preview/... and executes explicit human approval."
+  ],
+  "rollback_plan": [
+    "Delete article readiness: DELETE FROM article_publication_readiness WHERE article_id = <prod_id>;",
+    "Delete article media bindings: DELETE FROM article_media WHERE article_id = <prod_id>;",
+    "Delete draft article: DELETE FROM articles WHERE id = <prod_id> AND status = 'draft';"
+  ]
+}

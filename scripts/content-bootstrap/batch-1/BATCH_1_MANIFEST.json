@@ -1,0 +1,51 @@
+{
+  "batch_id": "EDITORIAL-BATCH-1-20261017",
+  "baseline_date": "2026-10-17",
+  "status": "BATCH_1_EVIDENCE_REPAIRED_READY_FOR_INDEPENDENT_REVIEW",
+  "editorial_standard": "RancangLoka Editorial Standard v2.1 (RES-v2 Hardened)",
+  "overall_queue": [
+    {
+      "job_id": "JOB-01-ARTICLE-4-REHAB",
+      "article_id": 4,
+      "canonical_slug": "perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis",
+      "working_title": "Atap Metal vs Genteng Beton: Mana yang Cocok untuk Rumah Tropis?",
+      "status": "ARTICLE_4_EDITORIAL_READY_FOR_HUMAN_APPROVAL",
+      "human_approval": "PENDING",
+      "qa_score": 89.0,
+      "qa_status": "PASS",
+      "durable_folder": "scripts/content-bootstrap/article-4-rehab/",
+      "notes": "Rehabilitasi dan micro-edit tuntas. Preserved locally without regeneration. Awaiting Chief Editor approval."
+    },
+    {
+      "job_id": "JOB-02-MOISTURE-WALL",
+      "topic": "TOPIC_MOISTURE_WALL",
+      "canonical_slug": "dinding-rembes-dan-cat-menggelembung-cara-membedakan-masalah-talang-plesteran-kelembapan-tanah",
+      "working_title": "Dinding Rembes dan Cat Menggelembung: Cara Membedakan Masalah Talang, Plesteran, dan Kelembapan Tanah",
+      "status": "READY_FOR_HUMAN_APPROVAL_POST_EVIDENCE_REPAIR",
+      "human_approval": "PENDING",
+      "qa_score": 89.5,
+      "qa_status": "PASS",
+      "durable_folder": "scripts/content-bootstrap/batch-1/job-02-moisture-wall/",
+      "notes": "Audited & Repaired: SNI 2847 misattribution retracted, rising damp limit qualified via BRE Digest 245 equilibrium, alternative internal sources added (pipes, grout, condensation), 6-stage diagnostic workflow implemented, 15/15 hardened regression tests passed."
+    },
+    {
+      "job_id": "JOB-03-INTERIOR-SPATIAL",
+      "topic": "TOPIC_INTERIOR_SPATIAL",
+      "canonical_slug": "menata-denah-rumah-lebar-5-6-meter-solusi-sirkulasi-bukaan-ruang-tengah-tidak-pengap",
+      "working_title": "Menata Denah Rumah Lebar 5–6 Meter: Solusi Sirkulasi dan Bukaan agar Ruang Tengah Tidak Pengap",
+      "status": "READY_FOR_HUMAN_APPROVAL_POST_EVIDENCE_REPAIR",
+      "human_approval": "PENDING",
+      "qa_score": 90.5,
+      "qa_status": "PASS",
+      "durable_folder": "scripts/content-bootstrap/batch-1/job-03-interior-spatial/",
+      "notes": "Audited & Repaired: Permen PUPR 14/2017 misattribution retracted, SNI 03-6572 Pasal 4.3.2 preserved literally (min 5% habitable room ventilation), universal inner court overclaim qualified, structural safety warning for wall/roof demolition added, 15/15 hardened regression tests passed."
+    }
+  ],
+  "safety_invariants": {
+    "auto_publish": false,
+    "publishing_authority": 0,
+    "jev_mode": "shadow",
+    "production_d1_mutations": 0,
+    "cloudflare_deployments": 0
+  }
+}

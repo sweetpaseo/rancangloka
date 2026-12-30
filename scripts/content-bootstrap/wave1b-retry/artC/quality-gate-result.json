@@ -1,0 +1,748 @@
+{
+  "passed": true,
+  "topic": "Memilih Sistem Shading Luar untuk Rumah Tropis: Overhang, Louver, Awning, atau Secondary Facade?",
+  "source_evaluations": {},
+  "cleaned_sources": {},
+  "claim_evaluations": {},
+  "author_safe_claims": [
+    {
+      "claim_id": "CLM-002",
+      "statement": "Passive solar technologies use sunlight without active mechanical systems (as contrasted to active solar, which uses thermal collectors). Such technologies convert sunlight into usable heat (in water, air, and thermal mass), cause air-movement for ventilating, or future use, with little use of other energy sources. A common example is a solarium on the equator-side of a building. Passive cooling is the use of similar design principles to reduce summer cooling requirements. Some passive systems u",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_2"
+      ]
+    },
+    {
+      "claim_id": "CLM-004",
+      "statement": "The scientific basis for passive solar building design has been developed from a combination of climatology, thermodynamics (particularly heat transfer: conduction (heat), convection, and electromagnetic radiation), fluid mechanics/natural convection (passive movement of air and water without the use of electricity, fans or pumps), and human thermal comfort based on heat index, psychrometrics and enthalpy control for buildings to be inhabited by humans or animals, sunrooms, solariums, and greenh",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_4"
+      ]
+    },
+    {
+      "claim_id": "CLM-005",
+      "statement": "Passive solar building construction may not be difficult or expensive (using off-the-shelf existing materials and technology), but the scientific passive solar building design is a non-trivial engineering effort that requires significant study of previous counter-intuitive lessons learned, and time to enter, evaluate, and iteratively refine the simulation input and output. One of the most useful post-construction evaluation tools has been the use of thermography using digital thermal imaging cam",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_5"
+      ]
+    },
+    {
+      "claim_id": "CLM-011",
+      "statement": "The 47-degree difference in the altitude of the sun at solar noon between winter and summer forms the basis of passive solar design. This information is combined with local climatic data (degree day) heating and cooling requirements to determine at what time of the year solar gain will be beneficial for thermal comfort, and when it should be blocked with shading. By strategic placement of items such as glazing and shading devices, the percentage of solar gain entering a building can be controlle",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_11"
+      ]
+    },
+    {
+      "claim_id": "CLM-012",
+      "statement": "Personal thermal comfort is a function of personal health factors (medical, psychological, sociological and situational), ambient air temperature, mean radiant temperature, air movement (wind chill, turbulence) and relative humidity (affecting human evaporative cooling). Heat transfer in buildings occurs through convection, conduction, and thermal radiation through roof, walls, floor and windows.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_12"
+      ]
+    },
+    {
+      "claim_id": "CLM-014",
+      "statement": "The main source of heat transfer is radiant energy, and the primary source is the sun. Solar radiation occurs predominantly through the roof and windows (but also through walls). Thermal radiation moves from a warmer surface to a cooler one. Roofs receive the majority of the solar radiation delivered to a house. A cool roof, or green roof in addition to a radiant barrier can help prevent your attic from becoming hotter than the peak summer outdoor air temperature (see albedo, absorptivity, emiss",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_14"
+      ]
+    },
+    {
+      "claim_id": "CLM-020",
+      "statement": "Using the appropriate amount and type of insulation including radiant barriers and bulk insulation to minimise seasonal excessive heat gain or loss Using thermal mass to store excess solar energy during the winter day (which is then re-radiated during the night) The precise amount of equator-facing glass and thermal mass should be based on careful consideration of latitude, altitude, climatic conditions, and heating/cooling degree day requirements.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_20"
+      ]
+    },
+    {
+      "claim_id": "CLM-021",
+      "statement": "Factors that can degrade thermal performance: Deviation from ideal orientation and north–south/east/west aspect ratio Excessive glass area (\"over-glazing\") resulting in overheating (also resulting in glare and fading of soft furnishings) and heat loss when ambient air temperatures fall",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_21"
+      ]
+    },
+    {
+      "claim_id": "CLM-022",
+      "statement": "Installing glazing where solar gain during the day and thermal losses during the night cannot be controlled easily e.g. West-facing, angled glazing, skylights Thermal losses through non-insulated or unprotected glazing Lack of adequate shading during seasonal periods of high solar gain (especially on the West wall)",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_22"
+      ]
+    },
+    {
+      "claim_id": "CLM-023",
+      "statement": "Incorrect application of thermal mass to modulate daily temperature variations Open staircases leading to unequal distribution of warm air between upper and lower floors as warm air rises High building surface area to volume, e.g., too many corners",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_23"
+      ]
+    },
+    {
+      "claim_id": "CLM-030",
+      "statement": "In a direct-gain passive solar system, the indoor space acts as a solar collector, heat absorber, and distribution system. South-facing glass in the northern hemisphere(north-facing in the southern hemisphere) admits solar energy into the building interior where it directly heats (radiant energy absorption) or indirectly heats (through convection) thermal mass in the building such as concrete or masonry floors and walls. The floors and walls acting as thermal mass are incorporated as functional",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_30"
+      ]
+    },
+    {
+      "claim_id": "CLM-031",
+      "statement": "Typically, for about every 1 ft2 of south-facing glass, about 5 to 10 ft3 of thermal mass is required for thermal mass (1 m3 per 5 to 10 m2). When accounting for minimal-to-average wall and floor coverings and furniture, this typically equates to about 5 to 10 ft2 per ft2 (5 to 10 m2 per m2) of south-facing glass, depending upon whether the sunlight strikes the surface directly. The simplest rule of thumb is that thermal mass area should have an area of 5 to 10 times the surface area of the dire",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_31"
+      ]
+    },
+    {
+      "claim_id": "CLM-032",
+      "statement": "In an indirect-gain passive solar system, the thermal mass (concrete, masonry, or water) is located directly behind the south-facing glass and in front of the heated indoor space and so there is no direct heating. The position of the mass prevents sunlight from entering the indoor space and can also obstruct the view through the glass. There are two types of indirect gain systems: thermal storage wall systems and roof pond systems.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_32"
+      ]
+    },
+    {
+      "claim_id": "CLM-033",
+      "statement": "In a thermal storage wall system, often called a Trombe wall, a massive wall is located directly behind south-facing glass, which absorbs solar energy and releases it selectively towards the building interior at night. The wall can be constructed of cast-in-place concrete, brick, adobe, stone, or solid (or filled) concrete masonry units. Sunlight enters through the glass and is immediately absorbed at the surface of the mass wall and either stored or conducted through the material mass to the in",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_33"
+      ]
+    },
+    {
+      "claim_id": "CLM-035",
+      "statement": "A typical unvented thermal storage wall consists of a south facing masonry or concrete wall with a dark, heat-absorbing material on the exterior surface and faced with a single or double layer of glass. High transmission glass maximizes solar gains to the mass wall. The glass is placed from 3⁄4 to 6 in. (20 to 150 mm) from the wall to create a small airspace. Glass framing is typically metal (e.g., aluminum) because vinyl will soften and wood will become super dried at the 180 °F (82 °C) tempera",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_35"
+      ]
+    },
+    {
+      "claim_id": "CLM-036",
+      "statement": "The thickness of a thermal storage wall should be approximately 10 to 14 in (250 to 350 mm) for brick, 12 to 18 in (300 to 450 mm) for concrete, 8 to 12 in (200 to 300 mm) for earth/adobe, and at least 6 in (150 mm) for water. These thicknesses delay movement of heat such that indoor surface temperatures peak during late evening hours. Heat will take about 8 to 10 hours to reach the interior of the building (heat travels through a concrete wall at rate of about one inch per hour). A good thermal",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_36"
+      ]
+    },
+    {
+      "claim_id": "CLM-037",
+      "statement": "The main drawback of thermal storage walls is their heat loss to the outside. Double glass (glass or any of the plastics) is necessary for reducing heat loss in most climates. In mild climates, single glass is acceptable. A selective surface (high-absorbing/low-emitting surface) applied to the exterior surface of the thermal storage wall improves performance by reducing the amount of infrared energy radiated back through the glass; typically, it achieves a similar improvement in performance with",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_37"
+      ]
+    },
+    {
+      "claim_id": "CLM-038",
+      "statement": "A roof pond passive solar system, sometimes called a solar roof, uses water stored on the roof to temper hot and cold internal temperatures, usually in desert environments. It typically is constructed of containers holding 6 to 12 in (150 to 300 mm) of water on a flat roof. Water is stored in large plastic bags or fiberglass containers to maximize radiant emissions and minimize evaporation. It can be left unglazed or can be covered by glazing. Solar radiation heats the water, which acts as a the",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_38"
+      ]
+    },
+    {
+      "claim_id": "CLM-039",
+      "statement": "Kachadorian demonstrated that the drawbacks of thermal storage walls can be overcome by orienting the Trombe wall horizontally instead of vertically. If the thermal storage mass is constructed as a ventilated concrete slab floor instead of as a wall, it does not block sunlight from entering the home (the Trombe wall's most obvious disadvantage) but it can still be exposed to direct sunlight through double-glazed equator-facing windows, which can be further insulated by thermal shutters or shades",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_39"
+      ]
+    },
+    {
+      "claim_id": "CLM-040",
+      "statement": "In an isolated gain passive solar system, the components (e.g., collector and thermal storage) are isolated from the indoor area of the building. An attached sunspace, also sometimes called a solar room or solarium, is a type of isolated gain solar system with a glazed interior space or room that is part of or attached to a building but which can be completely closed off from the main occupied areas. It functions like an attached greenhouse that makes use of a combination of direct-gain and indi",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_40"
+      ]
+    },
+    {
+      "claim_id": "CLM-041",
+      "statement": "The temperature variations caused by the heat losses and gains can be moderated by thermal mass and low-emissivity windows. Thermal mass can include a masonry floor, a masonry wall bordering the house, or water containers. Distribution of heat to the building can be accomplished through ceiling and floor level vents, windows, doors, or fans. In a common design, thermal mass wall situated on the back of the sunspace adjacent to the living space will function like an indirect-gain thermal mass wal",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_41"
+      ]
+    },
+    {
+      "claim_id": "CLM-042",
+      "statement": "The internal surfaces of the thermal mass should be dark in color. Movable insulation (e.g., window coverings, shades, shutters) can be used help trap the warm air in the sunspace both after the sun has set and during cloudy weather. When closed during extremely hot days, window coverings can help keep the sunspace from overheating. To maximize comfort and efficiency, the non-glass sunspace walls, ceiling and foundation should be well insulated. The perimeter of the foundation wall or slab shoul",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_42"
+      ]
+    },
+    {
+      "claim_id": "CLM-043",
+      "statement": "Measures should be taken to reduce heat loss at night e.g. window coverings or movable window insulation.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_43"
+      ]
+    },
+    {
+      "claim_id": "CLM-044",
+      "statement": "The sun doesn't shine all the time. Heat storage, or thermal mass, keeps the building warm when the sun can't heat it. In diurnal solar houses, the storage is designed for one or a few days. The usual method is a custom-constructed thermal mass. This includes a Trombe wall, a ventilated concrete floor, a cistern, water wall or roof pond. It is also feasible to use the thermal mass of the earth itself, either as-is or by incorporation into the structure by banking or using rammed earth as a struc",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_44"
+      ]
+    },
+    {
+      "claim_id": "CLM-045",
+      "statement": "Thermal insulation or superinsulation (type, placement and amount) reduces unwanted leakage of heat. Some passive buildings are actually constructed of insulation.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_45"
+      ]
+    },
+    {
+      "claim_id": "CLM-046",
+      "statement": "The effectiveness of direct solar gain systems is significantly enhanced by insulative (e.g. double glazing), spectrally selective glazing (low-e), or movable window insulation (window quilts, bifold interior insulation shutters, shades, etc.). Generally, Equator-facing windows should not employ glazing coatings that inhibit solar gain. There is extensive use of super-insulated windows in the German Passive House standard. Selection of different spectrally selective window coating depends on the",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_46"
+      ]
+    },
+    {
+      "claim_id": "CLM-047",
+      "statement": "The requirement for vertical equator-facing glass is different from the other three sides of a building. Reflective window coatings and multiple panes of glass can reduce useful solar gain. However, direct-gain systems are more dependent on double or triple glazing or even quadruple glazing in higher geographic latitudes to reduce heat loss. Indirect-gain and isolated-gain configurations may still be able to function effectively with only single-pane glazing. Nevertheless, the optimal cost-effec",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_47"
+      ]
+    },
+    {
+      "claim_id": "CLM-048",
+      "statement": "Skylights admit harsh direct overhead sunlight and glare either horizontally (a flat roof) or pitched at the same angle as the roof slope. In some cases, horizontal skylights are used with reflectors to increase the intensity of solar radiation (and harsh glare), depending on the roof angle of incidence. When the winter sun is low on the horizon, most solar radiation reflects off of roof angled glass ( the angle of incidence is nearly parallel to roof-angled glass morning and afternoon ). When t",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_48"
+      ]
+    },
+    {
+      "claim_id": "CLM-049",
+      "statement": "You can partially reduce some of the unwanted roof-angled-glazing summer solar heat gain by installing a skylight in the shade of deciduous (leaf-shedding) trees, or by adding a movable insulated opaque window covering on the inside or outside of the skylight. This would eliminate the daylight benefit in the summer. If tree limbs hang over a roof, they will increase problems with leaves in rain gutters, possibly cause roof-damaging ice dams, shorten roof life, and provide an easier path for pest",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_49"
+      ]
+    },
+    {
+      "claim_id": "CLM-050",
+      "statement": "Infrared thermography color thermal imaging cameras (used in formal energy audits) can quickly document the negative thermal impact of roof-angled glass or a skylight on a cold winter night or hot summer day. The U.S. Department of Energy states: \"vertical glazing is the overall best option for sunspaces.\" Roof-angled glass and sidewall glass are not recommended for passive solar sunspaces. The U.S. DOE explains drawbacks to roof-angled glazing: Glass and plastic have little structural strength.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_50"
+      ]
+    },
+    {
+      "claim_id": "CLM-051",
+      "statement": "Another common problem with sloped glazing is its increased exposure to the weather. It is difficult to maintain a good seal on roof-angled glass in intense sunlight. Hail, sleet, snow, and wind may cause material failure. For occupant safety, regulatory agencies usually require sloped glass to be made of safety glass, laminated, or a combination thereof, which reduce solar gain potential. Most of the roof-angled glass on the Crowne Plaza Hotel Orlando Airport sunspace was destroyed in a single",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_51"
+      ]
+    },
+    {
+      "claim_id": "CLM-052",
+      "statement": "The amount of solar gain transmitted through glass is also affected by the angle of the incident solar radiation. Sunlight striking a single sheet of glass within 45 degrees of perpendicular is mostly transmitted (less than 10% is reflected), whereas for sunlight striking at 70 degrees from perpendicular over 20% of light is reflected, and above 70 degrees this percentage reflected rises sharply. All of these factors can be modeled more precisely with a photographic light meter and a heliodon or",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_52"
+      ]
+    },
+    {
+      "claim_id": "CLM-053",
+      "statement": "A design with too much equator-facing glass can result in excessive winter, spring, or fall day heating, uncomfortably bright living spaces at certain times of the year, and excessive heat transfer on winter nights and summer days. Although the sun is at the same altitude 6-weeks before and after the solstice, the heating and cooling requirements before and after the solstice are significantly different. Heat storage on the Earth's surface causes \"thermal lag.\" Variable cloud cover influences so",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_53"
+      ]
+    },
+    {
+      "claim_id": "CLM-054",
+      "statement": "Materials and colors can be chosen to reflect or absorb solar thermal energy. Using information on a color for electromagnetic radiation to determine its thermal radiation properties of reflection or absorption can assist the choices. In cold climates with short winter days direct-gain systems utilizing equator-facing windows may actually perform better when snow covers the ground, since reflected as well as direct sunlight will enter the house and be captured as heat.",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_54"
+      ]
+    },
+    {
+      "claim_id": "CLM-056",
+      "statement": "Passive solar lighting techniques enhance taking advantage of natural illumination for interiors, and so reduce reliance on artificial lighting systems. This can be achieved by careful building design, orientation, and placement of window sections to collect light. Other creative solutions involve the use of reflecting surfaces to admit daylight into the interior of a building. Window sections should be adequately sized, and to avoid over-illumination can be shielded with a Brise soleil, awnings",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_56"
+      ]
+    },
+    {
+      "claim_id": "CLM-057",
+      "statement": "Various methods can be employed to address this including but not limited to window coverings, insulated glazing and novel materials such as aerogel semi-transparent insulation, optical fiber embedded in walls or roof, or hybrid solar lighting at Oak Ridge National Laboratory. Reflecting elements, from active and passive daylighting collectors, such as light shelves, lighter wall and floor colors, mirrored wall sections, interior walls with upper glass panels, and clear or translucent glassed hi",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_57"
+      ]
+    },
+    {
+      "claim_id": "CLM-058",
+      "statement": "There are many ways to use solar thermal energy to heat water for domestic use. Different active-and-passive solar hot water technologies have different location-specific economic cost benefit analysis implications. Fundamental passive solar hot water heating involves no pumps or anything electrical. It is very cost effective in climates that do not have lengthy sub-freezing, or very-cloudy, weather conditions. Other active solar water heating technologies, etc. may be more appropriate for some",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_58"
+      ]
+    },
+    {
+      "claim_id": "CLM-059",
+      "statement": "There is growing momentum in Europe for the approach espoused by the Passive House Institute (Passivhaus-Institut) in Germany. Rather than relying solely on traditional passive solar design techniques, this approach seeks to make use of all passive sources of heat, minimises energy usage, and emphasises the need for high levels of insulation reinforced by meticulous attention to detail in order to address thermal bridging and cold air infiltration. Most of the buildings built to the passive hous",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_59"
+      ]
+    },
+    {
+      "claim_id": "CLM-060",
+      "statement": "With advances in ultra low U-value glazing a passive house-based (nearly) zero heating building is proposed to supersede the nearly-zero energy buildings in EU. The zero heating building reduces on the passive solar design and makes the building more opened to conventional architectural design. The annual specific heat demand for the zero-heating house should not exceed 3 kWh/m2a. Zero heating building is simpler to design and to operate. For example: there is no need for modulated sun shading i",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_60"
+      ]
+    },
+    {
+      "claim_id": "CLM-062",
+      "statement": "Many detached suburban houses can achieve reductions in heating expense without obvious changes to their appearance, comfort or usability. This is done using good siting and window positioning, small amounts of thermal mass, with good-but-conventional insulation, weatherization, and an occasional supplementary heat source, such as a central radiator connected to a (solar) water heater. Sunrays may fall on a wall during the daytime and raise the temperature of its thermal mass. This will then rad",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_62"
+      ]
+    },
+    {
+      "claim_id": "CLM-067",
+      "statement": "Abo Akademi University, Thermal and Flow Engineering Laboratory Academic Conferences Ltd ACCM-7 Organizing Committee",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791297023100_3_67"
+      ]
+    },
+    {
+      "claim_id": "CLM-273",
+      "statement": "LTH Profile Area: Circular Building Sector LULEA UNIVERSITY OF TECHNOLOGY M:CON",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791297023100_3_273"
+      ]
+    },
+    {
+      "claim_id": "CLM-296",
+      "statement": "North American Die Casting Association (NADCA) North American Membrane Society (NAMS) North American Thermal Analysis Society (NATAS)",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791297023100_3_296"
+      ]
+    },
+    {
+      "claim_id": "CLM-328",
+      "statement": "SGCC 2012 Shanghai Jiao Tong University Press Silesian University of Technology, Department of Thermal Engineering",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791297023100_3_328"
+      ]
+    },
+    {
+      "claim_id": "CLM-399",
+      "statement": "35th IGC Organizing Committee Abo Akademi University, Thermal and Flow Engineering Laboratory Academic Conferences Ltd",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791297023100_3_399"
+      ]
+    },
+    {
+      "claim_id": "CLM-607",
+      "statement": "Loughborough University of Technology LTH Profile Area: Circular Building Sector LULEA UNIVERSITY OF TECHNOLOGY",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791297023100_3_607"
+      ]
+    },
+    {
+      "claim_id": "CLM-632",
+      "statement": "North American Thermal Analysis Society (NATAS) North Central Weed Science Society (NCWSS) North-West University",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791297023100_3_632"
+      ]
+    },
+    {
+      "claim_id": "CLM-664",
+      "statement": "Silesian University of Technology, Department of Thermal Engineering Silicon Saxony e.V. Simulation Interoperability Standards Organization (SISO)",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791297023100_3_664"
+      ]
+    },
+    {
+      "claim_id": "CLM-735",
+      "statement": "Paper Research on Environmental Performance-driven Facade Solar-Shading Optimization: A Case Study of the Office Building in Chengdu -->",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791297023100_3_735"
+      ]
+    },
+    {
+      "claim_id": "CLM-736",
+      "statement": "Aussino Academic Publishing House (AAPH) Research on Environmental Performance-driven Facade Solar-Shading Optimization: A Case Study of the Office Building in Chengdu",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_HTTP_cand_cr_1791297023100_3_736"
+      ]
+    },
+    {
+      "claim_id": "CLM-750",
+      "statement": "Solar gain (also known as solar heat gain or passive solar gain) is the increase in thermal energy of a space, object or structure as it absorbs incident solar radiation. The amount of solar gain a space experiences is a function of the total incident solar irradiance and of the ability of any intervening material to transmit or resist the radiation. Objects struck by sunlight absorb its visible and short-wave infrared components, increase in temperature, and then re-radiate that heat at longer",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_SOLAR_GAIN_750"
+      ]
+    },
+    {
+      "claim_id": "CLM-767",
+      "statement": "Passive solar heating is a design strategy that attempts to maximize the amount of solar gain in a building when additional heating is desired. It differs from active solar heating which uses exterior water tanks with pumps to absorb solar energy because passive solar systems do not require energy for pumping and store heat directly in structures and finishes of occupied space. In direct solar gain systems, the composition and coating of the building glazing can also be manipulated to increase t",
+      "support_level": "VERIFIED",
+      "applicability": "UNIVERSAL_PHYSICS",
+      "allowed_for_authoring": true,
+      "evidence_passage_ids": [
+        "psg_SRC_OPEN_WIKI_SOLAR_GAIN_767"
+      ]
+    }
+  ],
+  "research_coverage": {
+    "evaluations": [
+      {
+        "question_id": "RQ-01",
+        "category": "PLAUSIBLE_CAUSES",
+        "question_text": "Apa mekanisme fisik, termal, atau struktural yang memicu masalah fisik pada elemen bangunan?",
+        "supporting_claim_ids": [
+          "CLM-002",
+          "CLM-004",
+          "CLM-012",
+          "CLM-014",
+          "CLM-030",
+          "CLM-036",
+          "CLM-038",
+          "CLM-048",
+          "CLM-049",
+          "CLM-051",
+          "CLM-052",
+          "CLM-053",
+          "CLM-054",
+          "CLM-059",
+          "CLM-750"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_2",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_4",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_12",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_14",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_30",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_36",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_38",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_48",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_49",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_51",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_52",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_53",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_54",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_59",
+          "psg_SRC_OPEN_WIKI_SOLAR_GAIN_750"
+        ],
+        "supporting_source_ids": [
+          "SRC-OPEN-WIKI-PASSIVE_SOLAR_BUILDING_DESIGN",
+          "SRC-OPEN-WIKI-SOLAR_GAIN"
+        ],
+        "support_result": "STRONGLY_COVERED",
+        "semantic_answer_reason": "SUPPORTED: Bukti memuat konsep subjek [solar, building] dan konsep kategori [cause, causes].",
+        "authority_sufficient": true
+      },
+      {
+        "question_id": "RQ-02",
+        "category": "DIFFERENTIAL_DIAGNOSIS",
+        "question_text": "Bagaimana cara membedakan berbagai kemungkinan penyebab atau jalur timbulnya masalah fisik di lapangan?",
+        "supporting_claim_ids": [
+          "CLM-011"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_11"
+        ],
+        "supporting_source_ids": [
+          "SRC-OPEN-WIKI-PASSIVE_SOLAR_BUILDING_DESIGN"
+        ],
+        "support_result": "ADEQUATELY_COVERED",
+        "semantic_answer_reason": "PARTIAL: Terdapat keterkaitan konsep parsial [shading, solar, building].",
+        "authority_sufficient": true
+      },
+      {
+        "question_id": "RQ-03",
+        "category": "INTERVENTION_MAPPING",
+        "question_text": "Bagaimana efektivitas Overhang, Louver, Awning, atau Secondary Facade dalam menyelesaikan masing-masing akar penyebab yang teridentifikasi?",
+        "supporting_claim_ids": [
+          "CLM-002",
+          "CLM-011",
+          "CLM-014",
+          "CLM-020",
+          "CLM-022",
+          "CLM-032",
+          "CLM-037",
+          "CLM-042",
+          "CLM-046",
+          "CLM-047",
+          "CLM-048",
+          "CLM-049",
+          "CLM-051",
+          "CLM-053",
+          "CLM-054",
+          "CLM-056",
+          "CLM-057",
+          "CLM-059",
+          "CLM-060",
+          "CLM-062",
+          "CLM-735",
+          "CLM-736",
+          "CLM-767"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_2",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_11",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_14",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_20",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_22",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_32",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_37",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_42",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_46",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_47",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_48",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_49",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_51",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_53",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_54",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_56",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_57",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_59",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_60",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_62",
+          "psg_SRC_HTTP_cand_cr_1791297023100_3_735",
+          "psg_SRC_HTTP_cand_cr_1791297023100_3_736",
+          "psg_SRC_OPEN_WIKI_SOLAR_GAIN_767"
+        ],
+        "supporting_source_ids": [
+          "SRC-OPEN-WIKI-PASSIVE_SOLAR_BUILDING_DESIGN",
+          "SRC-HTTP-cand_cr_1791297023100_3",
+          "SRC-OPEN-WIKI-SOLAR_GAIN"
+        ],
+        "support_result": "STRONGLY_COVERED",
+        "semantic_answer_reason": "PARTIAL: Terdapat keterkaitan konsep parsial [solar, building, reduces].",
+        "authority_sufficient": true
+      },
+      {
+        "question_id": "RQ-04",
+        "category": "LIMITATIONS_AND_FALSE_FIXES",
+        "question_text": "Apa keterbatasan material, batasan fisik, atau kekeliruan umum (solusi semu) saat menangani masalah fisik?",
+        "supporting_claim_ids": [
+          "CLM-037",
+          "CLM-041",
+          "CLM-047",
+          "CLM-051"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_37",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_41",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_47",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_51"
+        ],
+        "supporting_source_ids": [
+          "SRC-OPEN-WIKI-PASSIVE_SOLAR_BUILDING_DESIGN"
+        ],
+        "support_result": "STRONGLY_COVERED",
+        "semantic_answer_reason": "SUPPORTED: Bukti memuat konsep subjek [exterior] dan konsep kategori [drawback, heat loss].",
+        "authority_sufficient": true
+      },
+      {
+        "question_id": "RQ-05",
+        "category": "ESCALATION_CONDITIONS",
+        "question_text": "Kondisi atau tanda lapangan apa yang memerlukan pembongkaran, perbaikan sumber struktural, atau inspeksi ahli?",
+        "supporting_claim_ids": [
+          "CLM-057"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_57"
+        ],
+        "supporting_source_ids": [
+          "SRC-OPEN-WIKI-PASSIVE_SOLAR_BUILDING_DESIGN"
+        ],
+        "support_result": "ADEQUATELY_COVERED",
+        "semantic_answer_reason": "PARTIAL: Terdapat keterkaitan konsep parsial [solar, ridge].",
+        "authority_sufficient": true
+      },
+      {
+        "question_id": "RQ-06",
+        "category": "EMPIRICAL_RECOMMENDATION_SUPPORT",
+        "question_text": "Bukti empiris, pengujian standar, atau prinsip sains bangunan apa yang mendasari urutan prioritas rekomendasi?",
+        "supporting_claim_ids": [
+          "CLM-046",
+          "CLM-059",
+          "CLM-060"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_46",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_59",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_60"
+        ],
+        "supporting_source_ids": [
+          "SRC-OPEN-WIKI-PASSIVE_SOLAR_BUILDING_DESIGN"
+        ],
+        "support_result": "STRONGLY_COVERED",
+        "semantic_answer_reason": "SUPPORTED: Bukti memuat konsep subjek [solar] dan konsep kategori [standard, standards].",
+        "authority_sufficient": true
+      }
+    ],
+    "all_categories_adequate": true,
+    "missing_categories": []
+  },
+  "production_gate": {
+    "passed": true,
+    "gate_status": "PASS",
+    "uncovered_categories": [],
+    "insufficient_authority_categories": [],
+    "reason": "Seluruh 6 kategori pertanyaan riset kanonikal tercakup dengan bukti author-safe dan otoritas memadai."
+  },
+  "diversity_metrics": {
+    "retrieved_source_count": 5,
+    "independent_domain_count": 4,
+    "relevant_source_count": 3,
+    "authoritative_relevant_source_count": 2,
+    "independent_relevant_evidence_stream_count": 2,
+    "relevant_source_role_count": 2,
+    "topic_concentration_risk": "HIGH",
+    "unique_publishers": [
+      "Wikimedia Foundation",
+      "Aussino Academic Publishing House",
+      "Wolfram Research, Inc.",
+      "IOP Publishing"
+    ],
+    "unique_relevant_publishers": [
+      "Wikimedia Foundation",
+      "Aussino Academic Publishing House"
+    ]
+  }
+}

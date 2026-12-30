@@ -1,0 +1,2427 @@
+{
+  "taskId": "task_smoke_test_shading_01",
+  "topic": "Memilih Sistem Shading Luar untuk Rumah Tropis: Overhang, Louver, Awning, atau Secondary Facade?",
+  "model": "gpt-5.6-luna",
+  "provider": "sumopod",
+  "durationMs": 28396,
+  "rawWordCount": 1551,
+  "nadiaWordCount": 1551,
+  "jobStatus": "BLOCKED",
+  "finalDecision": "EVIDENCE_GROUNDING_REVIEW_REQUIRED",
+  "humanStopGateStatus": "OPERATOR_INTERVENTION_REQUIRED",
+  "publicationStatus": "DRAFT",
+  "tokenUsage": {
+    "promptTokens": 8781,
+    "completionTokens": 3625,
+    "totalTokens": 12406
+  },
+  "rinaScore": 100,
+  "rinaDecision": "HUMAN_WRITING_PASS",
+  "rinaIssues": [],
+  "traceEvents": [
+    {
+      "event_id": "evt_ed_1792697657756_2v8p",
+      "type": "EDITORIAL_JOB_STARTED",
+      "timestamp": "2026-10-22T19:34:17.756Z",
+      "task_id": "task_smoke_test_shading_01",
+      "staff_id": "operator",
+      "summary": "Operator Chief Editor Reviewer memulai tugas penulisan editorial 'Memilih Sistem Shading Luar untuk Rumah Tropis: Overhang, Louver, Awning, atau Secondary Facade?'.",
+      "metadata": {
+        "authorizedBy": "Chief Editor Reviewer"
+      }
+    },
+    {
+      "event_id": "evt_ed_1792697658124_uryo",
+      "type": "EDITORIAL_PLAN_COMPILED",
+      "timestamp": "2026-10-22T19:34:18.124Z",
+      "task_id": "task_smoke_test_shading_01",
+      "staff_id": "editorial_planner",
+      "summary": "Editorial Planner menyusun brief terfokus-pembaca (6 bab, tipe: BUILDING_GUIDE).",
+      "metadata": {
+        "articleFamily": "BUILDING_GUIDE",
+        "sectionsCount": 6,
+        "verifiedEvidenceCount": 52,
+        "practicalGuidelinesCount": 3,
+        "optionalExamplesCount": 2
+      }
+    },
+    {
+      "event_id": "evt_ed_1792697658124_cmd7",
+      "type": "JOKO_PROMPT_BUILT",
+      "timestamp": "2026-10-22T19:34:18.124Z",
+      "task_id": "task_smoke_test_shading_01",
+      "staff_id": "content_writer_primary",
+      "summary": "Prompt Joko berhasil dikompilasi (Percobaan 1, 52 klaim aman, intensi EXPLANATORY).",
+      "metadata": {
+        "attempt": 1,
+        "hasRevisionContext": false,
+        "safeClaimsCount": 52
+      }
+    },
+    {
+      "event_id": "evt_ed_1792697658127_i0sw",
+      "type": "JOKO_LLM_REQUEST_STARTED",
+      "timestamp": "2026-10-22T19:34:18.127Z",
+      "task_id": "task_smoke_test_shading_01",
+      "staff_id": "content_writer_primary",
+      "summary": "Joko mengirimkan permintaan pembuatan draf ke provider sumopod (model: gpt-5.6-luna).",
+      "metadata": {
+        "attempt": 1,
+        "provider": "sumopod",
+        "model": "gpt-5.6-luna"
+      }
+    },
+    {
+      "event_id": "evt_ed_1792697680787_5vcy",
+      "type": "JOKO_LLM_RESPONSE_RECEIVED",
+      "timestamp": "2026-10-22T19:34:40.787Z",
+      "task_id": "task_smoke_test_shading_01",
+      "staff_id": "content_writer_primary",
+      "summary": "Joko menerima respons dari sumopod dalam 22660ms.",
+      "metadata": {
+        "attempt": 1,
+        "latencyMs": 22660,
+        "tokens": 12406
+      }
+    },
+    {
+      "event_id": "evt_ed_1792697680787_podd",
+      "type": "JOKO_DRAFT_CREATED",
+      "timestamp": "2026-10-22T19:34:40.787Z",
+      "task_id": "task_smoke_test_shading_01",
+      "staff_id": "content_writer_primary",
+      "summary": "Draf naskah Joko berhasil diproduksi (11242 karakter).",
+      "metadata": {
+        "attempt": 1,
+        "draftLength": 11242,
+        "declaredClaims": 10
+      }
+    },
+    {
+      "event_id": "evt_ed_1792697683631_ft41",
+      "type": "ASSERTION_RECONCILIATION_COMPLETED",
+      "timestamp": "2026-10-22T19:34:43.631Z",
+      "task_id": "task_smoke_test_shading_01",
+      "staff_id": "content_writer_primary",
+      "summary": "Rekonsiliasi asersi selesai: 87 asersi dianalisis (38 fakta terverifikasi, 27 panduan praktis, 11 contoh desain, 0 interpretasi redaksi, 7 belum terselesaikan).",
+      "metadata": {
+        "attempt": 1,
+        "metrics": {
+          "total_article_spans": 87,
+          "substantive_assertion_count": 83,
+          "evidence_backed_count": 38,
+          "editorial_inference_count": 0,
+          "non_claim_prose_count": 4,
+          "practical_guidance_count": 27,
+          "optional_design_example_count": 11,
+          "joko_declared_mapping_count": 3,
+          "auto_reconciled_mapping_count": 73,
+          "semantic_verifier_mapping_count": 35,
+          "unresolved_assertion_count": 7,
+          "not_entailed_count": 4,
+          "uncertain_count": 8
+        },
+        "repairedClaimUsages": 47,
+        "unresolvedCount": 7,
+        "taxonomyBreakdown": {
+          "verifiedFacts": 38,
+          "practicalGuidance": 27,
+          "optionalDesignExamples": 11,
+          "editorialInterpretations": 0,
+          "nonClaimProse": 4,
+          "unsupportedClaims": 7
+        }
+      }
+    },
+    {
+      "event_id": "evt_ed_1792697685310_62rz",
+      "type": "GROUNDING_AUDIT_COMPLETED",
+      "timestamp": "2026-10-22T19:34:45.310Z",
+      "task_id": "task_smoke_test_shading_01",
+      "staff_id": "content_writer_primary",
+      "summary": "Audit ketercakupan klaim selesai: Status [GROUNDING_REVIEW_REQUIRED], Valid: false (50/50 klaim valid).",
+      "metadata": {
+        "attempt": 1,
+        "status": "GROUNDING_REVIEW_REQUIRED",
+        "validClaimsCount": 50,
+        "declaredClaimsCount": 50,
+        "unrecognizedClaimIds": [],
+        "unsupportedCandidates": [],
+        "errors": [
+          "ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Untuk rumah tropis, keputusan yang baik biasanya bukan memilih satu sistem untuk seluruh f...\"",
+          "ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Sistem ini tidak membutuhkan motor, rel, atau pengoperasian harian....\"",
+          "ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Jika jendela di baliknya juga perlu dibuka, sisakan ruang yang cukup agar tangan, alat pem...\"",
+          "ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Peneduh yang cepat dipasang tetap membutuhkan pemeriksaan berkala terhadap noda, retak, ke...\"",
+          "ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Secondary facade tidak boleh dipasang hanya karena tampilannya menarik....\"",
+          "ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Jika pemilik rumah tidak dapat menjangkaunya tanpa alat khusus, biaya dan risiko perawatan...\"",
+          "ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Pilihan tersebut boleh berbeda antara fasad depan, samping, dan belakang; selama keputusan...\""
+        ]
+      }
+    },
+    {
+      "event_id": "evt_ed_1792697685310_4u23",
+      "type": "GROUNDING_VIOLATION_HALT",
+      "timestamp": "2026-10-22T19:34:45.310Z",
+      "task_id": "task_smoke_test_shading_01",
+      "staff_id": "editorial_qa_primary",
+      "summary": "Pelanggaran ketercakupan bukti terdeteksi (ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Untuk rumah tropis, keputusan yang baik biasanya bukan memilih satu sistem untuk seluruh f...\"; ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Sistem ini tidak membutuhkan motor, rel, atau pengoperasian harian....\"; ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Jika jendela di baliknya juga perlu dibuka, sisakan ruang yang cukup agar tangan, alat pem...\"; ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Peneduh yang cepat dipasang tetap membutuhkan pemeriksaan berkala terhadap noda, retak, ke...\"; ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Secondary facade tidak boleh dipasang hanya karena tampilannya menarik....\"; ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Jika pemilik rumah tidak dapat menjangkaunya tanpa alat khusus, biaya dan risiko perawatan...\"; ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Pilihan tersebut boleh berbeda antara fasad depan, samping, dan belakang; selama keputusan...\"). Naskah dihentikan untuk review operator.",
+      "metadata": {
+        "errors": [
+          "ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Untuk rumah tropis, keputusan yang baik biasanya bukan memilih satu sistem untuk seluruh f...\"",
+          "ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Sistem ini tidak membutuhkan motor, rel, atau pengoperasian harian....\"",
+          "ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Jika jendela di baliknya juga perlu dibuka, sisakan ruang yang cukup agar tangan, alat pem...\"",
+          "ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Peneduh yang cepat dipasang tetap membutuhkan pemeriksaan berkala terhadap noda, retak, ke...\"",
+          "ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Secondary facade tidak boleh dipasang hanya karena tampilannya menarik....\"",
+          "ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Jika pemilik rumah tidak dapat menjangkaunya tanpa alat khusus, biaya dan risiko perawatan...\"",
+          "ARTICLE_ASSERTION_UNACCOUNTED: Kalimat asersi deklaratif substansial di naskah belum tercakup dalam claim_usage atau bukti: \"Pilihan tersebut boleh berbeda antara fasad depan, samping, dan belakang; selama keputusan...\""
+        ],
+        "status": "GROUNDING_REVIEW_REQUIRED"
+      }
+    },
+    {
+      "event_id": "evt_ed_1792697686148_w8ca",
+      "type": "HUMAN_REVIEW_REQUIRED",
+      "timestamp": "2026-10-22T19:34:46.148Z",
+      "task_id": "task_smoke_test_shading_01",
+      "staff_id": "mission_control_guard",
+      "summary": "Naskah berhenti aman pada status DRAFT untuk peninjauan manusia sebelum publikasi.",
+      "metadata": {
+        "finalDecision": "EVIDENCE_GROUNDING_REVIEW_REQUIRED",
+        "autoPublish": "OFF"
+      }
+    }
+  ],
+  "brief": {
+    "brief_id": "brief_1792697657753_ftdb9",
+    "topic": "Memilih Sistem Shading Luar untuk Rumah Tropis: Overhang, Louver, Awning, atau Secondary Facade?",
+    "requested_title": "Memilih Sistem Shading Luar untuk Rumah Tropis: Overhang, Louver, Awning, atau Secondary Facade?",
+    "article_family": "BUILDING_GUIDE",
+    "search_intent": "Pemilik rumah mencari solusi praktis dan diagnosis fisik yang dapat diandalkan untuk masalah hunian mereka.",
+    "editorial_angle": "Pendekatan konsultan bangunan yang mendiagnosis penyebab mendasar sebelum memutuskan tindakan perbaikan.",
+    "tone_guidance": "Suara konsultan bangunan dan arsitektur Indonesia yang dewasa, santai, jernih, dan bersahaja (\"Dewasa dan santai\"). Pastikan alur baca mengalir mulus dengan setiap subbab LANGSUNG MENJAWAB JUDULNYA di kalimat pertama (\"flow baca lebih enak nyambung ke title atau heading yang sedang dibahas\"). Hindari drama retoris, hindari dilema buatan yang dibuat-buat, dan gunakan bahasa Indonesia sehari-hari yang santun (tidak, sudah, ingin, seperti).",
+    "outline": [
+      {
+        "heading": "Mengapa Shading Luar Lebih Efektif Menangkal Panas Tropis",
+        "objective": "Menjelaskan mekanisme fisika dasar mengapa peneduh eksterior jauh lebih unggul daripada tirai dalam ruangan.",
+        "key_points": [
+          "Langsung jawab di kalimat pertama: peneduh luar menghentikan radiasi panas matahari sebelum menyentuh kaca jendela dan menembus ke dalam rumah.",
+          "Bahas kelemahan gorden/tirai dalam ruangan yang hanya menahan silau namun panasnya sudah terlanjur terperangkap di dalam ruangan.",
+          "Kaitkan dengan penghematan beban pendinginan AC dan kenyamanan alami penghuni."
+        ]
+      },
+      {
+        "heading": "Overhang dan Tritisan Atap: Perlindungan Pasif Paling Bersahaja",
+        "objective": "Membahas kelebihan dan keterbatasan tritisan lebar sebagai peneduh pasif alami.",
+        "key_points": [
+          "Bahas keunggulan tritisan atap: tanpa mekanik, melindungi dari panas dan tempias hujan sekaligus.",
+          "Jelaskan dimensi ideal untuk iklim Indonesia (lebar teritisan 80–120 cm).",
+          "Sebutkan keterbatasan pada rumah perkotaan dengan garis sempadan bangunan sempit."
+        ]
+      },
+      {
+        "heading": "Louver dan Kisi-kisi: Menghalau Silau Tanpa Menutup Aliran Angin",
+        "objective": "Menguraikan fleksibilitas bilah kisi-kisi dan orientasi hadap bukaan.",
+        "key_points": [
+          "Jelaskan cara kerja louver: menghalau sudut jatuh sinar matahari langsung namun tetap meloloskan ventilasi udara alami.",
+          "Bahas orientasi: louver horizontal cocok untuk bukaan hadap utara/selatan, sedangkan louver vertikal lebih efektif untuk matahari rendah hadap timur/barat.",
+          "Sebutkan pilihan material bilah (aluminium, kayu komposit, atau beton aerasi)."
+        ]
+      },
+      {
+        "heading": "Awning dan Kanopi: Solusi Tambahan yang Cepat dan Fleksibel",
+        "objective": "Membahas kanopi kain/polycarbonate untuk bukaan yang membutuhkan perlindungan instan.",
+        "key_points": [
+          "Bahas kepraktisan pemasangan awning lipat atau kanopi gantung pada rumah yang sudah dihuni.",
+          "Jelaskan titik kritis: sudut kemiringan agar air hujan dan debu tidak mengendap di permukaan kain/atap.",
+          "Bahas ketahanan material terhadap paparan terik dan jamur lumut tropis."
+        ]
+      },
+      {
+        "heading": "Secondary Facade: Tameng Ganda untuk Dinding Hadap Panas Sore",
+        "objective": "Membahas aplikasi fasad lapis kedua pada dinding atau bukaan yang terkena matahari barat.",
+        "key_points": [
+          "Bahas konsep rongga udara (air cavity) di antara dinding utama dan fasad luar yang membuang panas lewat efek cerobong alami.",
+          "Jelaskan aplikasi realistis (bata roster, expanded metal mesh, atau kisi kayu).",
+          "Ingatkan akses perawatan di balik kisi-kisi agar tidak menjadi sarang debu atau sarang burung."
+        ]
+      },
+      {
+        "heading": "Panduan Memilih yang Paling Masuk Akal untuk Rumah Anda",
+        "objective": "Menyajikan skenario konkret pemilihan berbasis bukaan, anggaran, dan kemudahan perawatan.",
+        "key_points": [
+          "Buat ringkasan perbandingan: kapan memilih overhang, louver, awning, atau secondary skin.",
+          "Tutup dengan pesan kehangatan konsultan RancangLoka: pilihan terbaik adalah yang sesuai orientasi matahari dan mudah dirawat oleh pemilik rumah."
+        ]
+      }
+    ],
+    "verified_evidence": [
+      {
+        "claim_id": "CLM-002",
+        "fact": "Passive solar technologies use sunlight without active mechanical systems (as contrasted to active solar, which uses thermal collectors). Such technologies convert sunlight into usable heat (in water, air, and thermal mass), cause air-movement for ventilating, or future use, with little use of other energy sources. A common example is a solarium on the equator-side of a building. Passive cooling is the use of similar design principles to reduce summer cooling requirements. Some passive systems u",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-004",
+        "fact": "The scientific basis for passive solar building design has been developed from a combination of climatology, thermodynamics (particularly heat transfer: conduction (heat), convection, and electromagnetic radiation), fluid mechanics/natural convection (passive movement of air and water without the use of electricity, fans or pumps), and human thermal comfort based on heat index, psychrometrics and enthalpy control for buildings to be inhabited by humans or animals, sunrooms, solariums, and greenh",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-005",
+        "fact": "Passive solar building construction may not be difficult or expensive (using off-the-shelf existing materials and technology), but the scientific passive solar building design is a non-trivial engineering effort that requires significant study of previous counter-intuitive lessons learned, and time to enter, evaluate, and iteratively refine the simulation input and output. One of the most useful post-construction evaluation tools has been the use of thermography using digital thermal imaging cam",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-011",
+        "fact": "The 47-degree difference in the altitude of the sun at solar noon between winter and summer forms the basis of passive solar design. This information is combined with local climatic data (degree day) heating and cooling requirements to determine at what time of the year solar gain will be beneficial for thermal comfort, and when it should be blocked with shading. By strategic placement of items such as glazing and shading devices, the percentage of solar gain entering a building can be controlle",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-012",
+        "fact": "Personal thermal comfort is a function of personal health factors (medical, psychological, sociological and situational), ambient air temperature, mean radiant temperature, air movement (wind chill, turbulence) and relative humidity (affecting human evaporative cooling). Heat transfer in buildings occurs through convection, conduction, and thermal radiation through roof, walls, floor and windows.",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-014",
+        "fact": "The main source of heat transfer is radiant energy, and the primary source is the sun. Solar radiation occurs predominantly through the roof and windows (but also through walls). Thermal radiation moves from a warmer surface to a cooler one. Roofs receive the majority of the solar radiation delivered to a house. A cool roof, or green roof in addition to a radiant barrier can help prevent your attic from becoming hotter than the peak summer outdoor air temperature (see albedo, absorptivity, emiss",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-020",
+        "fact": "Using the appropriate amount and type of insulation including radiant barriers and bulk insulation to minimise seasonal excessive heat gain or loss Using thermal mass to store excess solar energy during the winter day (which is then re-radiated during the night) The precise amount of equator-facing glass and thermal mass should be based on careful consideration of latitude, altitude, climatic conditions, and heating/cooling degree day requirements.",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-021",
+        "fact": "Factors that can degrade thermal performance: Deviation from ideal orientation and north–south/east/west aspect ratio Excessive glass area (\"over-glazing\") resulting in overheating (also resulting in glare and fading of soft furnishings) and heat loss when ambient air temperatures fall",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-022",
+        "fact": "Installing glazing where solar gain during the day and thermal losses during the night cannot be controlled easily e.g. West-facing, angled glazing, skylights Thermal losses through non-insulated or unprotected glazing Lack of adequate shading during seasonal periods of high solar gain (especially on the West wall)",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-023",
+        "fact": "Incorrect application of thermal mass to modulate daily temperature variations Open staircases leading to unequal distribution of warm air between upper and lower floors as warm air rises High building surface area to volume, e.g., too many corners",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-030",
+        "fact": "In a direct-gain passive solar system, the indoor space acts as a solar collector, heat absorber, and distribution system. South-facing glass in the northern hemisphere(north-facing in the southern hemisphere) admits solar energy into the building interior where it directly heats (radiant energy absorption) or indirectly heats (through convection) thermal mass in the building such as concrete or masonry floors and walls. The floors and walls acting as thermal mass are incorporated as functional",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-031",
+        "fact": "Typically, for about every 1 ft2 of south-facing glass, about 5 to 10 ft3 of thermal mass is required for thermal mass (1 m3 per 5 to 10 m2). When accounting for minimal-to-average wall and floor coverings and furniture, this typically equates to about 5 to 10 ft2 per ft2 (5 to 10 m2 per m2) of south-facing glass, depending upon whether the sunlight strikes the surface directly. The simplest rule of thumb is that thermal mass area should have an area of 5 to 10 times the surface area of the dire",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-032",
+        "fact": "In an indirect-gain passive solar system, the thermal mass (concrete, masonry, or water) is located directly behind the south-facing glass and in front of the heated indoor space and so there is no direct heating. The position of the mass prevents sunlight from entering the indoor space and can also obstruct the view through the glass. There are two types of indirect gain systems: thermal storage wall systems and roof pond systems.",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-033",
+        "fact": "In a thermal storage wall system, often called a Trombe wall, a massive wall is located directly behind south-facing glass, which absorbs solar energy and releases it selectively towards the building interior at night. The wall can be constructed of cast-in-place concrete, brick, adobe, stone, or solid (or filled) concrete masonry units. Sunlight enters through the glass and is immediately absorbed at the surface of the mass wall and either stored or conducted through the material mass to the in",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-035",
+        "fact": "A typical unvented thermal storage wall consists of a south facing masonry or concrete wall with a dark, heat-absorbing material on the exterior surface and faced with a single or double layer of glass. High transmission glass maximizes solar gains to the mass wall. The glass is placed from 3⁄4 to 6 in. (20 to 150 mm) from the wall to create a small airspace. Glass framing is typically metal (e.g., aluminum) because vinyl will soften and wood will become super dried at the 180 °F (82 °C) tempera",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-036",
+        "fact": "The thickness of a thermal storage wall should be approximately 10 to 14 in (250 to 350 mm) for brick, 12 to 18 in (300 to 450 mm) for concrete, 8 to 12 in (200 to 300 mm) for earth/adobe, and at least 6 in (150 mm) for water. These thicknesses delay movement of heat such that indoor surface temperatures peak during late evening hours. Heat will take about 8 to 10 hours to reach the interior of the building (heat travels through a concrete wall at rate of about one inch per hour). A good thermal",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-037",
+        "fact": "The main drawback of thermal storage walls is their heat loss to the outside. Double glass (glass or any of the plastics) is necessary for reducing heat loss in most climates. In mild climates, single glass is acceptable. A selective surface (high-absorbing/low-emitting surface) applied to the exterior surface of the thermal storage wall improves performance by reducing the amount of infrared energy radiated back through the glass; typically, it achieves a similar improvement in performance with",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-038",
+        "fact": "A roof pond passive solar system, sometimes called a solar roof, uses water stored on the roof to temper hot and cold internal temperatures, usually in desert environments. It typically is constructed of containers holding 6 to 12 in (150 to 300 mm) of water on a flat roof. Water is stored in large plastic bags or fiberglass containers to maximize radiant emissions and minimize evaporation. It can be left unglazed or can be covered by glazing. Solar radiation heats the water, which acts as a the",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-039",
+        "fact": "Kachadorian demonstrated that the drawbacks of thermal storage walls can be overcome by orienting the Trombe wall horizontally instead of vertically. If the thermal storage mass is constructed as a ventilated concrete slab floor instead of as a wall, it does not block sunlight from entering the home (the Trombe wall's most obvious disadvantage) but it can still be exposed to direct sunlight through double-glazed equator-facing windows, which can be further insulated by thermal shutters or shades",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-040",
+        "fact": "In an isolated gain passive solar system, the components (e.g., collector and thermal storage) are isolated from the indoor area of the building. An attached sunspace, also sometimes called a solar room or solarium, is a type of isolated gain solar system with a glazed interior space or room that is part of or attached to a building but which can be completely closed off from the main occupied areas. It functions like an attached greenhouse that makes use of a combination of direct-gain and indi",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-041",
+        "fact": "The temperature variations caused by the heat losses and gains can be moderated by thermal mass and low-emissivity windows. Thermal mass can include a masonry floor, a masonry wall bordering the house, or water containers. Distribution of heat to the building can be accomplished through ceiling and floor level vents, windows, doors, or fans. In a common design, thermal mass wall situated on the back of the sunspace adjacent to the living space will function like an indirect-gain thermal mass wal",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-042",
+        "fact": "The internal surfaces of the thermal mass should be dark in color. Movable insulation (e.g., window coverings, shades, shutters) can be used help trap the warm air in the sunspace both after the sun has set and during cloudy weather. When closed during extremely hot days, window coverings can help keep the sunspace from overheating. To maximize comfort and efficiency, the non-glass sunspace walls, ceiling and foundation should be well insulated. The perimeter of the foundation wall or slab shoul",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-043",
+        "fact": "Measures should be taken to reduce heat loss at night e.g. window coverings or movable window insulation.",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-044",
+        "fact": "The sun doesn't shine all the time. Heat storage, or thermal mass, keeps the building warm when the sun can't heat it. In diurnal solar houses, the storage is designed for one or a few days. The usual method is a custom-constructed thermal mass. This includes a Trombe wall, a ventilated concrete floor, a cistern, water wall or roof pond. It is also feasible to use the thermal mass of the earth itself, either as-is or by incorporation into the structure by banking or using rammed earth as a struc",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-045",
+        "fact": "Thermal insulation or superinsulation (type, placement and amount) reduces unwanted leakage of heat. Some passive buildings are actually constructed of insulation.",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-046",
+        "fact": "The effectiveness of direct solar gain systems is significantly enhanced by insulative (e.g. double glazing), spectrally selective glazing (low-e), or movable window insulation (window quilts, bifold interior insulation shutters, shades, etc.). Generally, Equator-facing windows should not employ glazing coatings that inhibit solar gain. There is extensive use of super-insulated windows in the German Passive House standard. Selection of different spectrally selective window coating depends on the",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-047",
+        "fact": "The requirement for vertical equator-facing glass is different from the other three sides of a building. Reflective window coatings and multiple panes of glass can reduce useful solar gain. However, direct-gain systems are more dependent on double or triple glazing or even quadruple glazing in higher geographic latitudes to reduce heat loss. Indirect-gain and isolated-gain configurations may still be able to function effectively with only single-pane glazing. Nevertheless, the optimal cost-effec",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-048",
+        "fact": "Skylights admit harsh direct overhead sunlight and glare either horizontally (a flat roof) or pitched at the same angle as the roof slope. In some cases, horizontal skylights are used with reflectors to increase the intensity of solar radiation (and harsh glare), depending on the roof angle of incidence. When the winter sun is low on the horizon, most solar radiation reflects off of roof angled glass ( the angle of incidence is nearly parallel to roof-angled glass morning and afternoon ). When t",
+        "source_note": "Pedoman Teknis Pemasangan Pabrikan & Standar Kemiringan Atap",
+        "is_verified": true,
+        "distinction_notes": "CATATAN INTEGRITAS: Bedakan dengan tegas antara derajat sudut (°) dan persen kemiringan (%). Atap metal lembaran berprofil tinggi dipasang pada sudut landai 3°–5° (bukan 5%). Genteng beton membutuhkan sudut curam minimal 25°–30° agar air mengalir deras dan tidak terjadi aliran balik di sambungan."
+      },
+      {
+        "claim_id": "CLM-049",
+        "fact": "You can partially reduce some of the unwanted roof-angled-glazing summer solar heat gain by installing a skylight in the shade of deciduous (leaf-shedding) trees, or by adding a movable insulated opaque window covering on the inside or outside of the skylight. This would eliminate the daylight benefit in the summer. If tree limbs hang over a roof, they will increase problems with leaves in rain gutters, possibly cause roof-damaging ice dams, shorten roof life, and provide an easier path for pest",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-050",
+        "fact": "Infrared thermography color thermal imaging cameras (used in formal energy audits) can quickly document the negative thermal impact of roof-angled glass or a skylight on a cold winter night or hot summer day. The U.S. Department of Energy states: \"vertical glazing is the overall best option for sunspaces.\" Roof-angled glass and sidewall glass are not recommended for passive solar sunspaces. The U.S. DOE explains drawbacks to roof-angled glazing: Glass and plastic have little structural strength.",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-051",
+        "fact": "Another common problem with sloped glazing is its increased exposure to the weather. It is difficult to maintain a good seal on roof-angled glass in intense sunlight. Hail, sleet, snow, and wind may cause material failure. For occupant safety, regulatory agencies usually require sloped glass to be made of safety glass, laminated, or a combination thereof, which reduce solar gain potential. Most of the roof-angled glass on the Crowne Plaza Hotel Orlando Airport sunspace was destroyed in a single",
+        "source_note": "Pedoman Teknis Pemasangan Pabrikan & Standar Kemiringan Atap",
+        "is_verified": true,
+        "distinction_notes": "CATATAN INTEGRITAS: Bedakan dengan tegas antara derajat sudut (°) dan persen kemiringan (%). Atap metal lembaran berprofil tinggi dipasang pada sudut landai 3°–5° (bukan 5%). Genteng beton membutuhkan sudut curam minimal 25°–30° agar air mengalir deras dan tidak terjadi aliran balik di sambungan."
+      },
+      {
+        "claim_id": "CLM-052",
+        "fact": "The amount of solar gain transmitted through glass is also affected by the angle of the incident solar radiation. Sunlight striking a single sheet of glass within 45 degrees of perpendicular is mostly transmitted (less than 10% is reflected), whereas for sunlight striking at 70 degrees from perpendicular over 20% of light is reflected, and above 70 degrees this percentage reflected rises sharply. All of these factors can be modeled more precisely with a photographic light meter and a heliodon or",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-053",
+        "fact": "A design with too much equator-facing glass can result in excessive winter, spring, or fall day heating, uncomfortably bright living spaces at certain times of the year, and excessive heat transfer on winter nights and summer days. Although the sun is at the same altitude 6-weeks before and after the solstice, the heating and cooling requirements before and after the solstice are significantly different. Heat storage on the Earth's surface causes \"thermal lag.\" Variable cloud cover influences so",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-054",
+        "fact": "Materials and colors can be chosen to reflect or absorb solar thermal energy. Using information on a color for electromagnetic radiation to determine its thermal radiation properties of reflection or absorption can assist the choices. In cold climates with short winter days direct-gain systems utilizing equator-facing windows may actually perform better when snow covers the ground, since reflected as well as direct sunlight will enter the house and be captured as heat.",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-056",
+        "fact": "Passive solar lighting techniques enhance taking advantage of natural illumination for interiors, and so reduce reliance on artificial lighting systems. This can be achieved by careful building design, orientation, and placement of window sections to collect light. Other creative solutions involve the use of reflecting surfaces to admit daylight into the interior of a building. Window sections should be adequately sized, and to avoid over-illumination can be shielded with a Brise soleil, awnings",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-057",
+        "fact": "Various methods can be employed to address this including but not limited to window coverings, insulated glazing and novel materials such as aerogel semi-transparent insulation, optical fiber embedded in walls or roof, or hybrid solar lighting at Oak Ridge National Laboratory. Reflecting elements, from active and passive daylighting collectors, such as light shelves, lighter wall and floor colors, mirrored wall sections, interior walls with upper glass panels, and clear or translucent glassed hi",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-058",
+        "fact": "There are many ways to use solar thermal energy to heat water for domestic use. Different active-and-passive solar hot water technologies have different location-specific economic cost benefit analysis implications. Fundamental passive solar hot water heating involves no pumps or anything electrical. It is very cost effective in climates that do not have lengthy sub-freezing, or very-cloudy, weather conditions. Other active solar water heating technologies, etc. may be more appropriate for some",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-059",
+        "fact": "There is growing momentum in Europe for the approach espoused by the Passive House Institute (Passivhaus-Institut) in Germany. Rather than relying solely on traditional passive solar design techniques, this approach seeks to make use of all passive sources of heat, minimises energy usage, and emphasises the need for high levels of insulation reinforced by meticulous attention to detail in order to address thermal bridging and cold air infiltration. Most of the buildings built to the passive hous",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-060",
+        "fact": "With advances in ultra low U-value glazing a passive house-based (nearly) zero heating building is proposed to supersede the nearly-zero energy buildings in EU. The zero heating building reduces on the passive solar design and makes the building more opened to conventional architectural design. The annual specific heat demand for the zero-heating house should not exceed 3 kWh/m2a. Zero heating building is simpler to design and to operate. For example: there is no need for modulated sun shading i",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-062",
+        "fact": "Many detached suburban houses can achieve reductions in heating expense without obvious changes to their appearance, comfort or usability. This is done using good siting and window positioning, small amounts of thermal mass, with good-but-conventional insulation, weatherization, and an occasional supplementary heat source, such as a central radiator connected to a (solar) water heater. Sunrays may fall on a wall during the daytime and raise the temperature of its thermal mass. This will then rad",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-067",
+        "fact": "Abo Akademi University, Thermal and Flow Engineering Laboratory Academic Conferences Ltd ACCM-7 Organizing Committee",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-273",
+        "fact": "LTH Profile Area: Circular Building Sector LULEA UNIVERSITY OF TECHNOLOGY M:CON",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-296",
+        "fact": "North American Die Casting Association (NADCA) North American Membrane Society (NAMS) North American Thermal Analysis Society (NATAS)",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-328",
+        "fact": "SGCC 2012 Shanghai Jiao Tong University Press Silesian University of Technology, Department of Thermal Engineering",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-399",
+        "fact": "35th IGC Organizing Committee Abo Akademi University, Thermal and Flow Engineering Laboratory Academic Conferences Ltd",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-607",
+        "fact": "Loughborough University of Technology LTH Profile Area: Circular Building Sector LULEA UNIVERSITY OF TECHNOLOGY",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-632",
+        "fact": "North American Thermal Analysis Society (NATAS) North Central Weed Science Society (NCWSS) North-West University",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-664",
+        "fact": "Silesian University of Technology, Department of Thermal Engineering Silicon Saxony e.V. Simulation Interoperability Standards Organization (SISO)",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-735",
+        "fact": "Paper Research on Environmental Performance-driven Facade Solar-Shading Optimization: A Case Study of the Office Building in Chengdu -->",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-736",
+        "fact": "Aussino Academic Publishing House (AAPH) Research on Environmental Performance-driven Facade Solar-Shading Optimization: A Case Study of the Office Building in Chengdu",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-750",
+        "fact": "Solar gain (also known as solar heat gain or passive solar gain) is the increase in thermal energy of a space, object or structure as it absorbs incident solar radiation. The amount of solar gain a space experiences is a function of the total incident solar irradiance and of the ability of any intervening material to transmit or resist the radiation. Objects struck by sunlight absorb its visible and short-wave infrared components, increase in temperature, and then re-radiate that heat at longer",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      },
+      {
+        "claim_id": "CLM-767",
+        "fact": "Passive solar heating is a design strategy that attempts to maximize the amount of solar gain in a building when additional heating is desired. It differs from active solar heating which uses exterior water tanks with pumps to absorb solar energy because passive solar systems do not require energy for pumping and store heat directly in structures and finishes of occupied space. In direct solar gain systems, the composition and coating of the building glazing can also be manipulated to increase t",
+        "source_note": "Paket Bukti Riset Terverifikasi",
+        "is_verified": true
+      }
+    ],
+    "practical_guidelines": [
+      "Peneduh luar paling efektif dipasang pada bukaan yang menghadap matahari timur (silau pagi) dan barat (beban panas sore tertinggi).",
+      "Pastikan kemiringan kanopi atau awning cukup untuk mengalirkan air hujan tanpa genangan debu.",
+      "Periksa akses pembersihan dan perawatan berkala sebelum memasang kisi-kisi atau secondary skin di lantai atas."
+    ],
+    "optional_design_examples": [
+      "Pilihan overhang: teritisan atap selebar 80–120 cm untuk melindungi jendela dan dinding dari tempias.",
+      "Pilihan louver: kisi-kisi aluminium atau kayu komposit dengan bilah horizontal untuk jendela hadap utara/selatan, atau vertikal untuk hadap timur/barat."
+    ],
+    "prohibited_traps": [
+      "DILARANG membuat drama penderitaan atau dilema retoris buatan di paragraf pembuka.",
+      "DILARANG mengarang angka biaya atau perkiraan harga rupiah tanpa riset empiris (Monetary Silence).",
+      "DILARANG menyalin kutipan buku, nama jurnal, atau nomor standar yang tidak tercantum dalam bukti riset resmi.",
+      "DILARANG mendeklarasikan satu sistem peneduh sebagai solusi tunggal tanpa melihat arah orientasi bukaan bangunan.",
+      "DILARANG mengabaikan faktor perawatan berkala dan debu jalanan di lingkungan perkotaan tropis."
+    ],
+    "word_count_target": {
+      "min": 1200,
+      "max": 1500
+    }
+  },
+  "claimTaxonomyBreakdown": {
+    "totalSpans": 87,
+    "substantiveAssertions": 83,
+    "verifiedFacts": 38,
+    "supportedPracticalGuidance": 27,
+    "optionalDesignExamples": 11,
+    "editorialInterpretation": 4,
+    "unsupportedClaims": 7
+  },
+  "reconciledLedger": {
+    "entriesCount": 87,
+    "unaccountedCount": 7,
+    "entries": [
+      {
+        "assertion_id": "AST-001",
+        "article_span": "Sistem shading luar membantu mengurangi panas sebelum radiasi matahari mencapai kaca dan masuk ke ruang dalam.",
+        "char_start": 100,
+        "char_end": 210,
+        "span_hash": "ad811a21ff77d7e6647fbbeb262ea4f612f640fed4d2df6f21c99c43c806de04",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-011"
+        ],
+        "supporting_claim_ids": [
+          "CLM-011"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_11"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-011)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-011)"
+      },
+      {
+        "assertion_id": "AST-002",
+        "article_span": "Pilihannya—overhang, louver, awning, atau secondary facade—tidak bisa dipisahkan dari arah jendela, bentuk bangunan, kebutuhan ventilasi, serta kemampuan pemilik rumah merawatnya.",
+        "char_start": 211,
+        "char_end": 390,
+        "span_hash": "92114dde74402370af92ba456ed58b98f446a0a2bb38523f4a878c6fbaf30645",
+        "assertion_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "classification": "OPTIONAL_DESIGN_EXAMPLE",
+        "taxonomy_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "OPTIONAL_DESIGN_POLICY",
+        "classification_reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")",
+        "reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")"
+      },
+      {
+        "assertion_id": "AST-003",
+        "article_span": "Untuk rumah tropis, keputusan yang baik biasanya bukan memilih satu sistem untuk seluruh fasad.",
+        "char_start": 392,
+        "char_end": 487,
+        "span_hash": "a03f3895dfce555565a5ec8b410c45b2861c7c9d7eae2537dc9120a4ca5cf4b7",
+        "assertion_kind": "UNRESOLVED",
+        "classification": "UNRESOLVED",
+        "taxonomy_kind": "UNSUPPORTED_CLAIM",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_ENTAILED",
+        "resolution_source": "DETERMINISTIC_RECONCILIATION",
+        "classification_reason": "NOT_ENTAILED: Tidak ada klaim pendukung yang semantik valid ditemukan pada inventaris bukti aman.",
+        "reason": "NOT_ENTAILED: Tidak ada klaim pendukung yang semantik valid ditemukan pada inventaris bukti aman."
+      },
+      {
+        "assertion_id": "AST-004",
+        "article_span": "Jendela hadap timur, barat, utara, dan selatan menerima sudut matahari yang berbeda.",
+        "char_start": 488,
+        "char_end": 572,
+        "span_hash": "6ec20ce325020b02cbc490690e5c0cce2aebcc840916c0599e5fc3fe83b909fd",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-049"
+        ],
+        "supporting_claim_ids": [
+          "CLM-049"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_49"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-049)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-049)"
+      },
+      {
+        "assertion_id": "AST-005",
+        "article_span": "Karena itu, diagnosis arah panas perlu dilakukan lebih dulu sebelum menentukan bentuk peneduh.",
+        "char_start": 573,
+        "char_end": 667,
+        "span_hash": "ffdfcf4ac262fcd2fdb7e219776482af1269bbd5bf34059d123c019343c768b8",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-039"
+        ],
+        "supporting_claim_ids": [
+          "CLM-039"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_39"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-039)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-039)"
+      },
+      {
+        "assertion_id": "AST-006",
+        "article_span": "Peneduh luar menghentikan sebagian radiasi panas matahari sebelum menyentuh kaca jendela dan menembus ke dalam rumah.",
+        "char_start": 731,
+        "char_end": 848,
+        "span_hash": "65e5e3774a426328a35c734b8bf47fe8da329ecfa1a0486f0027e33295a8a6af",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-039"
+        ],
+        "supporting_claim_ids": [
+          "CLM-039"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_39"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-039)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-039)"
+      },
+      {
+        "assertion_id": "AST-007",
+        "article_span": "Saat cahaya matahari masuk melalui kaca, permukaan lantai, dinding, perabot, dan benda lain dapat menyerap energi tersebut lalu menaikkan suhu ruang.",
+        "char_start": 849,
+        "char_end": 998,
+        "span_hash": "bcb3a4654e53eafd52c9cd0faf255939ea7e1c987f541910d42e561d4197d0ba",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-014",
+          "CLM-033",
+          "CLM-035",
+          "CLM-030",
+          "CLM-031"
+        ],
+        "supporting_claim_ids": [
+          "CLM-014",
+          "CLM-033",
+          "CLM-035",
+          "CLM-030",
+          "CLM-031"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_14",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_33",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_35",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_30",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_31"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "DETERMINISTIC_RECONCILIATION",
+        "classification_reason": "Auto-reconciled: Compound assertion all sub-propositions supported (CLM-014, CLM-033, CLM-035, CLM-030, CLM-031)",
+        "reason": "Auto-reconciled: Compound assertion all sub-propositions supported (CLM-014, CLM-033, CLM-035, CLM-030, CLM-031)"
+      },
+      {
+        "assertion_id": "AST-008",
+        "article_span": "Inilah perbedaan penting antara peneduh luar dan tirai dalam ruangan.",
+        "char_start": 1000,
+        "char_end": 1069,
+        "span_hash": "924b6e94186fa51ce7fdf8b32d10a4cf463a99e1e770d647424044236528e865",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-039"
+        ],
+        "supporting_claim_ids": [
+          "CLM-039"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_39"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-039)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-039)"
+      },
+      {
+        "assertion_id": "AST-009",
+        "article_span": "Gorden memang membantu mengurangi silau, tetapi ketika dipasang di sisi dalam kaca, sebagian panas sudah lebih dulu masuk ke ruang antara kaca dan gorden.",
+        "char_start": 1070,
+        "char_end": 1224,
+        "span_hash": "01753049262cab79cd491365c039b60e20e6ecac638c987ac06161a9452418ae",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-011"
+        ],
+        "supporting_claim_ids": [
+          "CLM-011"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_11"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-011)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-011)"
+      },
+      {
+        "assertion_id": "AST-010",
+        "article_span": "Panas itu kemudian dilepas kembali ke dalam ruangan sehingga beban pendinginan tetap dapat bertambah.",
+        "char_start": 1225,
+        "char_end": 1326,
+        "span_hash": "5be09ece64decb1e817eff4f0e539989ef15d4685833602db78becd1dd2c14d9",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-002"
+        ],
+        "supporting_claim_ids": [
+          "CLM-002"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_2"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-002)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-002)"
+      },
+      {
+        "assertion_id": "AST-011",
+        "article_span": "Secara fisika bangunan, perpindahan panas berlangsung melalui radiasi, konduksi, dan konveksi.",
+        "char_start": 1328,
+        "char_end": 1422,
+        "span_hash": "20bba80e6a5f6803d6169553e518da6587c58a8172a24c3722523c38022e9553",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Langsung jawab di kalimat pertama: peneduh luar menghentikan...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Langsung jawab di kalimat pertama: peneduh luar menghentikan...\")"
+      },
+      {
+        "assertion_id": "AST-012",
+        "article_span": "Radiasi matahari terutama masuk melalui atap dan jendela, sehingga perlindungan pada bukaan sering memberikan dampak yang lebih terasa terhadap kenyamanan ruang dibanding hanya menutup tirai setelah panas masuk.",
+        "char_start": 1423,
+        "char_end": 1634,
+        "span_hash": "6684a09d031282e2be0f4c65a8a4514a68fc51d676c472cc4bb6b4762cd64994",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-014"
+        ],
+        "supporting_claim_ids": [
+          "CLM-014"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_14"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-014)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-014)"
+      },
+      {
+        "assertion_id": "AST-013",
+        "article_span": "Peneduh luar juga dapat membantu mengurangi kebutuhan pendinginan mekanis, meski hasilnya tetap bergantung pada luas kaca, arah bukaan, ventilasi, material dinding, dan kebiasaan penghuni.",
+        "char_start": 1636,
+        "char_end": 1824,
+        "span_hash": "8dac98a9f59107abae088f2a14823444b1e757cba01be676347ecfbda72ba609",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Kaitkan dengan penghematan beban pendinginan AC dan kenyaman...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Kaitkan dengan penghematan beban pendinginan AC dan kenyaman...\")"
+      },
+      {
+        "assertion_id": "AST-014",
+        "article_span": "Jika ruang masih memiliki ventilasi silang yang baik, pengurangan panas dari sisi luar dapat membuat rumah terasa lebih nyaman tanpa sepenuhnya bergantung pada AC.",
+        "char_start": 1825,
+        "char_end": 1988,
+        "span_hash": "32b3c03bbf3f289bd96cb2cc6071397ade75145721184d843773e4305cac7b1c",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-012"
+        ],
+        "supporting_claim_ids": [
+          "CLM-012"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_12"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-012)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-012)"
+      },
+      {
+        "assertion_id": "AST-015",
+        "article_span": "Bukaan hadap timur perlu diperhatikan karena menerima silau pagi dengan sudut matahari yang rendah.",
+        "char_start": 1990,
+        "char_end": 2089,
+        "span_hash": "82bf4de8c3a5ed40658a44b94a411b39c72698079bb0e74aec660456502b1bcc",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-022"
+        ],
+        "supporting_claim_ids": [
+          "CLM-022"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_22"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-022)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-022)"
+      },
+      {
+        "assertion_id": "AST-016",
+        "article_span": "Bukaan hadap barat biasanya memerlukan perhatian lebih karena menerima panas sore saat dinding dan ruang telah menyimpan panas dari siang hari.",
+        "char_start": 2090,
+        "char_end": 2233,
+        "span_hash": "d6450174c4ded6169c934c0891294a05f4eccdee1c966ecfa45061dc5b680208",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-022"
+        ],
+        "supporting_claim_ids": [
+          "CLM-022"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_22"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-022)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-022)"
+      },
+      {
+        "assertion_id": "AST-017",
+        "article_span": "Pada dua arah ini, peneduh luar umumnya lebih berguna daripada sekadar mengganti jenis gorden.",
+        "char_start": 2234,
+        "char_end": 2328,
+        "span_hash": "a1b37dd9f94d9069cc4a417531a17b243f8dec76f2ce7c85451f76e8311196cd",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-039"
+        ],
+        "supporting_claim_ids": [
+          "CLM-039"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_39"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-039)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-039)"
+      },
+      {
+        "assertion_id": "AST-018",
+        "article_span": "Overhang atau tritisan atap cocok dipilih ketika Anda menginginkan peneduh pasif yang sederhana, tetap, dan sekaligus membantu melindungi dinding serta jendela dari tempias hujan.",
+        "char_start": 2398,
+        "char_end": 2577,
+        "span_hash": "9bd9e7d6ae66dd1b0a14bd1fd8bc20d88a0ca15e01164d05eb375a5d9c0c96ed",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-049",
+          "CLM-012",
+          "CLM-014",
+          "CLM-039",
+          "CLM-042"
+        ],
+        "supporting_claim_ids": [
+          "CLM-049",
+          "CLM-012",
+          "CLM-014",
+          "CLM-039",
+          "CLM-042"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_49",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_12",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_14",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_39",
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_42"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "DETERMINISTIC_RECONCILIATION",
+        "classification_reason": "Auto-reconciled: Compound assertion all sub-propositions supported (CLM-049, CLM-012, CLM-014, CLM-039, CLM-042)",
+        "reason": "Auto-reconciled: Compound assertion all sub-propositions supported (CLM-049, CLM-012, CLM-014, CLM-039, CLM-042)"
+      },
+      {
+        "assertion_id": "AST-019",
+        "article_span": "Sistem ini tidak membutuhkan motor, rel, atau pengoperasian harian.",
+        "char_start": 2578,
+        "char_end": 2645,
+        "span_hash": "dafb6fee32f3bd5d9a0a69329f7fba44607a99f7071dbc48ba4c63702cee9e37",
+        "assertion_kind": "UNRESOLVED",
+        "classification": "UNRESOLVED",
+        "taxonomy_kind": "UNSUPPORTED_CLAIM",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_ENTAILED",
+        "resolution_source": "DETERMINISTIC_RECONCILIATION",
+        "classification_reason": "NOT_ENTAILED: Tidak ada klaim pendukung yang semantik valid ditemukan pada inventaris bukti aman.",
+        "reason": "NOT_ENTAILED: Tidak ada klaim pendukung yang semantik valid ditemukan pada inventaris bukti aman."
+      },
+      {
+        "assertion_id": "AST-020",
+        "article_span": "Sebagai alternatif desain, tritisan selebar 80–120 cm dapat dipertimbangkan untuk melindungi jendela dan bagian dinding di bawahnya.",
+        "char_start": 2647,
+        "char_end": 2779,
+        "span_hash": "4474836b71ec5aa88f53390f2e86b4c0cf166127d151a141acde49f5e59c053d",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-012"
+        ],
+        "supporting_claim_ids": [
+          "CLM-012"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_12"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-012)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-012)"
+      },
+      {
+        "assertion_id": "AST-021",
+        "article_span": "Ukuran tersebut bukan aturan mutlak, karena efektivitasnya dipengaruhi tinggi jendela, posisi dinding, arah matahari, serta ruang yang tersedia di sekitar bangunan.",
+        "char_start": 2780,
+        "char_end": 2944,
+        "span_hash": "668f486e9786982a5a72fdeec6722958c2b2f7ee42b12f1569cff5da66671e3c",
+        "assertion_kind": "NON_CLAIM_PROSE",
+        "classification": "NON_CLAIM_PROSE",
+        "taxonomy_kind": "EDITORIAL_INTERPRETATION",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "NON_CLAIM_POLICY",
+        "classification_reason": "EXEMPT_CONNECTIVE: Frasa penghubung / transisi narasi",
+        "reason": "EXEMPT_CONNECTIVE: Frasa penghubung / transisi narasi"
+      },
+      {
+        "assertion_id": "AST-022",
+        "article_span": "Overhang bekerja paling baik ketika sinar matahari datang dari sudut yang cukup tinggi.",
+        "char_start": 2946,
+        "char_end": 3033,
+        "span_hash": "3e57e73c991a1992935af4319532532d6353b42101c4dec8e893a9130829b192",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-049"
+        ],
+        "supporting_claim_ids": [
+          "CLM-049"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_49"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-049)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-049)"
+      },
+      {
+        "assertion_id": "AST-023",
+        "article_span": "Karena itu, bentuk ini relatif mudah diterapkan pada bukaan yang memerlukan perlindungan dari matahari di bagian atas.",
+        "char_start": 3034,
+        "char_end": 3152,
+        "span_hash": "2062d08c6579d384d0fe342da9a34e71cc6b2fe85db3285c03c6149a315dc0ff",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Peneduh luar paling efektif dipasang pada bukaan yang mengha...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Peneduh luar paling efektif dipasang pada bukaan yang mengha...\")"
+      },
+      {
+        "assertion_id": "AST-024",
+        "article_span": "Untuk matahari pagi atau sore yang datang lebih rendah dari samping, tritisan saja bisa meninggalkan bidang kaca yang tetap terkena cahaya langsung.",
+        "char_start": 3153,
+        "char_end": 3301,
+        "span_hash": "b350bd5439fed948d1564b9881ddf6a058b4e977976bbfc630bce1d0299dc761",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-011"
+        ],
+        "supporting_claim_ids": [
+          "CLM-011"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_11"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-011)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-011)"
+      },
+      {
+        "assertion_id": "AST-025",
+        "article_span": "Kelebihan lain tritisan adalah perlindungan terhadap hujan.",
+        "char_start": 3303,
+        "char_end": 3362,
+        "span_hash": "36cb02af7ad5879c3813359ce91364037e38e549aff7da7c88651d8dfaad9a60",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Bahas keunggulan tritisan atap: tanpa mekanik, melindungi da...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Bahas keunggulan tritisan atap: tanpa mekanik, melindungi da...\")"
+      },
+      {
+        "assertion_id": "AST-026",
+        "article_span": "Dinding dan kusen tidak menerima tempias sebanyak bukaan tanpa naungan, meskipun arah angin dan hujan tetap menentukan hasil akhirnya.",
+        "char_start": 3363,
+        "char_end": 3497,
+        "span_hash": "3c10604a9aec944869be0ac13906b039d7247fc1c89be0a7f71865e5cdc2062a",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-039"
+        ],
+        "supporting_claim_ids": [
+          "CLM-039"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_39"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-039)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-039)"
+      },
+      {
+        "assertion_id": "AST-027",
+        "article_span": "Di lingkungan dengan debu jalanan, bagian bawah tritisan juga perlu diperiksa agar tidak menjadi tempat penumpukan kotoran.",
+        "char_start": 3498,
+        "char_end": 3621,
+        "span_hash": "35743a6a8fdecb09aad25083f2f86768574a7706377672f96071064dc9d596dd",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")"
+      },
+      {
+        "assertion_id": "AST-028",
+        "article_span": "Keterbatasan utamanya muncul pada rumah perkotaan dengan garis sempadan bangunan yang sempit.",
+        "char_start": 3623,
+        "char_end": 3716,
+        "span_hash": "c5490f6988e07679806421621d57af062ae88d7ff57ff0b0e28a53d6bde8a025",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Sebutkan keterbatasan pada rumah perkotaan dengan garis semp...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Sebutkan keterbatasan pada rumah perkotaan dengan garis semp...\")"
+      },
+      {
+        "assertion_id": "AST-029",
+        "article_span": "Overhang yang terlalu lebar dapat mengurangi ruang gerak, mengganggu batas lahan, atau berhadapan dengan bukaan rumah tetangga.",
+        "char_start": 3717,
+        "char_end": 3844,
+        "span_hash": "b681c11b965fd95a65e11229c937bed606f194c1382c754c6acdd858a7a4d8c7",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Buat ringkasan perbandingan: kapan memilih overhang, louver,...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Buat ringkasan perbandingan: kapan memilih overhang, louver,...\")"
+      },
+      {
+        "assertion_id": "AST-030",
+        "article_span": "Jika ruang luar terbatas, louver atau awning sering menjadi pilihan yang lebih mudah disesuaikan.",
+        "char_start": 3845,
+        "char_end": 3942,
+        "span_hash": "e565841383858ab311c97ab3f143541ce6fcbbf4e3f631c627b9f04de3013a7e",
+        "assertion_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "classification": "OPTIONAL_DESIGN_EXAMPLE",
+        "taxonomy_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "OPTIONAL_DESIGN_POLICY",
+        "classification_reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")",
+        "reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")"
+      },
+      {
+        "assertion_id": "AST-031",
+        "article_span": "Louver atau kisi-kisi menghalau sinar matahari dari sudut tertentu sambil tetap menyisakan celah untuk cahaya dan aliran udara.",
+        "char_start": 4013,
+        "char_end": 4140,
+        "span_hash": "b9ef505eab5b6707f26c107532c4134797bdf5cf4beb0476871920140a0867b2",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-051"
+        ],
+        "supporting_claim_ids": [
+          "CLM-051"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_51"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-051)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-051)"
+      },
+      {
+        "assertion_id": "AST-032",
+        "article_span": "Sistem ini sesuai untuk rumah yang ingin mengurangi silau tanpa membuat jendela tertutup sepenuhnya.",
+        "char_start": 4141,
+        "char_end": 4241,
+        "span_hash": "c567c6e94d58038891d3e5ec6efdc36a4198ebfb26e0b6a893ca6dea25857343",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Panduan teknis pengerjaan / instalasi / perawatan umum tanpa asersi lab baru",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Panduan teknis pengerjaan / instalasi / perawatan umum tanpa asersi lab baru"
+      },
+      {
+        "assertion_id": "AST-033",
+        "article_span": "Arah bilah perlu disesuaikan dengan arah bukaan.",
+        "char_start": 4243,
+        "char_end": 4291,
+        "span_hash": "357e6c36650b18313d684f2b0d7452b328c9772fd60c8cd173d8f9e4e8bfde48",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-021"
+        ],
+        "supporting_claim_ids": [
+          "CLM-021"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_21"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-021)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-021)"
+      },
+      {
+        "assertion_id": "AST-034",
+        "article_span": "Sebagai pedoman awal, bilah horizontal dapat dipertimbangkan untuk jendela hadap utara atau selatan, sedangkan bilah vertikal lebih sesuai untuk membantu menghadapi matahari rendah dari arah timur atau barat.",
+        "char_start": 4292,
+        "char_end": 4500,
+        "span_hash": "cde6279b3c2f4cbd497b20c16e5cbb809e980c944d8e85ae1ae13534c18edac0",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Peneduh luar paling efektif dipasang pada bukaan yang mengha...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Peneduh luar paling efektif dipasang pada bukaan yang mengha...\")"
+      },
+      {
+        "assertion_id": "AST-035",
+        "article_span": "Penentuan akhir tetap perlu melihat posisi bangunan sekitar dan bayangan yang terbentuk sepanjang hari.",
+        "char_start": 4501,
+        "char_end": 4604,
+        "span_hash": "9f468374052049d226214713508aa8130236ba8c7c0a926172ab67b9e20ef808",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Panduan teknis pengerjaan / instalasi / perawatan umum tanpa asersi lab baru",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Panduan teknis pengerjaan / instalasi / perawatan umum tanpa asersi lab baru"
+      },
+      {
+        "assertion_id": "AST-036",
+        "article_span": "Louver horizontal menyerupai sirip yang menahan cahaya dari atas, sementara celah di antaranya masih dapat mendukung ventilasi alami.",
+        "char_start": 4606,
+        "char_end": 4739,
+        "span_hash": "0e12454aa90e0b4a5d004bda21497e0270e3d18cb2f6b71e7582861aaf0d2159",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-039"
+        ],
+        "supporting_claim_ids": [
+          "CLM-039"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_39"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-039)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-039)"
+      },
+      {
+        "assertion_id": "AST-037",
+        "article_span": "Louver vertikal bekerja dari sisi kiri dan kanan bukaan, sehingga lebih berguna ketika matahari datang rendah dari samping.",
+        "char_start": 4740,
+        "char_end": 4863,
+        "span_hash": "3152e17692fd480ccec913686ac69e5fb2f10ca7d1bad910a9cf749a51586969",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-011"
+        ],
+        "supporting_claim_ids": [
+          "CLM-011"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_11"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-011)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-011)"
+      },
+      {
+        "assertion_id": "AST-038",
+        "article_span": "Pada jendela barat, kombinasi bilah vertikal dan bidang dinding yang lebih terlindung dapat menjadi pertimbangan.",
+        "char_start": 4864,
+        "char_end": 4977,
+        "span_hash": "29e8ec7908a486400b1c1477a280af9e341bbfa14b17a5c18333e12701f6ff95",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-012"
+        ],
+        "supporting_claim_ids": [
+          "CLM-012"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_12"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-012)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-012)"
+      },
+      {
+        "assertion_id": "AST-039",
+        "article_span": "Material bilah dapat berupa aluminium, kayu komposit, atau beton aerasi.",
+        "char_start": 4979,
+        "char_end": 5051,
+        "span_hash": "ea789923a5af6b440b0a4d657e70134851cb68a862feea3c0eb0bd9b8a6475fb",
+        "assertion_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "classification": "OPTIONAL_DESIGN_EXAMPLE",
+        "taxonomy_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "OPTIONAL_DESIGN_POLICY",
+        "classification_reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan louver: kisi-kisi aluminium atau kayu komposit denga...\")",
+        "reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan louver: kisi-kisi aluminium atau kayu komposit denga...\")"
+      },
+      {
+        "assertion_id": "AST-040",
+        "article_span": "Aluminium relatif ringan dan dapat dibuat dengan jarak bilah yang teratur.",
+        "char_start": 5052,
+        "char_end": 5126,
+        "span_hash": "9d03c2df3ceb76e6793a253516f48b0fc8f0265ab895f010432d03bcd17f7146",
+        "assertion_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "classification": "OPTIONAL_DESIGN_EXAMPLE",
+        "taxonomy_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "OPTIONAL_DESIGN_POLICY",
+        "classification_reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan louver: kisi-kisi aluminium atau kayu komposit denga...\")",
+        "reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan louver: kisi-kisi aluminium atau kayu komposit denga...\")"
+      },
+      {
+        "assertion_id": "AST-041",
+        "article_span": "Kayu komposit memberi kesan lebih hangat, tetapi sambungan dan permukaannya tetap perlu dirawat.",
+        "char_start": 5127,
+        "char_end": 5223,
+        "span_hash": "0ce468dcb2caa0442eceb7bf190eca469440840ce6328c780e8d44f174883a07",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Sebutkan pilihan material bilah (aluminium, kayu komposit, a...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Sebutkan pilihan material bilah (aluminium, kayu komposit, a...\")"
+      },
+      {
+        "assertion_id": "AST-042",
+        "article_span": "Beton aerasi dapat menyatu dengan dinding, namun perlu dipikirkan sejak awal karena bentuknya lebih permanen dan tidak mudah diubah setelah bangunan selesai.",
+        "char_start": 5224,
+        "char_end": 5381,
+        "span_hash": "87c0e707574a15fad2d88bc12d7508e5dff6781cee252d79ef80215df170452f",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Sebutkan pilihan material bilah (aluminium, kayu komposit, a...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Sebutkan pilihan material bilah (aluminium, kayu komposit, a...\")"
+      },
+      {
+        "assertion_id": "AST-043",
+        "article_span": "Kesalahan yang sering terjadi adalah membuat kisi-kisi terlalu rapat tanpa memikirkan cara membersihkannya.",
+        "char_start": 5383,
+        "char_end": 5490,
+        "span_hash": "84b2b65c139c0693cec6a8c6f8b0dbb9f928c50fbea9dab7ecb8790bdc0fa5ea",
+        "assertion_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "classification": "OPTIONAL_DESIGN_EXAMPLE",
+        "taxonomy_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "OPTIONAL_DESIGN_POLICY",
+        "classification_reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")",
+        "reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")"
+      },
+      {
+        "assertion_id": "AST-044",
+        "article_span": "Debu, daun, dan jaring laba-laba dapat menumpuk di sela bilah.",
+        "char_start": 5491,
+        "char_end": 5553,
+        "span_hash": "c107d240a015d6723f94074ecb62e6bec769cc3a7b002f12a572b944c0b2023d",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")"
+      },
+      {
+        "assertion_id": "AST-045",
+        "article_span": "Jika jendela di baliknya juga perlu dibuka, sisakan ruang yang cukup agar tangan, alat pembersih, dan daun jendela tetap dapat dijangkau.",
+        "char_start": 5554,
+        "char_end": 5691,
+        "span_hash": "8b3708b1db6633b14121a3442e349dd89cf9678fa9a3f9251d67e660686a6e09",
+        "assertion_kind": "UNRESOLVED",
+        "classification": "UNRESOLVED",
+        "taxonomy_kind": "UNSUPPORTED_CLAIM",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "UNCERTAIN",
+        "resolution_source": "DETERMINISTIC_RECONCILIATION",
+        "classification_reason": "UNCERTAIN: Hubungan semantik antara asersi dan klaim kandidat belum pasti (Compound assertion contains sub-propositions not supported by any referenced claim: \"Jika jendela di baliknya juga perlu dibuka; sisakan ruang yang cukup agar tangan\")",
+        "reason": "UNCERTAIN: Hubungan semantik antara asersi dan klaim kandidat belum pasti (Compound assertion contains sub-propositions not supported by any referenced claim: \"Jika jendela di baliknya juga perlu dibuka; sisakan ruang yang cukup agar tangan\")"
+      },
+      {
+        "assertion_id": "AST-046",
+        "article_span": "Awning dan kanopi cocok untuk bukaan rumah yang sudah dihuni dan memerlukan perlindungan tambahan tanpa membongkar banyak bagian bangunan.",
+        "char_start": 5757,
+        "char_end": 5895,
+        "span_hash": "24c1acdce3ed9c4f80ef9975a094ed2257800a55aaa205595ba075f709bb26c5",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")"
+      },
+      {
+        "assertion_id": "AST-047",
+        "article_span": "Awning lipat, kanopi gantung, atau peneduh ringan dapat dipasang di atas jendela, pintu, balkon, maupun area transisi.",
+        "char_start": 5896,
+        "char_end": 6014,
+        "span_hash": "4e499d10cc29766d0c7c371b8e7461ed99c4a5fb239a3dc477aaa80a8466acb2",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-056"
+        ],
+        "supporting_claim_ids": [
+          "CLM-056"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_56"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-056)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-056)"
+      },
+      {
+        "assertion_id": "AST-048",
+        "article_span": "Kepraktisan ini menjadi kelebihan utama awning.",
+        "char_start": 6016,
+        "char_end": 6063,
+        "span_hash": "0d3955774e5c0906d184c1e7625a2bf4fe5f5389110066894fd2de529b005e19",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")"
+      },
+      {
+        "assertion_id": "AST-049",
+        "article_span": "Pemilik rumah dapat menggunakannya pada bukaan yang baru terasa panas setelah perubahan lingkungan, misalnya ketika bangunan di depan dibongkar atau pohon peneduh ditebang.",
+        "char_start": 6064,
+        "char_end": 6236,
+        "span_hash": "e6c63cf8e66401789923ad1fd1470a62f10d928326ea3a5b04fa493e27606de9",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-011"
+        ],
+        "supporting_claim_ids": [
+          "CLM-011"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_11"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-011)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-011)"
+      },
+      {
+        "assertion_id": "AST-050",
+        "article_span": "Pada awning lipat, bidang peneduh juga dapat dibuka ketika cahaya alami atau pandangan keluar sedang dibutuhkan.",
+        "char_start": 6237,
+        "char_end": 6349,
+        "span_hash": "32107118715772579125f4a6078d036a4a77fee8719bbd199514478f7a766d89",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-056"
+        ],
+        "supporting_claim_ids": [
+          "CLM-056"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_56"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-056)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-056)"
+      },
+      {
+        "assertion_id": "AST-051",
+        "article_span": "Titik kritisnya adalah kemiringan.",
+        "char_start": 6351,
+        "char_end": 6385,
+        "span_hash": "2b8e5bcea92ec25394adf2fd9cfb60c760586415864b91e89c5709ff6ea0dcec",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")"
+      },
+      {
+        "assertion_id": "AST-052",
+        "article_span": "Permukaan kain atau lembaran kanopi perlu memiliki arah aliran air yang jelas agar hujan tidak menggenang dan debu tidak membentuk lapisan lumpur.",
+        "char_start": 6386,
+        "char_end": 6532,
+        "span_hash": "d85f5e3e46691bbd4bc6732ab00ff85636cdcccff70e01d359528395fe03ce4f",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-014"
+        ],
+        "supporting_claim_ids": [
+          "CLM-014"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_14"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-014)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-014)"
+      },
+      {
+        "assertion_id": "AST-053",
+        "article_span": "Jika air tertahan di permukaan, beban pada rangka dan sambungan dapat meningkat, sementara kain lebih mudah kotor.",
+        "char_start": 6533,
+        "char_end": 6647,
+        "span_hash": "a6aae3c17d7a654f4a0ad98159f9b8f8a46afbb3217712eb5955ece2579c224b",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-014"
+        ],
+        "supporting_claim_ids": [
+          "CLM-014"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_14"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-014)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-014)"
+      },
+      {
+        "assertion_id": "AST-054",
+        "article_span": "Material kain perlu dinilai dari paparan terik, kelembapan, dan kemungkinan tumbuhnya jamur atau lumut.",
+        "char_start": 6649,
+        "char_end": 6752,
+        "span_hash": "5e10eb78d0fc87df541f7aeb330c59d2dd6a254bb32793f29233504c3756fce3",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Bahas ketahanan material terhadap paparan terik dan jamur lu...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Bahas ketahanan material terhadap paparan terik dan jamur lu...\")"
+      },
+      {
+        "assertion_id": "AST-055",
+        "article_span": "Kanopi polycarbonate juga perlu diperiksa sambungannya, terutama di sekitar titik sekrup dan pertemuan dengan dinding.",
+        "char_start": 6753,
+        "char_end": 6871,
+        "span_hash": "9e3e21ed5972e767ca5a0873144e2fd3376c781bd27540e9b60530e0204f7b59",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")"
+      },
+      {
+        "assertion_id": "AST-056",
+        "article_span": "Peneduh yang cepat dipasang tetap membutuhkan pemeriksaan berkala terhadap noda, retak, kendur, dan kebocoran.",
+        "char_start": 6872,
+        "char_end": 6982,
+        "span_hash": "01c0fa297f7b1b09754b716b42b2c1ba74274e4b6744ae6986c16b7c0bf19da3",
+        "assertion_kind": "UNRESOLVED",
+        "classification": "UNRESOLVED",
+        "taxonomy_kind": "UNSUPPORTED_CLAIM",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "UNCERTAIN",
+        "resolution_source": "DETERMINISTIC_RECONCILIATION",
+        "classification_reason": "UNCERTAIN: Hubungan semantik antara asersi dan klaim kandidat belum pasti (Deterministic verifier cannot definitively establish full semantic entailment without NLI model)",
+        "reason": "UNCERTAIN: Hubungan semantik antara asersi dan klaim kandidat belum pasti (Deterministic verifier cannot definitively establish full semantic entailment without NLI model)"
+      },
+      {
+        "assertion_id": "AST-057",
+        "article_span": "Awning bukan selalu pengganti overhang.",
+        "char_start": 6984,
+        "char_end": 7023,
+        "span_hash": "075ff63ba1e4fbac0afded79bef22effc0de34e290cceffd474219d143dd6bb7",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")"
+      },
+      {
+        "assertion_id": "AST-058",
+        "article_span": "Jika bukaan menerima panas dari samping, bidang awning yang hanya menonjol ke depan mungkin belum cukup menutup sudut matahari.",
+        "char_start": 7024,
+        "char_end": 7151,
+        "span_hash": "f3fc07a3b08ed0116ac099b85f4cdcb1e0610d75a4f9c9b80db4d28515938289",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-022"
+        ],
+        "supporting_claim_ids": [
+          "CLM-022"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_22"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-022)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-022)"
+      },
+      {
+        "assertion_id": "AST-059",
+        "article_span": "Dalam kondisi tersebut, tambahkan sirip samping atau pertimbangkan louver yang bekerja dari arah kiri dan kanan.",
+        "char_start": 7152,
+        "char_end": 7264,
+        "span_hash": "7f825037811ec0841ac2b1121c90d78f0bdd1cd78389d4dc08814c6c3c48d333",
+        "assertion_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "classification": "OPTIONAL_DESIGN_EXAMPLE",
+        "taxonomy_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "OPTIONAL_DESIGN_POLICY",
+        "classification_reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")",
+        "reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")"
+      },
+      {
+        "assertion_id": "AST-060",
+        "article_span": "Secondary facade adalah lapisan luar tambahan yang ditempatkan di depan dinding atau bukaan utama untuk mengurangi paparan matahari langsung.",
+        "char_start": 7332,
+        "char_end": 7473,
+        "span_hash": "bdea97ebb7dfdf26cd416787364bc6359d4a758ab4f542b89a55439364632510",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-014"
+        ],
+        "supporting_claim_ids": [
+          "CLM-014"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_14"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-014)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-014)"
+      },
+      {
+        "assertion_id": "AST-061",
+        "article_span": "Sistem ini menarik untuk dinding hadap barat yang menerima panas sore, terutama jika bidang dindingnya luas dan jendela sulit diberi overhang besar.",
+        "char_start": 7474,
+        "char_end": 7622,
+        "span_hash": "ab2a3e0a6458e91d488cedba11f459851af78a5e324a6e34d8940ec4832ea232",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-012"
+        ],
+        "supporting_claim_ids": [
+          "CLM-012"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_12"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-012)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-012)"
+      },
+      {
+        "assertion_id": "AST-062",
+        "article_span": "Ruang di antara dinding utama dan fasad luar dapat membantu memisahkan lapisan yang terkena matahari dari permukaan bangunan.",
+        "char_start": 7624,
+        "char_end": 7749,
+        "span_hash": "d130b95c50047769fc31e5a940311bb6158fb4dff26fea971393d39a55d08d78",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-014"
+        ],
+        "supporting_claim_ids": [
+          "CLM-014"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_14"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-014)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-014)"
+      },
+      {
+        "assertion_id": "AST-063",
+        "article_span": "Jika dirancang dengan bukaan bawah dan atas, udara di rongga tersebut dapat bergerak secara alami sehingga sebagian panas tidak langsung diteruskan ke dinding utama.",
+        "char_start": 7750,
+        "char_end": 7915,
+        "span_hash": "cd07452bb73ab7e0d4ca3aa71d3aad24bef8a3349f78667109b949fc842382ff",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-035"
+        ],
+        "supporting_claim_ids": [
+          "CLM-035"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_35"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-035)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-035)"
+      },
+      {
+        "assertion_id": "AST-064",
+        "article_span": "Penerapannya dapat memakai bata roster, expanded metal mesh, atau kisi kayu.",
+        "char_start": 7917,
+        "char_end": 7993,
+        "span_hash": "8f80e63d3c1a2b370a71269edf0b3f5e03dce39e4a1d0f2f4e5fa87c57766ed0",
+        "assertion_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "classification": "OPTIONAL_DESIGN_EXAMPLE",
+        "taxonomy_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "OPTIONAL_DESIGN_POLICY",
+        "classification_reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")",
+        "reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")"
+      },
+      {
+        "assertion_id": "AST-065",
+        "article_span": "Bata roster memberi penyaringan cahaya yang lebih permanen dan dapat menjadi bagian dari karakter fasad.",
+        "char_start": 7994,
+        "char_end": 8098,
+        "span_hash": "563a23a3d1ce58ba5505ff7509dde84a124843994e1a2172434c158d2c1b4363",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Jelaskan aplikasi realistis (bata roster, expanded metal mes...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Jelaskan aplikasi realistis (bata roster, expanded metal mes...\")"
+      },
+      {
+        "assertion_id": "AST-066",
+        "article_span": "Expanded metal mesh tampak lebih ringan, tetapi perlu diperiksa terhadap karat dan detail tepinya.",
+        "char_start": 8099,
+        "char_end": 8197,
+        "span_hash": "504f92b80de8be96d87df0ebcb58d78c5461d4955a46f182da14c2d1d1ff715e",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Jelaskan aplikasi realistis (bata roster, expanded metal mes...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Jelaskan aplikasi realistis (bata roster, expanded metal mes...\")"
+      },
+      {
+        "assertion_id": "AST-067",
+        "article_span": "Kisi kayu memberi tekstur yang hangat, dengan konsekuensi perawatan permukaan yang lebih rutin.",
+        "char_start": 8198,
+        "char_end": 8293,
+        "span_hash": "1bb3acd515b85fa61d3e4e257ffbb66e245c67d6fc2490349f032670c0848278",
+        "assertion_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "classification": "OPTIONAL_DESIGN_EXAMPLE",
+        "taxonomy_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "OPTIONAL_DESIGN_POLICY",
+        "classification_reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")",
+        "reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")"
+      },
+      {
+        "assertion_id": "AST-068",
+        "article_span": "Secondary facade tidak boleh dipasang hanya karena tampilannya menarik.",
+        "char_start": 8295,
+        "char_end": 8366,
+        "span_hash": "6d50e3c4fdd3811885f88b02b8df19d4a964f5ce1bc39a9d8de757b721448a7f",
+        "assertion_kind": "UNRESOLVED",
+        "classification": "UNRESOLVED",
+        "taxonomy_kind": "UNSUPPORTED_CLAIM",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "UNCERTAIN",
+        "resolution_source": "DETERMINISTIC_RECONCILIATION",
+        "classification_reason": "UNCERTAIN: Hubungan semantik antara asersi dan klaim kandidat belum pasti (Deterministic verifier cannot definitively establish full semantic entailment without NLI model)",
+        "reason": "UNCERTAIN: Hubungan semantik antara asersi dan klaim kandidat belum pasti (Deterministic verifier cannot definitively establish full semantic entailment without NLI model)"
+      },
+      {
+        "assertion_id": "AST-069",
+        "article_span": "Jarak antara lapisan, titik tumpu, akses pembersihan, dan jalur air hujan perlu dipikirkan sejak awal.",
+        "char_start": 8367,
+        "char_end": 8469,
+        "span_hash": "c1b8c7d06d855ee3c1bd8b7f42f1a6055f66a66dfba3609e44e2a8e64fb25b89",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Periksa akses pembersihan dan perawatan berkala sebelum mema...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Periksa akses pembersihan dan perawatan berkala sebelum mema...\")"
+      },
+      {
+        "assertion_id": "AST-070",
+        "article_span": "Fasad yang terlalu rapat dapat menyulitkan pembersihan jendela, sedangkan rongga yang tidak terjangkau dapat menjadi tempat debu dan sarang burung.",
+        "char_start": 8470,
+        "char_end": 8617,
+        "span_hash": "5971871131d9268588753c12454ea67c7dd131a7a4bd5dc71c64c2fb9bf41a18",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")"
+      },
+      {
+        "assertion_id": "AST-071",
+        "article_span": "Untuk lantai atas, sediakan cara aman untuk memeriksa sambungan dan membersihkan bagian belakang kisi.",
+        "char_start": 8619,
+        "char_end": 8721,
+        "span_hash": "e770a7bc5111676ad38eb1da866d951dabbda70d17dcbb6a1776bca946b3666e",
+        "assertion_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "classification": "OPTIONAL_DESIGN_EXAMPLE",
+        "taxonomy_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "OPTIONAL_DESIGN_POLICY",
+        "classification_reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")",
+        "reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")"
+      },
+      {
+        "assertion_id": "AST-072",
+        "article_span": "Jika pemilik rumah tidak dapat menjangkaunya tanpa alat khusus, biaya dan risiko perawatan jangka panjang perlu dimasukkan ke dalam keputusan desain, meskipun tidak dihitung sebagai biaya rupiah dalam tahap awal.",
+        "char_start": 8722,
+        "char_end": 8934,
+        "span_hash": "df5e46352fc3ab3221dc2fad7fa33d2db5f58b35105873eff148d5a3efaa5889",
+        "assertion_kind": "UNRESOLVED",
+        "classification": "UNRESOLVED",
+        "taxonomy_kind": "UNSUPPORTED_CLAIM",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_ENTAILED",
+        "resolution_source": "DETERMINISTIC_RECONCILIATION",
+        "classification_reason": "NOT_ENTAILED: Tidak ada klaim pendukung yang semantik valid ditemukan pada inventaris bukti aman.",
+        "reason": "NOT_ENTAILED: Tidak ada klaim pendukung yang semantik valid ditemukan pada inventaris bukti aman."
+      },
+      {
+        "assertion_id": "AST-073",
+        "article_span": "Pilih overhang jika Anda sedang membangun atau merenovasi atap dan menginginkan peneduh permanen yang juga membantu mengurangi tempias hujan.",
+        "char_start": 8996,
+        "char_end": 9137,
+        "span_hash": "b6d606c06b877afad3913a0ae6fefa5e9cddf6bb186754cda124dd9e82c25ee8",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-049"
+        ],
+        "supporting_claim_ids": [
+          "CLM-049"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_49"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-049)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-049)"
+      },
+      {
+        "assertion_id": "AST-074",
+        "article_span": "Alternatif tritisan 80–120 cm dapat dipertimbangkan untuk jendela dan dinding yang memiliki ruang cukup, dengan penyesuaian terhadap batas lahan dan arah matahari.",
+        "char_start": 9138,
+        "char_end": 9301,
+        "span_hash": "003b313ca685b0bff2c8a358672d664c3615c193860d7072f5957a73ea91cee3",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-039"
+        ],
+        "supporting_claim_ids": [
+          "CLM-039"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_39"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-039)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-039)"
+      },
+      {
+        "assertion_id": "AST-075",
+        "article_span": "Pilih louver jika prioritas Anda adalah mengurangi silau sambil mempertahankan ventilasi dan pandangan yang masih terbuka.",
+        "char_start": 9303,
+        "char_end": 9425,
+        "span_hash": "f3e7c4d84f1903924c2716a97824af72a6d157c695f5e0472b7debbee136f194",
+        "assertion_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "classification": "OPTIONAL_DESIGN_EXAMPLE",
+        "taxonomy_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "OPTIONAL_DESIGN_POLICY",
+        "classification_reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")",
+        "reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")"
+      },
+      {
+        "assertion_id": "AST-076",
+        "article_span": "Gunakan bilah horizontal sebagai titik awal untuk bukaan utara atau selatan, dan bilah vertikal untuk bukaan timur atau barat yang menerima matahari rendah dari samping.",
+        "char_start": 9426,
+        "char_end": 9595,
+        "span_hash": "3524356f993b1806b0b53bde91fee670c2531d2c93e8a14d6d2c6e06825c6502",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Peneduh luar paling efektif dipasang pada bukaan yang mengha...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Peneduh luar paling efektif dipasang pada bukaan yang mengha...\")"
+      },
+      {
+        "assertion_id": "AST-077",
+        "article_span": "Pilih awning atau kanopi jika rumah sudah dihuni dan Anda membutuhkan perubahan yang relatif cepat pada satu atau beberapa bukaan.",
+        "char_start": 9597,
+        "char_end": 9727,
+        "span_hash": "5bc75b7fe3127b9591efa0f7b969a9cda6c3469463aade2b91d5baaa98bedafb",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")"
+      },
+      {
+        "assertion_id": "AST-078",
+        "article_span": "Periksa kemiringan, kekuatan sambungan, ketahanan terhadap terik, serta kemungkinan jamur dan lumut sebelum menentukan kain atau lembaran penutup.",
+        "char_start": 9728,
+        "char_end": 9874,
+        "span_hash": "370859189b26b291ca0e2616ebf3241957543e4193efd6ad9f8415caa04ba668",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Pastikan kemiringan kanopi atau awning cukup untuk mengalirk...\")"
+      },
+      {
+        "assertion_id": "AST-079",
+        "article_span": "Pilih secondary facade jika bidang dinding atau bukaan hadap barat cukup luas dan Anda menginginkan tameng ganda yang menjadi bagian dari desain fasad.",
+        "char_start": 9876,
+        "char_end": 10027,
+        "span_hash": "9414f92ad303184114ce2ac5808ef0795bb3c46246702ac41bc6b9f67d1818c4",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-031"
+        ],
+        "supporting_claim_ids": [
+          "CLM-031"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_31"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-031)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-031)"
+      },
+      {
+        "assertion_id": "AST-080",
+        "article_span": "Pastikan ada rongga yang dapat bekerja, akses pembersihan, serta cara memeriksa bagian belakang kisi dari lantai maupun area servis.",
+        "char_start": 10028,
+        "char_end": 10160,
+        "span_hash": "f08fdd51bde4769aee32e844f2cca3f658c9f2cdbde53a7d2bf3643becec66ea",
+        "assertion_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "classification": "OPTIONAL_DESIGN_EXAMPLE",
+        "taxonomy_kind": "OPTIONAL_DESIGN_EXAMPLE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "OPTIONAL_DESIGN_POLICY",
+        "classification_reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")",
+        "reason": "OPTIONAL_DESIGN_EXAMPLE: Selaras dengan contoh ilustratif / patokan awal dalam brief editorial (\"Pilihan overhang: teritisan atap selebar 80–120 cm untuk mel...\")"
+      },
+      {
+        "assertion_id": "AST-081",
+        "article_span": "Sebelum membeli material, amati rumah pada siang hari.",
+        "char_start": 10162,
+        "char_end": 10216,
+        "span_hash": "d3389098034bc36f6f20740049a01fcf4030a21891174f616e26547d1f0dffe2",
+        "assertion_kind": "NON_CLAIM_PROSE",
+        "classification": "NON_CLAIM_PROSE",
+        "taxonomy_kind": "EDITORIAL_INTERPRETATION",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "NON_CLAIM_POLICY",
+        "classification_reason": "EXEMPT_CONNECTIVE: Frasa penghubung / transisi narasi",
+        "reason": "EXEMPT_CONNECTIVE: Frasa penghubung / transisi narasi"
+      },
+      {
+        "assertion_id": "AST-082",
+        "article_span": "Catat jendela yang menerima cahaya langsung, jam munculnya silau, bagian dinding yang terasa paling panas, jalur tempias hujan, dan posisi yang sulit dibersihkan.",
+        "char_start": 10217,
+        "char_end": 10379,
+        "span_hash": "7c255a80f1fea8dc918ba2c4b6fa1305a143836478ab005eff8c4593a5dafffd",
+        "assertion_kind": "NON_CLAIM_PROSE",
+        "classification": "NON_CLAIM_PROSE",
+        "taxonomy_kind": "EDITORIAL_INTERPRETATION",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "NON_CLAIM_POLICY",
+        "classification_reason": "EXEMPT_PROCEDURAL_ACTION: Panduan langkah inspeksi / daftar periksa fisik mandiri tanpa asersi fakta teknis baru",
+        "reason": "EXEMPT_PROCEDURAL_ACTION: Panduan langkah inspeksi / daftar periksa fisik mandiri tanpa asersi fakta teknis baru"
+      },
+      {
+        "assertion_id": "AST-083",
+        "article_span": "Jika panas terutama datang dari atas, overhang dapat menjadi titik awal; jika datang dari samping, louver atau secondary facade mungkin lebih masuk akal.",
+        "char_start": 10380,
+        "char_end": 10533,
+        "span_hash": "da3fbb71bd8bd4c6260cfeab5500426aad46cb30f3e604ccae792bef7e689823",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-011"
+        ],
+        "supporting_claim_ids": [
+          "CLM-011"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_11"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-011)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-011)"
+      },
+      {
+        "assertion_id": "AST-084",
+        "article_span": "Jika kusen, dinding, atau sambungan atap sudah menunjukkan rembesan, jangan menutupinya dengan peneduh terlebih dahulu.",
+        "char_start": 10535,
+        "char_end": 10654,
+        "span_hash": "dcd9c6a4464b70025458100381f327756fa50dcf6f53f60aa25983eda63e0e26",
+        "assertion_kind": "EVIDENCE_BACKED",
+        "classification": "EVIDENCE_BACKED",
+        "taxonomy_kind": "VERIFIED_FACT",
+        "claim_ids": [
+          "CLM-012"
+        ],
+        "supporting_claim_ids": [
+          "CLM-012"
+        ],
+        "supporting_passage_ids": [
+          "psg_SRC_OPEN_WIKI_PASSIVE_SOLAR_BUILDING_DESIGN_12"
+        ],
+        "usage_type": "DIRECT_PARAPHRASE",
+        "semantic_result": "ENTAILED",
+        "resolution_source": "JOKO_DECLARATION",
+        "classification_reason": "Joko declared claim verified with semantic entailment (CLM-012)",
+        "reason": "Joko declared claim verified with semantic entailment (CLM-012)"
+      },
+      {
+        "assertion_id": "AST-085",
+        "article_span": "Periksa sumber air dan kondisi konstruksinya, lalu minta penilaian tukang atau aplikator ketika terdapat retak, bagian yang lapuk, sambungan longgar, atau pekerjaan berada di lantai atas.",
+        "char_start": 10655,
+        "char_end": 10842,
+        "span_hash": "b124be720e700f686c85f4666039e8c20d6f1c179b6296f8b36b1c3ea6e54c36",
+        "assertion_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "classification": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "taxonomy_kind": "SUPPORTED_PRACTICAL_GUIDANCE",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "PRACTICAL_GUIDANCE_POLICY",
+        "classification_reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Periksa akses pembersihan dan perawatan berkala sebelum mema...\")",
+        "reason": "SUPPORTED_PRACTICAL_GUIDANCE: Selaras dengan panduan praktis brief editorial (\"Periksa akses pembersihan dan perawatan berkala sebelum mema...\")"
+      },
+      {
+        "assertion_id": "AST-086",
+        "article_span": "Pada akhirnya, sistem shading luar yang baik bukan yang paling besar atau paling rumit, melainkan yang sesuai dengan arah matahari, bentuk bukaan, kebutuhan ventilasi, dan kemampuan perawatan rumah Anda.",
+        "char_start": 10844,
+        "char_end": 11047,
+        "span_hash": "67e13c0ccc02782078c44376d16201257ab9a15232352be788e03a9a6d11c190",
+        "assertion_kind": "NON_CLAIM_PROSE",
+        "classification": "NON_CLAIM_PROSE",
+        "taxonomy_kind": "EDITORIAL_INTERPRETATION",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_APPLICABLE",
+        "resolution_source": "NON_CLAIM_POLICY",
+        "classification_reason": "EXEMPT_CONNECTIVE: Frasa penghubung / transisi narasi",
+        "reason": "EXEMPT_CONNECTIVE: Frasa penghubung / transisi narasi"
+      },
+      {
+        "assertion_id": "AST-087",
+        "article_span": "Pilihan tersebut boleh berbeda antara fasad depan, samping, dan belakang; selama keputusan dibuat dari kondisi nyata, rumah dapat terasa lebih teduh tanpa menambah masalah baru di kemudian hari.",
+        "char_start": 11048,
+        "char_end": 11242,
+        "span_hash": "c8cc83964abebe4820ad97ce3bf92781be66812c9588145b27e46cfd9698cf0e",
+        "assertion_kind": "UNRESOLVED",
+        "classification": "UNRESOLVED",
+        "taxonomy_kind": "UNSUPPORTED_CLAIM",
+        "claim_ids": [],
+        "supporting_claim_ids": [],
+        "supporting_passage_ids": [],
+        "usage_type": null,
+        "semantic_result": "NOT_ENTAILED",
+        "resolution_source": "DETERMINISTIC_RECONCILIATION",
+        "classification_reason": "NOT_ENTAILED: Tidak ada klaim pendukung yang semantik valid ditemukan pada inventaris bukti aman.",
+        "reason": "NOT_ENTAILED: Tidak ada klaim pendukung yang semantik valid ditemukan pada inventaris bukti aman."
+      }
+    ]
+  }
+}

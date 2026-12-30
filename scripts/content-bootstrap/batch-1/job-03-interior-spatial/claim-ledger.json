@@ -1,0 +1,44 @@
+{
+  "claims": [
+    {
+      "claim_id": "CLM-JOB03-01",
+      "statement": "Tipologi rumah deret kaveling sempit 5–6 meter dengan dinding pembatas tertutup di tiga sisi memicu fenomena tunnel effect, di mana ruang tengah kehilangan akses pencahayaan alami dan ventilasi silang.",
+      "category": "typology_phenomenon",
+      "status": "VERIFIED",
+      "primary_source": "SRC-SZOKOLAY-2014",
+      "rejection_risk": "low"
+    },
+    {
+      "claim_id": "CLM-JOB03-02",
+      "statement": "SNI 03-6572-2001 (Pasal 4.3.2) menetapkan bahwa bukaan ventilasi alami untuk ruangan yang dihuni dapat berupa bukaan permanen, jendela, pintu, atau sarana lain yang dapat dibuka, dengan luas bukaan bersih minimal 5% dari luas lantai ruangan yang berventilasi ke arah luar atau ruang terbuka.",
+      "category": "building_code",
+      "status": "VERIFIED_LITERAL",
+      "primary_source": "SRC-SNI-03-6572",
+      "rejection_risk": "low"
+    },
+    {
+      "claim_id": "CLM-JOB03-03",
+      "statement": "Aliran udara ventilasi silang mensyaratkan gradien tekanan udara (pressure differential) antara sisi inlet bertekanan positif dan outlet bertekanan negatif; membuka jendela di satu sisi fasad saja tidak mampu menarik aliran udara melintasi ruang tengah.",
+      "category": "physics_fluid_dynamics",
+      "status": "VERIFIED",
+      "primary_source": "SRC-GIVONI-1998",
+      "rejection_risk": "low"
+    },
+    {
+      "claim_id": "CLM-JOB03-04",
+      "statement": "Efek cerobong termal (stack ventilation) bekerja berdasarkan perbedaan densitas udara panas dan dingin serta elevasi ketinggian; pada iklim tropis lembap dengan perbedaan temperatur yang terbatas di siang hari, pergerakan udara apung termal murni cenderung tenang dan lembut, serta kinerjanya sangat dipengaruhi oleh keberadaan bukaan atas yang memadai.",
+      "category": "passive_cooling_qualification",
+      "status": "VERIFIED_QUALIFIED",
+      "primary_source": "SRC-SZOKOLAY-2014",
+      "rejection_risk": "low"
+    },
+    {
+      "claim_id": "CLM-JOB03-05",
+      "statement": "Pembongkaran dinding bata, pelubangan dak beton, atau modifikasi void tangga untuk tata sirkulasi wajib melalui asesmen keselamatan struktur profesional, karena dinding bata pada rumah tinggal di Indonesia kerap memikul beban atau berfungsi mengikat struktur penopang atap/lantai.",
+      "category": "structural_safety_mandate",
+      "status": "VERIFIED_SAFETY_CRITICAL",
+      "primary_source": "SRC-SZOKOLAY-2014",
+      "rejection_risk": "low"
+    }
+  ]
+}

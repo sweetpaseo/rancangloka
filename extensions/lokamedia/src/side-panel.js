@@ -635,7 +635,7 @@ export async function refresh({ quiet = false } = {}) {
   const windowCtx = await getSidePanelWindowContext();
   const response = await send('STATUS', { windowContext: windowCtx });
   renderState(response.state, windowCtx);
-  if (!quiet) setStatus(`Ready: ${Array.from(boot).join(', ')}`);
+  if (!quiet) setStatus('Siap');
 }
 
 async function saveConfig() {
@@ -1495,7 +1495,9 @@ function bindSidePanel() {
     try {
       const serverInput = document.querySelector('#server');
       const tokenInput = document.querySelector('#token');
-      const baseUrl = serverInput?.value || 'https://rancangloka-staging.chandrajoyko.workers.dev';
+      // Follow the same configured backend as the media tab; if blank, stay on local dev.
+      // A stale workers.dev fallback can silently point Studio at a dead environment.
+      const baseUrl = serverInput?.value || 'http://localhost:4321';
       const deviceToken = tokenInput?.value || '';
       const bridgeApi = new BridgeApiClient({ baseUrl, deviceToken });
       const bridgeUi = new BridgeUiManager({ container: tabBridge, apiClient: bridgeApi });

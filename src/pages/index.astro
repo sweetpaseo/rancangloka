@@ -6,7 +6,7 @@ import ScrollToTop from '../components/ScrollToTop.astro';
 
 const db = await getDb(Astro.locals);
 const [allArticles, categories, siteSettings] = await Promise.all([
-  getAllArticles(db, 30, 0, 'published'),
+  getAllArticles(db, 48, 0, 'published'),
   getAllCategories(db),
   getSiteSettings(db)
 ]);
@@ -16,26 +16,60 @@ Astro.response.headers.set('Cache-Tag', 'homepage');
 Astro.response.headers.set('Cache-Control', 'public, max-age=60');
 Astro.response.headers.set('Cloudflare-CDN-Cache-Control', 'public, max-age=1800, stale-while-revalidate=86400');
 
-// Filter & Prioritize Published Articles:
-// 1. Prioritize featured articles (Article 4, Article C, etc.)
-const articles = [...allArticles].sort((a, b) => {
-  if (Boolean(b.is_featured) !== Boolean(a.is_featured)) {
-    return (b.is_featured ? 1 : 0) - (a.is_featured ? 1 : 0);
-  }
+function sortTimeDesc(a: any, b: any) {
   return new Date(b.published_at || 0).getTime() - new Date(a.published_at || 0).getTime();
-});
+}
 
-// 1. Mosaic Articles (Top 3)
-const heroArticles = articles.slice(0, 3);
-const heroIds = new Set(heroArticles.map((a) => a.id));
+// Chronological news feed (newest published first) + featured lead selection
+const chronological = [...allArticles].sort(sortTimeDesc);
+const featuredPool = [...allArticles]
+  .filter((a) => Boolean(a.is_featured))
+  .sort(sortTimeDesc);
 
-// 2. Selected Editor's Picks (next 3)
-const feedArticles = articles.filter((a) => !heroIds.has(a.id));
-const selectedStories = feedArticles.slice(0, 3);
-const selectedIds = new Set(selectedStories.map((a) => a.id));
+const leadStory = featuredPool[0] || chronological[0] || null;
+const usedIds = new Set<number>(leadStory ? [leadStory.id] : []);
 
-// 3. Remaining Articles for Latest Stories Feed
-const remainingArticles = feedArticles.filter((a) => !selectedIds.has(a.id)).slice(0, 6);
+// Right-column "Berita Terbaru" wire (4 newest distinct stories)
+const latestWire = chronological.filter((a) => !usedIds.has(a.id)).slice(0, 4);
+latestWire.forEach((a) => usedIds.add(a.id));
+
+// "Sorotan Pilihan" 3-card spotlight (prefer featured/trending, fallback chronological)
+const spotlightPool = [...allArticles]
+  .filter((a) => !usedIds.has(a.id))
+  .sort((a, b) => {
+    const scoreA = (a.is_featured ? 2 : 0) + (a.is_trending ? 1 : 0);
+    const scoreB = (b.is_featured ? 2 : 0) + (b.is_trending ? 1 : 0);
+    if (scoreB !== scoreA) return scoreB - scoreA;
+    return sortTimeDesc(a, b);
+  });
+
+const spotlightStories = spotlightPool.slice(0, 3);
+spotlightStories.forEach((a) => usedIds.add(a.id));
+
+// Main News Feed (6 stories left column)
+const mainFeedStories = chronological.filter((a) => !usedIds.has(a.id)).slice(0, 6);
+mainFeedStories.forEach((a) => usedIds.add(a.id));
+
+// Sidebar "Banyak Dibaca / Pilihan Editor" (5 numbered stories)
+const sidebarPopular = [...allArticles]
+  .filter((a) => !usedIds.has(a.id))
+  .sort((a, b) => (b.views || 0) - (a.views || 0) || sortTimeDesc(a, b))
+  .slice(0, 5);
+sidebarPopular.forEach((a) => usedIds.add(a.id));
+
+// Rubrik Kategori Tematik (3 top populated categories)
+const rubricSlugs = ['arsitektur-renovasi', 'interior-design', 'material-finishing'];
+const rubricBlocks = rubricSlugs
+  .map((slug) => {
+    const cat = categories.find((c) => c.slug === slug);
+    const items = chronological.filter((a) => a.category_slug === slug).slice(0, 4);
+    if (!cat || items.length === 0) return null;
+    return { cat, lead: items[0], list: items.slice(1, 4) };
+  })
+  .filter(Boolean) as Array<{ cat: any; lead: any; list: any[] }>;
+
+// Remaining Archive Highlights (20 direct text links for fast discovery & crawl depth = 1)
+const archiveHighlights = chronological.filter((a) => !usedIds.has(a.id)).slice(0, 20);
 
 function resolveServerImage(url?: string | null): string | null {
   if (!url || typeof url !== 'string') return null;
@@ -50,11 +84,7 @@ function resolveServerImage(url?: string | null): string | null {
   ) {
     return null;
   }
-  // Local media paths
-  if (trimmed.startsWith('/media/')) {
-    return trimmed;
-  }
-  // Remote valid HTTP/HTTPS URLs
+  if (trimmed.startsWith('/media/')) return trimmed;
   if (trimmed.startsWith('https://') || trimmed.startsWith('http://')) {
     try {
       new URL(trimmed);
@@ -66,7 +96,6 @@ function resolveServerImage(url?: string | null): string | null {
   return null;
 }
 
-// LCP Candidate Image Preload (Hero #1 Lead Image with Responsive Sizes)
 function toAvifSrcset(src?: string, srcset?: string): string | undefined {
   if (srcset) return srcset.replace(/\.webp(\b)/g, '.avif$1');
   if (src && src.includes('/media/articles/') && src.endsWith('.webp')) {
@@ -75,13 +104,37 @@ function toAvifSrcset(src?: string, srcset?: string): string | undefined {
   return undefined;
 }
 
-const heroLeadImage = heroArticles.length > 0 ? resolveServerImage(heroArticles[0].featured_image) : null;
-const heroLeadAttrs = heroLeadImage
-  ? getResponsiveImageAttrs(heroLeadImage, heroArticles[0].image_alt || heroArticles[0].title, { slotType: 'hero-large', isPriority: true })
-  : null;
-const lcpPreload = heroLeadAttrs ? { src: heroLeadAttrs.src, srcset: heroLeadAttrs.srcset, sizes: heroLeadAttrs.sizes } : undefined;
+function formatDateShort(dateStr?: string | null): string {
+  if (!dateStr) return 'Terbaru';
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return 'Terbaru';
+  return d.toLocaleDateString('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'Asia/Jakarta'
+  });
+}
 
-// JSON-LD Schema for Website
+const editionDate = new Date().toLocaleDateString('id-ID', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Asia/Jakarta'
+});
+
+const heroLeadImage = leadStory ? resolveServerImage(leadStory.featured_image) : null;
+const heroLeadAttrs = heroLeadImage
+  ? getResponsiveImageAttrs(heroLeadImage, leadStory!.image_alt || leadStory!.title, {
+      slotType: 'article-cover',
+      isPriority: true
+    })
+  : null;
+const lcpPreload = heroLeadAttrs
+  ? { src: heroLeadAttrs.src, srcset: heroLeadAttrs.srcset, sizes: heroLeadAttrs.sizes }
+  : undefined;
+
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -93,184 +146,181 @@ const websiteSchema = {
     'query-input': 'required name=search_term_string'
   }
 };
+
+const topCategories = categories.slice(0, 6);
 ---
 
 <BaseLayout
   title="Media Arsitektur, Desain Hunian & Material Tropis"
-  description="Inspirasi, renovasi, dan panduan hunian yang dekat dengan hidup sehari-hari di Indonesia. Bahasa orang rumah, cara berpikir editor yang paham teknis."
+  description="Portal berita dan panduan arsitektur, renovasi, interior, dan material hunian tropis Indonesia yang jernih, praktis, dan nyaman dibaca."
   preloadImage={lcpPreload}
   categories={categories}
   siteSettings={siteSettings}
   jsonLdSchema={websiteSchema}
 >
-  <div class="editorial-container pt-5 pb-12 md:pt-6 md:pb-16">
-    <!-- A. Editorial Masthead (The Living Edit) -->
-    <header class="lead" aria-label="Pengantar Editorial">
-      <span class="eyebrow">The Living Edit · Edisi Tropis</span>
-      <h1>Rumah yang lebih baik,<br class="hidden sm:inline" /> <em>dimulai dari ide sederhana.</em></h1>
+  <div class="editorial-container pt-4 pb-14 md:pt-6 md:pb-16">
+    <!-- A. Newsroom Masthead & Category Rubrik Bar -->
+    <header class="pb-4 border-b border-[var(--line)]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-3">
+        <div>
+          <span class="eyebrow">Media Arsitektur &amp; Hunian Indonesia</span>
+          <h1 class="text-2xl sm:text-3xl md:text-[34px] font-bold text-[var(--ink)] leading-tight tracking-tight mt-1">
+            Berita, Panduan &amp; Referensi Rumah Tropis
+          </h1>
+        </div>
+        <p class="text-xs text-[var(--muted)] font-medium sm:whitespace-nowrap">
+          Edisi {editionDate}
+        </p>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-2 pb-1 w-full min-w-0" aria-label="Rubrik Berita">
+        <a
+          href="/explore"
+          class="inline-flex items-center px-3.5 py-2 rounded-full text-xs font-semibold bg-[var(--ink)] text-white whitespace-nowrap transition-opacity hover:opacity-90"
+        >
+          Semua Berita
+        </a>
+        {topCategories.map((cat) => (
+          <a
+            href={`/category/${cat.slug}`}
+            class="inline-flex items-center px-3.5 py-2 rounded-full text-xs font-semibold bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] hover:bg-[var(--wash)] hover:border-[var(--lemon)] whitespace-nowrap transition-colors"
+          >
+            {cat.name}
+          </a>
+        ))}
+      </nav>
     </header>
 
-    <!-- B. Hero Feature Mosaic (Data-Aware: 1, 2, or 3-story layout) -->
-    {heroArticles.length >= 3 ? (() => {
-      const img0 = resolveServerImage(heroArticles[0].featured_image);
-      const img1 = resolveServerImage(heroArticles[1].featured_image);
-      const img2 = resolveServerImage(heroArticles[2].featured_image);
-
-      const attrs0 = img0 ? getResponsiveImageAttrs(img0, heroArticles[0].image_alt || heroArticles[0].title, { slotType: 'hero-large', isPriority: true }) : null;
-      const attrs1 = img1 ? getResponsiveImageAttrs(img1, heroArticles[1].image_alt || heroArticles[1].title, { slotType: 'hero-stacked' }) : null;
-      const attrs2 = img2 ? getResponsiveImageAttrs(img2, heroArticles[2].image_alt || heroArticles[2].title, { slotType: 'hero-stacked' }) : null;
-
-      return (
-        <!-- 3-Story Mosaic: 60% lead + 40% stacked -->
-        <section class="mosaic mt-3 mb-8 md:mt-4 md:mb-10" aria-label="Kisah Utama Minggu Ini">
-          <!-- Lead Story (60% width) -->
-          <a class={`mosaic-large group ${!attrs0 ? 'has-no-image' : ''}`} href={`/${heroArticles[0].slug}`} aria-label={heroArticles[0].title}>
-            {attrs0 && (
-              <picture>
-                {toAvifSrcset(attrs0.src, attrs0.srcset) && (
-                  <source type="image/avif" srcset={toAvifSrcset(attrs0.src, attrs0.srcset)} sizes={attrs0.sizes} />
-                )}
-                <img
-                  src={attrs0.src}
-                  srcset={attrs0.srcset}
-                  sizes={attrs0.sizes}
-                  alt={attrs0.alt}
-                  width={attrs0.width}
-                  height={attrs0.height}
-                  loading="eager"
-                  fetchpriority="high"
-                  decoding="sync"
-                  style={attrs0.style}
-                />
-              </picture>
-            )}
-            <div>
-              <span>✦ PILIHAN REDAKSI · {heroArticles[0].category_name?.toUpperCase() || 'EDITORIAL'}</span>
-              <h2>{heroArticles[0].title}</h2>
-            </div>
-          </a>
-
-          <!-- Stacked Story 2 (Top 40%) -->
-          <a class={`group ${!attrs1 ? 'has-no-image' : ''}`} href={`/${heroArticles[1].slug}`} aria-label={heroArticles[1].title}>
-            {attrs1 && (
-              <picture>
-                {toAvifSrcset(attrs1.src, attrs1.srcset) && (
-                  <source type="image/avif" srcset={toAvifSrcset(attrs1.src, attrs1.srcset)} sizes={attrs1.sizes} />
-                )}
-                <img
-                  src={attrs1.src}
-                  srcset={attrs1.srcset}
-                  sizes={attrs1.sizes}
-                  alt={attrs1.alt}
-                  width={attrs1.width}
-                  height={attrs1.height}
-                  loading="lazy"
-                  decoding="async"
-                  style={attrs1.style}
-                />
-              </picture>
-            )}
-            <div>
-              <span>{heroArticles[1].category_name?.toUpperCase() || 'PANDUAN'}</span>
-              <h2>{heroArticles[1].title}</h2>
-            </div>
-          </a>
-
-          <!-- Stacked Story 3 (Bottom 40%) -->
-          <a class={`group ${!attrs2 ? 'has-no-image' : ''}`} href={`/${heroArticles[2].slug}`} aria-label={heroArticles[2].title}>
-            {attrs2 && (
-              <img
-                src={attrs2.src}
-                srcset={attrs2.srcset}
-                sizes={attrs2.sizes}
-                alt={attrs2.alt}
-                width={attrs2.width}
-                height={attrs2.height}
-                loading="lazy"
-                decoding="async"
-                style={attrs2.style}
-              />
-            )}
-            <div>
-              <span>{heroArticles[2].category_name?.toUpperCase() || 'RENOVASI'}</span>
-              <h2>{heroArticles[2].title}</h2>
-            </div>
-          </a>
-        </section>
-      );
-    })() : heroArticles.length === 2 ? (
-      <!-- 2-Story Balanced Grid (50% / 50%) -->
-      <section class="mosaic-two mt-3 mb-8 md:mt-4 md:mb-10" aria-label="Kisah Utama Minggu Ini">
-        {heroArticles.map((story, idx) => {
-          const img = resolveServerImage(story.featured_image);
-          return (
-            <a class={`mosaic-item group ${!img ? 'has-no-image' : ''}`} href={`/${story.slug}`} aria-label={story.title}>
-              {img && (
-                <img
-                  src={img}
-                  alt={story.image_alt || story.title}
-                  loading={idx === 0 ? 'eager' : 'lazy'}
-                />
-              )}
-              <div>
-                <span>{idx === 0 ? '✦ PILIHAN REDAKSI' : (story.category_name?.toUpperCase() || 'PANDUAN')}</span>
-                <h2>{story.title}</h2>
+    <!-- B. Above-the-Fold Newsroom Grid (7 cols Lead Story + 5 cols Latest Wire) -->
+    {leadStory && (
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 py-7 border-b border-[var(--line)]" aria-label="Berita Utama & Terbaru">
+        <!-- Lead Headline Card (7 cols) -->
+        <div class="lg:col-span-7 min-w-0">
+          <a
+            href={`/${leadStory.slug}`}
+            class="group block bg-[var(--surface)] border border-[var(--line)] rounded-2xl overflow-hidden hover:border-[#D5D0C3] hover:shadow-[0_12px_30px_rgba(42,43,34,0.06)] transition-all"
+            aria-label={leadStory.title}
+          >
+            {heroLeadAttrs && (
+              <div class="aspect-video w-full overflow-hidden bg-[var(--warm)]">
+                <picture>
+                  {toAvifSrcset(heroLeadAttrs.src, heroLeadAttrs.srcset) && (
+                    <source type="image/avif" srcset={toAvifSrcset(heroLeadAttrs.src, heroLeadAttrs.srcset)} sizes={heroLeadAttrs.sizes} />
+                  )}
+                  <img
+                    src={heroLeadAttrs.src}
+                    srcset={heroLeadAttrs.srcset}
+                    sizes={heroLeadAttrs.sizes}
+                    alt={heroLeadAttrs.alt}
+                    width={heroLeadAttrs.width}
+                    height={heroLeadAttrs.height}
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="sync"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                    style="aspect-ratio: 16/9;"
+                  />
+                </picture>
               </div>
-            </a>
-          );
-        })}
-      </section>
-    ) : heroArticles.length === 1 ? (() => {
-      const img0 = resolveServerImage(heroArticles[0].featured_image);
-      return (
-        <!-- 1-Story Full Width Lead -->
-        <section class="mosaic-single mt-3 mb-8 md:mt-4 md:mb-10" aria-label="Kisah Utama Minggu Ini">
-          <a class={`mosaic-large group ${!img0 ? 'has-no-image' : ''}`} href={`/${heroArticles[0].slug}`} aria-label={heroArticles[0].title}>
-            {img0 && (
-              <img
-                src={img0}
-                alt={heroArticles[0].image_alt || heroArticles[0].title}
-                loading="eager"
-              />
             )}
-            <div>
-              <span>✦ PILIHAN REDAKSI · {heroArticles[0].category_name?.toUpperCase() || 'EDITORIAL'}</span>
-              <h2>{heroArticles[0].title}</h2>
+            <div class="p-5 sm:p-6">
+              <div class="flex items-center gap-2.5 text-xs mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-[var(--lemon-soft)] text-[var(--deep)] font-bold uppercase tracking-wider text-[11px]">
+                  Headline · {leadStory.category_name || 'Editorial'}
+                </span>
+                <span class="text-[var(--muted)]">
+                  {formatDateShort(leadStory.published_at)}
+                </span>
+              </div>
+              <h2 class="text-xl sm:text-2xl md:text-[26px] font-bold text-[var(--ink)] group-hover:text-[var(--primary)] transition-colors leading-[1.24] tracking-tight mb-2.5">
+                {leadStory.title}
+              </h2>
+              <p class="text-sm text-[var(--muted)] leading-relaxed line-clamp-2">
+                {leadStory.description || 'Panduan praktis dan kajian material untuk rumah tinggal di Indonesia.'}
+              </p>
             </div>
           </a>
-        </section>
-      );
-    })() : null}
+        </div>
 
-    <!-- C. Trending Topics Strip -->
-    <section class="chips" aria-label="Topik Populer">
-      <b>Topik hangat</b>
-      <a href="/search?q=atap+metal+genteng+beton">Atap Metal vs Beton</a>
-      <a href="/search?q=rumah+panas">Rumah Panas Sore</a>
-      <a href="/search?q=ventilasi">Ventilasi Alami</a>
-      <a href="/search?q=shading">Shading Luar</a>
-      <a href="/search?q=kusen+aluminium">Kusen Aluminium vs UPVC</a>
-      <a href="/solusi" class="font-bold text-[var(--primary)] border-[var(--line)] bg-[var(--lemon-soft)] hover:bg-[var(--lemon)] transition-colors">
-        ✦ Problem Solver
-      </a>
-    </section>
+        <!-- Latest Wire Panel (5 cols) -->
+        <div class="lg:col-span-5 min-w-0 flex flex-col">
+          <div class="bg-[var(--surface)] border border-[var(--line)] rounded-2xl p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-3 mb-1 border-b border-[var(--line)]">
+                <h2 class="text-base font-bold text-[var(--ink)] tracking-tight flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[var(--primary)] inline-block" aria-hidden="true"></span>
+                  Terbaru Hari Ini
+                </h2>
+                <a href="/explore" class="text-xs font-bold text-[var(--primary)] hover:text-[var(--deep)] transition-colors">
+                  Lihat Semua →
+                </a>
+              </div>
 
-    <!-- D. Editor's Picks (Pilihan Redaksi) -->
-    {selectedStories.length > 0 && (
-      <section class="my-14 pt-6 border-t border-[var(--line)]" aria-label="Pilihan Redaksi">
-        <div class="mb-6 flex items-baseline justify-between">
+              <div class="divide-y divide-[var(--line)]">
+                {latestWire.map((item) => {
+                  const rawImg = resolveServerImage(item.featured_image);
+                  const thumbAttrs = rawImg
+                    ? getResponsiveImageAttrs(rawImg, item.image_alt || item.title, { slotType: 'card' })
+                    : null;
+                  return (
+                    <a
+                      href={`/${item.slug}`}
+                      class="py-3.5 first:pt-3 last:pb-1 flex items-start justify-between gap-3.5 group"
+                    >
+                      <div class="min-w-0 flex-1">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--primary)] block mb-1">
+                          {item.category_name || 'Kajian'}
+                        </span>
+                        <h3 class="text-[14.5px] font-semibold text-[var(--ink)] group-hover:text-[var(--primary)] transition-colors leading-snug line-clamp-2">
+                          {item.title}
+                        </h3>
+                        <span class="text-[11.5px] text-[var(--muted)] mt-1.5 block">
+                          {formatDateShort(item.published_at)} · {item.reading_time_minutes || 5} mnt
+                        </span>
+                      </div>
+                      {thumbAttrs && (
+                        <div class="w-24 sm:w-28 aspect-video rounded-lg overflow-hidden bg-[var(--warm)] border border-[var(--line)] flex-shrink-0">
+                          <img
+                            src={thumbAttrs.src}
+                            srcset={thumbAttrs.srcset}
+                            sizes="112px"
+                            alt={thumbAttrs.alt}
+                            width="112"
+                            height="63"
+                            loading="lazy"
+                            decoding="async"
+                            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            style="aspect-ratio: 16/9;"
+                          />
+                        </div>
+                      )}
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- C. Sorotan Pilihan (3-Column Spotlight Grid) -->
+    {spotlightStories.length > 0 && (
+      <section class="py-8 border-b border-[var(--line)]" aria-label="Sorotan Pilihan Redaksi">
+        <div class="flex items-baseline justify-between mb-5">
           <div>
-            <span class="eyebrow">Editor's Picks</span>
-            <h2 class="font-serif text-2xl sm:text-3xl text-[var(--ink)] mt-1">
-              Pilihan Redaksi Minggu Ini
+            <span class="eyebrow">Sorotan Redaksi</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-[var(--ink)] mt-0.5">
+              Pilihan Editor
             </h2>
           </div>
           <a href="/explore" class="text-xs font-bold text-[var(--primary)] hover:text-[var(--deep)] transition-colors">
-            Lihat Semua →
+            Semua Tulisan →
           </a>
         </div>
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {selectedStories.map((story) => {
+          {spotlightStories.map((story) => {
             const img = resolveServerImage(story.featured_image);
             const cardAttrs = img ? getResponsiveImageAttrs(img, story.image_alt || story.title, { slotType: 'card' }) : null;
             return (
@@ -291,10 +341,10 @@ const websiteSchema = {
                   </div>
                 )}
                 <div class="story-pad">
-                  <span class="meta">{story.category_name || 'ARSITEKTUR'}</span>
+                  <span class="meta">{story.category_name || 'HUNIAN'}</span>
                   <h3>{story.title}</h3>
-                  <p>{story.description || 'Panduan praktis dan teruji untuk kenyamanan rumah tinggal tropis.'}</p>
-                  <small>{story.reading_time_minutes || 5} menit baca · Redaksi RancangLoka</small>
+                  <p>{story.description || 'Panduan lengkap desain dan material rumah tinggal tropis.'}</p>
+                  <small>{formatDateShort(story.published_at)} · {story.reading_time_minutes || 5} menit baca</small>
                 </div>
               </a>
             );
@@ -303,215 +353,244 @@ const websiteSchema = {
       </section>
     )}
 
-    <!-- E. Room Exploration Grid -->
-    <section class="my-14 pt-6 border-t border-[var(--line)]" aria-label="Eksplorasi Ruang">
-      <div class="mb-6">
-        <span class="eyebrow">Jelajahi Ide</span>
-        <h2 class="font-serif text-2xl sm:text-3xl text-[var(--ink)] mt-1">
-          Mulai dari ruang yang ingin kamu ubah
-        </h2>
-      </div>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <a href="/category/ruang" class="room group" aria-label="Inspirasi Ruang Tamu">
-          <img
-            src="/media/rooms/ruang-tamu.webp"
-            alt="Ruang Tamu"
-            width="480"
-            height="320"
-            loading="lazy"
-            decoding="async"
-            style="aspect-ratio: 3/2; object-fit: cover;"
-          />
-          <strong>Ruang Tamu</strong>
-        </a>
-        <a href="/category/ruang" class="room group" aria-label="Inspirasi Dapur">
-          <img
-            src="/media/rooms/dapur.webp"
-            alt="Dapur"
-            width="480"
-            height="320"
-            loading="lazy"
-            decoding="async"
-            style="aspect-ratio: 3/2; object-fit: cover;"
-          />
-          <strong>Dapur</strong>
-        </a>
-        <a href="/category/ruang" class="room group" aria-label="Inspirasi Kamar Tidur">
-          <img
-            src="/media/rooms/kamar-tidur.webp"
-            alt="Kamar Tidur"
-            width="480"
-            height="320"
-            loading="lazy"
-            decoding="async"
-            style="aspect-ratio: 3/2; object-fit: cover;"
-          />
-          <strong>Kamar Tidur</strong>
-        </a>
-        <a href="/category/taman-outdoor" class="room group" aria-label="Inspirasi Teras & Balkon">
-          <img
-            src="/media/rooms/teras-balkon.webp"
-            alt="Teras & Balkon"
-            width="480"
-            height="320"
-            loading="lazy"
-            decoding="async"
-            style="aspect-ratio: 3/2; object-fit: cover;"
-          />
-          <strong>Teras & Balkon</strong>
-        </a>
-      </div>
-    </section>
-
-    <!-- F. Problem Solver Feature Band (Predominantly White/Neutral with Slim Lemon Accent) -->
-    <section class="feature-band my-14" aria-label="Problem Solver Masalah Rumah">
-      <div>
-        <span class="meta font-bold text-xs uppercase tracking-wider text-[var(--primary)]">PROBLEM SOLVER</span>
-        <h2>Ada masalah di rumahmu?</h2>
-        <p>
-          Mulai dari gejala yang kamu rasakan sehari-hari, lalu kenali pilihan langkah yang masuk akal dan berbasis bukti teknis.
-        </p>
-        <a class="btn" href="/solusi">
-          Cari Solusi <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <div class="problem-items">
-        <a href="/solusi?problem=panas"><span>Rumah panas & pengap</span></a>
-        <a href="/solusi?problem=sempit"><span>Ruangan terasa sempit</span></a>
-        <a href="/solusi?problem=lembab"><span>Dinding lembap & tempias</span></a>
-        <a href="/solusi?problem=bising"><span>Kamar terlalu bising</span></a>
-      </div>
-    </section>
-
-    <!-- G. Material & Comparison Feature (Featuring Article 4 & Core Guides) -->
-    <section class="my-14 pt-6 border-t border-[var(--line)]" aria-label="Komparasi Material Bangunan">
-      <div class="mb-6 flex items-baseline justify-between">
-        <div>
-          <span class="eyebrow">Panduan Keputusan Material</span>
-          <h2 class="font-serif text-2xl sm:text-3xl text-[var(--ink)] mt-1">
-            Komparasi Material: Spesifikasi & Bukti Nyata
-          </h2>
-        </div>
-        <a href="/komparasi" class="text-xs font-bold text-[var(--primary)] hover:text-[var(--deep)] transition-colors">
-          Buka Semua Komparasi →
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Feature 1: Atap Metal vs Genteng Beton (Article 4) -->
-        <div class="bg-[var(--surface)] border border-[var(--line)] rounded-lg p-6 flex flex-col justify-between hover:shadow-md transition-shadow">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)] bg-[var(--lemon-soft)] px-2.5 py-1 rounded">
-                Penutup Atap Tropis
-              </span>
-              <span class="text-xs text-[var(--muted)]">Komparasi Teruji</span>
-            </div>
-            <h3 class="font-serif text-xl font-normal text-[var(--ink)] mb-2">
-              Atap Metal vs Genteng Beton: Mana yang Cocok untuk Rumah Tropis?
-            </h3>
-            <p class="text-sm text-[var(--muted)] leading-relaxed mb-4">
-              Perbandingan empiris berat beban struktur (5 kg/m² vs 45 kg/m²), karakteristik serapan panas siang hari, dan kekedapan suara hujan deras.
-            </p>
-            <div class="grid grid-cols-2 gap-2 text-xs bg-[var(--section-alt)] p-3 rounded border border-[var(--line)] mb-4">
-              <div>
-                <strong class="text-[var(--ink)] block mb-1">Atap Metal</strong>
-                <span class="text-[var(--muted)]">Ringan (5 kg/m²), hemat struktur rangka, cepat dingin</span>
-              </div>
-              <div>
-                <strong class="text-[var(--ink)] block mb-1">Genteng Beton</strong>
-                <span class="text-[var(--muted)]">Massa termal tinggi, senyap secara alami saat hujan</span>
-              </div>
-            </div>
-          </div>
-          <div class="pt-2 flex items-center justify-between">
-            <a href="/perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis" class="text-xs font-bold text-[var(--primary)] hover:underline inline-flex items-center gap-1">
-              Baca Kajian Lengkap <span>→</span>
-            </a>
-            <span class="text-xs text-[var(--muted)]">7 menit baca</span>
-          </div>
-        </div>
-
-        <!-- Feature 2: Kusen Aluminium vs UPVC -->
-        <div class="bg-[var(--surface)] border border-[var(--line)] rounded-lg p-6 flex flex-col justify-between hover:shadow-md transition-shadow">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)] bg-[var(--lemon-soft)] px-2.5 py-1 rounded">
-                Sistem Bukaan & Kusen
-              </span>
-              <span class="text-xs text-[var(--muted)]">Komparasi Teruji</span>
-            </div>
-            <h3 class="font-serif text-xl font-normal text-[var(--ink)] mb-2">
-              Kusen Aluminium vs UPVC: Analisis Daya Tahan & Kebocoran Tropis
-            </h3>
-            <p class="text-sm text-[var(--muted)] leading-relaxed mb-4">
-              Mengevaluasi konduktivitas termal profil, risiko jembatan termal, ketahanan uap lembap, dan kemampuan redam suara jalan raya.
-            </p>
-            <div class="grid grid-cols-2 gap-2 text-xs bg-[var(--section-alt)] p-3 rounded border border-[var(--line)] mb-4">
-              <div>
-                <strong class="text-[var(--ink)] block mb-1">Kusen Aluminium</strong>
-                <span class="text-[var(--muted)]">Profil ramping, kokoh, 100% anti rayap & lapuk</span>
-              </div>
-              <div>
-                <strong class="text-[var(--ink)] block mb-1">Kusen UPVC</strong>
-                <span class="text-[var(--muted)]">Insulasi suara tinggi, non-konduktif termal</span>
-              </div>
-            </div>
-          </div>
-          <div class="pt-2 flex items-center justify-between">
-            <a href="/komparasi" class="text-xs font-bold text-[var(--primary)] hover:underline inline-flex items-center gap-1">
-              Lihat Matriks Spesifikasi <span>→</span>
-            </a>
-            <span class="text-xs text-[var(--muted)]">6 menit baca</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- H. Latest Stories Feed (Kajian & Eksplorasi Lainnya) -->
-    {remainingArticles.length > 0 && (
-      <section class="my-14 pt-6 border-t border-[var(--line)]" aria-label="Artikel Terkini">
-        <div class="mb-6 flex items-baseline justify-between">
-          <div>
-            <span class="eyebrow">Arsip Terkini</span>
-            <h2 class="font-serif text-2xl sm:text-3xl text-[var(--ink)] mt-1">
-              Kajian & Eksplorasi Lainnya
+    <!-- D. Newsroom Feed (8 cols) + Popular & Room Sidebar (4 cols) -->
+    {mainFeedStories.length > 0 && (
+      <section class="py-9 border-b border-[var(--line)] grid grid-cols-1 lg:grid-cols-12 gap-8" aria-label="Berita dan Panduan Terkini">
+        <!-- Left: Horizontal News List (8 cols) -->
+        <div class="lg:col-span-8 min-w-0">
+          <div class="flex items-baseline justify-between mb-4 pb-3 border-b border-[var(--line)]">
+            <h2 class="text-xl sm:text-2xl font-bold text-[var(--ink)]">
+              Kabar &amp; Panduan Terkini
             </h2>
+            <a href="/explore" class="text-xs font-bold text-[var(--primary)] hover:underline">
+              Indeks Arsip →
+            </a>
           </div>
-          <a href="/explore" class="text-xs font-bold text-[var(--primary)] hover:text-[var(--deep)] transition-colors">
-            Buka Eksplorasi Arsip →
-          </a>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {remainingArticles.map((story) => {
-            const img = resolveServerImage(story.featured_image);
-            const cardAttrs = img ? getResponsiveImageAttrs(img, story.image_alt || story.title, { slotType: 'card' }) : null;
-            return (
-              <a class="story group" href={`/${story.slug}`} aria-label={story.title}>
-                {cardAttrs && (
-                  <div class="story-img">
-                    <img
-                      src={cardAttrs.src}
-                      srcset={cardAttrs.srcset}
-                      sizes={cardAttrs.sizes}
-                      alt={cardAttrs.alt}
-                      width={cardAttrs.width}
-                      height={cardAttrs.height}
-                      loading="lazy"
-                      decoding="async"
-                      style={cardAttrs.style}
-                    />
+
+          <div class="divide-y divide-[var(--line)]">
+            {mainFeedStories.map((art) => {
+              const img = resolveServerImage(art.featured_image);
+              const cardAttrs = img ? getResponsiveImageAttrs(img, art.image_alt || art.title, { slotType: 'card' }) : null;
+              return (
+                <a
+                  href={`/${art.slug}`}
+                  class="py-5 first:pt-2 flex flex-col sm:flex-row gap-4 sm:gap-5 group items-start"
+                >
+                  {cardAttrs && (
+                    <div class="w-full sm:w-56 aspect-video rounded-xl overflow-hidden bg-[var(--warm)] border border-[var(--line)] flex-shrink-0">
+                      <img
+                        src={cardAttrs.src}
+                        srcset={cardAttrs.srcset}
+                        sizes="(max-width: 640px) calc(100vw - 32px), 224px"
+                        alt={cardAttrs.alt}
+                        width="224"
+                        height="126"
+                        loading="lazy"
+                        decoding="async"
+                        class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        style="aspect-ratio: 16/9;"
+                      />
+                    </div>
+                  )}
+                  <div class="min-w-0 flex-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--primary)] block mb-1">
+                      {art.category_name || 'ARSITEKTUR'}
+                    </span>
+                    <h3 class="text-lg font-bold text-[var(--ink)] group-hover:text-[var(--primary)] transition-colors leading-snug mb-1.5">
+                      {art.title}
+                    </h3>
+                    <p class="text-[13.5px] text-[var(--muted)] leading-relaxed line-clamp-2 mb-2">
+                      {art.description || 'Pembahasan praktis material dan penataan hunian yang nyaman.'}
+                    </p>
+                    <span class="text-xs text-[var(--muted)]">
+                      {formatDateShort(art.published_at)} · {art.reading_time_minutes || 5} menit baca
+                    </span>
                   </div>
-                )}
-                <div class="story-pad">
-                  <span class="meta">{story.category_name || 'MATERIAL'}</span>
-                  <h3>{story.title}</h3>
-                  <p>{story.description || 'Analisis dan pertimbangan keputusan material untuk pemilik rumah.'}</p>
-                  <small>{story.reading_time_minutes || 5} menit baca · Redaksi</small>
-                </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- Right: Editorial Sidebar (4 cols) -->
+        <aside class="lg:col-span-4 min-w-0 space-y-7" aria-label="Sorotan dan Kategori Ruang">
+          <!-- Widget 1: Banyak Dibaca -->
+          {sidebarPopular.length > 0 && (
+            <div class="bg-[var(--surface)] border border-[var(--line)] rounded-2xl p-5">
+              <h2 class="text-base font-bold text-[var(--ink)] pb-3 mb-2 border-b border-[var(--line)]">
+                Banyak Dibaca
+              </h2>
+              <ol class="divide-y divide-[var(--line)]">
+                {sidebarPopular.map((item, idx) => (
+                  <li class="py-3 first:pt-2 last:pb-1">
+                    <a href={`/${item.slug}`} class="flex items-start gap-3 group">
+                      <span class="text-lg font-bold text-[var(--primary)] tabular-nums leading-tight w-6 flex-shrink-0">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <div class="min-w-0">
+                        <span class="text-[10.5px] font-bold uppercase tracking-wider text-[var(--muted)] block mb-0.5">
+                          {item.category_name || 'Panduan'}
+                        </span>
+                        <h3 class="text-[13.5px] font-semibold text-[var(--ink)] group-hover:text-[var(--primary)] transition-colors leading-snug line-clamp-2">
+                          {item.title}
+                        </h3>
+                      </div>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          <!-- Widget 2: Jelajah Ruangan (2x2 Compact) -->
+          <div class="bg-[var(--section-alt)] border border-[var(--line)] rounded-2xl p-5">
+            <h2 class="text-base font-bold text-[var(--ink)] mb-3">
+              Fokus Ruangan
+            </h2>
+            <div class="grid grid-cols-2 gap-3">
+              <a href="/category/interior-design" class="room !h-auto aspect-[3/2] group" aria-label="Inspirasi Ruang Tamu">
+                <img
+                  src="/media/rooms/ruang-tamu.webp"
+                  alt="Ruang Tamu"
+                  width="240"
+                  height="160"
+                  loading="lazy"
+                  decoding="async"
+                  style="aspect-ratio: 3/2; object-fit: cover;"
+                />
+                <strong class="text-sm">Ruang Tamu</strong>
               </a>
+              <a href="/category/dapur-ruang-makan" class="room !h-auto aspect-[3/2] group" aria-label="Inspirasi Dapur">
+                <img
+                  src="/media/rooms/dapur.webp"
+                  alt="Dapur"
+                  width="240"
+                  height="160"
+                  loading="lazy"
+                  decoding="async"
+                  style="aspect-ratio: 3/2; object-fit: cover;"
+                />
+                <strong class="text-sm">Dapur</strong>
+              </a>
+              <a href="/category/interior-design" class="room !h-auto aspect-[3/2] group" aria-label="Inspirasi Kamar Tidur">
+                <img
+                  src="/media/rooms/kamar-tidur.webp"
+                  alt="Kamar Tidur"
+                  width="240"
+                  height="160"
+                  loading="lazy"
+                  decoding="async"
+                  style="aspect-ratio: 3/2; object-fit: cover;"
+                />
+                <strong class="text-sm">Kamar Tidur</strong>
+              </a>
+              <a href="/category/eksterior-lanskap" class="room !h-auto aspect-[3/2] group" aria-label="Inspirasi Teras & Balkon">
+                <img
+                  src="/media/rooms/teras-balkon.webp"
+                  alt="Teras & Balkon"
+                  width="240"
+                  height="160"
+                  loading="lazy"
+                  decoding="async"
+                  style="aspect-ratio: 3/2; object-fit: cover;"
+                />
+                <strong class="text-sm">Teras &amp; Balkon</strong>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </section>
+    )}
+
+    <!-- E. Rubrik Kategori Tematik (3-Column News Sections) -->
+    {rubricBlocks.length > 0 && (
+      <section class="py-9 border-b border-[var(--line)]" aria-label="Rubrik Pilihan">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {rubricBlocks.map(({ cat, lead, list }) => {
+            const img = resolveServerImage(lead.featured_image);
+            const cardAttrs = img ? getResponsiveImageAttrs(img, lead.image_alt || lead.title, { slotType: 'card' }) : null;
+            return (
+              <div class="bg-[var(--surface)] border border-[var(--line)] rounded-2xl p-5 flex flex-col min-w-0">
+                <div class="flex items-center justify-between pb-3 mb-4 border-b border-[var(--line)]">
+                  <h2 class="text-base font-bold text-[var(--ink)]">{cat.name}</h2>
+                  <a href={`/category/${cat.slug}`} class="text-xs font-bold text-[var(--primary)] hover:underline">
+                    Semua →
+                  </a>
+                </div>
+
+                <a href={`/${lead.slug}`} class="group block mb-4">
+                  {cardAttrs && (
+                    <div class="aspect-video rounded-xl overflow-hidden bg-[var(--warm)] mb-3 border border-[var(--line)]">
+                      <img
+                        src={cardAttrs.src}
+                        srcset={cardAttrs.srcset}
+                        sizes="(max-width: 768px) calc(100vw - 48px), 340px"
+                        alt={cardAttrs.alt}
+                        width="340"
+                        height="191"
+                        loading="lazy"
+                        decoding="async"
+                        class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        style="aspect-ratio: 16/9;"
+                      />
+                    </div>
+                  )}
+                  <h3 class="text-[15.5px] font-bold text-[var(--ink)] group-hover:text-[var(--primary)] transition-colors leading-snug">
+                    {lead.title}
+                  </h3>
+                </a>
+
+                {list.length > 0 && (
+                  <ul class="divide-y divide-[var(--line)] border-t border-[var(--line)] mt-auto">
+                    {list.map((sub) => (
+                      <li class="py-2.5 last:pb-0">
+                        <a href={`/${sub.slug}`} class="text-[13px] font-medium text-[var(--ink)] hover:text-[var(--primary)] transition-colors leading-snug block">
+                          {sub.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             );
           })}
+        </div>
+      </section>
+    )}
+
+    <!-- F. Lightweight Editorial Archive Index (Fast Crawl & Discovery Path) -->
+    {archiveHighlights.length > 0 && (
+      <section class="pt-8" aria-label="Indeks Arsip Berita">
+        <div class="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <span class="eyebrow">Arsip &amp; Referensi</span>
+            <h2 class="text-xl font-bold text-[var(--ink)] mt-0.5">
+              Berita &amp; Panduan Lainnya
+            </h2>
+          </div>
+          <div class="flex items-center gap-4 text-xs font-bold">
+            <a href="/explore" class="text-[var(--primary)] hover:text-[var(--deep)] transition-colors">
+              Buka Indeks Lengkap →
+            </a>
+            <a href="/sitemap" class="text-[var(--muted)] hover:text-[var(--primary)] transition-colors">
+              Peta Situs
+            </a>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1">
+          {archiveHighlights.map((item) => (
+            <a
+              href={`/${item.slug}`}
+              class="py-3 border-b border-[var(--line)]/80 flex items-baseline justify-between gap-3 group min-w-0"
+            >
+              <span class="text-sm font-medium text-[var(--ink)] group-hover:text-[var(--primary)] transition-colors leading-snug min-w-0">
+                {item.title}
+              </span>
+              <span class="text-[11px] font-semibold text-[var(--muted)] whitespace-nowrap flex-shrink-0">
+                {item.category_name || 'Panduan'}
+              </span>
+            </a>
+          ))}
         </div>
       </section>
     )}

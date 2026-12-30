@@ -1,0 +1,316 @@
+{
+  "total_candidates": 7,
+  "metrics": {
+    "discovered_candidates_count": 7,
+    "selected_for_retrieval_count": 6,
+    "retrieval_attempt_count": 6,
+    "retrieval_success_count": 6,
+    "retrieval_failure_count": 0,
+    "authentic_source_count": 6,
+    "content_extraction_failure_count": 0,
+    "paywall_count": 0,
+    "unsupported_content_type_count": 0,
+    "rejected_pre_retrieval_count": 0
+  },
+  "candidates": [
+    {
+      "candidate_id": "cand_cr_1791245800371_0",
+      "discovery_query": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? mekanisme penyebab fisika",
+      "source_class_estimate": "SCHOLARLY",
+      "candidate_url": "https://doi.org/10.64628/aan.gv76ugyhg",
+      "doi": "10.64628/aan.gv76ugyhg",
+      "current_state": "ADMISSIBLE",
+      "transition_reason": "Lolos semua verifikasi keaslian dan batas fisik",
+      "state_history": [
+        {
+          "state": "DISCOVERED",
+          "timestamp": "2026-10-06T00:16:40.371Z",
+          "reason": "Pass 1 initial discovery search query"
+        },
+        {
+          "state": "SELECTED_FOR_RETRIEVAL",
+          "timestamp": "2026-10-06T00:16:42.849Z",
+          "reason": "Selected for retrieval in Pass 1"
+        },
+        {
+          "state": "RETRIEVAL_ATTEMPTED",
+          "timestamp": "2026-10-06T00:16:42.849Z",
+          "reason": "Retrieval attempted via engine CROSSREF_OPEN_API"
+        },
+        {
+          "state": "RETRIEVAL_SUCCEEDED",
+          "timestamp": "2026-10-06T00:16:43.220Z",
+          "reason": "HTTP document retrieved from https://theconversation.com/lebih-baik-berolahraga-di-pagi-hari-atau-sore-hari-218439 (6646 bytes)"
+        },
+        {
+          "state": "PASSAGE_EXTRACTED",
+          "timestamp": "2026-10-06T00:16:43.220Z",
+          "reason": "Diekstrak 22 bagian bukti terverifikasi"
+        },
+        {
+          "state": "AUTHENTIC",
+          "timestamp": "2026-10-06T00:16:43.220Z",
+          "reason": "Sumber autentik terverifikasi (LIVE_RETRIEVAL)"
+        },
+        {
+          "state": "ADMISSIBLE",
+          "timestamp": "2026-10-06T00:16:43.220Z",
+          "reason": "Lolos semua verifikasi keaslian dan batas fisik"
+        }
+      ],
+      "metadata": null
+    },
+    {
+      "candidate_id": "cand_cr_1791245800371_1",
+      "discovery_query": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? mekanisme penyebab fisika",
+      "source_class_estimate": "SCHOLARLY",
+      "candidate_url": "https://doi.org/10.51792/v59wng70",
+      "doi": "10.51792/v59wng70",
+      "current_state": "ADMISSIBLE",
+      "transition_reason": "Lolos semua verifikasi keaslian dan batas fisik",
+      "state_history": [
+        {
+          "state": "DISCOVERED",
+          "timestamp": "2026-10-06T00:16:40.371Z",
+          "reason": "Pass 1 initial discovery search query"
+        },
+        {
+          "state": "SELECTED_FOR_RETRIEVAL",
+          "timestamp": "2026-10-06T00:16:43.220Z",
+          "reason": "Selected for retrieval in Pass 1"
+        },
+        {
+          "state": "RETRIEVAL_ATTEMPTED",
+          "timestamp": "2026-10-06T00:16:43.220Z",
+          "reason": "Retrieval attempted via engine CROSSREF_OPEN_API"
+        },
+        {
+          "state": "RETRIEVAL_SUCCEEDED",
+          "timestamp": "2026-10-06T00:16:46.299Z",
+          "reason": "HTTP document retrieved from https://jftr.uniss.ac.id/index.php/home/en/article/view/113 (2124 bytes)"
+        },
+        {
+          "state": "PASSAGE_EXTRACTED",
+          "timestamp": "2026-10-06T00:16:46.299Z",
+          "reason": "Diekstrak 9 bagian bukti terverifikasi"
+        },
+        {
+          "state": "AUTHENTIC",
+          "timestamp": "2026-10-06T00:16:46.299Z",
+          "reason": "Sumber autentik terverifikasi (LIVE_RETRIEVAL)"
+        },
+        {
+          "state": "ADMISSIBLE",
+          "timestamp": "2026-10-06T00:16:46.299Z",
+          "reason": "Lolos semua verifikasi keaslian dan batas fisik"
+        }
+      ],
+      "metadata": null
+    },
+    {
+      "candidate_id": "cand_cr_1791245800371_2",
+      "discovery_query": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? mekanisme penyebab fisika",
+      "source_class_estimate": "SCHOLARLY",
+      "candidate_url": "https://doi.org/10.53299/ba-jpm.v6i3.4676",
+      "doi": "10.53299/ba-jpm.v6i3.4676",
+      "current_state": "ADMISSIBLE",
+      "transition_reason": "Lolos semua verifikasi keaslian dan batas fisik",
+      "state_history": [
+        {
+          "state": "DISCOVERED",
+          "timestamp": "2026-10-06T00:16:40.371Z",
+          "reason": "Pass 1 initial discovery search query"
+        },
+        {
+          "state": "SELECTED_FOR_RETRIEVAL",
+          "timestamp": "2026-10-06T00:16:46.299Z",
+          "reason": "Selected for retrieval in Pass 1"
+        },
+        {
+          "state": "RETRIEVAL_ATTEMPTED",
+          "timestamp": "2026-10-06T00:16:46.299Z",
+          "reason": "Retrieval attempted via engine CROSSREF_OPEN_API"
+        },
+        {
+          "state": "RETRIEVAL_SUCCEEDED",
+          "timestamp": "2026-10-06T00:16:46.853Z",
+          "reason": "HTTP document retrieved from https://jurnal.bimaberilmu.com/index.php/ba-jpm/article/view/4676 (8898 bytes)"
+        },
+        {
+          "state": "PASSAGE_EXTRACTED",
+          "timestamp": "2026-10-06T00:16:46.853Z",
+          "reason": "Diekstrak 20 bagian bukti terverifikasi"
+        },
+        {
+          "state": "AUTHENTIC",
+          "timestamp": "2026-10-06T00:16:46.853Z",
+          "reason": "Sumber autentik terverifikasi (LIVE_RETRIEVAL)"
+        },
+        {
+          "state": "ADMISSIBLE",
+          "timestamp": "2026-10-06T00:16:46.853Z",
+          "reason": "Lolos semua verifikasi keaslian dan batas fisik"
+        }
+      ],
+      "metadata": null
+    },
+    {
+      "candidate_id": "cand_cr_1791245800371_3",
+      "discovery_query": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? mekanisme penyebab fisika",
+      "source_class_estimate": "SCHOLARLY",
+      "candidate_url": "https://doi.org/10.24929/jjh.v11i1.3500",
+      "doi": "10.24929/jjh.v11i1.3500",
+      "current_state": "ADMISSIBLE",
+      "transition_reason": "Lolos semua verifikasi keaslian dan batas fisik",
+      "state_history": [
+        {
+          "state": "DISCOVERED",
+          "timestamp": "2026-10-06T00:16:40.371Z",
+          "reason": "Pass 1 initial discovery search query"
+        },
+        {
+          "state": "SELECTED_FOR_RETRIEVAL",
+          "timestamp": "2026-10-06T00:16:46.853Z",
+          "reason": "Selected for retrieval in Pass 1"
+        },
+        {
+          "state": "RETRIEVAL_ATTEMPTED",
+          "timestamp": "2026-10-06T00:16:46.853Z",
+          "reason": "Retrieval attempted via engine CROSSREF_OPEN_API"
+        },
+        {
+          "state": "RETRIEVAL_SUCCEEDED",
+          "timestamp": "2026-10-06T00:16:52.333Z",
+          "reason": "HTTP document retrieved from https://ejournalwiraraja.com/index.php/FH/article/view/3500 (8684 bytes)"
+        },
+        {
+          "state": "PASSAGE_EXTRACTED",
+          "timestamp": "2026-10-06T00:16:52.333Z",
+          "reason": "Diekstrak 28 bagian bukti terverifikasi"
+        },
+        {
+          "state": "AUTHENTIC",
+          "timestamp": "2026-10-06T00:16:52.333Z",
+          "reason": "Sumber autentik terverifikasi (LIVE_RETRIEVAL)"
+        },
+        {
+          "state": "ADMISSIBLE",
+          "timestamp": "2026-10-06T00:16:52.333Z",
+          "reason": "Lolos semua verifikasi keaslian dan batas fisik"
+        }
+      ],
+      "metadata": null
+    },
+    {
+      "candidate_id": "cand_cr_1791245800910_3",
+      "discovery_query": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? efektivitas intervensi material",
+      "source_class_estimate": "SCHOLARLY",
+      "candidate_url": "https://doi.org/10.57008/jjp.v5i03.1370",
+      "doi": "10.57008/jjp.v5i03.1370",
+      "current_state": "ADMISSIBLE",
+      "transition_reason": "Lolos semua verifikasi keaslian dan batas fisik",
+      "state_history": [
+        {
+          "state": "DISCOVERED",
+          "timestamp": "2026-10-06T00:16:40.910Z",
+          "reason": "Pass 1 initial discovery search query"
+        },
+        {
+          "state": "SELECTED_FOR_RETRIEVAL",
+          "timestamp": "2026-10-06T00:16:52.333Z",
+          "reason": "Selected for retrieval in Pass 1"
+        },
+        {
+          "state": "RETRIEVAL_ATTEMPTED",
+          "timestamp": "2026-10-06T00:16:52.333Z",
+          "reason": "Retrieval attempted via engine CROSSREF_OPEN_API"
+        },
+        {
+          "state": "RETRIEVAL_SUCCEEDED",
+          "timestamp": "2026-10-06T00:16:53.981Z",
+          "reason": "HTTP document retrieved from https://ejournal.jendelaedukasi.id/index.php/JJP/article/view/1370 (5938 bytes)"
+        },
+        {
+          "state": "PASSAGE_EXTRACTED",
+          "timestamp": "2026-10-06T00:16:53.981Z",
+          "reason": "Diekstrak 20 bagian bukti terverifikasi"
+        },
+        {
+          "state": "AUTHENTIC",
+          "timestamp": "2026-10-06T00:16:53.981Z",
+          "reason": "Sumber autentik terverifikasi (LIVE_RETRIEVAL)"
+        },
+        {
+          "state": "ADMISSIBLE",
+          "timestamp": "2026-10-06T00:16:53.981Z",
+          "reason": "Lolos semua verifikasi keaslian dan batas fisik"
+        }
+      ],
+      "metadata": null
+    },
+    {
+      "candidate_id": "cand_cr_1791245801323_2",
+      "discovery_query": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? diagnosis perbedaan batas fisik",
+      "source_class_estimate": "SCHOLARLY",
+      "candidate_url": "https://doi.org/10.32539/jkk.v10i2.350",
+      "doi": "10.32539/jkk.v10i2.350",
+      "current_state": "ADMISSIBLE",
+      "transition_reason": "Lolos semua verifikasi keaslian dan batas fisik",
+      "state_history": [
+        {
+          "state": "DISCOVERED",
+          "timestamp": "2026-10-06T00:16:41.323Z",
+          "reason": "Pass 1 initial discovery search query"
+        },
+        {
+          "state": "SELECTED_FOR_RETRIEVAL",
+          "timestamp": "2026-10-06T00:16:53.981Z",
+          "reason": "Selected for retrieval in Pass 1"
+        },
+        {
+          "state": "RETRIEVAL_ATTEMPTED",
+          "timestamp": "2026-10-06T00:16:53.981Z",
+          "reason": "Retrieval attempted via engine CROSSREF_OPEN_API"
+        },
+        {
+          "state": "RETRIEVAL_SUCCEEDED",
+          "timestamp": "2026-10-06T00:16:54.605Z",
+          "reason": "HTTP document retrieved from https://jkk-fk.ejournal.unsri.ac.id/index.php/jkk/article/view/350 (4699 bytes)"
+        },
+        {
+          "state": "PASSAGE_EXTRACTED",
+          "timestamp": "2026-10-06T00:16:54.605Z",
+          "reason": "Diekstrak 12 bagian bukti terverifikasi"
+        },
+        {
+          "state": "AUTHENTIC",
+          "timestamp": "2026-10-06T00:16:54.605Z",
+          "reason": "Sumber autentik terverifikasi (LIVE_RETRIEVAL)"
+        },
+        {
+          "state": "ADMISSIBLE",
+          "timestamp": "2026-10-06T00:16:54.605Z",
+          "reason": "Lolos semua verifikasi keaslian dan batas fisik"
+        }
+      ],
+      "metadata": null
+    },
+    {
+      "candidate_id": "cand_cr_1791245801758_3",
+      "discovery_query": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan? building science standard inspection",
+      "source_class_estimate": "SCHOLARLY",
+      "candidate_url": "https://doi.org/10.36341/rabit.v11i1.7585",
+      "doi": "10.36341/rabit.v11i1.7585",
+      "current_state": "DISCOVERED",
+      "transition_reason": "Pass 1 initial discovery search query",
+      "state_history": [
+        {
+          "state": "DISCOVERED",
+          "timestamp": "2026-10-06T00:16:42.848Z",
+          "reason": "Pass 1 initial discovery search query"
+        }
+      ],
+      "metadata": null
+    }
+  ]
+}

@@ -14,6 +14,7 @@ import {
 } from './hermes-eu-autonomous-runner.mjs';
 import { validateExecutionClaim, CANONICAL_STAFF_MACHINE_IDS } from '../src/lib/safety/safety-types.ts';
 import { getStaffDefinitions, registerAllCanonicalStaffMembers } from '../src/lib/mission-control/staff-registry.ts';
+import { installTestTrustAnchors, createTestProviderOptions } from './fixtures/test-host-attestation.mjs';
 
 console.log('===========================================================');
 console.log('🧪 TEST SUITE: CANONICAL HERMES RUNNER PARAMETERIZATION');
@@ -148,34 +149,69 @@ await asyncTest('Dry-run makes zero paid inference calls ($0.00 spend)', async (
 });
 
 // ----------------------------------------------------------------------------
+// Test-only trust anchors and the deterministic text-only run harness.
+// Ephemeral Ed25519 keys live in a temp directory owned by this process. The
+// production attestation/authorization gates are untouched and still enforce
+// real Owner signatures; these keys only satisfy those gates inside this test.
+// ----------------------------------------------------------------------------
+const TEST_ANCHORS = installTestTrustAnchors();
+if (!process.env.SUMOPOD_API_KEY) {
+  process.env.SUMOPOD_API_KEY = 'test-only-transport-placeholder';
+}
+
+const TEXT_ONLY_TOPIC = 'Atap Spandek vs Genteng Pasir';
+const TEXT_ONLY_KEYWORD = 'atap spandek vs genteng pasir';
+const FIXTURE_TEXT = '# Atap Spandek vs Genteng Pasir: Mana yang Lebih Tahan Panas dan Hening Saat Hujan?\n\nAtap spandek vs genteng pasir memiliki karakter berbeda saat dipasang di atap rumah. Pilihan akhir tetap menyesuaikan atap spandek vs genteng pasir.';
+const TRIALS_ROOT = path.resolve(process.cwd(), 'scripts/content-bootstrap/trials/text-only-runs');
+
+function cleanupTrialArtifacts(executionId) {
+  try {
+    if (executionId && /^[A-Za-z0-9_-]+$/.test(executionId)) {
+      fs.rmSync(path.join(TRIALS_ROOT, executionId), { recursive: true, force: true });
+    }
+  } catch {}
+}
+
+function buildTextOnlyRunOptions(onTextOnlyComplete) {
+  const grant = TEST_ANCHORS.mintPaidGrant({ topic: TEXT_ONLY_TOPIC, focusKeyword: TEXT_ONLY_KEYWORD });
+  process.env.HERMES_HOST_ATTESTATION = TEST_ANCHORS.mintAttestation();
+  process.env.EDITORIAL_PAID_AUTHORIZATION = grant.token;
+  const evidencePack = buildRoofingEvidencePack();
+  return {
+    grant,
+    options: {
+      throwOnError: true,
+      allowLocalExecutionForTesting: true,
+      allowTestAdapter: true,
+      llmOptions: createTestProviderOptions({ text: FIXTURE_TEXT }),
+      researchJobExecutor: TEST_ANCHORS.createResearchExecutorStub(evidencePack),
+      testSeamAuthorization: TEST_ANCHORS.mintTestSeamAuthorization([
+        'test_adapter',
+        'llm_transport',
+        'research_job_executor'
+      ]),
+      onTextOnlyComplete
+    }
+  };
+}
+
+// ----------------------------------------------------------------------------
 // Test 6: Text-only mode invokes zero media generation operations
 // ----------------------------------------------------------------------------
 await asyncTest('Text-only mode invokes zero media generation operations', async () => {
-  let mediaInvoked = false;
-  let fakeBudiSpyCalled = false;
-
-  const mockTestAdapter = {
-    callModel: async () => ({
-      text: '# Atap Spandek vs Genteng Pasir: Mana yang Lebih Tahan Panas dan Hening Saat Hujan?\n\nAtap spandek vs genteng pasir memiliki karakter berbeda saat dipasang di atap rumah. Pilihan akhir tetap menyesuaikan atap spandek vs genteng pasir.',
-      tokenUsage: { promptTokens: 100, completionTokens: 50, totalTokens: 150 }
-    })
-  };
-
-  const res = await executeHermesRunner([
-    '--topic', 'Atap Spandek vs Genteng Pasir',
-    '--focus-keyword', 'atap spandek vs genteng pasir',
-    '--text-only'
-  ], {
-    allowLocalExecutionForTesting: true,
-    allowTestAdapter: true,
-    testAdapter: mockTestAdapter,
-    onTextOnlyComplete: (meta) => {
-      mediaInvoked = meta.mediaInvoked;
-    }
-  });
-
-  assert.equal(mediaInvoked, false, 'Media must NEVER be invoked in text-only mode');
-  assert.equal(res.mode, 'TEXT_ONLY');
+  let mediaInvoked = true;
+  const { grant, options } = buildTextOnlyRunOptions((meta) => { mediaInvoked = meta.mediaInvoked; });
+  try {
+    const res = await executeHermesRunner([
+      '--topic', TEXT_ONLY_TOPIC,
+      '--focus-keyword', TEXT_ONLY_KEYWORD,
+      '--text-only'
+    ], options);
+    assert.equal(mediaInvoked, false, 'Media must NEVER be invoked in text-only mode');
+    assert.equal(res.mode, 'TEXT_ONLY');
+  } finally {
+    cleanupTrialArtifacts(grant.claims.executionId);
+  }
 });
 
 // ----------------------------------------------------------------------------
@@ -183,28 +219,17 @@ await asyncTest('Text-only mode invokes zero media generation operations', async
 // ----------------------------------------------------------------------------
 await asyncTest('Text-only mode constructs no visual manifest', async () => {
   let manifestConstructed = true;
-
-  const mockTestAdapter = {
-    callModel: async () => ({
-      text: '# Atap Spandek vs Genteng Pasir: Mana yang Lebih Tahan Panas dan Hening Saat Hujan?\n\nAtap spandek vs genteng pasir memiliki karakter berbeda saat dipasang di atap rumah. Pilihan akhir tetap menyesuaikan atap spandek vs genteng pasir.',
-      tokenUsage: { promptTokens: 100, completionTokens: 50, totalTokens: 150 }
-    })
-  };
-
-  await executeHermesRunner([
-    '--topic', 'Atap Spandek vs Genteng Pasir',
-    '--focus-keyword', 'atap spandek vs genteng pasir',
-    '--text-only'
-  ], {
-    allowLocalExecutionForTesting: true,
-    allowTestAdapter: true,
-    testAdapter: mockTestAdapter,
-    onTextOnlyComplete: (meta) => {
-      manifestConstructed = meta.visualManifestConstructed;
-    }
-  });
-
-  assert.equal(manifestConstructed, false, 'Visual manifest must NOT be constructed');
+  const { grant, options } = buildTextOnlyRunOptions((meta) => { manifestConstructed = meta.visualManifestConstructed; });
+  try {
+    await executeHermesRunner([
+      '--topic', TEXT_ONLY_TOPIC,
+      '--focus-keyword', TEXT_ONLY_KEYWORD,
+      '--text-only'
+    ], options);
+    assert.equal(manifestConstructed, false, 'Visual manifest must NOT be constructed');
+  } finally {
+    cleanupTrialArtifacts(grant.claims.executionId);
+  }
 });
 
 // ----------------------------------------------------------------------------
@@ -212,28 +237,17 @@ await asyncTest('Text-only mode constructs no visual manifest', async () => {
 // ----------------------------------------------------------------------------
 await asyncTest('Text-only mode performs zero ingestion requests', async () => {
   let ingestInvoked = true;
-
-  const mockTestAdapter = {
-    callModel: async () => ({
-      text: '# Atap Spandek vs Genteng Pasir: Mana yang Lebih Tahan Panas dan Hening Saat Hujan?\n\nAtap spandek vs genteng pasir memiliki karakter berbeda saat dipasang di atap rumah. Pilihan akhir tetap menyesuaikan atap spandek vs genteng pasir.',
-      tokenUsage: { promptTokens: 100, completionTokens: 50, totalTokens: 150 }
-    })
-  };
-
-  await executeHermesRunner([
-    '--topic', 'Atap Spandek vs Genteng Pasir',
-    '--focus-keyword', 'atap spandek vs genteng pasir',
-    '--text-only'
-  ], {
-    allowLocalExecutionForTesting: true,
-    allowTestAdapter: true,
-    testAdapter: mockTestAdapter,
-    onTextOnlyComplete: (meta) => {
-      ingestInvoked = meta.ingestInvoked;
-    }
-  });
-
-  assert.equal(ingestInvoked, false, 'Staging ingestion must NOT be invoked in text-only mode');
+  const { grant, options } = buildTextOnlyRunOptions((meta) => { ingestInvoked = meta.ingestInvoked; });
+  try {
+    await executeHermesRunner([
+      '--topic', TEXT_ONLY_TOPIC,
+      '--focus-keyword', TEXT_ONLY_KEYWORD,
+      '--text-only'
+    ], options);
+    assert.equal(ingestInvoked, false, 'Staging ingestion must NOT be invoked in text-only mode');
+  } finally {
+    cleanupTrialArtifacts(grant.claims.executionId);
+  }
 });
 
 // ----------------------------------------------------------------------------
@@ -241,28 +255,17 @@ await asyncTest('Text-only mode performs zero ingestion requests', async () => {
 // ----------------------------------------------------------------------------
 await asyncTest('Text-only mode performs zero D1 or R2 write operations', async () => {
   let mutationsCount = -1;
-
-  const mockTestAdapter = {
-    callModel: async () => ({
-      text: '# Atap Spandek vs Genteng Pasir: Mana yang Lebih Tahan Panas dan Hening Saat Hujan?\n\nAtap spandek vs genteng pasir memiliki karakter berbeda saat dipasang di atap rumah. Pilihan akhir tetap menyesuaikan atap spandek vs genteng pasir.',
-      tokenUsage: { promptTokens: 100, completionTokens: 50, totalTokens: 150 }
-    })
-  };
-
-  await executeHermesRunner([
-    '--topic', 'Atap Spandek vs Genteng Pasir',
-    '--focus-keyword', 'atap spandek vs genteng pasir',
-    '--text-only'
-  ], {
-    allowLocalExecutionForTesting: true,
-    allowTestAdapter: true,
-    testAdapter: mockTestAdapter,
-    onTextOnlyComplete: (meta) => {
-      mutationsCount = meta.dbMutations;
-    }
-  });
-
-  assert.equal(mutationsCount, 0, 'Database mutations must strictly be 0');
+  const { grant, options } = buildTextOnlyRunOptions((meta) => { mutationsCount = meta.dbMutations; });
+  try {
+    await executeHermesRunner([
+      '--topic', TEXT_ONLY_TOPIC,
+      '--focus-keyword', TEXT_ONLY_KEYWORD,
+      '--text-only'
+    ], options);
+    assert.equal(mutationsCount, 0, 'Database mutations must strictly be 0');
+  } finally {
+    cleanupTrialArtifacts(grant.claims.executionId);
+  }
 });
 
 // ----------------------------------------------------------------------------
@@ -353,32 +356,26 @@ await asyncTest('Raw and refined manuscripts remain separately preserved', async
   let savedRawPath = '';
   let savedRefinedPath = '';
 
-  const mockTestAdapter = {
-    callModel: async () => ({
-      text: '# Atap Spandek vs Genteng Pasir: Mana yang Lebih Tahan Panas dan Hening Saat Hujan?\n\nAtap spandek vs genteng pasir memiliki karakter berbeda saat dipasang di atap rumah. Pilihan akhir tetap menyesuaikan atap spandek vs genteng pasir.',
-      tokenUsage: { promptTokens: 100, completionTokens: 50, totalTokens: 150 }
-    })
-  };
-
-  await executeHermesRunner([
-    '--topic', 'Atap Spandek vs Genteng Pasir',
-    '--focus-keyword', 'atap spandek vs genteng pasir',
-    '--text-only'
-  ], {
-    allowLocalExecutionForTesting: true,
-    allowTestAdapter: true,
-    testAdapter: mockTestAdapter,
-    onTextOnlyComplete: (meta) => {
-      savedRawPath = meta.rawDraftPath;
-      savedRefinedPath = meta.refinedDraftPath;
-    }
+  const { grant, options } = buildTextOnlyRunOptions((meta) => {
+    savedRawPath = meta.rawDraftPath;
+    savedRefinedPath = meta.refinedDraftPath;
   });
 
-  assert.ok(savedRawPath.includes('raw_joko_draft_atap-spandek-vs-genteng-pasir.md'));
-  assert.ok(savedRefinedPath.includes('nadia_refined_draft_atap-spandek-vs-genteng-pasir.md'));
-  assert.notEqual(savedRawPath, savedRefinedPath, 'Raw and refined paths must be distinct');
-  assert.ok(fs.existsSync(savedRawPath), 'Raw draft file must exist on disk');
-  assert.ok(fs.existsSync(savedRefinedPath), 'Refined draft file must exist on disk');
+  try {
+    await executeHermesRunner([
+      '--topic', TEXT_ONLY_TOPIC,
+      '--focus-keyword', TEXT_ONLY_KEYWORD,
+      '--text-only'
+    ], options);
+
+    assert.ok(savedRawPath.endsWith('raw_joko_draft.md'), `Unexpected raw path: ${savedRawPath}`);
+    assert.ok(savedRefinedPath.endsWith('nadia_refined_draft.md'), `Unexpected refined path: ${savedRefinedPath}`);
+    assert.notEqual(savedRawPath, savedRefinedPath, 'Raw and refined paths must be distinct');
+    assert.ok(fs.existsSync(savedRawPath), 'Raw draft file must exist on disk');
+    assert.ok(fs.existsSync(savedRefinedPath), 'Refined draft file must exist on disk');
+  } finally {
+    cleanupTrialArtifacts(grant.claims.executionId);
+  }
 });
 
 // ----------------------------------------------------------------------------
@@ -412,29 +409,65 @@ test('Existing legitimate workflows remain compatible', () => {
 await asyncTest('No unauthorized paid retry occurs', async () => {
   let callCount = 0;
 
-  const mockFailingAdapter = {
-    callModel: async () => {
+  const { grant, options } = buildTextOnlyRunOptions();
+  options.llmOptions = createTestProviderOptions({
+    text: () => {
       callCount++;
-      return {
-        text: 'Naskah gagal QA karena tidak memuat kata kunci pembuka.',
-        tokenUsage: { promptTokens: 50, completionTokens: 20, totalTokens: 70 }
-      };
+      return 'Naskah gagal QA karena tidak memuat kata kunci pembuka.';
     }
-  };
-
-  const res = await executeHermesRunner([
-    '--topic', 'Atap Spandek vs Genteng Pasir',
-    '--focus-keyword', 'atap spandek vs genteng pasir',
-    '--text-only'
-  ], {
-    allowLocalExecutionForTesting: true,
-    allowTestAdapter: true,
-    testAdapter: mockFailingAdapter
   });
 
-  // Since maxRetries is capped or unauthorized, exactly 1 call or fail-closed
-  assert.ok(callCount <= 2, `Call count was ${callCount}, expected no infinite or unauthorized retry`);
-  assert.ok(res.rinaDecision !== 'HUMAN_WRITING_PASS', 'Failing draft must NOT be promoted to PASS');
+  try {
+    const res = await executeHermesRunner([
+      '--topic', TEXT_ONLY_TOPIC,
+      '--focus-keyword', TEXT_ONLY_KEYWORD,
+      '--text-only'
+    ], options);
+
+    // Since maxRetries is capped or unauthorized, exactly 1 call or fail-closed
+    assert.ok(callCount <= 2, `Call count was ${callCount}, expected no infinite or unauthorized retry`);
+    assert.ok(res.rinaDecision !== 'HUMAN_WRITING_PASS', 'Failing draft must NOT be promoted to PASS');
+  } finally {
+    cleanupTrialArtifacts(grant.claims.executionId);
+  }
+});
+
+// ----------------------------------------------------------------------------
+// Test 17: Role-scoped OLCI consumption is reported by surface, not by counts
+// ----------------------------------------------------------------------------
+await asyncTest('Role-scoped OLCI consumption is reported by surface for every staff role', async () => {
+  const flag = parseCommandLineArgs(['--olci-writeback']);
+  assert.equal(flag.errors.length, 0);
+  assert.equal(flag.olciWriteback, true);
+
+  let meta = null;
+  const { grant, options } = buildTextOnlyRunOptions((payload) => { meta = payload; });
+  try {
+    await executeHermesRunner([
+      '--topic', TEXT_ONLY_TOPIC,
+      '--focus-keyword', TEXT_ONLY_KEYWORD,
+      '--text-only'
+    ], options);
+
+    assert.ok(Array.isArray(meta?.experienceConsultations), 'consumption must be reported');
+    assert.ok(Array.isArray(meta?.olciWriteBack), 'write-back log must be reported');
+    const consulted = meta.experienceConsultations;
+    assert.ok(consulted.length >= 8, `expected at least 8 staff surfaces, got ${consulted.length}`);
+
+    const surfaces = new Set(consulted.map((entry) => entry.surface));
+    for (const surface of surfaces) {
+      assert.ok(['PROMPT_INJECTED', 'TASK_CONTEXT', 'ADVISORY_QUEUE'].includes(surface));
+    }
+    for (const entry of consulted) {
+      assert.ok(typeof entry.staffId === 'string' && entry.staffId.length > 0);
+      assert.ok(Number.isInteger(entry.consulted) && entry.consulted >= 0);
+      assert.ok(typeof entry.delivered === 'string' && entry.delivered.length > 0);
+    }
+    // Without the explicit flag, no memory write may happen.
+    assert.equal(meta.olciWriteBack.length, 0);
+  } finally {
+    cleanupTrialArtifacts(grant.claims.executionId);
+  }
 });
 
 console.log('===========================================================');

@@ -1,0 +1,52 @@
+[
+  {
+    "section": "Opening & Problem Framing",
+    "classification": "RESTORABLE_WITH_EXISTING_EVIDENCE",
+    "rationale": "Membingkai dilema diagnosis kondensasi dan pencegahan pemborosan biaya pembongkaran."
+  },
+  {
+    "section": "Tiga Lokasi Embun (Dalam, Luar, Antarlapis)",
+    "classification": "RESTORABLE_WITH_EXISTING_EVIDENCE",
+    "rationale": "Didukung prinsip titik embun, fisika kaca ganda, dan kegagalan seal."
+  },
+  {
+    "section": "Kelembapan Ruangan & Rekomendasi EPA",
+    "classification": "RESTORABLE_WITH_NEW_EVIDENCE",
+    "rationale": "Didukung panduan resmi U.S. EPA Moisture Guide (< 60%, ideal 30-50%)."
+  },
+  {
+    "section": "Suhu Kaca & Nilai U-value",
+    "classification": "RESTORABLE_WITH_EXISTING_EVIDENCE",
+    "rationale": "Didukung data thermal transmittance dan prinsip fisika selubung bangunan."
+  },
+  {
+    "section": "Ventilasi Terencana vs Infiltrasi Udara",
+    "classification": "RESTORABLE_WITH_EXISTING_EVIDENCE",
+    "rationale": "Didukung prinsip air infiltration dan tautan kanonikal ventilasi silang alami."
+  },
+  {
+    "section": "Thermal Bridge Kusen & Pemodelan LBNL THERM",
+    "classification": "RESTORABLE_WITH_NEW_EVIDENCE",
+    "rationale": "Didukung dokumentasi pemodelan perpindahan panas 2D LBNL THERM."
+  },
+  {
+    "section": "Kompromi Solusi, Usia Sealant & Anodized Finish",
+    "classification": "RESTORABLE_WITH_EXISTING_EVIDENCE",
+    "rationale": "Didukung batas pemeliharaan sealant 10-15 tahun dan ketahanan kimia aluminium anodized."
+  },
+  {
+    "section": "Panduan 5 Skenario Rumah",
+    "classification": "RESTORABLE_WITH_EXISTING_EVIDENCE",
+    "rationale": "Inferensi editorial terapan untuk percabangan keputusan pembaca hunian."
+  },
+  {
+    "section": "Daftar Periksa 7 Butir",
+    "classification": "RESTORABLE_WITH_EXISTING_EVIDENCE",
+    "rationale": "Langkah inspeksi mandiri prosedural tanpa asersi fakta teknis baru."
+  },
+  {
+    "section": "Catatan Akhir Redaksi",
+    "classification": "RESTORABLE_WITH_EXISTING_EVIDENCE",
+    "rationale": "Sintesis penutup editorial bebas klise AI."
+  }
+]

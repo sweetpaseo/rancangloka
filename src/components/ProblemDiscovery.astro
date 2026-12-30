@@ -7,32 +7,38 @@ const problems = [
   {
     title: 'RUMAH TERLALU PANAS',
     desc: 'Orientasi fasad barat, isolasi atap & shading pasif',
-    link: '/solusi?q=panas'
+    link: '/solusi?problem=panas',
+    nofollow: true
   },
   {
     title: 'RUANG TERLALU GELAP',
     desc: 'Rekayasa skylight, inner courtyard & void terbuka',
-    link: '/solusi?q=gelap'
+    link: '/solusi?problem=sempit',
+    nofollow: true
   },
   {
     title: 'LAHAN SEMPIT TROPIS',
     desc: 'Zonasi split-level, storage vertikal & sirkulasi bebas',
-    link: '/solusi?q=sempit'
+    link: '/solusi?problem=sempit',
+    nofollow: true
   },
   {
     title: 'BISING JALAN RAYA',
     desc: 'Buffer vegetasi, double-glazing & akustik dinding',
-    link: '/solusi?q=bising'
+    link: '/solusi?problem=bising',
+    nofollow: true
   },
   {
     title: 'MATERIAL SELEKSI',
     desc: 'Analisis durabilitas ulin, baja ringan, beton & UPVC',
-    link: '/komparasi'
+    link: '/komparasi',
+    nofollow: false
   },
   {
     title: 'VENTILASI & KELEMBAPAN',
     desc: 'Cross-ventilation, kisi-kisi angin & pencegahan jamur',
-    link: '/solusi?q=ventilasi'
+    link: '/solusi?problem=lembab',
+    nofollow: true
   }
 ];
 ---
@@ -63,6 +69,7 @@ const problems = [
       {problems.map((prob) => (
         <a
           href={prob.link}
+          rel={prob.nofollow ? 'nofollow' : undefined}
           class="group block p-6 sm:p-7 bg-transparent border border-stone dark:border-stone/30 hover:border-ink hover:bg-ink hover:text-paper dark:hover:border-paper dark:hover:bg-paper dark:hover:text-ink transition-all duration-200"
         >
           <div class="flex items-center justify-between mb-3">

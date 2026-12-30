@@ -1,26 +1,81 @@
-# 🤖 Antigravity Master Milestone Handoff: CRITICAL_HISTORY_PRESERVATION_CORRECTION
+# 🤖 Antigravity Master Milestone Handoff: FINAL_QUALITY_REMEDIATION_WORKING_TREE_ONLY
 
-**Tanggal / Waktu:** 2026-11-27T19:05:00+07:00  
+## LATEST UPDATE — HERMES MCP ACCESS MAP & LAUNCHER PROBE (2026-12-01)
+
+- Safe resume map: `state/OFFLINE_CHECKPOINT_20261201_HERMES_MCP_ACCESS_SAFE_POINT.md`. Secret values/passwords remain excluded; it records retrieval locations and variable/file names.
+- Codex CLI 0.172.0 MCP entry `rancangloka-hermes`: `https://hermes-iklme1-8765.eu6.sumopod.my.id/mcp`; token env var `RANCANGLOKA_MCP_TOKEN`; SumoPod token file `/opt/data/rancangloka/antigravity-bridge/bridge.token` (mode previously verified 0600).
+- Correct route: public `-8765` → container 8765 (MCP), public `-9900` → container 9900 (admin/A2A). Admin Console: `https://hermes-iklme1.eu6.sumopod.my.id`; login credentials are retrievable at SumoPod Dashboard → `rancangloka-eu` → Access tab.
+- Authenticated initialize HTTP 200; 15 tools discovered; read-only `outbox_status=QUEUED:0`. Cloudflare was not used or changed.
+- Launcher V3.4 hosted `--sandbox-probe-only` PASSED on 2026-12-01. Evidence: pinned hash/size + Python syntax PASS; OpenSSL config canonical regular/non-symlink and read-file-only; Landlock ABI 8, Seccomp, parent/Python child/Node descendant probes all PASS; outside sentinel preserved. Terminal output: `SANDBOX_PROBE_ONLY=PASS RELEASE_ACCEPTANCE=NOT_RUN`. No release acceptance/npm install/deploy/publish/production query ran. `run_dev_task` remains structured `fasttrack_writer` only; no arbitrary shell was added.
+- Repo preserved: `feat/jev-lokamedia-integration` / `db992075f2a232a73a1ed0220d9ff6e7331e0f07`; 1,018 dirty status lines at checkpoint. No cleanup/reset/stash/checkout. AUTO_PUBLISH OFF; authority 0; JEV shadow.
+
+**Tanggal / Waktu:** 2026-11-28T17:05:00+07:00  
+**Eksekutor:** DeepSeek (Engineering Agent, OpenCode harness)  
+**Mandat:** RANCANGLOKA FINAL QUALITY REMEDIATION — 7 tugas (Rina false-PASS, Test F grounding, attestation fixtures, OLCI write-back, konsumsi memori staf, boundary negative tests, scoped release manifest)  
+**Branch / HEAD:** `feat/jev-lokamedia-integration` / `db99207`  
+**Baseline hosted yang menjadi acuan manifest:** `1ac1ff3`  
+**Status Multi-Dimensi:**
+1. **Rina false-PASS:** `FIXED & TESTED` (agreement 13/20 → 18/20; False PASS 0/20; Article 5 = 90 PASS; Article 6 = 84 REVISE; ambang & gold label tidak diubah)
+2. **Grounding generalization (Test F):** `FIXED & TESTED` (12/12, exit 0)
+3. **Test attestation fixtures T06–T16:** `TESTED` (16/16, exit 0; anchor test-only, gate produksi tidak diubah)
+4. **OLCI write-back:** `IMPLEMENTED & TESTED` (16/16, exit 0; hanya event VERIFIED non-fixture, wajib otorisasi, idempoten, fail-closed)
+5. **Konsumsi memori staf:** `PARTIAL` (modul bounded tersedia untuk 8 staf; injeksi prompt aktif hanya di Joko & Nadia; 7 staf lain menerima brief advisory di runner, otoritas 0)
+6. **Boundary negative tests:** `TESTED` (14/14, exit 0)
+7. **Scoped release manifest:** `GENERATED` (119 file closure; 17 NEW vs `1ac1ff3`, 13 MODIFIED, 89 UNCHANGED, 0 missing)
+
+**Status Operasional:** `AUTO_PUBLISH = OFF`, `JEV_MODE = shadow`, Publishing Authority `0`, Financial Spend `$0.00`, zero commit/push/deploy/publish, working tree tidak dibersihkan.  
+**Belum terverifikasi:** adopsi hosted (belum dirilis), runtime hosted Node v26 (lokal v24.22.1), inventory 117-vs-91 file hosted, paritas Natuna/Windows. Jangan klaim lulus.
+
+---
+
+# 🤖 Antigravity Master Milestone Handoff: NATIVE_A2A_COMMUNICATION_V1_ACCEPTED_AND_EDITORIAL_PILOT_READINESS
+
+**Tanggal / Waktu:** 2026-11-27T23:45:00+07:00  
 **Eksekutor:** Gravy (Lead Engineering & Implementation Agent)  
-**Mandat:** Owner P0 Directive 2026-11-27 — Unresolved History Preservation Incident  
+**Mandat:** Owner Decision 2026-11-27 — Owner Acceptance: Native A2A Communication V1  
 **Branch:** `feat/jev-lokamedia-integration`  
-**Status Insiden:** `RESOLVED_AND_RESTORED`  
-**Baseline Release Commit:** `4c07ae39957c2f4afff592a5957beb0e207f8575`  
-**Corrective Release Target:** Scoped commit perbaikan riwayat historis penuh  
-**Status Multi-Dimensi Operasional (6-Layer Consistency Matrix):**
-1. **Local source implementation:** `PREPARED & VERIFIED` (10 berkas source & tests, 28/28 tests PASS, TypeScript 0 error di `src/`)
-2. **Local knowledge update:** `PREPARED & VERIFIED` (7 berkas standards & staff brains di `docs/shared-memory/`, 100% SHA-256 match)
-3. **Remote Git release:** `RELEASING_CORRECTIVE_COMMIT` (Pushed to GitHub `origin/feat/jev-lokamedia-integration`)
-4. **Hosted source synchronization:** `HOLD` (Menunggu fast-forward merge corrective commit oleh Owner di `/opt/data/rancangloka-runner`)
-5. **Hosted knowledge synchronization:** `HOLD` (Syncthing belum dinyalakan; menunggu kesiapan pasca-koreksi)
-6. **Effective Hermes runtime verification:** `AWAITING_VERIFICATION` (Menunggu uji runtime nol biaya pasca sinkronisasi)
+**Installed Hosted Commit SHA:** `1ac1ff3b05281d31a642573cc6ccec2a40bde73a`  
+**Status Multi-Dimensi Operasional (Authoritative Milestone Matrix):**
+1. **Native A2A V1 Transport & Handshake:** `ACCEPTED & VERIFIED` (Owner executed live canary from Windows: Server Task `task-1a0af2c2f6e94142`, Context `ctx-d740534e38444ebf`, Challenge matched, 7/7 Core Tests PASS, 4/4 Health Tests PASS)
+2. **A2A Infrastructure Development:** `FROZEN` (Zero new bridges, zero redundant middleware, zero repeated transport tests)
+3. **Execution Integrity Governance:** `VERIFIED` (10 principles, 9 mandatory states, anti-fabrication validator active in `safety-types.ts`, 7/7 test suite PASS)
+4. **Deferred Security Debt:** `RECORDED` (Existing Bearer token retained; masked storage in `state/staging/secrets/hermes-a2a-gravy.secret`; strictly gitignored and excluded from Syncthing)
+5. **Port Topology Hardening:** `CONFIRMED` (Public port 8642 removed; suffix -8765 maps to internal 9119 Dashboard; port 9900 is official A2A)
+6. **Editorial V2 Hosted Verification:** `COMPLETE (42/42 PASS)` (28/28 Voice tests, 14/14 Governance tests, 7/7 Knowledge SHA-256 OK)
+7. **Genuine Editorial Pilot (Atap Spandek vs Genteng Pasir):** `READY_FOR_AUTHORIZATION` (No predetermined stance/insights; Joko sole author; DEC-09 enforced)
 
 **Status Operasional Terkait:**
-- **Integritas Riwayat Historis:** `100% RESTORED` (7.386 baris; 0 deletions dibandingkan `62ecdff`; seluruh 95 seksi historis dipulihkan utuh)
-- **Hosted Git Baseline:** `7ba7c058b9023e8cb0d9738871a07b8f7a86c467`
-- **Release Manifest:** `REL-20261127-SIGNATURE-EDITORIAL-V2-REV1` (20 sealed artifacts, dengan checksum `HISTORY.md` terbarui)
-- **Credential Security:** `CONTAINED & REDACTED` (Bearer token masked sebagai `[REDACTED_BEARER_TOKEN]`)
-- **Pilot Budget Status:** `HOLD / PENDING_AUTHORIZATION` ($0.00 spent to date; estimasi budget $0.50–$0.65 USD)
+- **Publishing Authority:** `0` (Strictly Preserved)
+- **AUTO_PUBLISH:** `OFF` (All outputs remain in DRAFT status)
+- **Autonomous Production:** `HOLD`
+- **JEV Decision Mode:** `SHADOW`
+- **Financial Spend:** Strict $0.00 spend invariant maintained (Live pilot awaits explicit Owner budget signoff)
+
+---
+
+# 🤖 Antigravity Master Milestone Handoff: HOSTED_SOURCE_SYNC_COMPLETE_AND_KNOWLEDGE_SYNC
+
+**Tanggal / Waktu:** 2026-11-27T19:25:00+07:00  
+**Eksekutor:** Gravy (Lead Engineering & Implementation Agent)  
+**Mandat:** Owner Directive 2026-11-27 — Hosted Source Sync Complete & Knowledge Synchronization  
+**Branch:** `feat/jev-lokamedia-integration`  
+**Installed Hosted HEAD:** `551e62a4e3360258202a4f0f902b05a51f7914ec` (Verified by Owner receipt)  
+**Status Multi-Dimensi Operasional (Authoritative Release State):**
+
+1. **Local source implementation:** `COMPLETE` (10 berkas source & tests, 28/28 tests PASS, TypeScript 0 error di `src/`)
+2. **Local knowledge update:** `PREPARED` (7 berkas standards & staff brains di `docs/shared-memory/`, 100% SHA-256 match)
+3. **Remote Git release:** `COMPLETE` (Commit `551e62a` terverifikasi di remote GitHub `origin/feat/jev-lokamedia-integration`)
+4. **Hosted source synchronization:** `COMPLETE` (Installed HEAD `551e62a` di `/opt/data/rancangloka-runner`, FF 14 files, +1924/-40)
+5. **Hosted knowledge synchronization:** `PENDING` (Syncthing connected 100% idle; menunggu verifikasi checksum di hosted)
+6. **Effective Hermes runtime verification:** `UNVERIFIED` (Menunggu eksekusi diagnostik nol biaya di hosted)
+
+**Status Operasional Terkait:**
+
+- **Integritas Riwayat Historis:** `100% RESTORED` (7.386 baris, 0 deletions vs `62ecdff`, 95 seksi terpulihkan utuh)
+- **Hosted Backup Terverifikasi:** `/opt/data/backups/pre-editorial-v2-20261127-121100` (All checksums passed, canary-10011 preserved)
+- **Release Manifest:** `REL-20261127-SIGNATURE-EDITORIAL-V2-REV1` (20 sealed artifacts, 100% SHA-256 match)
+- **Credential Incident:** `UNRESOLVED` (Bearer token masked sebagai `[REDACTED_BEARER_TOKEN]`, awaiting actual rotation evidence)
+- **Pilot:** `PENDING` (Estimasi $0.50–$0.65 USD, pending Owner authorization)
 - **Phase 2:** `HOLD` (Strictly paused per Owner Directive)
 - **Production Deployment Authorization:** `FALSE` (Production D1 dan Production Worker tetap FROZEN / UNTOUCHED)
 - **TypeSafe Jev Mode:** `SHADOW_MODE_ONLY` (`PUBLISHING_AUTHORITY = 0`)
@@ -57,6 +112,7 @@
 **Authoritative Git Commit SHA:** `4c07ae39957c2f4afff592a5957beb0e207f8575` (Pushed to GitHub `origin`)  
 **Baseline Hosted Commit SHA:** `7ba7c058b9023e8cb0d9738871a07b8f7a86c467`  
 **Status Multi-Dimensi Operasional (6-Layer Consistency Matrix):**
+
 1. **Local source implementation:** `PREPARED & VERIFIED` (10 berkas source & tests, 28/28 tests PASS, TypeScript 0 error di `src/`)
 2. **Local knowledge update:** `PREPARED & VERIFIED` (7 berkas standards & staff brains di `docs/shared-memory/`, 100% SHA-256 match)
 3. **Remote Git release:** `RELEASED & PUSHED` (Commit `4c07ae3` terverifikasi di GitHub `origin/feat/jev-lokamedia-integration`)
@@ -65,6 +121,7 @@
 6. **Effective Hermes runtime verification:** `AWAITING_VERIFICATION` (Menunggu eksekusi uji runtime nol biaya di hosted)
 
 **Status Operasional Terkait:**
+
 - **Remote GitHub HEAD:** `4c07ae39957c2f4afff592a5957beb0e207f8575` (Linear descendant of `7ba7c05` via `62ecdff`)
 - **Local HEAD:** `4c07ae39957c2f4afff592a5957beb0e207f8575`
 - **Hosted Git Baseline:** `7ba7c058b9023e8cb0d9738871a07b8f7a86c467`
@@ -100,6 +157,7 @@
 ## Prosedur Resumption Checklist untuk Owner (Terminal SumoPod & Windows)
 
 ### 1. Di Terminal SumoPod Web (Hosted):
+
 ```bash
 # Step A: Hosted Pre-Release Backup
 set -euo pipefail
@@ -150,6 +208,7 @@ fi
 ```
 
 ### 2. Di Komputer Lokal (Windows PowerShell):
+
 ```powershell
 # Step D: Jalankan Syncthing Lokal
 Start-Process -FilePath "$env:LOCALAPPDATA\Programs\Syncthing\syncthing.exe" -ArgumentList "-no-browser"
@@ -158,6 +217,7 @@ Start-Process -FilePath "$env:LOCALAPPDATA\Programs\Syncthing\syncthing.exe" -Ar
 ```
 
 ### 3. Verifikasi Runtime Nol Biaya di Hosted:
+
 ```bash
 # Step E: Zero-Paid Runtime Test
 cd /opt/data/rancangloka-runner
@@ -858,3 +918,108 @@ Pengujian visual telah dieksekusi langsung pada browser nyata via `browser_subag
   - `ARTICLE_PUBLISHED = NO` (Status tetap `DRAFT`, HTTP 404 pada URL publik, nihil di `post-sitemap.xml`)
   - `PRODUCTION_APPROVALS = 0` (Wajib disetujui manual oleh Chief Editor / Owner melalui antarmuka admin)
 - **Production Review URL:** `https://rancangloka.com/admin/preview/menata-denah-rumah-lebar-5-6-meter-solusi-sirkulasi-bukaan-ruang-tengah-tidak-pengap`
+
+---
+
+## 9. Checkpoint: RELEASE CLOSEOUT D1-D5 + MANIFEST V2 (2026-11-28)
+
+- **Branch / HEAD:** `feat/jev-lokamedia-integration` / `db99207`. Working tree only: nothing committed, pushed, deployed, or published. 1015 porcelain entries; many new files from the D1-D5 remediation are still untracked and belong to the user.
+- **Runtime used for local verification:** Node **v24.22.1**. Hosted runtime is Node v26, still unverified (do not treat local passes as hosted proof).
+- **Safety invariants held:** `AUTO_PUBLISH = OFF`, `JEV_MODE = shadow`, zero publishing authority, zero paid inference, zero media generation.
+
+### What was closed
+- **D1:** mismatch accounting in `test-editorial-pipeline-integrity.js`; 18/20 (90%) agreement, 0 false-PASS, 0 false-REVISE, 2 over-rejection mismatches provisionally accepted. Suite 14/14, exit 0.
+- **D2:** `scripts/build-remediation-release-manifest.mjs` is now manifest_version 2 with `DEPLOYABLE` / `HOSTED_PORTABLE_TEST` / `LOCAL_EVIDENCE`. Local D1 databases, `.wrangler`, external corpora and the Article 5 canonical snapshot are rejected, never traversed, never shipped. Baseline `1ac1ff3`: 120 files, 107 deployable, 13 hosted-portable tests (1 non-portable), 18 new / 13 modified / 89 unchanged, 0 missing, leak check PASS, classifier self-check PASS.
+- **D3:** `--olci-writeback` CLI flag; `buildOperationalWriteBackEvents` derives genuine per-staff events (tested stays candidate, verified enters briefs, per-staff authorization bound to the verified paid grant). `buildRoleExperienceBrief` / `renderRoleExperienceBrief` provide role-domain relevance and an explicit delivery surface; the runner records `olci.consumption` (surface + delivery status) in the execution receipt. Tests: 19/19 + 16/16 + 17/17, all exit 0.
+- **D4:** DoD-compliant revision fixture (Gate A + Gate B) and server-leased approval fixtures. 8/8 and 8/8, exit 0; no production gate weakened.
+- **D5:** `src/lib/editorial/test-seam-guard.ts` signed seam authorization (Ed25519, <=15 min), wired before research execution; caller anchors cannot supersede a readable host Owner anchor. Negative controls E1-E3 pass.
+
+### Validation ledger (this closeout)
+| Suite | Result |
+| --- | --- |
+| test-editorial-pipeline-integrity.js | 14/14, exit 0 |
+| test-article-media-revision-ux.js | 8/8, exit 0 |
+| test-lokamedia-human-approval-boundary.js | 8/8, exit 0 |
+| test-staff-experience-brief.js | 19/19, exit 0 |
+| test-olci-writeback.js | 16/16, exit 0 |
+| test-canonical-runner-parameterization.mjs | 17/17, exit 0 |
+| test-boundary-negative.js | 17/17, exit 0 |
+| test-staff-knowledge-consumption.js | exit 0 |
+| test-integrity-and-editorial-remediation.mjs | 12/12, exit 0 (stale T12 contract repaired) |
+| test-execution-integrity-governance.mjs | 7/7, exit 0 |
+| test-provider-authorization-final-check.mjs | 5/5, exit 0 |
+| test-provider-retry-dispatch-bound.mjs | 4/4, exit 0 |
+| test-text-only-boundary.mjs | 3/3, exit 0 |
+| test-pilot-invocation-proof.mjs | 12/12, exit 0 |
+| test-editorial-provider-resilience.js | 14/14, exit 0 |
+| test-editorial-runtime-1.js / -2.js | 18/18 and 13/13, exit 0 |
+| build-remediation-release-manifest.mjs | exit 0 |
+| npx tsc --noEmit | 0 errors in live src/scripts/public; 108 pre-existing errors only under state/backups (66) and audit-export (42) |
+
+### Explicitly not done
+- Hosted adoption not released; hosted text-only runtime unverified on Node v26.
+- 117-vs-91 hosted inventory discrepancy unresolved.
+- Manifest regenerated locally; no sync, deploy, or production D1/R2 mutation performed.
+- Media generation, publication, and publish-now paths remain out of scope and unauthorized.
+- `state/hosted-release-staging/remediation-manifest.{json,md}` are regenerated artifacts; treat the JSON as authoritative for the three-class inventory.
+
+## RSRARE Wave 1 — 2026-12-03
+Local benchmark TESTED; Cloudflare UNVERIFIED. Do not migrate substring search to current WASM PoC. See state/RSRARE_WAVE1_CHECKPOINT_20261203.md for timings, limitations and next steps. Existing release freeze and safety gates remain in force.
+
+## 2026-12-03 - RSRARE link and media local tests
+29/29 baseline and isolated candidate regression passes; optimized TS discovery 34-41% lower local elapsed time; per-row Rust WASM rejected. Sharp parallel media 48.9% lower elapsed time, CPU +4.5%, byte parity. No runtime adoption. See state/RSRARE_WAVE1_LINK_MEDIA_CHECKPOINT_20261203.md.
+
+## 2026-12-03 - RSRARE MinHash local candidate
+Rust batch WASM signature exact parity; 60-64% lower local elapsed time, CPU savings observed. 116 core + 14 integration + 17 adapter + 8 lifecycle tests passed. Edge/hosted unverified; no deployment. See state/RSRARE_WAVE1_MINHASH_CHECKPOINT_20261203.md.
+
+## 2026-12-03 - RSRARE workerd compatibility
+Local Miniflare static WASM import, canonical coefficients parity, forced and oversized fallback passed; no production access. Cold-start and CPU not isolated. See state/RSRARE_WAVE1_WORKERD_CHECKPOINT_20261203.md.
+
+## 2026-12-03 - RSRARE MinHash memory V2
+Chunked WASM 64 KiB linear memory (-96%); Node parity 31 fixtures, local workerd parity 7 fixtures, simulated fallback passed. Local arithmetic HTTP median 56.002 vs 7.8374 ms. No production adoption. See state/RSRARE_WAVE1_MEMORY_V2_CHECKPOINT_20261203.md.
+
+## 2026-12-03 - RSRARE hardened adapter and Astro flag fixture
+V2 regression 155/155; canonical Astro bundle and zero-JS fixture verified. Default-off flag and simulated ASSETS 404 checks passed. Production integration and live telemetry pending. See state/RSRARE_WAVE1_ASTRO_FLAG_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE: LOCAL_NATIVE_DUAL_MINHASH_PROBE_PASS; official Wrangler baseline/candidate dry-run, 310 regression cases, 24 async scopes, local HTTP/unknown cron and direct bundled MinHash probe PASS. Candidate scratch only, default OFF, no release. See state/RSRARE_WAVE1_NATIVE_ACCEPTANCE_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE LOCAL_CLI_WORKFLOW_PARITY_PASS: CLI no loader, full DNA parity, 310 regression, four duplicate screening fixtures, post-refactor Wrangler HTTP/unknown cron PASS. Candidate only. See state/RSRARE_WAVE1_CLI_WORKFLOW_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE LOCAL_D1_TELEMETRY_AND_DASHBOARD_BUILD_PASS: local D1 atomic aggregation and retention function PASS, four existing admin panels compiled, flags OFF, candidate only. See state/RSRARE_WAVE1_TELEMETRY_DASHBOARD_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE LOCAL_ANOMALY_SAFETY_PASS: 310 regression, authenticated dashboard empty/populated, native retention, overhead benchmark, anomaly classification/ownership/missing-data protection. Persistent escalation and release acceptance pending. See state/RSRARE_WAVE1_ANOMALY_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE LOCAL_PACKAGE_AND_ROLLBACK_PASS: 19-file package verified, byte-identical WASM rebuild, rollback rehearsal PASS, main baseline verified; staging not authorized. See state/RSRARE_WAVE1_PACKAGE_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE LOCAL_OVERLAY_NATIVE_ACCEPTANCE_PASS: clean overlay build, authenticated dashboard and native scheduled escalation acceptance PASS. Main source untouched; remote staging and production locked. See state/RSRARE_WAVE1_OVERLAY_ACCEPTANCE_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE V2_NATIVE_RECOVERY_LIFECYCLE_PASS: V2 package, integrated rebuild, native basic and recovery lifecycle tests PASS. Baseline SHA verified; evidence retained. See state/RSRARE_WAVE1_V2_NATIVE_RECOVERY_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE V3_PACKAGE_INTEGRITY_PASS: persistent lifecycle UI acceptance, local D1 benchmark and V2 native parity evidence retained, 19-file V3 package and baseline verified. See state/RSRARE_WAVE1_V3_LOCAL_CHECKPOINT_20261203.md.
+
+- 2026-12-03 RSRARE V3_FINAL_LOCAL_ACCEPTANCE_PASS: final V3 overlay rebuild, native HTML lifecycle and workflow parity/persistence PASS; verified package and main baseline. Remote staging and production locked. See state/RSRARE_WAVE1_V3_FINAL_LOCAL_ACCEPTANCE_20261203.md.
+
+
+## MCP Hermes public endpoint verification - 2026-12-03 WIB
+
+- Reused the existing Cloudflare Tunnel rancangloka-mcp-eu. Dashboard status: Healthy, 1 active replica, 1 route. The only route is mcp.rancangloka.com with path ^/mcp$ to http://127.0.0.1:8765; no Hermes Admin Console or other paths are routed.
+- SumoPod service rancangloka-eu is active. The MCP bridge listens on port 8765 and cloudflared is running; both services use the existing s6 supervision/startup setup. Full SumoPod restart persistence was already verified in the earlier checkpoint; no new restart was triggered during this check.
+- External Windows unauthenticated POST to https://mcp.rancangloka.com/mcp returned HTTP 401. The browser GET to /mcp returned unauthorized.
+- Authenticated Windows Streamable HTTP handshake using the existing Codex Bearer environment binding: initialize HTTP 200, protocol 2025-03-26; tools/list HTTP 200 with 15 tools. Codex CLI 0.172.0 still shows the registered rancangloka-hermes endpoint and Bearer environment-variable binding. The prior app-server handshake result remains recorded above; no model inference was used.
+- Python-urllib got Cloudflare Error 1010 only from a probe originating inside the SumoPod container. The external Windows client succeeded, so the Owner-approved scoped WAF exception was unnecessary and was not created. Bearer authentication and Cloudflare security settings remain unchanged.
+- No new tunnel or paid service, no Admin Console exposure, no publication-system changes, and no inference.
+- Hosted MCP file_write rejected updates to its HISTORY.md and shared-memory checkpoint paths; its state/ANTIGRAVITY_HANDOFF.md update succeeded. This local project checkpoint and the local HISTORY.md / ANTIGRAVITY_HANDOFF.md entries preserve the verified result.
+
+## 2026-12-03 — LokaMedia Gateway local recovery
+- Corrected stale `EXTENSION_VERSION` in `extensions/lokamedia/src/constants.js` to match manifest `0.1.49`.
+- Confirmed the local Gateway target `127.0.0.1:4321` had no listener, then started Astro dev bound to loopback. `/api/internal/v1/bridge/context` returned HTTP 200 using the explicit tokenless local-development headers.
+- No production deployment, production data writes, publication, paid inference, or secrets exposed. Extension UI handshake still awaits reload in the user's installed Chrome profile; dev server is a session process, not a persistent service.
+- Checkpoint: `state/LOKAMEDIA_GATEWAY_RECOVERY_20261203.md`.
+## 2026-12-03 — RSRARE production code release
+
+- The owner authorized production deployment if safe. Built and deployed a 19-file RSRARE overlay in an isolated worktree based on corrected production source commit 4a59419; the main dirty checkout was not modified or deployed.
+- Build and strict Wrangler dry-run passed. Confirmed production bindings: D1 rancangloka_db, R2 rancangloka-media, and AI. Deploy used --keep-vars and explicit top-level environment selection. Cloudflare reports the new version at 100% traffic; four existing scheduled triggers remain attached.
+- Live checks passed: public homepage HTTP 200, unauthenticated /admin HTTP 302 to /admin/login, login page HTTP 200, Worker hostname HTTP 200.
+- Rust/WASM is present in the production bundle, but RSRARE runtime flags remain OFF. No RSRARE migration, D1 writes, retention, escalation, or active Rust selection was enabled. Next gate: gather production resource measurements before activating flags or applying the additive metrics migration.
+- AUTO_PUBLISH and existing dashboard variables were preserved via --keep-vars. No publication-system modifications, paid service, paid inference, or secret disclosure.
+- Checkpoint: state/RSRARE_PRODUCTION_RELEASE_CHECKPOINT_20261203.md. Previous production deployment remains available in Cloudflare history; production rollback command was not exercised.

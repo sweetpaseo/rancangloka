@@ -224,6 +224,18 @@ export function getVoiceAndToneGuide(): string {
 }
 
 /**
+ * Convenience getter: Owner-calibrated Signature Editorial Voice 2.1
+ */
+export function getSignatureEditorialVoiceGuide(): string {
+  try {
+    const doc = readMemoryDoc('01-editorial-standards/signature-editorial-voice-guide.md');
+    return doc.content;
+  } catch (err: any) {
+    return `[Signature Voice Fallback] Dynamic Natural Conversational L5; warm, clear, human, evidence-led; use kamu, tidak, bukan; preserve natural expressive punctuation; no fabricated experience.`;
+  }
+}
+
+/**
  * Convenience getter: Visual Policy Summary
  */
 export function getVisualPolicySummary(): string {

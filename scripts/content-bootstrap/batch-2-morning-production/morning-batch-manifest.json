@@ -1,0 +1,91 @@
+{
+  "generated_at": "2026-11-20T06:55:00.000Z",
+  "batch_title": "Morning Editorial Activation Batch (2026-11-20)",
+  "operator": "Hermes Editorial Organization",
+  "safety_invariants": {
+    "auto_publish": "OFF",
+    "production_authority": 0,
+    "jev_mode": "shadow",
+    "paid_generation": "ZERO_SPEND",
+    "production_d1_mutations": 0
+  },
+  "articles": [
+    {
+      "articleId": 10012,
+      "stagingId": 11,
+      "slug": "insulasi-aluminium-foil-atap-rumah-tropis-efektivitas-dan-cara-pasang",
+      "workingTitle": "Insulasi Aluminium Foil Bawah Atap: Kapan Benar-Benar Berfungsi dan Kapan Menjadi Pengeluaran Sia-sia?",
+      "primaryKeyword": "insulasi aluminium foil atap",
+      "status": "DRAFT",
+      "manual_hold": 1,
+      "manual_hold_reason": "PENDING_OWNER_EDITORIAL_APPROVAL",
+      "word_count": 1145,
+      "joko_readability": "PASSED (0 dense paragraphs)",
+      "nadia_reader_voice": "PASSED (Score 100/100, Warmth PASS, Cultural Grounding PASS)",
+      "evidence_sources": [
+        "ASTM C1371 (Standard Test Method for Determination of Emittance of Materials)",
+        "ASTM C1313 (Standard Specification for Sheet Radiant Barriers)",
+        "Building Science Principles: Radiative Heat Transfer vs Contact Conduction",
+        "Air-space requirements: batten depth (20-30 mm) adjacent to low-emittance surface"
+      ],
+      "photo_first_storyboard": {
+        "cover": "Attic/roof construction space during renovation of an Indonesian tropical residence, daylight illuminating roof framing with radiant barrier neatly laid across rafters.",
+        "inline_1": "Macro detail of foil clamped tightly against the metal sheeting or tile underside, illustrating physical contact where heat transfers directly via conduction.",
+        "inline_2": "Low-angle architectural perspective showing multi-tier installation: rafter -> foil sagged slightly (10-15 mm) -> batten (reng 20-30 mm) -> clay tile, showing unobstructed air space.",
+        "inline_3": "Exterior roof detail showing triangular gable wall (sopi-sopi) with operable timber/louver vents and clean ridge cap for passive convection venting."
+      }
+    },
+    {
+      "articleId": 10013,
+      "stagingId": 12,
+      "slug": "perbedaan-lantai-spc-dan-vinyl-mana-yang-lebih-awet-untuk-rumah",
+      "workingTitle": "Lantai SPC vs Vinyl (LVP): Mana yang Lebih Cocok untuk Rumah Tropis?",
+      "primaryKeyword": "perbedaan lantai spc dan vinyl",
+      "status": "DRAFT",
+      "manual_hold": 1,
+      "manual_hold_reason": "PENDING_OWNER_EDITORIAL_APPROVAL",
+      "word_count": 920,
+      "joko_readability": "PASSED (0 dense paragraphs)",
+      "nadia_reader_voice": "PASSED (Score 98/100, Comparison Handoff PASS, Cultural Grounding PASS)",
+      "evidence_sources": [
+        "ASTM F1700 (Standard Specification for Solid Vinyl Floor Tile - Wear Layer Classes)",
+        "ASTM F2170 (Standard Test Method for Determining Relative Humidity in Concrete Floor Slabs)",
+        "Core Science: Limestone Composite CaCO3 (60-70%) + PVC vs Flexible PVC with Plasticizer",
+        "Thermal Expansion & Direct Solar Exposure (surface temperatures up to 45-50°C)"
+      ],
+      "internal_links": [
+        "/kusen-aluminium-vs-upvc-untuk-rumah-tropis-di-indonesia",
+        "/jendela-berkondensasi-kelembapan-suhu-kaca-ventilasi-thermal-bridge"
+      ],
+      "photo_first_storyboard": {
+        "cover": "Living room of an Indonesian tropical residence with warm natural daylight, featuring wood-pattern flooring installed cleanly.",
+        "inline_1": "Cross-section side profile comparison showing rigid SPC plank (limestone core + IXPE pad) beside a flexible LVP vinyl plank.",
+        "inline_2": "Macro detail of a floating click-lock tongue-and-groove joint being snapped together without adhesive over a level concrete subfloor.",
+        "inline_3": "Sunlit interior space near a large sliding glass door, showing flat, dimensionally stable flooring meeting an aluminium door frame."
+      }
+    },
+    {
+      "articleId": 10014,
+      "stagingId": null,
+      "slug": "cara-mengatur-segitiga-kerja-dapur-work-triangle-ergonomis",
+      "workingTitle": "Menata Dapur Segitiga Kerja (Kitchen Work Triangle): Cara Mengatur Jarak Kulkas, Bak Cuci, dan Kompor agar Memasak Tidak Melelahkan",
+      "primaryKeyword": "kitchen work triangle dapur ergonomis",
+      "status": "BRIEF_READY",
+      "evidence_sources": [
+        "National Kitchen and Bath Association (NKBA) Planning Guideline 3: Distance Between Work Centers",
+        "NKBA Rule: Sum of three triangle legs <= 26 feet (~7.9 m); no single leg < 4 feet (~1.2 m) or > 9 feet (~2.7 m)",
+        "Traffic Flow: No major circulation path through the work triangle; walkway clearance >= 36 inches (~90 cm)"
+      ],
+      "internal_links_planned": [
+        "/rekayasa-ventilasi-silang-alami-untuk-rumah-tropis-yang-lebih-nyaman",
+        "/kusen-aluminium-vs-upvc-untuk-rumah-tropis-di-indonesia"
+      ],
+      "photo_first_storyboard_planned": {
+        "cover": "Clean, well-lit Indonesian tropical kitchen showing clear spatial connection between sink, cooktop, and refrigerator.",
+        "inline_1": "Overhead/high-angle photo showing an oversized kitchen island obstructing the circulation line between sink and refrigerator.",
+        "inline_2": "Clearance detail showing cabinet drawers and dishwasher/appliance doors fully open with comfortable walking space.",
+        "inline_3": "Balanced L-shaped kitchen layout with comfortable 1.5–2.4 m distances between the three work centers."
+      }
+    }
+  ]
+}

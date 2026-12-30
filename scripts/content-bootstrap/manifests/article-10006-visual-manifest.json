@@ -1,0 +1,84 @@
+{
+  "manifest_version": "1.0.0",
+  "article_id": "10006",
+  "article_slug": "solusi-exhaust-fan-kamar-mandi",
+  "featured": {
+    "src": "/experimental-media/candidates/art10006_cover_seedream-pro.jpg",
+    "alt": "Foto arsitektur dan interior rumah tropis Indonesia membahas Solusi Exhaust Fan Kamar Mandi.",
+    "caption": "Memberikan gambaran visual nyata solusi arsitektural dan penataan yang dibahas dalam Solusi Exhaust Fan Kamar Mandi."
+  },
+  "visual_items": [
+    {
+      "visual_id": "vis-10006-1-inline_1_mengapa_plafon_kamar_ma_1",
+      "slot_key": "inline_1_mengapa_plafon_kamar_ma_1",
+      "media_type": "photograph",
+      "priority": "essential",
+      "placement": {
+        "target_heading_text": "1. Mengapa Plafon Kamar Mandi Menjadi Lembap dan Berjamur?",
+        "position": "after_heading"
+      },
+      "visual_purpose": "Menyajikan foto editorial konkret untuk membantu pemahaman pembaca mengenai 1. Mengapa Plafon Kamar Mandi Menjadi Lembap dan Berjamur?.",
+      "visual_brief": {
+        "prompt_indonesian": "Menyajikan foto editorial konkret untuk membantu pemahaman pembaca mengenai 1. Mengapa Plafon Kamar Mandi Menjadi Lembap dan Berjamur?.",
+        "storytelling_class": "INLINE_EDITORIAL_DETAIL",
+        "aspect_ratio": "16:9",
+        "intended_width": 1200,
+        "intended_height": 675
+      },
+      "asset_id": "ast_inline_1_mengapa_plafon_kamar_ma_1",
+      "storage_key": "/experimental-media/candidates/art10006_inline_1_seedream-pro.jpg",
+      "alt_text": "Foto arsitektur dan interior realistis terkait 1. Mengapa Plafon Kamar Mandi Menjadi Lembap dan Berjamur?.",
+      "caption": "Foto detail pelaksanaan dan penataan ruang terkait 1. Mengapa Plafon Kamar Mandi Menjadi Lembap dan Berjamur?.",
+      "review_status": "PENDING",
+      "editorial_approval": "PENDING"
+    },
+    {
+      "visual_id": "vis-10006-2-inline_2_diagram_jalur_sirkulasi_2",
+      "slot_key": "inline_2_diagram_jalur_sirkulasi_2",
+      "media_type": "photograph",
+      "priority": "essential",
+      "placement": {
+        "target_heading_text": "2. Diagram Jalur Sirkulasi Udara dan Pembuangan Exhaust Fan",
+        "position": "after_heading"
+      },
+      "visual_purpose": "Menyajikan foto editorial konkret untuk membantu pemahaman pembaca mengenai 2. Diagram Jalur Sirkulasi Udara dan Pembuangan Exhaust Fan.",
+      "visual_brief": {
+        "prompt_indonesian": "Menyajikan foto editorial konkret untuk membantu pemahaman pembaca mengenai 2. Diagram Jalur Sirkulasi Udara dan Pembuangan Exhaust Fan.",
+        "storytelling_class": "INLINE_EDITORIAL_DETAIL",
+        "aspect_ratio": "16:9",
+        "intended_width": 1200,
+        "intended_height": 675
+      },
+      "asset_id": "ast_inline_2_diagram_jalur_sirkulasi_2",
+      "storage_key": "/experimental-media/candidates/art10006_inline_2_seedream-pro.jpg",
+      "alt_text": "Foto arsitektur dan interior realistis terkait 2. Diagram Jalur Sirkulasi Udara dan Pembuangan Exhaust Fan.",
+      "caption": "Foto detail pelaksanaan dan penataan ruang terkait 2. Diagram Jalur Sirkulasi Udara dan Pembuangan Exhaust Fan.",
+      "review_status": "PENDING",
+      "editorial_approval": "PENDING"
+    },
+    {
+      "visual_id": "vis-10006-3-inline_pre_closing_decision",
+      "slot_key": "inline_pre_closing_decision",
+      "media_type": "photograph",
+      "priority": "essential",
+      "placement": {
+        "target_heading_text": "2. Diagram Jalur Sirkulasi Udara dan Pembuangan Exhaust Fan",
+        "position": "before_heading"
+      },
+      "visual_purpose": "Visualisasi Object-First sebelum subbab penutup (2. Diagram Jalur Sirkulasi Udara dan Pembuangan Exhaust Fan) untuk memberikan gambaran konkret hasil penerapan dan membantu keputusan praktis pembaca.",
+      "visual_brief": {
+        "prompt_indonesian": "Visualisasi Object-First sebelum subbab penutup (2. Diagram Jalur Sirkulasi Udara dan Pembuangan Exhaust Fan) untuk memberikan gambaran konkret hasil penerapan dan membantu keputusan praktis pembaca.",
+        "storytelling_class": "INLINE_EDITORIAL_DETAIL",
+        "aspect_ratio": "16:9",
+        "intended_width": 1200,
+        "intended_height": 675
+      },
+      "asset_id": "ast_inline_pre_closing_decision",
+      "storage_key": "/experimental-media/candidates/art10006_inline_3_seedream-pro.jpg",
+      "alt_text": "Foto interior arsitektural hasil akhir penataan Solusi Exhaust Fan Kamar Mandi sebelum bagian pertimbangan keputusan.",
+      "caption": "Penerapan rapi dan hasil akhir penataan Solusi Exhaust Fan Kamar Mandi yang mengedepankan fungsi, kenyamanan, dan keselamatan hunian tropis.",
+      "review_status": "PENDING",
+      "editorial_approval": "PENDING"
+    }
+  ]
+}

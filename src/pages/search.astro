@@ -36,13 +36,18 @@ function resolveSearchImage(url?: string | null): string | null {
   }
   return null;
 }
+
+// SEO Hygiene: Internal search query variations must not be indexed by search engines
+Astro.response.headers.set('X-Robots-Tag', 'noindex, follow');
 ---
 
 <BaseLayout
   title={query ? `Hasil Pencarian: "${query}"` : 'Pencarian Ide & Solusi Rumah'}
   description="Cari panduan arsitektur, pemilihan material, tata ruang, dan problem solving hunian tropis di RancangLoka."
+  canonicalUrl={`${siteSettings.site_url || 'https://rancangloka.com'}/search`}
   categories={categories}
   siteSettings={siteSettings}
+  robotsDirective="noindex, follow"
 >
   <div class="editorial-container py-8 md:py-12 max-w-[960px]">
     <!-- 1. Breadcrumbs -->
@@ -89,13 +94,13 @@ function resolveSearchImage(url?: string | null): string | null {
     <!-- 4. Quick Suggested Keyword Chips -->
     <div class="chips my-6">
       <b>Saran topik:</b>
-      <a href="/search?q=atap+metal">Atap Metal</a>
-      <a href="/search?q=genteng+beton">Genteng Beton</a>
-      <a href="/search?q=rumah+panas">Rumah Panas</a>
-      <a href="/search?q=ventilasi+silang">Ventilasi Silang</a>
-      <a href="/search?q=shading+tropis">Shading Luar</a>
-      <a href="/search?q=kusen+aluminium">Kusen Aluminium</a>
-      <a href="/solusi" class="text-[var(--primary)] font-bold">✦ Problem Solver</a>
+      <a href="/search?q=atap+metal" rel="nofollow">Atap Metal</a>
+      <a href="/search?q=genteng+beton" rel="nofollow">Genteng Beton</a>
+      <a href="/search?q=rumah+panas" rel="nofollow">Rumah Panas</a>
+      <a href="/search?q=ventilasi+silang" rel="nofollow">Ventilasi Silang</a>
+      <a href="/search?q=shading+tropis" rel="nofollow">Shading Luar</a>
+      <a href="/search?q=kusen+aluminium" rel="nofollow">Kusen Aluminium</a>
+      <a href="/explore" class="text-[var(--primary)] font-bold">Semua Arsip →</a>
     </div>
 
     <!-- 5. Search Results List (Atlas T04) -->
@@ -160,8 +165,8 @@ function resolveSearchImage(url?: string | null): string | null {
             <a href="/explore" class="btn">
               Jelajahi Seluruh Arsip →
             </a>
-            <a href="/solusi" class="btn btn-secondary">
-              Buka Problem Solver
+            <a href="/" class="btn btn-secondary">
+              Kembali ke Beranda
             </a>
           </div>
         </section>
@@ -177,16 +182,16 @@ function resolveSearchImage(url?: string | null): string | null {
           RancangLoka menyusun kajian berdasarkan masalah nyata pemilik rumah: dari cara meredam panas matahari sore, mengatasi rembesan air tempias, hingga perbandingan teknis antara dua material bangunan.
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <a href="/search?q=atap" class="p-3 bg-white rounded border border-[var(--line)] hover:border-[var(--primary)] transition font-medium block">
+          <a href="/search?q=atap" rel="nofollow" class="p-3 bg-white rounded border border-[var(--line)] hover:border-[var(--primary)] transition font-medium block">
             🏠 <b>Struktur Atap & Plafon:</b> Metal vs beton, insulasi panas, gording
           </a>
-          <a href="/search?q=ventilasi" class="p-3 bg-white rounded border border-[var(--line)] hover:border-[var(--primary)] transition font-medium block">
+          <a href="/search?q=ventilasi" rel="nofollow" class="p-3 bg-white rounded border border-[var(--line)] hover:border-[var(--primary)] transition font-medium block">
             💨 <b>Sirkulasi Udara:</b> Ventilasi silang, efek cerobong, louver
           </a>
-          <a href="/search?q=kusen" class="p-3 bg-white rounded border border-[var(--line)] hover:border-[var(--primary)] transition font-medium block">
+          <a href="/search?q=kusen" rel="nofollow" class="p-3 bg-white rounded border border-[var(--line)] hover:border-[var(--primary)] transition font-medium block">
             🪟 <b>Kusen & Bukaan:</b> Aluminium, UPVC, thermal bridge, kedap suara
           </a>
-          <a href="/search?q=shading" class="p-3 bg-white rounded border border-[var(--line)] hover:border-[var(--primary)] transition font-medium block">
+          <a href="/search?q=shading" rel="nofollow" class="p-3 bg-white rounded border border-[var(--line)] hover:border-[var(--primary)] transition font-medium block">
             ☀️ <b>Peneduh & Fasad:</b> Kisi-kisi, secondary skin, teritisan
           </a>
         </div>

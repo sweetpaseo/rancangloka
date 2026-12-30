@@ -56,6 +56,7 @@ export type PublisherReasonCode =
   | 'MAX_RETRIES_EXCEEDED'
   | 'CANCELLED_BY_OPERATOR'
   | 'MANUAL_HOLD_ENGAGED'
+  | 'DOD_GATE_BLOCKED'
   | 'PUBLISHER_PAUSED'
   | 'SUCCESS';
 

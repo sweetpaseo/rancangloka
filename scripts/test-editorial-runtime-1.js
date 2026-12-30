@@ -42,6 +42,8 @@ import {
   executeEditorialDraftJob
 } from '../src/lib/editorial/editorial-runtime.ts';
 
+import { createTestGrant } from './fixtures/test-paid-authorization-fixture.mjs';
+
 let passed = 0;
 async function test(name, fn) {
   await fn();
@@ -56,6 +58,14 @@ async function main() {
   const evPackPath = path.resolve('scripts/dryrun/evidence-pack.json');
   assert.ok(fs.existsSync(evPackPath), 'evidence-pack.json must exist');
   const evPack = JSON.parse(fs.readFileSync(evPackPath, 'utf8'));
+
+  // Deterministic paid-execution grant bound to the runtime fixture topic/keyword.
+  const grantKey = createTestGrant({ topic: 'Atap Metal Terasa Panas: Apakah Insulasi Foil Cukup atau Perlu Ventilasi Atap?', focusKeyword: '' });
+  const freshGrant = () => createTestGrant({ topic: 'Atap Metal Terasa Panas: Apakah Insulasi Foil Cukup atau Perlu Ventilasi Atap?', focusKeyword: '', publicKeyPem: grantKey.publicKeyPem, privateKey: grantKey.privateKey });
+  // Separate grant for direct provider.generate() calls whose scope is arbitrary
+  // test text. It reuses the same fixture key pair so providers configured with
+  // grantKey.publicKeyPem can verify these tokens.
+  const directGrant = () => createTestGrant({ topic: 'direct-provider-test', focusKeyword: 'test', publicKeyPem: grantKey.publicKeyPem, privateKey: grantKey.privateKey });
 
   const baseJobInput = {
     taskId: 'task_test_joko_runtime_01',
@@ -151,9 +161,11 @@ async function main() {
     const rateLimitProvider = new EditorialLlmProvider({
       apiKey: 'test-key',
       fetchFn: rateLimitMockFetch,
+      authorizationPublicKeyPem: grantKey.publicKeyPem,
       maxRetries: 0
     });
-    const resRate = await rateLimitProvider.generate({ messages: [{ role: 'user', content: 'hi' }] });
+    const g8a = directGrant();
+    const resRate = await rateLimitProvider.generate({ messages: [{ role: 'user', content: 'hi' }], paidAuthorization: { token: g8a.token, operation: 'editorial.v2.text-only-pilot', topic: 'direct-provider-test', focusKeyword: 'test' } });
     assert.strictEqual(resRate.success, false);
     assert.ok(
       resRate.errorCategory === 'RATE_LIMIT' || resRate.errorCategory === 'PROVIDER_RATE_LIMIT',
@@ -165,9 +177,11 @@ async function main() {
     const authProvider = new EditorialLlmProvider({
       apiKey: 'bad-key',
       fetchFn: authMockFetch,
+      authorizationPublicKeyPem: grantKey.publicKeyPem,
       maxRetries: 0
     });
-    const resAuth = await authProvider.generate({ messages: [{ role: 'user', content: 'hi' }] });
+    const g8b = directGrant();
+    const resAuth = await authProvider.generate({ messages: [{ role: 'user', content: 'hi' }], paidAuthorization: { token: g8b.token, operation: 'editorial.v2.text-only-pilot', topic: 'direct-provider-test', focusKeyword: 'test' } });
     assert.strictEqual(resAuth.success, false);
     assert.ok(
       resAuth.errorCategory === 'AUTH' || resAuth.errorCategory === 'PROVIDER_AUTH_ERROR',
@@ -183,10 +197,12 @@ async function main() {
     const provider = new EditorialLlmProvider({
       apiKey: 'test-key',
       fetchFn: emptyMockFetch,
+      authorizationPublicKeyPem: grantKey.publicKeyPem,
       maxRetries: 0
     });
 
-    const res = await provider.generate({ messages: [{ role: 'user', content: 'write' }] });
+    const g9 = directGrant();
+    const res = await provider.generate({ messages: [{ role: 'user', content: 'write' }], paidAuthorization: { token: g9.token, operation: 'editorial.v2.text-only-pilot', topic: 'direct-provider-test', focusKeyword: 'test' } });
     assert.strictEqual(res.success, false);
     assert.ok(
       res.errorCategory === 'EMPTY_RESPONSE' || res.errorCategory === 'PROVIDER_EMPTY_RESPONSE',
@@ -253,10 +269,11 @@ Sebelum menghubungi tukang atau membeli bergelondong-gelondong aluminium foil, l
 
     const mockProvider = new EditorialLlmProvider({
       apiKey: 'valid-test-key',
-      fetchFn: successMockFetch
+      fetchFn: successMockFetch,
+      authorizationPublicKeyPem: grantKey.publicKeyPem
     });
 
-    const result = await executeEditorialDraftJob(baseJobInput, { providerInstance: mockProvider });
+    const result = await executeEditorialDraftJob(baseJobInput, { providerInstance: mockProvider, paidAuthorizationToken: freshGrant().token });
 
     assert.strictEqual(result.status, 'COMPLETED');
     assert.strictEqual(result.finalDecision, 'HUMAN_WRITING_PASS');
@@ -278,10 +295,11 @@ Sebelum menghubungi tukang atau membeli bergelondong-gelondong aluminium foil, l
 
     const mockProvider = new EditorialLlmProvider({
       apiKey: 'test-key',
-      fetchFn: successMockFetch
+      fetchFn: successMockFetch,
+      authorizationPublicKeyPem: grantKey.publicKeyPem
     });
 
-    const result = await executeEditorialDraftJob(baseJobInput, { providerInstance: mockProvider });
+    const result = await executeEditorialDraftJob(baseJobInput, { providerInstance: mockProvider, paidAuthorizationToken: freshGrant().token });
 
     assert.ok(result.qaResult, 'QA result must exist');
     assert.strictEqual(result.qaResult.evaluated_by, 'editorial_qa_primary');
@@ -311,11 +329,13 @@ Aluminium foil memantulkan radiasi. Ventilasi mengalirkan udara.`;
 
     const mockProvider = new EditorialLlmProvider({
       apiKey: 'test-key',
-      fetchFn: multiAttemptMockFetch
+      fetchFn: multiAttemptMockFetch,
+      authorizationPublicKeyPem: grantKey.publicKeyPem
     });
 
     const result = await executeEditorialDraftJob(baseJobInput, {
       providerInstance: mockProvider,
+      paidAuthorizationTokenProvider: () => freshGrant().token,
       llmOptions: { maxRetries: 2 }
     });
 
@@ -347,7 +367,8 @@ ASTM C1321 menetapkan celah udara 20 mm secara pasti tanpa kompromi.`;
 
     const mockProvider = new EditorialLlmProvider({
       apiKey: 'test-key',
-      fetchFn: researchIssueMockFetch
+      fetchFn: researchIssueMockFetch,
+      authorizationPublicKeyPem: grantKey.publicKeyPem
     });
 
     const jobWithMissingProvenance = {
@@ -357,6 +378,7 @@ ASTM C1321 menetapkan celah udara 20 mm secara pasti tanpa kompromi.`;
 
     const result = await executeEditorialDraftJob(jobWithMissingProvenance, {
       providerInstance: mockProvider,
+      paidAuthorizationToken: freshGrant().token,
       llmOptions: { maxRetries: 2 }
     });
 
@@ -384,16 +406,19 @@ Di era modern saat ini, semua ada kelebihan dan kekurangan.`;
 
     const mockProvider = new EditorialLlmProvider({
       apiKey: 'test-key',
-      fetchFn: persistentFailMockFetch
+      fetchFn: persistentFailMockFetch,
+      authorizationPublicKeyPem: grantKey.publicKeyPem
     });
 
     const result = await executeEditorialDraftJob(baseJobInput, {
       providerInstance: mockProvider,
+      paidAuthorizationTokenProvider: () => freshGrant().token,
       llmOptions: { maxRetries: 2 }
     });
 
-    // 1 initial + 2 retries = 3 total attempts
+    // 1 initial + 2 retries = 3 total attempts (each dispatch needs its own single-use grant)
     assert.strictEqual(callCount, 3, 'Must stop after exactly 3 calls (1 initial + 2 retries)');
+    assert.strictEqual(result.totalAttempts, 3);
     assert.strictEqual(result.totalAttempts, 3);
     assert.strictEqual(result.finalDecision, 'HUMAN_WRITING_REWRITE');
 
@@ -411,10 +436,11 @@ Di era modern saat ini, semua ada kelebihan dan kekurangan.`;
 
     const mockProvider = new EditorialLlmProvider({
       apiKey: 'test-key',
-      fetchFn: successMockFetch
+      fetchFn: successMockFetch,
+      authorizationPublicKeyPem: grantKey.publicKeyPem
     });
 
-    const result = await executeEditorialDraftJob(baseJobInput, { providerInstance: mockProvider });
+    const result = await executeEditorialDraftJob(baseJobInput, { providerInstance: mockProvider, paidAuthorizationToken: freshGrant().token });
 
     assert.strictEqual(result.publicationStatus, 'DRAFT', 'Publication status must be DRAFT');
     assert.strictEqual(result.humanStopGateStatus, 'HUMAN_REVIEW_REQUIRED', 'Must stop at HUMAN_REVIEW_REQUIRED');
@@ -425,10 +451,11 @@ Di era modern saat ini, semua ada kelebihan dan kekurangan.`;
     const mockProvider = new EditorialLlmProvider({
       apiKey: 'test-key',
       fetchFn: failureMockFetch,
+      authorizationPublicKeyPem: grantKey.publicKeyPem,
       maxRetries: 0
     });
 
-    const result = await executeEditorialDraftJob(baseJobInput, { providerInstance: mockProvider });
+    const result = await executeEditorialDraftJob(baseJobInput, { providerInstance: mockProvider, paidAuthorizationToken: freshGrant().token });
 
     assert.strictEqual(result.status, 'FAILED');
     const eventTypes = result.traceEvents.map(e => e.type);
@@ -444,10 +471,11 @@ Di era modern saat ini, semua ada kelebihan dan kekurangan.`;
     const mockProvider = new EditorialLlmProvider({
       apiKey: SECRET_KEY,
       fetchFn: failureMockFetch,
+      authorizationPublicKeyPem: grantKey.publicKeyPem,
       maxRetries: 0
     });
 
-    const result = await executeEditorialDraftJob(baseJobInput, { providerInstance: mockProvider });
+    const result = await executeEditorialDraftJob(baseJobInput, { providerInstance: mockProvider, paidAuthorizationToken: freshGrant().token });
 
     const serializedTrace = JSON.stringify(result);
     assert.ok(!serializedTrace.includes(SECRET_KEY), 'API key must never appear in serialized result or trace');

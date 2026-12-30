@@ -1,0 +1,364 @@
+[
+  {
+    "timestamp": "2026-10-06T00:16:39.130Z",
+    "staff_id": "pipeline_supervisor",
+    "stage": "TOPIC_ACCEPTED",
+    "summary": "Topik editorial diterima: \"Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan?\" (Keluarga: problem_solver)"
+  },
+  {
+    "timestamp": "2026-10-06T00:16:39.132Z",
+    "staff_id": "pipeline_supervisor",
+    "stage": "VISITOR_CONTEXT_GENERATED",
+    "summary": "Dynamic Visitor Pain berhasil disusun",
+    "data": {
+      "topic": "Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan?",
+      "content_family": "problem_solver",
+      "primary_context": "CTX-02-DECISION-FORK",
+      "opening_angle": "DECISION_FORK",
+      "narrative_signature": "DECISION > TRADEOFF > QUESTION"
+    }
+  },
+  {
+    "timestamp": "2026-10-06T00:16:39.133Z",
+    "staff_id": "pipeline_supervisor",
+    "stage": "RESEARCH_QUESTIONS_GENERATED",
+    "summary": "Dynamic Research Questions disusun (6 pertanyaan)",
+    "data": {
+      "questions": [
+        {
+          "id": "RQ-01",
+          "cat": "PLAUSIBLE_CAUSES",
+          "text": "Apa mekanisme fisik, termal, atau struktural yang memicu masalah fisik pada kusen dan bukaan?"
+        },
+        {
+          "id": "RQ-02",
+          "cat": "DIFFERENTIAL_DIAGNOSIS",
+          "text": "Bagaimana cara membedakan berbagai kemungkinan penyebab atau jalur timbulnya masalah fisik di lapangan?"
+        },
+        {
+          "id": "RQ-03",
+          "cat": "INTERVENTION_MAPPING",
+          "text": "Bagaimana efektivitas Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan dalam menyelesaikan masing-masing akar penyebab yang teridentifikasi?"
+        },
+        {
+          "id": "RQ-04",
+          "cat": "LIMITATIONS_AND_FALSE_FIXES",
+          "text": "Apa keterbatasan material, batasan fisik, atau kekeliruan umum (solusi semu) saat menangani masalah fisik?"
+        },
+        {
+          "id": "RQ-05",
+          "cat": "ESCALATION_CONDITIONS",
+          "text": "Kondisi atau tanda lapangan apa yang memerlukan pembongkaran, perbaikan sumber struktural, atau inspeksi ahli?"
+        },
+        {
+          "id": "RQ-06",
+          "cat": "EMPIRICAL_RECOMMENDATION_SUPPORT",
+          "text": "Bukti empiris, pengujian standar, atau prinsip sains bangunan apa yang mendasari urutan prioritas rekomendasi?"
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-10-06T00:16:39.134Z",
+    "staff_id": "pipeline_supervisor",
+    "stage": "IRWAN_STARTED",
+    "summary": "Memulai riset real Irwan untuk topik: \"Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan?\""
+  },
+  {
+    "timestamp": "2026-10-06T00:16:39.134Z",
+    "staff_id": "evidence_researcher_lead",
+    "stage": "RESEARCH_PASS_STARTED",
+    "summary": "Irwan memulai putaran riset pertama (Pass 1): eksplorasi dan pengambilan kandidat."
+  },
+  {
+    "timestamp": "2026-10-06T00:16:54.621Z",
+    "staff_id": "evidence_researcher_lead",
+    "stage": "SOURCE_DISCOVERY_COMPLETED",
+    "summary": "Pencarian sumber selesai: 7 kandidat ditemukan secara real-time."
+  },
+  {
+    "timestamp": "2026-10-06T00:16:54.622Z",
+    "staff_id": "evidence_researcher_lead",
+    "stage": "CANDIDATE_SELECTION_COMPLETED",
+    "summary": "Seleksi kandidat selesai: 6 kandidat diprioritaskan untuk pengunduhan."
+  },
+  {
+    "timestamp": "2026-10-06T00:16:54.622Z",
+    "staff_id": "evidence_researcher_lead",
+    "stage": "SOURCE_RETRIEVAL_COMPLETED",
+    "summary": "Pengunduhan sumber selesai: 6 dokumen diproses (6 terverifikasi, 2 tertahan paywall/portal)."
+  },
+  {
+    "timestamp": "2026-10-06T00:16:54.625Z",
+    "staff_id": "editorial_qa_primary",
+    "stage": "SOURCE_AUTHENTICITY_GATE",
+    "summary": "Pemeriksaan autentisitas sumber: 6 live, 0 snapshot terverifikasi, 0 test fixture, 0 synthetic fixture (Total otoritas riil: 6, Sumber independen: 6, Risiko konsentrasi: LOW).",
+    "data": {
+      "discovered_candidates_count": 7,
+      "selected_for_retrieval_count": 6,
+      "retrieval_attempt_count": 6,
+      "retrieval_success_count": 6,
+      "retrieval_failure_count": 0,
+      "content_extraction_failure_count": 0,
+      "paywall_count": 0,
+      "unsupported_content_type_count": 0,
+      "rejected_pre_retrieval_count": 0,
+      "live_retrieved_source_count": 6,
+      "verified_cached_snapshot_count": 0,
+      "test_fixture_source_count": 0,
+      "synthetic_fixture_source_count": 0,
+      "real_authoritative_source_count": 6,
+      "authentic_source_count": 6,
+      "independent_source_count": 6,
+      "source_class_count": 2,
+      "claim_source_relationship_count": 112,
+      "concentration_risk": "LOW",
+      "sources": [
+        {
+          "source_id": "SRC-HTTP-cand_cr_1791245800371_0",
+          "title": "Lebih baik berolahraga di pagi hari atau sore hari?",
+          "publisher": "The Conversation",
+          "source_class": "INDUSTRY_REFERENCE",
+          "requested_url": "https://doi.org/10.64628/aan.gv76ugyhg",
+          "resolved_url": "https://theconversation.com/lebih-baik-berolahraga-di-pagi-hari-atau-sore-hari-218439",
+          "source_origin": "LIVE_RETRIEVAL",
+          "retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+          "http_status": 200,
+          "content_type": "text/html",
+          "retrieved_at": "2026-10-06T00:16:42.849Z",
+          "raw_content_hash": "ae2535ca50bfed9435b1bb4f9e4bb524d1d186625b3a8e9ba3d47651e6cba1ce",
+          "byte_length": 6646,
+          "is_blocked": false,
+          "blocked_reason": null
+        },
+        {
+          "source_id": "SRC-HTTP-cand_cr_1791245800371_1",
+          "title": "Penerapan Kusen Aluminium Di Percontohan Perumahan Kalisalak, Lebo, Pasekaran Batang Sebagai Alternatif Kusen Kayu Dalam Desain Pintu Dan Jendela",
+          "publisher": "Universitas Selamat Sri",
+          "source_class": "OFFICIAL_INSTITUTIONAL_GUIDANCE",
+          "requested_url": "https://doi.org/10.51792/v59wng70",
+          "resolved_url": "https://jftr.uniss.ac.id/index.php/home/en/article/view/113",
+          "source_origin": "LIVE_RETRIEVAL",
+          "retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+          "http_status": 200,
+          "content_type": "text/html",
+          "retrieved_at": "2026-10-06T00:16:43.220Z",
+          "raw_content_hash": "9f8efe98ad4e095659c270acb5e2f3f6d2db20bfde7b7620529277664aae8373",
+          "byte_length": 2124,
+          "is_blocked": false,
+          "blocked_reason": null
+        },
+        {
+          "source_id": "SRC-HTTP-cand_cr_1791245800371_2",
+          "title": "Edukasi Perilaku \"Buka Jendela Setiap Pagi: Upaya Optimalisasi Pencahayaan Alami dan Ventilasi dalam Memutus Rantai Penularan Tuberkulosis di Tingkat Keluarga",
+          "publisher": "Yayasan Pendidikan Bima Berilmu",
+          "source_class": "INDUSTRY_REFERENCE",
+          "requested_url": "https://doi.org/10.53299/ba-jpm.v6i3.4676",
+          "resolved_url": "https://jurnal.bimaberilmu.com/index.php/ba-jpm/article/view/4676",
+          "source_origin": "LIVE_RETRIEVAL",
+          "retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+          "http_status": 200,
+          "content_type": "text/html",
+          "retrieved_at": "2026-10-06T00:16:46.299Z",
+          "raw_content_hash": "69010a8b9068fdeffb6a90871057d286118eb1b04e5c1597d56eccc35d9df4bb",
+          "byte_length": 8898,
+          "is_blocked": false,
+          "blocked_reason": null
+        },
+        {
+          "source_id": "SRC-HTTP-cand_cr_1791245800371_3",
+          "title": "MEKANISME SISTEM PROPORSIONAL TERBUKA PADA PEMILIHAN DEWAN PERWAKILAN RAKYAT DI INDONESIA",
+          "publisher": "Universitas Wiraraja",
+          "source_class": "INDUSTRY_REFERENCE",
+          "requested_url": "https://doi.org/10.24929/jjh.v11i1.3500",
+          "resolved_url": "https://ejournalwiraraja.com/index.php/FH/article/view/3500",
+          "source_origin": "LIVE_RETRIEVAL",
+          "retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+          "http_status": 200,
+          "content_type": "text/html",
+          "retrieved_at": "2026-10-06T00:16:46.853Z",
+          "raw_content_hash": "6c78c45f5949b2650406495d99ffedea38412d65c074c81c4f1f9523b6deb1df",
+          "byte_length": 8684,
+          "is_blocked": false,
+          "blocked_reason": null
+        },
+        {
+          "source_id": "SRC-HTTP-cand_cr_1791245800910_3",
+          "title": "Efektivitas Program Sarapan Pagi terhadap Peningkatan Pemahaman Belajar Anak di MIU Riyadlul Qori’in Jember",
+          "publisher": "CV Jendela Edukasi Indonesia",
+          "source_class": "INDUSTRY_REFERENCE",
+          "requested_url": "https://doi.org/10.57008/jjp.v5i03.1370",
+          "resolved_url": "https://ejournal.jendelaedukasi.id/index.php/JJP/article/view/1370",
+          "source_origin": "LIVE_RETRIEVAL",
+          "retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+          "http_status": 200,
+          "content_type": "text/html",
+          "retrieved_at": "2026-10-06T00:16:52.333Z",
+          "raw_content_hash": "9435333372bd196418a4afa88bd18c21c60bff0212675a05d29e53fa6d26f5b5",
+          "byte_length": 5938,
+          "is_blocked": false,
+          "blocked_reason": null
+        },
+        {
+          "source_id": "SRC-HTTP-cand_cr_1791245801323_2",
+          "title": "PERBEDAAN LATIHAN FISIK PAGI HARI DAN MALAM HARI TERHADAP PERSENTASE LEMAK TUBUH PADA PESILAT",
+          "publisher": "Universitas Sriwijaya (Relawan)",
+          "source_class": "OFFICIAL_INSTITUTIONAL_GUIDANCE",
+          "requested_url": "https://doi.org/10.32539/jkk.v10i2.350",
+          "resolved_url": "https://jkk-fk.ejournal.unsri.ac.id/index.php/jkk/article/view/350",
+          "source_origin": "LIVE_RETRIEVAL",
+          "retrieval_status": "SOURCE_RETRIEVED_AND_VERIFIED",
+          "http_status": 200,
+          "content_type": "text/html",
+          "retrieved_at": "2026-10-06T00:16:53.981Z",
+          "raw_content_hash": "a4b2c8e691c964728e6ed24e00c0944dbd3ca321848408e3f83f7614db19f9ab",
+          "byte_length": 4699,
+          "is_blocked": false,
+          "blocked_reason": null
+        }
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-10-06T00:16:54.629Z",
+    "staff_id": "evidence_researcher_lead",
+    "stage": "EVIDENCE_PACK_CREATED",
+    "summary": "Paket bukti kanonikal disusun: 112 klaim, 111 passages, 6 sumber otoritatif riil."
+  },
+  {
+    "timestamp": "2026-10-06T00:16:54.631Z",
+    "staff_id": "editorial_qa_primary",
+    "stage": "RAW_COVERAGE_GATE",
+    "summary": "Raw Coverage: 6/6 kategori tercakup secara eksploratif (rasio 100%).",
+    "data": {
+      "raw_research_coverage_ratio": 1,
+      "raw_covered_categories": [
+        "PLAUSIBLE_CAUSES",
+        "DIFFERENTIAL_DIAGNOSIS",
+        "INTERVENTION_MAPPING",
+        "LIMITATIONS_AND_FALSE_FIXES",
+        "ESCALATION_CONDITIONS",
+        "EMPIRICAL_RECOMMENDATION_SUPPORT"
+      ],
+      "raw_missing_categories": []
+    }
+  },
+  {
+    "timestamp": "2026-10-06T00:16:54.631Z",
+    "staff_id": "editorial_qa_primary",
+    "stage": "ADMISSIBLE_COVERAGE_GATE",
+    "summary": "Admissible Coverage: 6/6 kategori didukung bukti autentik (rasio 100%).",
+    "data": {
+      "admissible_evidence_coverage_ratio": 1,
+      "covered_categories": [
+        "PLAUSIBLE_CAUSES",
+        "DIFFERENTIAL_DIAGNOSIS",
+        "INTERVENTION_MAPPING",
+        "LIMITATIONS_AND_FALSE_FIXES",
+        "ESCALATION_CONDITIONS",
+        "EMPIRICAL_RECOMMENDATION_SUPPORT"
+      ],
+      "missing_categories": []
+    }
+  },
+  {
+    "timestamp": "2026-10-06T00:16:54.645Z",
+    "staff_id": "editorial_qa_primary",
+    "stage": "RESEARCH_INTEGRITY_GATE",
+    "summary": "Research Integrity PASS: seluruh bukti memiliki rantai akuisisi sah dan lolos verifikasi substring eksak."
+  },
+  {
+    "timestamp": "2026-10-06T00:16:54.646Z",
+    "staff_id": "editorial_qa_primary",
+    "stage": "AUTHOR_SAFE_GATE",
+    "summary": "Author-Safe Filter: 112/112 klaim diizinkan authoring (0 diblokir, 0 yurisdiksi, 0 provenance).",
+    "data": {
+      "total_claims": 112,
+      "allowed_for_authoring_count": 112,
+      "blocked_count": 0,
+      "qualified_count": 1,
+      "recommendation_count": 1,
+      "research_required_count": 0,
+      "jurisdiction_blocked_count": 0,
+      "source_provenance_blocked_count": 0,
+      "semantic_support_blocked_count": 0
+    }
+  },
+  {
+    "timestamp": "2026-10-06T00:16:54.648Z",
+    "staff_id": "content_writer_primary",
+    "stage": "JOKO_PROMPT_COMPILED",
+    "summary": "Prompt Joko berhasil disusun (112 klaim aman, intent: PROBLEM_SOLVING)"
+  },
+  {
+    "timestamp": "2026-10-06T00:16:54.651Z",
+    "staff_id": "pipeline_supervisor",
+    "stage": "WRITER_PROMPT_DOMAIN_LEAK_GATE",
+    "summary": "Prompt Leak PASS: Nol istilah domain statis terdeteksi pada prompt.",
+    "data": {
+      "passed": true,
+      "code": null,
+      "rejection_reason": null,
+      "static_prompt_domain_terms": [
+        "radiant barrier",
+        "doe radiant barrier",
+        "insulasi foil",
+        "aluminium foil",
+        "foil",
+        "ventilasi atap",
+        "ventilasi loteng",
+        "atap metal",
+        "metal roof",
+        "rongga atap",
+        "karat atap",
+        "kondensasi atap"
+      ],
+      "detected_static_domain_leaks": []
+    }
+  },
+  {
+    "timestamp": "2026-10-06T00:16:54.652Z",
+    "staff_id": "content_writer_primary",
+    "stage": "JOKO_STARTED",
+    "summary": "Joko memulai penulisan draf editorial untuk 'Jendela Aluminium Sering Berembun di Pagi Hari: Masalah Kusen, Kaca, Ventilasi, atau Kelembapan Ruangan?' via sumopod (gpt-5.6-luna)"
+  },
+  {
+    "timestamp": "2026-10-06T00:16:54.663Z",
+    "staff_id": "content_writer_primary",
+    "stage": "JOKO_PROVIDER_ATTEMPT",
+    "summary": "Memulai permintaan ke provider sumopod (gpt-5.6-luna)",
+    "data": {
+      "provider": "sumopod",
+      "model": "gpt-5.6-luna"
+    }
+  },
+  {
+    "timestamp": "2026-10-06T00:17:12.564Z",
+    "staff_id": "content_writer_primary",
+    "stage": "JOKO_COMPLETED",
+    "summary": "Joko berhasil menyelesaikan penulisan draf (8589 karakter)",
+    "data": {
+      "provider": "sumopod",
+      "model": "gpt-5.6-luna",
+      "durationMs": 17910,
+      "draftLength": 8589
+    }
+  },
+  {
+    "timestamp": "2026-10-06T00:17:12.566Z",
+    "staff_id": "editorial_qa_primary",
+    "stage": "ASSERTION_LEDGER_CREATED",
+    "summary": "Assertion Ledger dibuat: 66 total spans (6 berbukti, 0 inferensi editorial, 1 prosa non-klaim, 59 tanpa pertanggungjawaban).",
+    "data": {
+      "total_spans": 66,
+      "evidence_backed": 6,
+      "unaccounted": 59
+    }
+  },
+  {
+    "timestamp": "2026-10-06T00:17:12.566Z",
+    "staff_id": "editorial_qa_primary",
+    "stage": "GROUNDING_GATE",
+    "summary": "Assertion Ledger FAIL: 59 proposisi tidak terpertanggungjawabkan."
+  }
+]

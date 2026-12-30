@@ -1,0 +1,94 @@
+{
+  "knowledge_version": "RANCANGLOKA_EDITORIAL_KNOWLEDGE_V1",
+  "effective_knowledge_version": "UNVERIFIED",
+  "total_score": 65,
+  "decision": "HUMAN_WRITING_REWRITE",
+  "passed": false,
+  "dimensions": {
+    "sentence_rhythm": 20,
+    "specificity_detail": 15,
+    "contextual_relevance": 15,
+    "editorial_voice": 12,
+    "non_template_structure": 10,
+    "evidence_integration": 10,
+    "reader_perspective": 5,
+    "conclusion_originality": 5
+  },
+  "issues": [
+    {
+      "code": "CLAIM_SOURCE_PROVENANCE_MISSING",
+      "category": "INSUFFICIENT_CLAIM_SUPPORT",
+      "severity": "CRITICAL",
+      "description": "Klaim teknis tidak memiliki keterlacakan sumber bukti primer yang terverifikasi (AUTHOR_SAFE_STRENGTH_OVERREACH: Klaim aman 'CLM-ROOF-001' berstatus VERIFIED melampaui status bukti inventaris SUPPORTED., AUTHOR_SAFE_STRENGTH_OVERREACH: Klaim aman 'CLM-ROOF-002' berstatus VERIFIED melampaui status bukti inventaris SUPPORTED., AUTHOR_SAFE_STRENGTH_OVERREACH: Klaim aman 'CLM-ROOF-003' berstatus VERIFIED melampaui status bukti inventaris SUPPORTED., AUTHOR_SAFE_STRENGTH_OVERREACH: Klaim aman 'CLM-ROOF-004' berstatus VERIFIED melampaui status bukti inventaris SUPPORTED., AUTHOR_SAFE_STRENGTH_OVERREACH: Klaim aman 'CLM-ROOF-005' berstatus VERIFIED melampaui status bukti inventaris SUPPORTED.). Klaim numerik tanpa pembuktian persis tidak boleh lolos ke publikasi.",
+      "penalty": 25
+    },
+    {
+      "code": "READER_PROBLEM_UNCLEAR",
+      "category": "EXPERT_CONSULTATION_GAP",
+      "severity": "WARNING",
+      "description": "Pembuka artikel tidak membingkai secara jelas masalah atau dilema riil yang dialami pemilik rumah.",
+      "penalty": 8
+    }
+  ],
+  "strong_areas": [
+    "Pembuka langsung menyentuh konteks spesifik pembaca rumah",
+    "Alur antar-paragraf mengalir alami tanpa ketergantungan frasa transisi klise",
+    "Struktur bagian bervariasi secara proporsional sesuai kebutuhan penjelasan",
+    "Bahasa mengalir asli dalam bahasa Indonesia tanpa struktur terjemahan kaku",
+    "Kontekstual kuat terhadap kondisi tropis Indonesia (rembesan, tukang, genteng, kemiringan atap)",
+    "Terminologi teknis konsisten sesuai standar kanonikal RancangLoka",
+    "Integrasi dasar klaim teknis, prinsip fisika arsitektur, atau rujukan standar terjalin rapi",
+    "Komparasi menguraikan trade-off material secara transparan dan berimbang"
+  ],
+  "evaluated_by": "editorial_qa_primary",
+  "evaluated_at": "2026-11-27T18:00:59.470Z",
+  "attempt_count": 0,
+  "max_attempts": 2,
+  "rewrite_brief": {
+    "target_agent_id": "evidence_researcher_lead",
+    "supporting_agent_id": "content_writer_primary",
+    "supporting_agent_ids": [
+      "content_writer_primary"
+    ],
+    "reason": "HUMAN_WRITING_QUALITY",
+    "revision_reason": "RESEARCH_REQUIRED",
+    "quality_decision": "HUMAN_WRITING_REWRITE",
+    "quality_score": 65,
+    "quality_issue": "CLAIM_SOURCE_PROVENANCE_MISSING",
+    "primary_quality_issue": "CLAIM_SOURCE_PROVENANCE_MISSING",
+    "quality_issues": [
+      "CLAIM_SOURCE_PROVENANCE_MISSING",
+      "READER_PROBLEM_UNCLEAR"
+    ],
+    "article_intent": "COMPARISON",
+    "article_id": "20000",
+    "task_id": "task_atap-spandek-vs-genteng-pasir_3e311ba0",
+    "attempt": 1,
+    "required_actions": [
+      "Lakukan verifikasi sumber bukti primer (dokumen, bab/pasal, edisi standar) atau kualifikasikan klaim numerik menjadi penjelasan kualitatif tanpa angka fiktif.",
+      "Perjelas masalah riil pemilik rumah di awal naskah dan lakukan diagnosa gejala/sebab sebelum meresepkan solusi."
+    ],
+    "preserved_invariants": [
+      "Fakta riset teknis, angka spesifikasi, dan rujukan standar konstruksi (SNI/ASTM) tidak boleh diubah.",
+      "Dilarang mengarang testimoni personal palsu (\"kami sudah menguji\", \"berdasarkan pengalaman kami\") jika tidak ada bukti primer.",
+      "Kepatuhan Monetary Silence tetap berlaku mutlak (dilarang menebak harga tanpa riset terverifikasi)."
+    ],
+    "failing_sections": [
+      "Keterlacakan Sumber Bukti (Provenance)",
+      "Perspektif Konsultasi Ahli"
+    ]
+  },
+  "article_intent": "COMPARISON",
+  "article_intent_profile": {
+    "primary_intent": "COMPARISON",
+    "secondary_intents": [
+      "INSTALLATION_HOW_TO"
+    ],
+    "confidence": "HIGH",
+    "reasons": [
+      "Judul mengindikasikan komparasi langsung",
+      "Subjudul mengandung pola pembandingan material/opsi",
+      "Subjudul memuat langkah pengerjaan sekuensial"
+    ]
+  }
+}

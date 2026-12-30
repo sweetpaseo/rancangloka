@@ -1,0 +1,108 @@
+{
+  "manifest_version": "1.0.0",
+  "article_id": "9999",
+  "article_slug": "7-ide-menata-balkon-rumah-kecil-agar-nyaman",
+  "featured": {
+    "src": "/experimental-media/candidates/art9999_cover_seedream-pro.jpg",
+    "alt": "Foto arsitektur dan interior rumah tropis Indonesia membahas 7 Ide Menata Balkon Rumah Kecil agar Nyaman dan Teduh.",
+    "caption": "Memberikan gambaran visual nyata solusi arsitektural dan penataan yang dibahas dalam 7 Ide Menata Balkon Rumah Kecil agar Nyaman dan Teduh."
+  },
+  "visual_items": [
+    {
+      "visual_id": "vis-9999-1-inline_1_mulai_dari_mengukur_dan_1",
+      "slot_key": "inline_1_mulai_dari_mengukur_dan_1",
+      "media_type": "photograph",
+      "priority": "essential",
+      "placement": {
+        "target_heading_text": "1. Mulai dari Mengukur dan Membersihkan Balkon",
+        "position": "after_heading"
+      },
+      "visual_purpose": "Menyajikan foto editorial konkret untuk membantu pemahaman pembaca mengenai 1. Mulai dari Mengukur dan Membersihkan Balkon.",
+      "visual_brief": {
+        "prompt_indonesian": "Menyajikan foto editorial konkret untuk membantu pemahaman pembaca mengenai 1. Mulai dari Mengukur dan Membersihkan Balkon.",
+        "storytelling_class": "INLINE_EDITORIAL_DETAIL",
+        "aspect_ratio": "16:9",
+        "intended_width": 1200,
+        "intended_height": 675
+      },
+      "asset_id": "ast_inline_1_mulai_dari_mengukur_dan_1",
+      "storage_key": "/experimental-media/candidate-9999-s1-meja-gantung-railing-flux-v2.jpg",
+      "alt_text": "Foto arsitektur dan interior realistis terkait 1. Mulai dari Mengukur dan Membersihkan Balkon.",
+      "caption": "Foto detail pelaksanaan dan penataan ruang terkait 1. Mulai dari Mengukur dan Membersihkan Balkon.",
+      "review_status": "PENDING",
+      "editorial_approval": "PENDING"
+    },
+    {
+      "visual_id": "vis-9999-2-inline_2_pilih_furnitur_fleksibe_2",
+      "slot_key": "inline_2_pilih_furnitur_fleksibe_2",
+      "media_type": "photograph",
+      "priority": "essential",
+      "placement": {
+        "target_heading_text": "2. Pilih Furnitur Fleksibel dan Ramah Ruang Sempit",
+        "position": "after_heading"
+      },
+      "visual_purpose": "Menyajikan foto editorial konkret untuk membantu pemahaman pembaca mengenai 2. Pilih Furnitur Fleksibel dan Ramah Ruang Sempit.",
+      "visual_brief": {
+        "prompt_indonesian": "Menyajikan foto editorial konkret untuk membantu pemahaman pembaca mengenai 2. Pilih Furnitur Fleksibel dan Ramah Ruang Sempit.",
+        "storytelling_class": "INLINE_EDITORIAL_DETAIL",
+        "aspect_ratio": "16:9",
+        "intended_width": 1200,
+        "intended_height": 675
+      },
+      "asset_id": "ast_inline_2_pilih_furnitur_fleksibe_2",
+      "storage_key": "/experimental-media/candidate-9999-s1-meja-gantung-railing-flux-v2.jpg",
+      "alt_text": "Foto arsitektur dan interior realistis terkait 2. Pilih Furnitur Fleksibel dan Ramah Ruang Sempit.",
+      "caption": "Foto detail pelaksanaan dan penataan ruang terkait 2. Pilih Furnitur Fleksibel dan Ramah Ruang Sempit.",
+      "review_status": "PENDING",
+      "editorial_approval": "PENDING"
+    },
+    {
+      "visual_id": "vis-9999-3-inline_3_buat_lantai_terasa_lebi_3",
+      "slot_key": "inline_3_buat_lantai_terasa_lebi_3",
+      "media_type": "photograph",
+      "priority": "essential",
+      "placement": {
+        "target_heading_text": "3. Buat Lantai Terasa Lebih Hangat",
+        "position": "after_heading"
+      },
+      "visual_purpose": "Menyajikan foto editorial konkret untuk membantu pemahaman pembaca mengenai 3. Buat Lantai Terasa Lebih Hangat.",
+      "visual_brief": {
+        "prompt_indonesian": "Menyajikan foto editorial konkret untuk membantu pemahaman pembaca mengenai 3. Buat Lantai Terasa Lebih Hangat.",
+        "storytelling_class": "INLINE_EDITORIAL_DETAIL",
+        "aspect_ratio": "16:9",
+        "intended_width": 1200,
+        "intended_height": 675
+      },
+      "asset_id": "ast_inline_3_buat_lantai_terasa_lebi_3",
+      "storage_key": "/experimental-media/candidate-9999-s1-meja-gantung-railing-flux-v2.jpg",
+      "alt_text": "Foto arsitektur dan interior realistis terkait 3. Buat Lantai Terasa Lebih Hangat.",
+      "caption": "Foto detail pelaksanaan dan penataan ruang terkait 3. Buat Lantai Terasa Lebih Hangat.",
+      "review_status": "PENDING",
+      "editorial_approval": "PENDING"
+    },
+    {
+      "visual_id": "vis-9999-4-inline_pre_closing_decision",
+      "slot_key": "inline_pre_closing_decision",
+      "media_type": "photograph",
+      "priority": "essential",
+      "placement": {
+        "target_heading_text": "7. Kesalahan Umum yang Wajib Dihindari",
+        "position": "before_heading"
+      },
+      "visual_purpose": "Visualisasi Object-First sebelum subbab penutup (7. Kesalahan Umum yang Wajib Dihindari) untuk memberikan gambaran konkret hasil penerapan dan membantu keputusan praktis pembaca.",
+      "visual_brief": {
+        "prompt_indonesian": "Visualisasi Object-First sebelum subbab penutup (7. Kesalahan Umum yang Wajib Dihindari) untuk memberikan gambaran konkret hasil penerapan dan membantu keputusan praktis pembaca.",
+        "storytelling_class": "INLINE_EDITORIAL_DETAIL",
+        "aspect_ratio": "16:9",
+        "intended_width": 1200,
+        "intended_height": 675
+      },
+      "asset_id": "ast_inline_pre_closing_decision",
+      "storage_key": "/experimental-media/candidate-9999-s1-meja-gantung-railing-flux-v2.jpg",
+      "alt_text": "Foto interior arsitektural hasil akhir penataan 7 Ide Menata Balkon Rumah Kecil agar Nyaman dan Teduh sebelum bagian pertimbangan keputusan.",
+      "caption": "Penerapan rapi dan hasil akhir penataan 7 Ide Menata Balkon Rumah Kecil agar Nyaman dan Teduh yang mengedepankan fungsi, kenyamanan, dan keselamatan hunian tropis.",
+      "review_status": "PENDING",
+      "editorial_approval": "PENDING"
+    }
+  ]
+}

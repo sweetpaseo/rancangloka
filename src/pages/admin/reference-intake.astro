@@ -1,0 +1,431 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { getDb } from '../../lib/db';
+
+const db = await getDb(Astro.locals);
+
+// Fetch recent reference intake batches
+let recentBatches: any[] = [];
+if (db) {
+  try {
+    const res = await db.prepare(`
+      SELECT b.*, 
+        (SELECT COUNT(*) FROM reference_intake_angles WHERE batch_id = b.id AND status = 'ACCEPTED') as accepted_count,
+        (SELECT COUNT(*) FROM reference_intake_angles WHERE batch_id = b.id) as total_angles
+      FROM reference_intake_batches b
+      ORDER BY b.created_at DESC
+      LIMIT 10;
+    `).all();
+    recentBatches = res?.results || [];
+  } catch (e) {
+    console.error('Failed to load recent reference batches:', e);
+  }
+}
+---
+
+<AdminLayout title="Reference URL Editorial Mode">
+  <div class="max-w-5xl mx-auto space-y-6">
+    <!-- Header -->
+    <div class="pb-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+          <span>🔗</span> Reference URL Editorial Mode
+        </h1>
+        <p class="text-xs text-slate-500 mt-1">
+          Tempelkan satu URL referensi arsitektur atau material eksternal. SEON dan Irwan otomatis menganalisis topik, menurunkan sudut pandang sumber spesifik (*search intents*), menyingkirkan kanibalisasi, dan menyiapkan antrean draf artikel orisinal.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold">
+          <span>🛡️</span> Zero Plagiarism & Provenance Enforced
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+          <span>⚙️</span> Auto-Accept Up to 5 Eligible Intents
+        </div>
+      </div>
+    </div>
+
+    <!-- Intake Input Box -->
+    <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-4">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+        <span>🌐</span> Masukkan URL Artikel Referensi
+      </h2>
+
+      <div class="flex flex-col sm:flex-row items-center gap-3">
+        <input
+          type="url"
+          id="reference-url-input"
+          placeholder="https://properti.kompas.com/read/... atau URL konstruksi/renovasi lainnya"
+          class="flex-1 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition"
+          required
+        />
+        <button
+          type="button"
+          id="analyze-url-btn"
+          class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-primary text-white text-xs font-bold hover:bg-primary-hover transition shadow-md shadow-primary/20 flex items-center justify-center gap-2 shrink-0"
+        >
+          <span>⚡</span>
+          <span>Analisis & Ekstrak Sudut Pandang</span>
+        </button>
+      </div>
+
+      <div class="text-[11px] text-slate-400 flex items-center gap-2">
+        <span>💡</span>
+        <span>Sistem akan mengambil fakta teknis, memverifikasi independen, dan membagi topik ke dalam intensi pencarian mandiri (Komparasi, Diagnosis Kerusakan, Pemasangan, Pemilihan, Pemeliharaan) tanpa salin teks.</span>
+      </div>
+    </div>
+
+    <!-- Live Analysis Results Container -->
+    <div id="analysis-result-container" class="hidden rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">
+            Analisis Sumber Berhasil
+          </span>
+          <h3 id="res-source-title" class="text-base font-bold text-slate-900 mt-1">Judul Sumber Referensi</h3>
+          <p id="res-source-meta" class="text-xs text-slate-400 mt-0.5">https://domain.com • Hash: 000000</p>
+        </div>
+        <div class="text-right">
+          <div class="text-xs font-bold text-slate-700">Seleksi Sudut Pandang:</div>
+          <div id="res-counts-badge" class="text-xs font-semibold text-emerald-600 mt-0.5">5 Diajukan • 5 Diterima Tanpa Kanibalisasi</div>
+        </div>
+      </div>
+
+      <!-- Extracted Facts Summary -->
+      <div id="res-facts-box" class="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-xs text-slate-600 space-y-1">
+        <div class="font-bold text-slate-700 flex items-center gap-1.5 text-[11px] uppercase tracking-wider">
+          <span>🔍</span> Ringkasan Fakta & Bukti Teknis Sumber (Irwan Fact Pack):
+        </div>
+        <ul id="res-facts-list" class="list-disc pl-5 space-y-0.5 text-[11px] text-slate-600">
+          <!-- Populated via JS -->
+        </ul>
+      </div>
+
+      <!-- Angles Display Cards -->
+      <div class="space-y-3">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+          <span>📑</span> Rekomendasi Sudut Pandang Redaksi (SEON & Irwan):
+        </h4>
+        <div id="angles-list" class="space-y-4">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </div>
+
+      <!-- Queue Dispatch Card (Orchestrator Bridge) -->
+      <div id="queue-dispatch-card" class="p-5 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white space-y-4 shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-700/60">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 text-[10px] font-bold uppercase tracking-wider">
+              <span>🚀</span> Master Editorial Orchestrator Bridge
+            </div>
+            <h4 class="text-sm font-bold text-white mt-1">Antrekan Sudut Terpilih ke Staging Drafts</h4>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Menyiapkan draf artikel di staging, mengunci <code>manual_hold = 1</code> dan <code>AUTO_PUBLISH = 'OFF'</code>, serta menerbitkan token Reader Preview kriptografis.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="queue-batch-btn"
+            class="px-5 py-2.5 rounded-xl bg-emerald-500 text-white text-xs font-bold hover:bg-emerald-600 transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+          >
+            <span>⚡</span>
+            <span>Antrekan Semua Sudut Diterima</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <div class="flex items-center gap-1.5">
+            <span>🛡️</span>
+            <span>Owner Budget Gate: <strong>Aman ($0.00 Dry-Run / Tanpa API Berbayar)</strong></span>
+          </div>
+          <div class="text-slate-400">
+            Status Publikasi: <span class="text-amber-400 font-bold">DRAFT ONLY (Awaiting Owner Review)</span>
+          </div>
+        </div>
+
+        <!-- Live Queue Execution Results -->
+        <div id="queue-execution-results" class="hidden p-4 rounded-xl bg-slate-800/90 border border-slate-700 space-y-3">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-emerald-400 flex items-center gap-1.5">
+              <span>✓</span> Draf Staging Berhasil Dibuat
+            </span>
+            <span id="queue-spend-badge" class="text-slate-300">Biaya: $0.0000</span>
+          </div>
+          <div id="queue-outcomes-list" class="space-y-2 text-xs">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Intake Batches -->
+    <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-4">
+      <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+        <span>📚</span> Riwayat Batch Referensi URL Terakhir
+      </h3>
+
+      {recentBatches.length === 0 ? (
+        <div class="py-8 text-center text-xs text-slate-400">
+          Belum ada batch URL referensi yang diproses. Masukkan URL di atas untuk memulai.
+        </div>
+      ) : (
+        <div class="divide-y divide-slate-100">
+          {recentBatches.map((b: any) => (
+            <div class="py-3 flex items-center justify-between gap-4 text-xs">
+              <div class="space-y-0.5 min-w-0">
+                <a href={b.source_url} target="_blank" rel="noopener" class="font-bold text-slate-800 hover:text-primary truncate block">
+                  {b.source_title || b.source_url}
+                </a>
+                <div class="text-[11px] text-slate-400">
+                  Domain: {b.domain} • Dibuat: {new Date(b.created_at).toLocaleString('id-ID')}
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium text-[11px]">
+                  {b.accepted_count || b.accepted_angles_count} / {b.total_angles || b.total_proposed_angles} Sudut Diterima
+                </span>
+                <span class={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${
+                  b.batch_status === 'COMPLETED' ? 'bg-emerald-50 text-emerald-700' :
+                  b.batch_status === 'IN_PROGRESS' ? 'bg-amber-50 text-amber-700' :
+                  'bg-blue-50 text-blue-700'
+                }`}>
+                  {b.batch_status}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+
+  <script>
+    const urlInput = document.getElementById('reference-url-input') as HTMLInputElement;
+    const analyzeBtn = document.getElementById('analyze-url-btn') as HTMLButtonElement;
+    const resultBox = document.getElementById('analysis-result-container') as HTMLDivElement;
+    const resTitle = document.getElementById('res-source-title') as HTMLHeadingElement;
+    const resMeta = document.getElementById('res-source-meta') as HTMLParagraphElement;
+    const resCounts = document.getElementById('res-counts-badge') as HTMLDivElement;
+    const resFactsList = document.getElementById('res-facts-list') as HTMLUListElement;
+    const anglesList = document.getElementById('angles-list') as HTMLDivElement;
+    
+    const queueBtn = document.getElementById('queue-batch-btn') as HTMLButtonElement;
+    const queueResultsBox = document.getElementById('queue-execution-results') as HTMLDivElement;
+    const queueSpendBadge = document.getElementById('queue-spend-badge') as HTMLSpanElement;
+    const queueOutcomesList = document.getElementById('queue-outcomes-list') as HTMLDivElement;
+
+    let currentBatchId = '';
+    let currentAngles: any[] = [];
+
+    analyzeBtn?.addEventListener('click', async () => {
+      const url = urlInput?.value.trim();
+      if (!url) {
+        alert('Mohon masukkan URL referensi yang valid.');
+        return;
+      }
+
+      analyzeBtn.disabled = true;
+      analyzeBtn.innerHTML = '<span>⏳</span><span>Menganalisis URL...</span>';
+      queueResultsBox.classList.add('hidden');
+
+      try {
+        const res = await fetch('/api/admin/editorial/reference-intake', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'analyze', url })
+        });
+
+        const data = await res.json();
+        if (!data.success) {
+          throw new Error(data.error || 'Gagal menganalisis URL');
+        }
+
+        currentBatchId = data.batchId;
+        currentAngles = data.angles;
+
+        // Render Source Metadata
+        resTitle.textContent = data.sourceTitle;
+        resMeta.textContent = `${data.sourceUrl} • Provenance SHA-256: ${data.provenanceHash.slice(0, 16)}...`;
+        resCounts.textContent = `${data.totalProposed} Diajukan • ${data.acceptedCount} Diterima Tanpa Kanibalisasi`;
+
+        // Render Facts
+        resFactsList.innerHTML = '';
+        if (data.extractedFacts && data.extractedFacts.length > 0) {
+          data.extractedFacts.forEach((fact: string) => {
+            const li = document.createElement('li');
+            li.textContent = fact;
+            resFactsList.appendChild(li);
+          });
+        }
+
+        // Render Angles
+        anglesList.innerHTML = '';
+        data.angles.forEach((angle: any) => {
+          const isAccepted = angle.status === 'ACCEPTED';
+          const isMerged = angle.status === 'MERGED';
+          const card = document.createElement('div');
+          card.className = `p-4 rounded-2xl border ${
+            isAccepted ? 'border-emerald-200 bg-emerald-50/20' :
+            isMerged ? 'border-amber-200 bg-amber-50/20' :
+            'border-rose-200 bg-rose-50/20'
+          } space-y-2.5`;
+          
+          let statusBadge = '';
+          if (isAccepted) {
+            statusBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">✓ DITERIMA OTOMATIS</span>';
+          } else if (isMerged) {
+            statusBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">🔀 DIGABUNG</span>';
+          } else {
+            statusBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800">✕ DITOLAK (KANIBALISASI)</span>';
+          }
+
+          const irwan = angle.irwanEvidence || { researchQuestions: angle.independentResearchQuestions || [], retrievedEvidence: [], verifiedClaims: [] };
+          
+          let evidenceHtml = '';
+          if (irwan.researchQuestions && irwan.researchQuestions.length > 0) {
+            evidenceHtml += `
+              <div class="mt-2 pt-2 border-t border-slate-100 text-[11px] text-slate-600 space-y-1">
+                <div class="font-bold text-slate-700 flex items-center gap-1">
+                  <span>❓</span> Pertanyaan Riset Irwan (Investigasi Mandiri, Bukan Kutipan Terverifikasi):
+                </div>
+                <ul class="list-disc pl-4 space-y-0.5 text-slate-500">${irwan.researchQuestions.map((q: string) => `<li>${q}</li>`).join('')}</ul>
+              </div>
+            `;
+          }
+          if (irwan.retrievedEvidence && irwan.retrievedEvidence.length > 0) {
+            evidenceHtml += `
+              <div class="mt-1.5 text-[11px] text-slate-600 space-y-0.5">
+                <div class="font-bold text-slate-700 flex items-center gap-1">
+                  <span>📄</span> Bukti Teknis Terambil dari Sumber:
+                </div>
+                <ul class="list-disc pl-4 space-y-0.5 text-slate-500">${irwan.retrievedEvidence.map((e: string) => `<li>${e}</li>`).join('')}</ul>
+              </div>
+            `;
+          }
+          if (irwan.candidateReferences && irwan.candidateReferences.length > 0) {
+            evidenceHtml += `
+              <div class="mt-1.5 text-[11px] text-slate-600 space-y-0.5">
+                <div class="font-bold text-amber-700 flex items-center gap-1">
+                  <span>📋</span> Standar Acuan Kandidat (CANDIDATE_REFERENCE — Menunggu Verifikasi Irwan):
+                </div>
+                <ul class="list-disc pl-4 space-y-0.5 text-slate-500">${irwan.candidateReferences.map((r: string) => `<li>${r}</li>`).join('')}</ul>
+              </div>
+            `;
+          }
+          if (irwan.verifiedClaims && irwan.verifiedClaims.length > 0) {
+            evidenceHtml += `
+              <div class="mt-1.5 text-[11px] text-slate-600 space-y-0.5">
+                <div class="font-bold text-slate-700 flex items-center gap-1">
+                  <span>🏛️</span> Klaim Bukti Terverifikasi:
+                </div>
+                <ul class="list-disc pl-4 space-y-0.5 text-slate-500">${irwan.verifiedClaims.map((c: string) => `<li>${c}</li>`).join('')}</ul>
+              </div>
+            `;
+          }
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">
+                    Sudut #${angle.angleIndex}
+                  </span>
+                  <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700">
+                    ${angle.searchIntent}
+                  </span>
+                  ${statusBadge}
+                </div>
+                <h4 class="text-sm font-bold text-slate-900 mt-1.5">${angle.proposedTopic}</h4>
+              </div>
+            </div>
+            <div class="text-xs text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
+              <div><span class="font-medium text-slate-700">Focus Keyword:</span> <code class="px-1.5 py-0.5 bg-slate-100 rounded text-[11px] font-mono">${angle.focusKeyword}</code></div>
+              <div><span class="font-medium text-slate-700">Slug:</span> <code class="px-1.5 py-0.5 bg-slate-100 rounded text-[11px] font-mono text-slate-500">${angle.canonicalSlug}</code></div>
+            </div>
+            ${angle.readerBenefit ? `<div class="text-xs text-slate-600"><span class="font-semibold text-slate-700">Manfaat Pembaca:</span> ${angle.readerBenefit}</div>` : ''}
+            ${angle.sourceRelevanceProof ? `<div class="text-[11px] text-slate-500"><span class="font-semibold text-slate-600">Relevansi Sumber:</span> ${angle.sourceRelevanceProof}</div>` : ''}
+            <div class="text-xs text-slate-500">
+              <span class="font-medium text-slate-700">Diferensiasi Orisinal RancangLoka:</span> ${angle.differentiationAngle}
+            </div>
+            ${angle.cannibalizationReason ? `<div class="text-xs text-rose-600 font-medium">⚠️ ${angle.cannibalizationReason}</div>` : ''}
+            ${evidenceHtml}
+          `;
+          anglesList.appendChild(card);
+        });
+
+        resultBox.classList.remove('hidden');
+
+      } catch (err: any) {
+        alert(`Error: ${err.message}`);
+      } finally {
+        analyzeBtn.disabled = false;
+        analyzeBtn.innerHTML = '<span>⚡</span><span>Analisis & Ekstrak Sudut Pandang</span>';
+      }
+    });
+
+    // Queue Execution Handler
+    queueBtn?.addEventListener('click', async () => {
+      if (!currentBatchId) {
+        alert('Batch belum dianalisis.');
+        return;
+      }
+
+      queueBtn.disabled = true;
+      queueBtn.innerHTML = '<span>⏳</span><span>Mengantrekan Draf Staging...</span>';
+
+      try {
+        const res = await fetch('/api/admin/editorial/reference-intake', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'queue_batch',
+            batchId: currentBatchId,
+            ownerBudgetAcc: false, // Invariant: Default safe zero-cost mode
+            allowPaidLlm: false,
+            allowPaidMedia: false
+          })
+        });
+
+        const data = await res.json();
+        if (!data.success) {
+          throw new Error(data.error || 'Gagal mengantrekan batch');
+        }
+
+        queueSpendBadge.textContent = `Total Biaya: $${data.totalBatchSpendUsd || '0.0000'} (Safe Dry-Run)`;
+        queueOutcomesList.innerHTML = '';
+
+        data.angleOutcomes.forEach((outcome: any) => {
+          const item = document.createElement('div');
+          item.className = 'p-3 rounded-lg bg-slate-700/60 border border-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+          item.innerHTML = `
+            <div>
+              <div class="font-bold text-white text-xs">#${outcome.articleNumber}: ${outcome.topic}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">
+                Stage: <span class="${outcome.workflowStage === 'PROTOTYPE_DRAFT' ? 'text-amber-400' : 'text-emerald-400'} font-mono font-bold">${outcome.workflowStage}</span>
+                ${outcome.workflowStage === 'PROTOTYPE_DRAFT' ? '<span class="text-amber-300/80 text-[10px] ml-1">(Draf Prototipe — Belum Melewati Penulisan/QA Redaksi)</span>' : ''}
+                • Hold: <span class="text-rose-400 font-mono">manual_hold=1</span>
+              </div>
+            </div>
+            <a 
+              href="${outcome.readerPreviewUrl}" 
+              target="_blank" 
+              rel="noopener"
+              class="px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-hover text-white text-[11px] font-bold transition flex items-center justify-center gap-1 shrink-0"
+            >
+              <span>👁️</span> Buka Reader Preview
+            </a>
+          `;
+          queueOutcomesList.appendChild(item);
+        });
+
+        queueResultsBox.classList.remove('hidden');
+
+      } catch (err: any) {
+        alert(`Gagal mengantrekan: ${err.message}`);
+      } finally {
+        queueBtn.disabled = false;
+        queueBtn.innerHTML = '<span>⚡</span><span>Antrekan Semua Sudut Diterima</span>';
+      }
+    });
+  </script>
+</AdminLayout>

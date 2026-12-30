@@ -1,0 +1,128 @@
+{
+  "entries": [
+    {
+      "assertion_id": "AST-001",
+      "article_span": "Apakah kusen panas hanya setelah terpapar matahari, atau juga terasa berbeda saat paparan langsung tidak terjadi?",
+      "char_start": 4765,
+      "char_end": 4878,
+      "span_hash": "de793e2bc1e67dbcd00253c00f9cfef827f14d0a39ab9a729aa7b9ce4c783b19",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_QUESTION: Kalimat pertanyaan / eksplorasi pembaca"
+    },
+    {
+      "assertion_id": "AST-002",
+      "article_span": "Apakah perbedaan suhu hanya berada pada profil aluminium, atau meluas ke kaca, dinding, dan garis sambungan?",
+      "char_start": 4882,
+      "char_end": 4990,
+      "span_hash": "b06480c32f13aacadd3c6f4b03aa4b649e76a1bf74ac3e53ca2bfeee1548652f",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_QUESTION: Kalimat pertanyaan / eksplorasi pembaca"
+    },
+    {
+      "assertion_id": "AST-003",
+      "article_span": "Apakah profil kusen tampak membentuk jalur menerus antara sisi luar dan sisi dalam?",
+      "char_start": 4994,
+      "char_end": 5077,
+      "span_hash": "27757432d017781654ba28181cd45d6bf53296f3edc8f20d046663273f51ce43",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_QUESTION: Kalimat pertanyaan / eksplorasi pembaca"
+    },
+    {
+      "assertion_id": "AST-004",
+      "article_span": "Apakah terdapat celah, bagian insulasi yang tidak terpasang, atau sambungan yang tampak tidak kontinu?",
+      "char_start": 5081,
+      "char_end": 5183,
+      "span_hash": "603807774510cd5d32f78ab08a5fef9db449c58f6c92f8ef34c48d48f6de1296",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_QUESTION: Kalimat pertanyaan / eksplorasi pembaca"
+    },
+    {
+      "assertion_id": "AST-005",
+      "article_span": "Apakah ada pengembunan, kelembapan, perubahan warna, atau jamur di sekitar kusen?",
+      "char_start": 5187,
+      "char_end": 5268,
+      "span_hash": "b5e4b5ca6a6b82b2d617598acdc73c67a2254adb83ff7d9d1b62d5e191c4109f",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_QUESTION: Kalimat pertanyaan / eksplorasi pembaca"
+    },
+    {
+      "assertion_id": "AST-006",
+      "article_span": "Apakah keluhan muncul pada satu bukaan atau berulang pada banyak bukaan dengan detail konstruksi yang sama?",
+      "char_start": 5272,
+      "char_end": 5379,
+      "span_hash": "bf45a9314389e5aba881a0b48613d16066798e9dc78cfa8f5dca68927a18fc12",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_QUESTION: Kalimat pertanyaan / eksplorasi pembaca"
+    },
+    {
+      "assertion_id": "AST-007",
+      "article_span": "Jika gejalanya berada di sambungan kusen-dinding atau lapisan insulasi, konsultasikan detail selubung bangunan kepada aplikator berpengalaman atau tenaga ahli sebelum membeli material.",
+      "char_start": 5380,
+      "char_end": 5564,
+      "span_hash": "3dc128e8cbeb6e81b356328749299b0c59b60487e289cc15e25ce3659576d6c9",
+      "classification": "EVIDENCE_BACKED",
+      "supporting_claim_ids": [
+        "CLM-047"
+      ],
+      "supporting_passage_ids": [
+        "psg_SRC_OPEN_WIKI_BUILDING_INSULATION_47"
+      ],
+      "semantic_result": "ENTAILED",
+      "resolution_source": "DETERMINISTIC_RECONCILIATION",
+      "reason": "Auto-reconciled: Candidate claim semantically entails assertion (CLM-047)"
+    },
+    {
+      "assertion_id": "AST-008",
+      "article_span": "### Kesimpulan & Rekomendasi Permukaan kusen aluminium yang sangat panas atau dingin dapat berkaitan dengan dua hal yang berbeda: radiasi matahari dan thermal bridge akibat jalur konduksi yang hambatannya rendah.",
+      "char_start": 5565,
+      "char_end": 5777,
+      "span_hash": "e9ee3e993991782d74d2e81d316282de89f58f0e5c1e9c0efbfa7801d069f52d",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_HEADING: Judul atau subjudul artikel"
+    }
+  ],
+  "metrics": {
+    "total_article_spans": 8,
+    "substantive_assertion_count": 1,
+    "evidence_backed_count": 1,
+    "editorial_inference_count": 0,
+    "non_claim_prose_count": 7,
+    "joko_declared_mapping_count": 0,
+    "auto_reconciled_mapping_count": 1,
+    "semantic_verifier_mapping_count": 1,
+    "unresolved_assertion_count": 0,
+    "not_entailed_count": 0,
+    "uncertain_count": 0
+  },
+  "unresolved_spans": [],
+  "is_complete": true,
+  "errors": []
+}

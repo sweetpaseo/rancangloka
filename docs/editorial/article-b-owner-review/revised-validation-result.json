@@ -1,0 +1,28 @@
+{
+  "validation_target": "docs/editorial/article-b-owner-review/article-b-revised.md",
+  "validated_at": "2026-10-25T03:17:27.493Z",
+  "evidence_pack_id": "pack_restore1_artB",
+  "topic": "Kusen Aluminium Sering Berembun dan Mengalirkan Panas: Mengapa Terjadi Thermal Bridge dan Solusinya",
+  "grounding": {
+    "status": "DECLARED_GROUNDED",
+    "isValid": true,
+    "validClaimsCount": 15,
+    "unrecognizedClaimIds": [],
+    "unaccountedAssertionsCount": 0,
+    "errors": []
+  },
+  "reconciliation": {
+    "total_article_spans": 70,
+    "substantive_assertion_count": 63,
+    "evidence_backed_count": 48,
+    "editorial_inference_count": 1,
+    "non_claim_prose_count": 7,
+    "practical_guidance_count": 14,
+    "optional_design_example_count": 0,
+    "unresolved_assertion_count": 0,
+    "unresolved_spans": [],
+    "errors": []
+  },
+  "final_verdict": "PASS",
+  "editorial_status": "OWNER_REVIEW_REQUIRED"
+}

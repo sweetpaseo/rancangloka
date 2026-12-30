@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-11-15T00:40:28.463Z",
+  "article_id": 10000,
+  "requested_model": "gpt-6-luna",
+  "effective_model": "gpt-6-luna",
+  "provider": "sumopod",
+  "latency_ms": 30797,
+  "usage": {
+    "promptTokens": 1311,
+    "completionTokens": 3688,
+    "totalTokens": 4999
+  },
+  "word_count": 1943,
+  "character_count": 13839,
+  "finish_reason": "stop"
+}

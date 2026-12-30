@@ -1,0 +1,62 @@
+{
+  "review_id": "REV-RINA-ART-C-20261026-01",
+  "target_article": "scripts/content-bootstrap/trials/article-c-nadia-l4-editorial-candidate.md",
+  "target_evidence_pack": "scripts/content-bootstrap/trials/article-c-clean-evidence-pack.json",
+  "target_assertion_ledger": "scripts/content-bootstrap/trials/article-c-current-assertion-ledger.json",
+  "evaluated_by": "rina_factual_qa_lead",
+  "evaluated_at": "2026-10-26T11:08:00.000Z",
+  "knowledge_version": "RANCANGLOKA_EDITORIAL_KNOWLEDGE_V1",
+  "review_status": "FACTUAL_GROUNDING_RECONCILED_PENDING_OWNER_CONFIRMATION",
+  "decision": "EDITORIAL_REVIEW_REQUIRED_BEFORE_PUBLISH",
+  "passed": false,
+  "publication_blocked": true,
+  "summary": {
+    "total_assertions": 21,
+    "verified_supported_assertions": 20,
+    "qualified_assertions": 1,
+    "unsupported_assertions": 0,
+    "irrelevant_sources_purged": 10,
+    "authoritative_sources_bound": 9
+  },
+  "dimension_scores": {
+    "factual_precision": 90,
+    "evidence_provenance": 88,
+    "tropical_applicability": 95,
+    "monetary_silence_compliance": 100,
+    "safety_structural_warnings": 95,
+    "claim_restraint": 92
+  },
+  "resolved_historical_issues": [
+    {
+      "issue": "CLM-048_METADATA_ANOMALY",
+      "resolution": "Purged: Klaim refleksi kaca atap miring pada matahari rendah musim dingin (winter sun) dihapus sepenuhnya dari evidence pack."
+    },
+    {
+      "issue": "CLM-768_DERIVED_FROM_BLOCKED_CLAIMS",
+      "resolution": "Purged & Re-anchored: Rekomendasi editorial yang sebelumnya diturunkan dari klaim mentah terblokir kini dijangkarkan langsung ke rujukan arsitektur tropis Karyono (2016) dan Permen PUPR 21/2021."
+    },
+    {
+      "issue": "IRRELEVANT_DISCOVERED_SOURCES",
+      "resolution": "Purged: 10 sumber anomali (termasuk Lockheed SR-71 Blackbird, turbin angin, simulasi seluler automata, dan gedung perkantoran Chengdu) telah disingkirkan dari dataset acuan."
+    },
+    {
+      "issue": "AIR_CAVITY_VENTILATION_INTEGRITY",
+      "resolution": "Verified: Konsep efek cerobong termal pada secondary facade telah terverifikasi dan didukung oleh studi empiris Wirajaya & Sari (2024) di jurnal RISA."
+    }
+  ],
+  "remaining_editorial_blockers": [
+    {
+      "blocker_id": "BLK-01-QUALIFY-HEAT-PATH",
+      "assertion_id": "AST-C-04",
+      "passage": "Kaca dan jendela menjadi jalur utama masuknya panas, selain atap dan dinding luar yang terpapar matahari.",
+      "requirement": "Perlu kualifikasi presisi: per satuan luas bukaan kaca menyalurkan radiasi langsung paling intens, tetapi secara beban total selubung rumah 1 lantai, atap tanpa insulasi menyumbang panas terbesar.",
+      "action": "QUALIFY_TEXT"
+    },
+    {
+      "blocker_id": "BLK-02-HUMAN_APPROVAL_INVARIANT",
+      "requirement": "AUTO_PUBLISH = OFF. Naskah berstatus draf terkunci dan wajib melalui persetujuan manual Pemilik / Chief Editor sebelum masuk antrean penerbitan.",
+      "action": "OWNER_APPROVAL_REQUIRED"
+    }
+  ],
+  "verdict": "Kualitas bukti dan keterlacakan sumber Article C telah dipulihkan dari rujukan tropis autentik. Status publikasi tetap BLOCKED sampai pemilik mereview kualifikasi naskah."
+}

@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-11-26T11:29:15.943Z",
+  "hardBudgetCapUsd": 0.06,
+  "totalSpentUsd": 0.037500000000000006,
+  "surplusUsd": 0.022499999999999992,
+  "articles": [
+    {
+      "id": 10034,
+      "topicId": "TOPIC-DAY4-A",
+      "slug": "panduan-membuat-patio-kerikil-taman-belakang-rumah",
+      "title": "Panduan Membuat Patio Kerikil Koral Sikat dan Batu Split untuk Taman Belakang Minim Perawatan",
+      "focusKeyword": "patio kerikil taman belakang",
+      "costUsd": 0.0125,
+      "charsBefore": 8804,
+      "charsAfter": 8352,
+      "nadiaDecision": "READER_VOICE_REVISION_REQUIRED",
+      "nadiaScore": 97,
+      "rinaDecision": "HUMAN_WRITING_PASS",
+      "rinaScore": 87,
+      "previewUrl": "https://rancangloka-staging.chandrajoyko.workers.dev/admin/preview/panduan-membuat-patio-kerikil-taman-belakang-rumah?preview_token=eyJ2IjoxLCJ0eXBlIjoicmVhZGVyX3ByZXZpZXciLCJzbHVnIjoicGFuZHVhbi1tZW1idWF0LXBhdGlvLWtlcmlraWwtdGFtYW4tYmVsYWthbmctcnVtYWgiLCJhcnRpY2xlX2lkIjoxMDAzNCwiaWF0IjoxNzk1NjkyNDkyLCJleHAiOjE3OTU3Nzg4OTIsInNjb3BlIjoicmVhZF9vbmx5In0.Il2eVQFqFiRtlXDDDQvnWyqkUyGSxwowRgtO4Bt8CCU"
+    },
+    {
+      "id": 10035,
+      "topicId": "TOPIC-DAY4-LIFESTYLE",
+      "slug": "panduan-merawat-rumah-bebas-lembap-dan-bau-apek",
+      "title": "Panduan Merawat Rumah Tropis Bebas Lembap dan Bau Apek saat Musim Hujan: Rutinitas Mingguan Pemilik Rumah",
+      "focusKeyword": "merawat rumah musim hujan",
+      "costUsd": 0.0125,
+      "charsBefore": 12427,
+      "charsAfter": 11062,
+      "nadiaDecision": "READER_VOICE_BLOCKED",
+      "nadiaScore": 86,
+      "rinaDecision": "HUMAN_WRITING_PASS",
+      "rinaScore": 100,
+      "previewUrl": "https://rancangloka-staging.chandrajoyko.workers.dev/admin/preview/panduan-merawat-rumah-bebas-lembap-dan-bau-apek?preview_token=eyJ2IjoxLCJ0eXBlIjoicmVhZGVyX3ByZXZpZXciLCJzbHVnIjoicGFuZHVhbi1tZXJhd2F0LXJ1bWFoLWJlYmFzLWxlbWJhcC1kYW4tYmF1LWFwZWsiLCJhcnRpY2xlX2lkIjoxMDAzNSwiaWF0IjoxNzk1NjkyNTI5LCJleHAiOjE3OTU3Nzg5MjksInNjb3BlIjoicmVhZF9vbmx5In0.0BowYs2s9cQ-rIRUE9mKQGBaM1dEsKK9yrsinybMK1M"
+    },
+    {
+      "id": 10036,
+      "topicId": "TOPIC-DAY6-B",
+      "slug": "cara-meredam-panas-dan-suara-hujan-atap-spandek",
+      "title": "Cara Meredam Panas dan Suara Berisik Hujan pada Atap Spandek: Perbandingan Aluminium Foil, Glasswool, dan Insulasi Busa PU",
+      "focusKeyword": "meredam panas atap spandek",
+      "costUsd": 0.0125,
+      "charsBefore": 7225,
+      "charsAfter": 7617,
+      "nadiaDecision": "READER_VOICE_BLOCKED",
+      "nadiaScore": 86,
+      "rinaDecision": "HUMAN_WRITING_REWRITE",
+      "rinaScore": 65,
+      "previewUrl": "https://rancangloka-staging.chandrajoyko.workers.dev/admin/preview/cara-meredam-panas-dan-suara-hujan-atap-spandek?preview_token=eyJ2IjoxLCJ0eXBlIjoicmVhZGVyX3ByZXZpZXciLCJzbHVnIjoiY2FyYS1tZXJlZGFtLXBhbmFzLWRhbi1zdWFyYS1odWphbi1hdGFwLXNwYW5kZWsiLCJhcnRpY2xlX2lkIjoxMDAzNiwiaWF0IjoxNzk1NjkyNTU1LCJleHAiOjE3OTU3Nzg5NTUsInNjb3BlIjoicmVhZF9vbmx5In0.MKtXddZI-Es_PIxf23PwPNi-pCvrrQnzP4TFWHy5DN4"
+    }
+  ]
+}

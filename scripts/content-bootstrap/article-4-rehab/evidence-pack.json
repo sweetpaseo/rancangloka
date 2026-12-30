@@ -1,0 +1,196 @@
+{
+  "evidence_pack_id": "pack_art4_roofing_rehab_v4_final",
+  "topic": "Atap Metal vs Genteng Beton untuk Rumah Tropis",
+  "article_topic": "Atap Metal vs Genteng Beton: Mana yang Cocok untuk Rumah Tropis?",
+  "canonical_slug": "perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis",
+  "version": "4.0.0-FINAL-CALIBRATED",
+  "updated_at": "2026-10-17T16:00:00.000Z",
+  "audited_by": "irwan_evidence_researcher_lead",
+  "editorial_lead": "joko_content_writer_primary",
+  "voice_qa": "nadia_audience_language_editor",
+  "qa_lead": "rina_editorial_qa_primary",
+  "climate_profile": {
+    "zone": "TROPICAL_HOT_HUMID (Af/Am Köppen)",
+    "ambient_temperature_range_celsius": "24 - 34",
+    "solar_conditions": "Radiasi matahari langsung tinggi sepanjang tahun dengan sudut jatuh tegak lurus di wilayah khatulistiwa",
+    "rainfall_conditions": "Curah hujan tropis tinggi dengan fenomena hujan angin (tempias) bertekanan tinggi",
+    "relative_humidity": "70% - 90% memicu risiko korosi pada logam dan lumut/jamur pada permukaan berpori"
+  },
+  "research_sources": [
+    {
+      "source_id": "SRC-BSN-SNI-1727-2020",
+      "title": "SNI 1727:2020: Beban desain minimum dan kriteria terkait untuk bangunan gedung dan struktur lain",
+      "authors": ["Komite Teknis 91-01 Bahan Bangunan dan Rekayasa Sipil", "BSN"],
+      "publisher": "Badan Standardisasi Nasional (BSN)",
+      "year": 2020,
+      "source_type": "OFFICIAL_NATIONAL_STANDARD",
+      "canonical_url": "https://pesta.bsn.go.id/produk/detail/12927-sni17272020",
+      "evidence_classification": "DIRECT_EVIDENCE_STRUCTURAL_DESIGN_LOAD",
+      "reliability_score": 100,
+      "geographic_relevance": "INDONESIA_NATIONAL",
+      "climate_relevance": "INDONESIA_TROPICAL",
+      "literal_standard_provisions": "Tabel C3.1-1 Bab C3 menetapkan Beban Mati Desain Minimum komponen penutup atap: Cement tile = 0,77 kN/m² (setara sekitar 78,5 kg/m²); Metal deck (18-20 gauge) = 0,07 - 0,14 kN/m² (setara sekitar 7 - 14 kg/m²).",
+      "limitations": "Standar hanya menetapkan angka batas desain struktural minimum untuk perhitungan kekuatan rangka bangunan gedung. Standar primer tidak merinci dekomposisi unwritten spekulatif. Nilai ini adalah acuan desain rekayasa struktur, bukan penimbangan massa bersih keping produk pabrikan.",
+      "supported_claims": [
+        "CLM-ROOF-SNI-001",
+        "CLM-ROOF-SNI-002",
+        "CLM-ROOF-SNI-003"
+      ]
+    },
+    {
+      "source_id": "SRC-LYSAGHT-TRIMDEK-OPTIMA-2024",
+      "title": "LYSAGHT® TRIMDEK® OPTIMA™ Product Technical Datasheet",
+      "authors": ["Technical Department", "PT NS BlueScope Lysaght Indonesia"],
+      "publisher": "PT NS BlueScope Lysaght Indonesia",
+      "year": 2024,
+      "source_type": "MANUFACTURER_TECHNICAL_DATASHEET",
+      "canonical_url": "https://www.lysaghtasean.com/id/id/products/roofing-walling/trimdek-optima/",
+      "evidence_classification": "DIRECT_EVIDENCE_PRODUCT_SPEC",
+      "reliability_score": 98,
+      "geographic_relevance": "INDONESIA_NATIONAL",
+      "climate_relevance": "INDONESIA_TROPICAL",
+      "product_parameters": {
+        "effective_width_mm": 1015,
+        "rib_height_mm": 29,
+        "steel_grade": "G550 (High Tensile)",
+        "coating_options": "ZINCALUME® (AZ150) / COLORBOND®",
+        "bmt_options_mm": [0.35, 0.40],
+        "nominal_mass_kg_m2": "± 3,56 kg/m² (BMT 0,35 mm) hingga ± 4,08 kg/m² (BMT 0,40 mm)",
+        "minimum_roof_slope_deg": 3.0,
+        "fastening_system": "Pierce-fixed (sekrup pengikat tembus dengan paking karet EPDM kedap cuaca)"
+      },
+      "supported_claims": [
+        "CLM-ROOF-MET-TRIMDEK"
+      ]
+    },
+    {
+      "source_id": "SRC-LYSAGHT-KLIPLOK-OPTIMA-2024",
+      "title": "LYSAGHT® KLIP-LOK® OPTIMA™ Technical Product Brochure",
+      "authors": ["Technical Department", "PT NS BlueScope Lysaght Indonesia"],
+      "publisher": "PT NS BlueScope Lysaght Indonesia",
+      "year": 2024,
+      "source_type": "MANUFACTURER_TECHNICAL_DATASHEET",
+      "canonical_url": "https://www.lysaghtasean.com/id/id/products/roofing-walling/klip-lok-optima/",
+      "evidence_classification": "DIRECT_EVIDENCE_PRODUCT_SPEC",
+      "reliability_score": 98,
+      "geographic_relevance": "INDONESIA_NATIONAL",
+      "climate_relevance": "INDONESIA_TROPICAL",
+      "product_parameters": {
+        "effective_width_mm": 980,
+        "rib_height_mm": 43,
+        "steel_grade": "G550 (High Tensile)",
+        "coating_options": "ZINCALUME® (AZ150) / COLORBOND®",
+        "bmt_options_mm": [0.48, 0.60],
+        "nominal_mass_kg_m2": "± 5,23 kg/m² (BMT 0,48 mm) hingga ± 6,94 kg/m² (BMT 0,60 mm)",
+        "minimum_roof_slope_deg": 2.0,
+        "fastening_system": "Concealed-fixed (klip penahan tersembunyi KL-OPTIMA tanpa sekrup tembus di alur air)"
+      },
+      "supported_claims": [
+        "CLM-ROOF-MET-KLIPLOK-OPT"
+      ]
+    },
+    {
+      "source_id": "SRC-LYSAGHT-KLIPLOK-406-2024",
+      "title": "LYSAGHT® KLIP-LOK® 406 Technical Data Sheet",
+      "authors": ["Technical Department", "PT NS BlueScope Lysaght Indonesia"],
+      "publisher": "PT NS BlueScope Lysaght Indonesia",
+      "year": 2024,
+      "source_type": "MANUFACTURER_TECHNICAL_DATASHEET",
+      "canonical_url": "https://www.lysaghtasean.com/id/id/products/roofing-walling/klip-lok-406/",
+      "evidence_classification": "DIRECT_EVIDENCE_PRODUCT_SPEC",
+      "reliability_score": 98,
+      "geographic_relevance": "INDONESIA_NATIONAL",
+      "climate_relevance": "INDONESIA_TROPICAL",
+      "product_parameters": {
+        "effective_width_mm": 406,
+        "rib_height_mm": 41,
+        "steel_grade": "G550 (High Tensile)",
+        "coating_options": "ZINCALUME® (AZ150) / COLORBOND®",
+        "bmt_options_mm": [0.40, 0.45],
+        "nominal_mass_kg_m2": "± 4,10 kg/m² (BMT 0,40 mm) hingga ± 4,59 kg/m² (BMT 0,45 mm)",
+        "minimum_roof_slope_deg": 2.0,
+        "fastening_system": "Concealed-fixed (klip penahan tersembunyi KL-406 tanpa sekrup tembus)"
+      },
+      "supported_claims": [
+        "CLM-ROOF-MET-KLIPLOK-406"
+      ]
+    },
+    {
+      "source_id": "SRC-BMI-MONIER-ELABANA-2024",
+      "title": "Spesifikasi Teknis BMI Monier Elabana Tropical Series",
+      "authors": ["Technical Support Department", "PT BMI Monier Indonesia"],
+      "publisher": "PT BMI Monier Indonesia",
+      "year": 2024,
+      "source_type": "MANUFACTURER_TECHNICAL_DATASHEET",
+      "canonical_url": "https://www.bmigroup.com/id/",
+      "evidence_classification": "DIRECT_EVIDENCE_PRODUCT_SPEC",
+      "reliability_score": 95,
+      "geographic_relevance": "INDONESIA_NATIONAL",
+      "climate_relevance": "INDONESIA_TROPICAL",
+      "product_parameters": {
+        "profile_type": "Genteng beton gelombang (tropical wave profile)",
+        "dimensions_mm": "± 420 x 330 mm",
+        "unit_mass_kg": "± 4,1 - 4,2 kg per keping",
+        "coverage_per_m2": "± 9,7 - 10 keping/m²",
+        "net_dry_tile_mass_kg_m2": "± 40 - 42 kg/m² (keping genteng kering saja)",
+        "batten_spacing_mm": "± 320 - 345 mm",
+        "minimum_slope_guidance": "Sudut kemiringan atap wajib mengacu secara ketat pada lembar petunjuk teknis spesifik produsen profil genteng terkait guna memastikan aliran air gravitasi yang memadai dan mengantisipasi tampias air hujan deras iklim tropis pada alur sambungan tumpang-tindih. Angka rekomendasi kemiringan umum yang tidak bersumber dari lembar spesifikasi resmi telah dibersihkan."
+      },
+      "supported_claims": [
+        "CLM-ROOF-BET-ELABANA-001",
+        "CLM-ROOF-BET-ELABANA-002"
+      ]
+    },
+    {
+      "source_id": "SRC-TONG-ENBUILD-2014",
+      "title": "Thermal performance of concrete-based roofs in tropical climate",
+      "authors": ["Tong, Shanshan", "Li, Hua", "Zingre, Kishor T.", "Wan, Man Pun", "Chang, Victor W.-C.", "Wong, Swee Khian", "Toh, Winston B. T.", "Lee, Irene Y. L."],
+      "publisher": "Energy and Buildings (Elsevier), Vol. 76, pp. 392-401",
+      "year": 2014,
+      "doi": "10.1016/j.enbuild.2014.02.076",
+      "canonical_url": "https://doi.org/10.1016/j.enbuild.2014.02.076",
+      "evidence_classification": "INDIRECT_EVIDENCE_ANALOGOUS_CONCRETE_ASSEMBLY",
+      "reliability_score": 95,
+      "geographic_relevance": "SOUTHEAST_ASIA_TROPICAL",
+      "climate_relevance": "INDONESIA_TROPICAL",
+      "limitations": "Studi ini mengkaji rakitan pelat atap beton multilayer (unventilated vs ventilated) di Singapura, BUKAN genteng beton kepingan pada rangka miring. Bukti ini mendasari penjelasan sifat fisik massa termal dan retensi panas material semen/beton, namun kinerja suhu ruangan rumah tapak ditentukan oleh sistem rakitan atap secara utuh (loteng, plafon, ventilasi, insulasi).",
+      "supported_claims": [
+        "CLM-ROOF-THM-CONCRETE-ASSEMBLY"
+      ]
+    },
+    {
+      "source_id": "SRC-CANDA-KOPECKY-2021",
+      "title": "Thermal performance of roofs suitable for developing countries in tropical climate",
+      "authors": ["Čanda, P.", "Kopecký, P."],
+      "publisher": "Journal of Physics: Conference Series, Vol. 2069, 012202",
+      "year": 2021,
+      "doi": "10.1088/1742-6596/2069/1/012202",
+      "canonical_url": "https://doi.org/10.1088/1742-6596/2069/1/012202",
+      "evidence_classification": "DIRECT_EVIDENCE_BUILDING_PHYSICS",
+      "reliability_score": 92,
+      "geographic_relevance": "GLOBAL_TROPICAL",
+      "climate_relevance": "INDONESIA_TROPICAL",
+      "core_demonstration": "Penelitian menunjukkan peran fungsional celah udara berventilasi (ventilated air gaps) di bawah penutup atap dan permukaan atap dengan reflektansi surya tinggi (reflective roof surfaces) dalam menurunkan fluks panas harian. Penelitian tidak menyatakan bahwa aluminium foil merupakan kewajiban universal mutlak, melainkan memvalidasi kombinasi reflektansi permukaan dan ventilasi celah sebagai strategi termal yang efektif.",
+      "supported_claims": [
+        "CLM-ROOF-THM-METAL-ASSEMBLY"
+      ]
+    },
+    {
+      "source_id": "SRC-BMKG-IKLIM-2023",
+      "title": "Karakteristik Curah Hujan Ekstrem dan Dinamika Cuaca Tropis Lembap Indonesia",
+      "authors": ["Pusat Informasi Perubahan Iklim", "BMKG"],
+      "publisher": "Badan Meteorologi, Klimatologi, dan Geofisika (BMKG)",
+      "year": 2023,
+      "source_type": "OFFICIAL_GOVERNMENT_REPORT",
+      "canonical_url": "https://www.bmkg.go.id/",
+      "evidence_classification": "INDIRECT_EVIDENCE_CLIMATE_BASELINE",
+      "reliability_score": 95,
+      "geographic_relevance": "INDONESIA_NATIONAL",
+      "climate_relevance": "INDONESIA_TROPICAL",
+      "limitations": "Data makroklimat nasional curah hujan dan tempias angin tropis.",
+      "supported_claims": [
+        "CLM-ROOF-CLM-001"
+      ]
+    }
+  ]
+}

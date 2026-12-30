@@ -217,7 +217,7 @@ export async function selectNextEligibleTopic(options?: {
       continue;
     }
 
-    // Validate title length (40–65 chars, no auto-truncation)
+    // Require a non-empty descriptive title; no fixed character target.
     const titleCheck = validateSeonTitleLength(candidate.requestedTitle);
     if (!titleCheck.isValid) {
       continue;

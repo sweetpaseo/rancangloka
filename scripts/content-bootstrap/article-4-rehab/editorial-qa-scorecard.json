@@ -1,0 +1,59 @@
+{
+  "scorecard_id": "qa_scorecard_art4_rehab_v4_final",
+  "article_id": 4,
+  "canonical_slug": "perbedaan-atap-metal-dan-genteng-beton-untuk-rumah-tropis",
+  "evaluated_at": "2026-10-17T16:05:00.000Z",
+  "evaluated_by": "rina_editorial_qa_primary",
+  "voice_evaluated_by": "nadia_audience_language_editor",
+  "evidence_evaluated_by": "irwan_evidence_researcher_lead",
+  "acceptance_threshold": 85.0,
+  "overall_score": 89.0,
+  "status": "EDITORIAL_QA_PASSED_MICRO_EDIT_CALIBRATED",
+  "gate_outcome": "ACCEPT_FINAL_CANDIDATE_FOR_HUMAN_APPROVAL",
+  "criteria_scores": {
+    "technical_accuracy": {
+      "weight_percent": 25,
+      "score_obtained": 22.0,
+      "max_score": 25.0,
+      "evaluation_notes": "Ketepatan teknis terkalibrasi. Nilai SNI 1727:2020 Tabel C3.1-1 dikutip harfiah. Sudut kemiringan genteng beton telah dibersihkan dari angka generalisasi 20°–25° dan digantikan dengan kewajiban rujukan teknis spesifik pabrikan. Rekomendasi renovasi tidak lagi memaksakan dynabolt/ganti seluruh rangka, melainkan mewajibkan asesmen struktur profesional."
+    },
+    "reader_usefulness": {
+      "weight_percent": 25,
+      "score_obtained": 23.0,
+      "max_score": 25.0,
+      "evaluation_notes": "Sangat aplikatif dan realistis. Skenario pembuka konkret renovasi rumah beratap melorot, 3 skenario keputusan nyata tanpa batasan angka unverified, pertanyaan inspeksi mandor, serta matriks perbandingan per rakitan atap."
+    },
+    "natural_indonesian_writing": {
+      "weight_percent": 20,
+      "score_obtained": 18.0,
+      "max_score": 20.0,
+      "evaluation_notes": "Bahasa Indonesia alami, bersahaja, dan mengalir khas Jakarta Editorial + Warm Advisory. Pernyataan absolut malam hari telah dikualifikasikan untuk membedakan sifat bawaan material dari kenyamanan suhu ruang sebenarnya."
+    },
+    "evidence_integrity": {
+      "weight_percent": 15,
+      "score_obtained": 13.0,
+      "max_score": 15.0,
+      "evaluation_notes": "Integritas bukti kokoh. Ejaan 'Čanda' terjaga. Klaim tak bersumber lokal (17,5° sarking mandatory, 20°–25° generalized slope, 48–55 kg/m², 50 mm akustik) sepenuhnya dibersihkan. Monetary Silence terjaga."
+    },
+    "seo_and_information_architecture": {
+      "weight_percent": 10,
+      "score_obtained": 8.5,
+      "max_score": 10.0,
+      "evaluation_notes": "Hierarki H1-H2-H3 teratur, slug kanonikal terlindungi, kata kunci fokus mengalir alami tanpa pemaksaan."
+    },
+    "visual_specification_and_internal_links": {
+      "weight_percent": 5,
+      "score_obtained": 4.5,
+      "max_score": 5.0,
+      "evaluation_notes": "Briefing visual diagram potongan melintang teknis atap dan pemetaan tautan internal terintegrasi rapi."
+    }
+  },
+  "rejection_gates": {
+    "critical_claims_unsupported": false,
+    "fabricated_sources_detected": false,
+    "misleading_structural_guidance": false,
+    "unverified_hands_on_testing_claimed": false,
+    "prohibited_verdict_heading_present": false,
+    "all_gates_clear": true
+  }
+}

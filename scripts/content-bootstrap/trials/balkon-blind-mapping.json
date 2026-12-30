@@ -1,0 +1,15 @@
+{
+  "article_x": {
+    "model": "gemini/gemini-3.8-flash",
+    "wordCount": 1510,
+    "latencyMs": 33162,
+    "rawFilePath": "C:\\Users\\Fanto\\Desktop\\antigravity\\rancangloka\\rancangloka-astro\\scripts\\content-bootstrap\\trials\\balkon-gemini-raw.md"
+  },
+  "article_y": {
+    "model": "gpt-5.6-luna",
+    "wordCount": 1536,
+    "latencyMs": 17429,
+    "rawFilePath": "C:\\Users\\Fanto\\Desktop\\antigravity\\rancangloka\\rancangloka-astro\\scripts\\content-bootstrap\\trials\\balkon-luna-raw.md"
+  },
+  "generatedAt": "2026-10-22T16:49:53.990Z"
+}

@@ -39,7 +39,7 @@ import {
 } from './shared-memory-adapter.ts';
 import { getStaffExperiences } from './olci-manager.ts';
 import { evaluateEditorialCuriosityPrinciple } from './editorial-curiosity-principle.ts';
-import { CANONICAL_SIGNATURE_EDITORIAL_VOICE } from '../article/editorial-knowledge.ts';
+import { CANONICAL_SIGNATURE_EDITORIAL_VOICE, CANONICAL_READER_NATURALNESS_ENRICHMENT } from '../article/editorial-knowledge.ts';
 import type { EditorialLlmProvider } from './editorial-llm-provider.ts';
 
 import {
@@ -577,6 +577,9 @@ SIGNATURE EDITORIAL VOICE & AUTHORIAL PRESENCE PRESERVATION:
 - Editorial Restraint & Economy: ${CANONICAL_SIGNATURE_EDITORIAL_VOICE.five_capability_pillars.editorial_maturity.editorial_restraint.guidelines[0]}
 - Reader Value: ${CANONICAL_SIGNATURE_EDITORIAL_VOICE.five_capability_pillars.reader_value.curiosity_satisfaction}
 - Reference the Rose Article learning case ("${CANONICAL_SIGNATURE_EDITORIAL_VOICE.editorial_learning_case_rose_article.title}") for mature restraint, organic rhythm, and memorable takeaways.
+
+READER NATURALNESS (apply contextually within the existing 9 criteria; no additional scoring gate):
+- ${CANONICAL_READER_NATURALNESS_ENRICHMENT}
 
 OUTPUT FORMAT:
 Return strict JSON with this exact schema:
@@ -1705,6 +1708,8 @@ export function validateNadiaAuthorityBoundaries(proposal: {
 export interface NadiaEditInput {
   draftMarkdown: string;
   topic: string;
+  focusKeyword?: string;
+  requireQuestionHeadline?: boolean;
   intent?: string;
   provider?: {
     generate: (args: {
@@ -1961,6 +1966,9 @@ PRINSIP PENYUNTINGAN NADIA (EDITORIAL VOICE V2):
    - DILARANG menetralkan pendirian editorial Joko yang didukung bukti kuat menjadi bahasa yang bimbang atau tanpa arah (${CANONICAL_SIGNATURE_EDITORIAL_VOICE.five_capability_pillars.editorial_intelligence.editorial_stance.nature}).
    - HINDARI OVERPOLISHING: Jangan menghaluskan kalimat sampai kehilangan karakter personal, intisari berharga (${CANONICAL_SIGNATURE_EDITORIAL_VOICE.five_capability_pillars.reader_value.memorable_editorial_takeaway.forms.join(', ')}), atau terdengar seperti teks chatbot netral.
 
+8. PENGAYAAN KETERBACAAN NATURAL:
+- ${CANONICAL_READER_NATURALNESS_ENRICHMENT}
+
 OUTPUT: Kembalikan naskah lengkap hasil suntingan dalam format Markdown bersih, tanpa salam, tanpa obrolan meta, dan tanpa tag pembungkus selain naskah itu sendiri.`;
 
   const userPrompt = `Topik: "${topic}"
@@ -2052,7 +2060,9 @@ export async function executeNadiaReaderVoiceEdit(
     originalContent: input.draftMarkdown,
     editorialVoiceLevel: input.editorialVoiceLevel,
     enableVoiceL4: input.enableVoiceL4,
-    enforceAllBlockBreathing: true
+    enforceAllBlockBreathing: true,
+    focusKeyword: input.focusKeyword,
+    requireQuestionHeadline: input.requireQuestionHeadline
   });
 
   if (evaluation.voice3L4Assessment) {

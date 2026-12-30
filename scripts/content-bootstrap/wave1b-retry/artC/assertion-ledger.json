@@ -1,0 +1,98 @@
+{
+  "entries": [
+    {
+      "assertion_id": "AST-001",
+      "article_span": "4.",
+      "char_start": 2447,
+      "char_end": 2449,
+      "span_hash": "23f663630e2f28250c09d7a0c370f55eebf635772f9ce27e46797ab8ef297f4b",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_FRAGMENT: Fragmen teks non-proposisional singkat"
+    },
+    {
+      "assertion_id": "AST-002",
+      "article_span": "Periksa apakah masalah utama berupa panas, silau, pandangan, atau gabungan ketiganya.",
+      "char_start": 2450,
+      "char_end": 2535,
+      "span_hash": "2b39a7c8f66878f60a9b36ad6ca967fc6cabaafd6f419e6980be43d9423b10cb",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_PROCEDURAL_ACTION: Panduan langkah inspeksi / daftar periksa fisik mandiri tanpa asersi fakta teknis baru"
+    },
+    {
+      "assertion_id": "AST-003",
+      "article_span": "6.",
+      "char_start": 2539,
+      "char_end": 2541,
+      "span_hash": "d80edd7fb074b51d1fbf46a3dcf5cae5237ceb888dcdd8bd1b7df117d53afdc4",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_FRAGMENT: Fragmen teks non-proposisional singkat"
+    },
+    {
+      "assertion_id": "AST-004",
+      "article_span": "7.",
+      "char_start": 2542,
+      "char_end": 2544,
+      "span_hash": "a50aa8b9a9806899e1d67d0d09c1ce40221cb0dffc52483e8e6da18ff1753a38",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_FRAGMENT: Fragmen teks non-proposisional singkat"
+    },
+    {
+      "assertion_id": "AST-005",
+      "article_span": "8.",
+      "char_start": 2545,
+      "char_end": 2547,
+      "span_hash": "6ce012fd1056714b493ab0a7b473923e52b597bdb7cde60a0d97ef6f54e60c4d",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_FRAGMENT: Fragmen teks non-proposisional singkat"
+    },
+    {
+      "assertion_id": "AST-006",
+      "article_span": "## Kesimpulan & Rekomendasi Overhang, louver, awning, dan secondary facade bukan pilihan yang dapat diperingkat secara terpisah dari kondisi rumah.",
+      "char_start": 2548,
+      "char_end": 2695,
+      "span_hash": "d668a44755850d291ed8c3411dca1f26dad47fe336d84031cf0de297ed874896",
+      "classification": "NON_CLAIM_PROSE",
+      "supporting_claim_ids": [],
+      "supporting_passage_ids": [],
+      "semantic_result": "NOT_APPLICABLE",
+      "resolution_source": "NON_CLAIM_POLICY",
+      "reason": "EXEMPT_HEADING: Judul atau subjudul artikel"
+    }
+  ],
+  "metrics": {
+    "total_article_spans": 6,
+    "substantive_assertion_count": 0,
+    "evidence_backed_count": 0,
+    "editorial_inference_count": 0,
+    "non_claim_prose_count": 6,
+    "joko_declared_mapping_count": 0,
+    "auto_reconciled_mapping_count": 0,
+    "semantic_verifier_mapping_count": 0,
+    "unresolved_assertion_count": 0,
+    "not_entailed_count": 0,
+    "uncertain_count": 0
+  },
+  "unresolved_spans": [],
+  "is_complete": true,
+  "errors": []
+}

@@ -9,15 +9,15 @@ interface Props {
 const { categories = [], siteSettings = {} } = Astro.props;
 const siteTitle = siteSettings.site_title || 'RancangLoka.';
 
-// 7 Approved HGTV-style editorial categories as fallback or canonical alignment
+// Canonical editorial categories aligned with D1 categories table
 const defaultCategories = [
-  { name: 'Inspirasi', slug: 'inspirasi' },
-  { name: 'Ruang', slug: 'ruang' },
-  { name: 'Renovasi', slug: 'renovasi' },
-  { name: 'Taman & Outdoor', slug: 'taman-outdoor' },
-  { name: 'Material', slug: 'material' },
-  { name: 'Smart Home', slug: 'smart-home' },
-  { name: 'Belanja Cerdas', slug: 'belanja-cerdas' }
+  { name: 'Interior & Tata Ruang', slug: 'interior-design' },
+  { name: 'Arsitektur & Renovasi', slug: 'arsitektur-renovasi' },
+  { name: 'Material & Finishing', slug: 'material-finishing' },
+  { name: 'Eksterior & Lanskap', slug: 'eksterior-lanskap' },
+  { name: 'Smart Home & Otomasi', slug: 'smart-home' },
+  { name: 'Furnitur & Dekorasi', slug: 'furnitur-dekorasi' },
+  { name: 'Gaya Hidup & Hunian', slug: 'lifestyle-hunian' }
 ];
 
 const navCategories = categories.length > 0 ? categories : defaultCategories;
@@ -42,44 +42,44 @@ const currentPath = Astro.url.pathname;
     <!-- Desktop Categories Nav -->
     <nav class="hidden lg:flex items-center gap-6 text-[13.5px] font-medium text-[var(--ink)]" aria-label="Navigasi Utama">
       <a
-        href="/category/inspirasi"
+        href="/category/interior-design"
         class={`py-1 transition-colors hover:text-[var(--primary)] ${
-          currentPath.startsWith('/category/inspirasi') ? 'text-[var(--primary)] font-bold border-b-2 border-[var(--lemon)]' : 'text-[var(--muted)]'
+          currentPath.startsWith('/category/interior-design') ? 'text-[var(--primary)] font-bold border-b-2 border-[var(--lemon)]' : 'text-[var(--muted)]'
         }`}
       >
-        Inspirasi
+        Interior
       </a>
       <a
-        href="/category/renovasi"
+        href="/category/arsitektur-renovasi"
         class={`py-1 transition-colors hover:text-[var(--primary)] ${
-          currentPath.startsWith('/category/renovasi') ? 'text-[var(--primary)] font-bold border-b-2 border-[var(--lemon)]' : 'text-[var(--muted)]'
+          currentPath.startsWith('/category/arsitektur-renovasi') ? 'text-[var(--primary)] font-bold border-b-2 border-[var(--lemon)]' : 'text-[var(--muted)]'
         }`}
       >
         Renovasi
       </a>
       <a
-        href="/category/material"
+        href="/category/material-finishing"
         class={`py-1 transition-colors hover:text-[var(--primary)] ${
-          currentPath.startsWith('/category/material') ? 'text-[var(--primary)] font-bold border-b-2 border-[var(--lemon)]' : 'text-[var(--muted)]'
+          currentPath.startsWith('/category/material-finishing') ? 'text-[var(--primary)] font-bold border-b-2 border-[var(--lemon)]' : 'text-[var(--muted)]'
         }`}
       >
         Material
       </a>
       <a
-        href="/komparasi"
+        href="/category/sistem-konstruksi-rumah"
         class={`py-1 transition-colors hover:text-[var(--primary)] ${
-          currentPath === '/komparasi' ? 'text-[var(--primary)] font-bold border-b-2 border-[var(--lemon)]' : 'text-[var(--muted)]'
+          currentPath.startsWith('/category/sistem-konstruksi-rumah') ? 'text-[var(--primary)] font-bold border-b-2 border-[var(--lemon)]' : 'text-[var(--muted)]'
         }`}
       >
-        Komparasi
+        Konstruksi
       </a>
       <a
-        href="/solusi"
+        href="/category/eksterior-lanskap"
         class={`py-1 transition-colors hover:text-[var(--primary)] ${
-          currentPath === '/solusi' ? 'text-[var(--primary)] font-bold border-b-2 border-[var(--lemon)]' : 'text-[var(--primary)] font-semibold'
+          currentPath.startsWith('/category/eksterior-lanskap') ? 'text-[var(--primary)] font-bold border-b-2 border-[var(--lemon)]' : 'text-[var(--muted)]'
         }`}
       >
-        ✦ Solusi
+        Eksterior
       </a>
       <a
         href="/explore"
@@ -93,9 +93,9 @@ const currentPath = Astro.url.pathname;
 
     <!-- Right Controls: Search & Mobile Menu Button -->
     <div class="flex items-center gap-3">
-      <!-- Search Input Trigger Button (Opens Modal or navigates to /search) -->
-      <a
-        href="/search"
+      <!-- Search Input Trigger Button (Opens Search Modal) -->
+      <button
+        type="button"
         data-search-trigger
         class="hidden sm:inline-flex items-center gap-2 text-xs text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--warm)] border border-[var(--line)] rounded-full px-3.5 py-1.5 transition hover:border-[var(--lemon)] whitespace-nowrap cursor-pointer"
         aria-label="Pencarian Ide Rumah"
@@ -104,11 +104,11 @@ const currentPath = Astro.url.pathname;
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <span>Cari ide rumah...</span>
-      </a>
+      </button>
 
       <!-- Mobile Search Icon Button -->
-      <a
-        href="/search"
+      <button
+        type="button"
         data-search-trigger
         class="sm:hidden p-2 text-[var(--ink)] hover:text-[var(--primary)] transition rounded-md"
         aria-label="Cari"
@@ -116,7 +116,7 @@ const currentPath = Astro.url.pathname;
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
-      </a>
+      </button>
 
       <!-- Mobile Menu Toggle Button -->
       <button
@@ -149,21 +149,16 @@ const currentPath = Astro.url.pathname;
         </ul>
       </div>
       <div>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--meta)] block mb-3">Fitur & Tools</span>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--meta)] block mb-3">Navigasi &amp; Redaksi</span>
         <ul class="space-y-2.5 font-medium text-[var(--ink)]">
           <li>
-            <a href="/solusi" class="hover:text-[var(--primary)] font-bold text-[var(--primary)] block transition-colors">
-              ✦ Problem Solver
-            </a>
-          </li>
-          <li>
-            <a href="/komparasi" class="hover:text-[var(--primary)] block transition-colors">
-              Komparasi Material
-            </a>
-          </li>
-          <li>
-            <a href="/explore" class="hover:text-[var(--primary)] block transition-colors">
+            <a href="/explore" class="hover:text-[var(--primary)] font-bold text-[var(--primary)] block transition-colors">
               Jelajahi Arsip
+            </a>
+          </li>
+          <li>
+            <a href="/sitemap" class="hover:text-[var(--primary)] block transition-colors">
+              Peta Situs
             </a>
           </li>
           <li>

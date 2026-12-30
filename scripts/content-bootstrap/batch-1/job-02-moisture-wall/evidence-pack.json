@@ -1,0 +1,49 @@
+{
+  "pack_id": "ep_job02_moisture_wall_v2_repaired",
+  "topic": "TOPIC_MOISTURE_WALL",
+  "title": "Dinding Rembes dan Cat Menggelembung: Cara Membedakan Masalah Talang, Plesteran, dan Kelembapan Tanah",
+  "compiled_by": "irwan_evidence_researcher_lead",
+  "compiled_at": "2026-10-17T18:45:00.000Z",
+  "canonical_sources": [
+    {
+      "source_id": "SRC-BRE-DIGEST-245",
+      "citation": "Building Research Establishment. (2007). BRE Digest 245: Rising damp in walls: diagnosis and treatment. Watford, UK: BRE Press.",
+      "evidence_type": "peer_reviewed_technical_digest",
+      "verified": true,
+      "admissible_claims": [
+        "Kapilaritas air tanah (rising damp) dibatasi oleh keseimbangan dinamis gaya kapiler pori, penguapan permukaan, konsentrasi garam, dan kondisi tanah, bukan batas ketinggian tetap universal",
+        "Pembentukan garam efloresensi terjadi saat kelembapan kapiler menguap di permukaan pori plesteran",
+        "Pelapisan kedap air sisi interior tanpa mematikan sumber kelembapan dapat memerangkap air dan mengalihkan jalur penguapan"
+      ]
+    },
+    {
+      "source_id": "SRC-SNI-03-6861",
+      "citation": "Badan Standardisasi Nasional. (2002). SNI 03-6861.1-2002: Spesifikasi bahan bangunan bagian A: bahan bangunan bukan logam. BSN, Jakarta.",
+      "evidence_type": "national_standard",
+      "verified": true,
+      "admissible_claims": [
+        "Plesteran bata merah konvensional memiliki permeabilitas uap air dan porositas kapiler yang dipengaruhi oleh perbandingan campuran mortar",
+        "Retak rambut (shrinkage cracks) dapat menjadi jalur masuk air kapiler akibat angin (wind-driven rain)"
+      ]
+    },
+    {
+      "source_id": "SRC-RILEM-II4",
+      "citation": "RILEM Commission 25-PEM. (1980). Test Method II.4: Water absorption under low pressure (Karsten Pipe Method). Materials and Structures, 13(75), 175-253.",
+      "evidence_type": "international_standard",
+      "verified": true,
+      "admissible_claims": [
+        "Penyerapan air dinding pasangan bata dan plesteran diuji melalui tabung tekanan statis rendah untuk mendeteksi porositas permukaan",
+        "Penetrasi air pada retak permukaan luar merambat melintang melalui struktur pori bahan"
+      ]
+    }
+  ],
+  "sources_removed_during_audit": [
+    {
+      "source_id": "SRC-SNI-2847",
+      "citation": "SNI 2847:2019: Persyaratan beton struktural untuk bangunan gedung",
+      "removal_rationale": "Audit menemukan SNI 2847 mengatur beton struktural gedung dan TIDAK mengatur rasio campuran mortar trasram 1:2/1:3 atau kewajiban tinggi 20–30 cm di atas sloof untuk pasangan bata rumah tinggal. Atribusi dicabut untuk mencegah misatribusi standar."
+    }
+  ],
+  "monetary_silence_verified": true,
+  "zero_fabricated_sources_verified": true
+}

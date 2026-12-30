@@ -1,0 +1,39 @@
+{
+  "topic": "Kamar Mandi Tetap Lembap Meski Sudah Pakai Exhaust Fan: Kapasitas Fan, Jalur Udara Masuk, Durasi Operasi, atau Sumber Uap?",
+  "baseline_commit": "5aee8ee",
+  "primary_classification": "FINAL6_SOURCE_AUTHENTICITY_BLOCKED",
+  "human_review_gate": "EDITORIAL_FINAL6_HUMAN_REVIEW_REQUIRED",
+  "stage_reached": "SOURCE_AUTHENTICITY_GATE",
+  "stop_reason": "Nol sumber autentik riil (live_retrieved=0, verified_cached_snapshot=0). Fixture tidak diizinkan memiliki otoritas pada eksekusi produksi nyata.",
+  "source_metrics": {
+    "discovered_candidates_count": 0,
+    "selected_for_retrieval_count": 0,
+    "retrieval_attempt_count": 0,
+    "retrieval_success_count": 0,
+    "retrieval_failure_count": 0,
+    "content_extraction_failure_count": 0,
+    "paywall_count": 0,
+    "unsupported_content_type_count": 0,
+    "rejected_pre_retrieval_count": 0,
+    "live_retrieved_source_count": 0,
+    "verified_cached_snapshot_count": 0,
+    "test_fixture_source_count": 0,
+    "synthetic_fixture_source_count": 0,
+    "real_authoritative_source_count": 0,
+    "authentic_source_count": 0,
+    "independent_source_count": 0,
+    "source_class_count": 0,
+    "claim_source_relationship_count": 0,
+    "concentration_risk": "CRITICAL",
+    "sources": []
+  },
+  "safety_invariants": {
+    "automation_mode": "OFF",
+    "SOCIAL_AUTOMATION": "OFF",
+    "AUTO_PUBLISH": "OFF",
+    "publishingAuthority": 0,
+    "JEV_MODE": "shadow",
+    "media_worker_execution": "DISABLED",
+    "jefry_execution_authority": 0
+  }
+}

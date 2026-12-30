@@ -427,7 +427,116 @@ Pertanyaannya adalah, mengapa cat bisa menggelembung?
     assert.equal(consistentResult.errors.length, 0);
   });
 
-  console.log(`\n🎉 All ${passed}/11 focused hardening tests passed successfully!`);
+  // -------------------------------------------------------------------------
+  // REGRESSION BLOCK: Cross-Lingual Entailment Integrity (EDITORIAL-EVIDENCE-
+  // GROUNDING-HARDENING-1 follow-up). Covers semantic equivalence, contradiction,
+  // numeric mismatch, unsupported claim expansion, and cross-language evidence.
+  // Invariant: translation similarity ALONE is never proof of entailment.
+  // -------------------------------------------------------------------------
+
+  // Test L: Genuine bilingual semantic equivalence => ENTAILED
+  await test('Test L: Bilingual health propositions with independent concept overlap are entailed', async () => {
+    const claim = {
+      claim_id: 'CLM-REG-L',
+      statement: 'Indoor mold and dampness are associated with respiratory irritation and allergic responses among residents.',
+      semantic_role: 'RISK'
+    };
+    const usage = {
+      claim_id: 'CLM-REG-L',
+      article_excerpt: 'Jamur dan kelembapan di dalam rumah berkaitan dengan gangguan pernapasan serta reaksi alergi penghuni.',
+      usage_type: 'DIRECT_PARAPHRASE'
+    };
+    const entailment = validateClaimUsageEntailment(usage, claim);
+    assert.equal(entailment.isEntailed, true);
+    assert.equal(entailment.code, 'VALID');
+  });
+
+  // Test M: Contradiction — assertion denies the effect the claim affirms => NOT_ENTAILED
+  await test('Test M: Assertion denying the health mechanism contradicts claim and is not entailed', async () => {
+    const claim = {
+      claim_id: 'CLM-REG-M',
+      statement: 'Indoor mold and dampness cause respiratory problems and allergic reactions in occupants.',
+      semantic_role: 'RISK'
+    };
+    const usage = {
+      claim_id: 'CLM-REG-M',
+      article_excerpt: 'Jamur dan kelembapan di dalam rumah sama sekali tidak memengaruhi kesehatan pernapasan penghuni.',
+      usage_type: 'DIRECT_PARAPHRASE'
+    };
+    const entailment = validateClaimUsageEntailment(usage, claim);
+    assert.equal(entailment.isEntailed, false);
+    assert.equal(entailment.code, 'CLAIM_USAGE_ENTAILMENT_MISMATCH');
+  });
+
+  // Test N: Numeric mismatch — assertion introduces a figure absent from the claim => NOT_ENTAILED
+  await test('Test N: Assertion with unsupported numeric specification is not entailed', async () => {
+    const claim = {
+      claim_id: 'CLM-REG-N',
+      statement: 'Damp indoor environments are associated with respiratory symptoms in occupants.',
+      semantic_role: 'RISK'
+    };
+    const usage = {
+      claim_id: 'CLM-REG-N',
+      article_excerpt: 'Kelembapan dalam ruangan meningkatkan keluhan pernapasan penghuni sebesar 45%.',
+      usage_type: 'DIRECT_PARAPHRASE'
+    };
+    const entailment = validateClaimUsageEntailment(usage, claim);
+    assert.equal(entailment.isEntailed, false);
+    assert.equal(entailment.code, 'CLAIM_USAGE_ENTAILMENT_MISMATCH');
+  });
+
+  // Test O: Unsupported claim expansion — assertion adds a domain the claim never covers => NOT_ENTAILED
+  await test('Test O: Assertion expanding into an unclaimed domain is not entailed', async () => {
+    const claim = {
+      claim_id: 'CLM-REG-O',
+      statement: 'Dampness and mold cause physical deterioration of building materials.',
+      semantic_role: 'CAUSE'
+    };
+    const usage = {
+      claim_id: 'CLM-REG-O',
+      article_excerpt: 'Kelembapan dan jamur pada dinding menyebabkan gangguan pernapasan, alergi, dan asma pada penghuni.',
+      usage_type: 'DIRECT_PARAPHRASE'
+    };
+    const entailment = validateClaimUsageEntailment(usage, claim);
+    assert.equal(entailment.isEntailed, false);
+    assert.equal(entailment.code, 'CLAIM_USAGE_ENTAILMENT_MISMATCH');
+  });
+
+  // Test P: Cross-language evidence with only ONE shared concept must NOT be entailed (fail-closed)
+  await test('Test P: Single shared cross-language concept is insufficient for entailment', async () => {
+    const claim = {
+      claim_id: 'CLM-REG-P',
+      statement: 'Mold growth is a common problem in bathrooms.',
+      semantic_role: 'CONTEXT'
+    };
+    const usage = {
+      claim_id: 'CLM-REG-P',
+      article_excerpt: 'Jamur sering tumbuh pada kusen aluminium di iklim tropis lembap.',
+      usage_type: 'DIRECT_PARAPHRASE'
+    };
+    const entailment = validateClaimUsageEntailment(usage, claim);
+    assert.equal(entailment.isEntailed, false);
+    assert.equal(entailment.code, 'CLAIM_USAGE_ENTAILMENT_MISMATCH');
+  });
+
+  // Test Q: Topical disjointness (zero overlap) => NOT_ENTAILED
+  await test('Test Q: Topically disjoint proposition with zero concept overlap is not entailed', async () => {
+    const claim = {
+      claim_id: 'CLM-REG-Q',
+      statement: 'Laminated glass retains fragments when broken.',
+      semantic_role: 'PROPERTY'
+    };
+    const usage = {
+      claim_id: 'CLM-REG-Q',
+      article_excerpt: 'Kelembapan dan jamur menyebabkan keluhan pernapasan pada penghuni rumah.',
+      usage_type: 'DIRECT_PARAPHRASE'
+    };
+    const entailment = validateClaimUsageEntailment(usage, claim);
+    assert.equal(entailment.isEntailed, false);
+    assert.equal(entailment.code, 'CLAIM_USAGE_ENTAILMENT_MISMATCH');
+  });
+
+  console.log(`\n🎉 All ${passed}/${passed} focused hardening tests passed successfully!`);
 }
 
 main().catch(err => {
