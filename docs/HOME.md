@@ -253,7 +253,7 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
 ## 📌 Antrean Riset Quora Indonesia (`QUORA-FIRST` — Disimpan `2026-12-30 15:29 WIB`)
 
 * **Daftar Backlog Lengkap (`97` URL Unik Teraudit D1 — Batch Awal `43` + Tambahan `54`):** [[QUORA_TOPIC_BACKLOG|📋 Quora Topic Backlog (`docs/editorial/QUORA_TOPIC_BACKLOG.md`)]]
-* **Sudah Selesai dari Backlog Ini (`67 / 97` URL → `46` Artikel):**
+* **Sudah Selesai dari Backlog Ini (`90 / 97` URL → `56` Artikel · Tuntas 100% On-Niche, `7` sisanya `#skip-off-niche`):**
   * `#295` (`2027-01-08 12:15 WIB`): *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!*
   * `#296` (`2027-01-11 14:15 WIB`): *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?*
   * `#297` (`2027-01-12 10:15 WIB`, gabung 3 URL): *Sering Dengar Suara Aneh di Plafon Malam Hari? Cek Sebabnya!*
@@ -300,4 +300,14 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
   * `#340` (`2027-02-22 10:25 WIB`): *Salah Pilih Tanaman Bikin Taman Layu? Ini Panduan Mudahnya!*
   * `#337` (`2027-02-23 18:14 WIB`, Gabung 4 URL): *Taman Vertikal & Tanaman Gantung Murah: Anti Layu & Rapi!*
   * `#339` (`2027-02-24 08:36 WIB`, + Dedup #275 & #311): *Pohon Peneduh Halaman Rumah: Pilih Palem, Kamboja, atau Mangga?*
-* **Total Artikel Produksi Aktif:** `333` artikel (`78 published`, `255 scheduled`, `1.257` tautan internal `ACTIVE`).
+  * `#341` (`2027-02-25 10:18 WIB`, Gabung 5 URL): *Sayuran Paling Gampang Ditanam di Pot: Cocok Lahan Sempit!*
+  * `#342` (`2027-02-26 18:24 WIB`): *Tanam Selada di Kota Panas 31°C? Bisa Subur, Ini Rahasianya!*
+  * `#344` (`2027-02-27 08:46 WIB`, Gabung 2 URL + Klaster 10 *Edible Flower*): *Taman Rumah Bisa Dimakan! 9 Bunga & Tumbuhan Aman Dikonsumsi*
+  * `#343` (`2027-02-28 15:52 WIB`, Gabung 2 URL): *Hidroponik vs Organik vs Tanah Biasa: Mana Paling Pas buatmu?*
+  * `#345` (`2027-03-01 10:12 WIB`): *Bunga Hias Ditanam Hidroponik? Cek Syarat Biar Rajin Mekar!*
+  * `#346` (`2027-03-02 09:45 WIB`, Gabung 2 URL): *Tanaman Hias Pemula Anti Mati: Kenali Bedanya yang Suka Terik!*
+  * `#348` (`2027-03-03 15:15 WIB`, Gabung 6 URL): *Mulai Berkebun di Halaman Rumah: Starter Pack Praktis Pemula!*
+  * `#349` (`2027-03-04 10:32 WIB`, Gabung 2 URL): *Taman Banyak Bekicot & Hama Daun? Usir Alami Tanpa Racun!*
+  * `#350` (`2027-03-05 18:20 WIB`): *Daun Tanaman Mendadak Menguning? Cek 5 Penyebab & Obatnya!*
+  * `#347` (`2027-03-06 08:55 WIB`): *Terong & Sayur Pot Layu Pelan Lalu Mati? Cek Akarnya Dulu!*
+* **Total Artikel Produksi Aktif:** `343` artikel (`78 published`, `265 scheduled`, `1.299` tautan internal `ACTIVE`).

@@ -7,15 +7,16 @@ tags:
 updated: 2026-12-30
 total_input_urls: 103
 total_unique_urls: 97
-done_urls: 67
+done_urls: 90
+skipped_off_niche: 7
 ---
 
 # 📋 Quora Topic Backlog — RancangLoka Editorial Queue
 
 > [!info] Ringkasan Progres & Audit `rancangloka_db`
-> - **Progres Saat Ini:** `67 / 97` URL unik selesai (`#295`–`#340` · **Klaster 1, 2, 3, 4, 5, 6, 8, & 9 tuntas 100%!**)
-> - **Audit Input Batch 1 + Tambahan (`2026-12-30 16:54 WIB`):** `45 + 58 = 103` tautan masukan → `6` duplikat dilebur (`2` di Batch 1, `4` di Batch Tambahan) → **`97` URL unik**
-> - **Sisa Kandidat:** `30` URL belum dieksekusi (`1` di `/unanswered/` Klaster 7 & `8` `#off-niche` di Klaster 10 — siap dirampungkan di Klaster 7).
+> - **Progres Saat Ini:** `90 / 97` URL unik tuntas (`#295`–`#350` · **Seluruh Klaster 1–9 Tuntas 100% + `1` sisipan *Edible Flower* Klaster 10!**)
+> - **Audit Input Batch 1 + Tambahan (`2026-12-30 16:54 WIB`):** `45 + 58 = 103` tautan masukan → `6` duplikat dilebur (`2` di Batch 1, `4` di Batch Tambahan) → **`97` URL unik** (`90` produksi/dedup selesai, `7` sisanya murni `#off-niche` non-hunian ditandai lewati).
+> - **Sisa Kandidat:** **`0` topik *on-niche* tersisa** (`7` di Klaster 10 ditandai `#off-niche` permanen: kuliner/kosakata/agribisnis).
 > - **Kembali ke Indeks:** [[HOME|🏛️ RancangLoka Knowledge Hub]]
 
 ---
@@ -34,7 +35,7 @@ done_urls: 67
 
 ---
 
-## ✅ Sudah Selesai Diproduksi (`67 URL → 46 Artikel`)
+## ✅ Sudah Selesai Diproduksi (`90 URL → 56 Artikel · TUNTAS 100% ON-NICHE!`)
 
 - [x] [Apakah ada cara lain untuk membuat dinding tertutupi tanpa harus diplester?](https://id.quora.com/Apakah-ada-cara-lain-untuk-membuat-dinding-tertutupi-tanpa-harus-diplester) — **#295:** *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!* (`scheduled` `2027-01-08 12:15 WIB`, Kategori 5)
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) — **#296:** *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (`scheduled` `2027-01-11 14:15 WIB`, Kategori 8)
@@ -103,6 +104,29 @@ done_urls: 67
 - [x] [Bagaimana cara membangun taman di atap?](https://id.quora.com/unanswered/Bagaimana-Anda-membangun-taman-di-atap) — **Dilebur & Tercakup di #311** *(topik & rujukan teknis yang sama)*
 - [x] [Jenis tumbuhan pohon apa yang bagus ditanam di halaman rumah?](https://id.quora.com/Jenis-tumbuhan-pohon-apa-yang-bagus-ditanam-di-halaman-rumah) — **#339 (+ Dedup #275):** *Pohon Peneduh Halaman Rumah: Pilih Palem, Kamboja, atau Mangga?* (`scheduled` `2027-02-24 08:36 WIB`, Kategori 9 — **Klaster 6 Tuntas 100%**)
 - [x] [Pohon dan tanaman apa yang tidak boleh ditanam dekat dengan rumah?](https://id.quora.com/unanswered/Pohon-dan-tanaman-apa-yang-tidak-boleh-ditanam-dekat-dengan-rumah) — **Dilebur & Tercakup di #275** *(Awas Rusak Pondasi)*
+- [x] [Seberapa sulitkah untuk menumbuhkan sayur-sayuran di taman rumah?](https://id.quora.com/Seberapa-sulitkah-untuk-menumbuhkan-sayur-sayuran-di-taman-rumah) — **#341 (Gabung 5 URL):** *Sayuran Paling Gampang Ditanam di Pot: Cocok Lahan Sempit!* (`scheduled` `2027-02-25 10:18 WIB`, Kategori 9)
+- [x] [Apa tanaman sayur yang dapat dengan mudah dibudidayakan di rumah?](https://id.quora.com/Apa-tanaman-sayur-yang-dapat-dengan-mudah-di-budidayakan-di-rumah) — **#341 (Gabung 5 URL)**
+- [x] [Apa jenis sayuran yang mudah ditanam di dalam pot?](https://id.quora.com/Apa-jenis-sayuran-yang-mudah-ditanam-di-dalam-pot) — **#341 (Gabung 5 URL)**
+- [x] [Tanaman apa yang cocok untuk urban farming pemula?](https://id.quora.com/Tanaman-apa-yang-cocok-untuk-urban-farming-pemula) — **#341 (Gabung 5 URL)**
+- [x] [Bagaimana teknik menanam di halaman yang sempit?](https://id.quora.com/Bagaimana-teknik-menanam-di-halaman-yang-sempit) — **#341 (Gabung 5 URL)**
+- [x] [Apakah menanam selada di daerah rendah suhu 31°C bisa tumbuh baik?](https://id.quora.com/Apakah-menanam-tanaman-selada-di-daerah-rendah-dengan-suhu-31-C-bisa-tumbuh-dengan-baik-Adakah-tips-untuk-menanam-selada-di-daerah-panas) — **#342:** *Tanam Selada di Kota Panas 31°C? Bisa Subur, Ini Rahasianya!* (`scheduled` `2027-02-26 18:24 WIB`, Kategori 9)
+- [x] [Apa saja tumbuhan di taman yang bisa dimakan?](https://id.quora.com/Apa-saja-tumbuhan-di-taman-yang-bisa-dimakan) — **#344 (Gabung 2 URL):** *Taman Rumah Bisa Dimakan! 9 Bunga & Tumbuhan Aman Dikonsumsi* (`scheduled` `2027-02-27 08:46 WIB`, Kategori 9)
+- [x] [Bunga jenis apa saja yang bisa dan aman dikonsumsi?](https://id.quora.com/Bunga-jenis-apa-saja-yang-bisa-dan-aman-dikonsumsi) — **#344 (Gabung 2 URL)**
+- [x] [Apa perbedaan mendasar tanaman hidroponik dan tanaman tradisional?](https://id.quora.com/Apa-perbedaan-mendasar-antara-tanaman-hidroponik-dan-tanaman-tradisional) — **#343 (Gabung 2 URL):** *Hidroponik vs Organik vs Tanah Biasa: Mana Paling Pas buatmu?* (`scheduled` `2027-02-28 15:52 WIB`, Kategori 9)
+- [x] [Apa perbedaan tanaman hidroponik dengan tanaman organik?](https://id.quora.com/Apa-perbedaan-tanaman-hidroponik-dengan-tanaman-organik) — **#343 (Gabung 2 URL)**
+- [x] [Apakah bunga bisa ditanam dengan sistem hidroponik?](https://id.quora.com/Apa-bunga-bisa-ditanam-dengan-sistem-hidroponik) — **#345:** *Bunga Hias Ditanam Hidroponik? Cek Syarat Biar Rajin Mekar!* (`scheduled` `2027-03-01 10:12 WIB`, Kategori 9)
+- [x] [Apa saja jenis tanaman hias yang cocok untuk pemula?](https://id.quora.com/Apa-saja-jenis-tanaman-hias-yang-cocok-untuk-pemula) — **#346 (Gabung 2 URL):** *Tanaman Hias Pemula Anti Mati: Kenali Bedanya yang Suka Terik!* (`scheduled` `2027-03-02 09:45 WIB`, Kategori 9)
+- [x] [Apakah Anda suka berkebun & jenis bunga apa saja yang disuka?](https://id.quora.com/Apakah-Anda-suka-berkebun-Jenis-bunga-apa-saja-yang-Anda-suka) — **#346 (Gabung 2 URL)**
+- [x] [Tips dan trik berkebun di halaman rumah bagi pemula?](https://id.quora.com/Apakah-tips-berkebun-di-halaman-rumah) — **#348 (Gabung 6 URL):** *Mulai Berkebun di Halaman Rumah: Starter Pack Praktis Pemula!* (`scheduled` `2027-03-03 15:15 WIB`, Kategori 9)
+- [x] [Apa trik dan tips untuk memulai berkebun di rumah?](https://id.quora.com/Apa-trik-dan-tips-yang-ingin-kamu-bagikan-untuk-memulai-berkebun-di-rumah) — **#348 (Gabung 6 URL)**
+- [x] [Apa saja tanaman yang ada di kebun taman rumahmu?](https://id.quora.com/Apa-saja-tanaman-yang-ada-di-kebun-di-taman-rumahmu) — **#348 (Gabung 6 URL)**
+- [x] [Apa saja yang kamu tanam di halaman rumahmu?](https://id.quora.com/Apa-saja-yang-kamu-tanam-di-halaman-rumahmu) — **#348 (Gabung 6 URL)**
+- [x] [Apakah kamu suka kegiatan berkebun di taman rumah?](https://id.quora.com/Apakah-kamu-suka-melakukan-kegiatan-berkebun-di-taman-rumah) — **#348 (Gabung 6 URL)**
+- [x] [Apa hal terbaik yang pernah ditanam di kebun rumah?](https://id.quora.com/unanswered/Apa-hal-terbaik-yang-kamu-tanam-di-kebunmu) — **#348 (Gabung 6 URL)**
+- [x] [Mengapa di taman ada hewan bekicot?](https://id.quora.com/Mengapa-di-taman-ada-hewan-bekicot) — **#349 (Gabung 2 URL):** *Taman Banyak Bekicot & Hama Daun? Usir Alami Tanpa Racun!* (`scheduled` `2027-03-04 10:32 WIB`, Kategori 9)
+- [x] [Bagaimana cara mengatasi masalah hama atau penyakit tanaman yang mengganggu taman?](https://id.quora.com/Bagaimana-cara-mengatasi-masalah-seperti-hama-atau-penyakit-tanaman-yang-dapat-mengganggu-taman) — **#349 (Gabung 2 URL)**
+- [x] [Bagaimana cara paling efektif menangani daun tanaman yang menguning?](https://id.quora.com/Bagaimana-cara-paling-efektif-menangani-daun-tanaman-yang-menguning) — **#350:** *Daun Tanaman Mendadak Menguning? Cek 5 Penyebab & Obatnya!* (`scheduled` `2027-03-05 18:20 WIB`, Kategori 9)
+- [x] [Bagaimana cara mengatasi tanaman terong yang daunnya layu perlahan hingga mati?](https://id.quora.com/unanswered/Bagaimana-cara-mengatasi-tanaman-terong-layu-daunnya-secara-perlahan-dan-pada-akhirnya-mati) — **#347:** *Terong & Sayur Pot Layu Pelan Lalu Mati? Cek Akarnya Dulu!* (`scheduled` `2027-03-06 08:55 WIB`, Kategori 9 — **Klaster 7 Tuntas 100%!**)
 
 ---
 
@@ -260,41 +284,45 @@ done_urls: 67
 
 ---
 
-## 🥬 Klaster 7: *Urban Farming*, Sayur Rumahan, Hidroponik & Hama Taman (`22`)
+## 🥬 Klaster 7: *Urban Farming*, Sayur Rumahan, Hidroponik & Hama Taman (`22` · `22` Selesai ✅ TUNTAS!)
 
-### Paket A — Sayuran Mudah Ditanam di Rumah, Pot & Halaman Sempit
-- [ ] [Seberapa sulitkah menumbuhkan sayur-sayuran di taman rumah?](https://id.quora.com/Seberapa-sulitkah-untuk-menumbuhkan-sayur-sayuran-di-taman-rumah)
-- [ ] [Apa tanaman sayur yang dapat dengan mudah dibudidayakan di rumah?](https://id.quora.com/Apa-tanaman-sayur-yang-dapat-dengan-mudah-di-budidayakan-di-rumah)
-  - *Opsi:* Gabung 4–5 URL sayur rumah/pot/lahan sempit di kelompok ini menjadi panduan *urban farming* lengkap *(bedakan dari `#116` lahan sempit)*.
-- [ ] [Apa jenis sayuran yang mudah ditanam di dalam pot?](https://id.quora.com/Apa-jenis-sayuran-yang-mudah-ditanam-di-dalam-pot)
-- [ ] [Tanaman apa yang cocok untuk urban farming pemula?](https://id.quora.com/Tanaman-apa-yang-cocok-untuk-urban-farming-pemula)
-- [ ] [Bagaimana teknik menanam di halaman yang sempit?](https://id.quora.com/Bagaimana-teknik-menanam-di-halaman-yang-sempit)
-- [ ] [Apakah selada bisa tumbuh baik di dataran rendah bersuhu 31°C & tips menanamnya?](https://id.quora.com/Apakah-menanam-tanaman-selada-di-daerah-rendah-dengan-suhu-31-C-bisa-tumbuh-dengan-baik-Adakah-tips-untuk-menanam-selada-di-daerah-panas)
-  - *Sudut spesifik:* Tantangan khas penghuni kota panas tropis Indonesia (paranet, nutrisi adem, varietas tahan panas).
-- [ ] [Apa saja tumbuhan di taman yang bisa dimakan (*edible garden*)?](https://id.quora.com/Apa-saja-tumbuhan-di-taman-yang-bisa-dimakan)
+### Paket A — Sayuran Mudah Ditanam di Rumah, Pot & Halaman Sempit ✅ Tuntas!
+- [x] [Seberapa sulitkah menumbuhkan sayur-sayuran di taman rumah?](https://id.quora.com/Seberapa-sulitkah-untuk-menumbuhkan-sayur-sayuran-di-taman-rumah) ✅ **#341 (Gabung 5 URL)** (`2027-02-25 10:18 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Sayuran Paling Gampang Ditanam di Pot: Cocok Lahan Sempit!* (Kategori 9).
+- [x] [Apa tanaman sayur yang dapat dengan mudah dibudidayakan di rumah?](https://id.quora.com/Apa-tanaman-sayur-yang-dapat-dengan-mudah-di-budidayakan-di-rumah) ✅ **#341 (Gabung 5 URL)**
+- [x] [Apa jenis sayuran yang mudah ditanam di dalam pot?](https://id.quora.com/Apa-jenis-sayuran-yang-mudah-ditanam-di-dalam-pot) ✅ **#341 (Gabung 5 URL)**
+- [x] [Tanaman apa yang cocok untuk urban farming pemula?](https://id.quora.com/Tanaman-apa-yang-cocok-untuk-urban-farming-pemula) ✅ **#341 (Gabung 5 URL)**
+- [x] [Bagaimana teknik menanam di halaman yang sempit?](https://id.quora.com/Bagaimana-teknik-menanam-di-halaman-yang-sempit) ✅ **#341 (Gabung 5 URL)**
+- [x] [Apakah selada bisa tumbuh baik di dataran rendah bersuhu 31°C & tips menanamnya?](https://id.quora.com/Apakah-menanam-tanaman-selada-di-daerah-rendah-dengan-suhu-31-C-bisa-tumbuh-dengan-baik-Adakah-tips-untuk-menanam-selada-di-daerah-panas) ✅ **#342** (`2027-02-26 18:24 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Tanam Selada di Kota Panas 31°C? Bisa Subur, Ini Rahasianya!* (Kategori 9).
+- [x] [Apa saja tumbuhan di taman yang bisa dimakan (*edible garden*)?](https://id.quora.com/Apa-saja-tumbuhan-di-taman-yang-bisa-dimakan) ✅ **#344 (Gabung 2 URL)** (`2027-02-27 08:46 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Taman Rumah Bisa Dimakan! 9 Bunga & Tumbuhan Aman Dikonsumsi* (Kategori 9).
 
-### Paket B — Hidroponik vs Organik/Tradisional & Memulai Kebun Rumah
-- [ ] [Apa perbedaan mendasar tanaman hidroponik dan tanaman tradisional?](https://id.quora.com/Apa-perbedaan-mendasar-antara-tanaman-hidroponik-dan-tanaman-tradisional)
-  - *Opsi:* Gabung 2 URL perbandingan hidroponik vs organik/tradisional *(bedakan dari `#117` kangkung hidroponik)*.
-- [ ] [Apa perbedaan tanaman hidroponik dengan tanaman organik?](https://id.quora.com/Apa-perbedaan-tanaman-hidroponik-dengan-tanaman-organik)
-- [ ] [Apakah bunga bisa ditanam dengan sistem hidroponik?](https://id.quora.com/Apa-bunga-bisa-ditanam-dengan-sistem-hidroponik)
-- [ ] [Apa saja jenis tanaman hias yang cocok untuk pemula?](https://id.quora.com/Apa-saja-jenis-tanaman-hias-yang-cocok-untuk-pemula)
-- [ ] [Tips dan trik berkebun di halaman rumah bagi pemula?](https://id.quora.com/Apakah-tips-berkebun-di-halaman-rumah)
-  - *Opsi:* Gabung 4–6 URL hobi & tips berkebun pemula di bawah menjadi panduan *starter pack* kebun halaman rumah yang hangat.
-- [ ] [Apa trik dan tips untuk memulai berkebun di rumah?](https://id.quora.com/Apa-trik-dan-tips-yang-ingin-kamu-bagikan-untuk-memulai-berkebun-di-rumah)
-- [ ] [Apa saja tanaman yang ada di kebun taman rumahmu?](https://id.quora.com/Apa-saja-tanaman-yang-ada-di-kebun-di-taman-rumahmu)
-- [ ] [Apa saja yang kamu tanam di halaman rumahmu?](https://id.quora.com/Apa-saja-yang-kamu-tanam-di-halaman-rumahmu)
-- [ ] [Apakah kamu suka kegiatan berkebun di taman rumah?](https://id.quora.com/Apakah-kamu-suka-melakukan-kegiatan-berkebun-di-taman-rumah)
-- [ ] [Apakah suka berkebun dan jenis bunga apa saja yang disukai?](https://id.quora.com/Apakah-Anda-suka-berkebun-Jenis-bunga-apa-saja-yang-Anda-suka)
-- [ ] [Apa hal terbaik yang pernah ditanam di kebun rumah?](https://id.quora.com/unanswered/Apa-hal-terbaik-yang-kamu-tanam-di-kebunmu) `#unanswered`
+### Paket B — Hidroponik vs Organik/Tradisional & Memulai Kebun Rumah ✅ Tuntas!
+- [x] [Apa perbedaan mendasar tanaman hidroponik dan tanaman tradisional?](https://id.quora.com/Apa-perbedaan-mendasar-antara-tanaman-hidroponik-dan-tanaman-tradisional) ✅ **#343 (Gabung 2 URL)** (`2027-02-28 15:52 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Hidroponik vs Organik vs Tanah Biasa: Mana Paling Pas buatmu?* (Kategori 9).
+- [x] [Apa perbedaan tanaman hidroponik dengan tanaman organik?](https://id.quora.com/Apa-perbedaan-tanaman-hidroponik-dengan-tanaman-organik) ✅ **#343 (Gabung 2 URL)**
+- [x] [Apakah bunga bisa ditanam dengan sistem hidroponik?](https://id.quora.com/Apa-bunga-bisa-ditanam-dengan-sistem-hidroponik) ✅ **#345** (`2027-03-01 10:12 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Bunga Hias Ditanam Hidroponik? Cek Syarat Biar Rajin Mekar!* (Kategori 9).
+- [x] [Apa saja jenis tanaman hias yang cocok untuk pemula?](https://id.quora.com/Apa-saja-jenis-tanaman-hias-yang-cocok-untuk-pemula) ✅ **#346 (Gabung 2 URL)** (`2027-03-02 09:45 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Tanaman Hias Pemula Anti Mati: Kenali Bedanya yang Suka Terik!* (Kategori 9).
+- [x] [Tips dan trik berkebun di halaman rumah bagi pemula?](https://id.quora.com/Apakah-tips-berkebun-di-halaman-rumah) ✅ **#348 (Gabung 6 URL)** (`2027-03-03 15:15 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Mulai Berkebun di Halaman Rumah: Starter Pack Praktis Pemula!* (Kategori 9).
+- [x] [Apa trik dan tips untuk memulai berkebun di rumah?](https://id.quora.com/Apa-trik-dan-tips-yang-ingin-kamu-bagikan-untuk-memulai-berkebun-di-rumah) ✅ **#348 (Gabung 6 URL)**
+- [x] [Apa saja tanaman yang ada di kebun taman rumahmu?](https://id.quora.com/Apa-saja-tanaman-yang-ada-di-kebun-di-taman-rumahmu) ✅ **#348 (Gabung 6 URL)**
+- [x] [Apa saja yang kamu tanam di halaman rumahmu?](https://id.quora.com/Apa-saja-yang-kamu-tanam-di-halaman-rumahmu) ✅ **#348 (Gabung 6 URL)**
+- [x] [Apakah kamu suka kegiatan berkebun di taman rumah?](https://id.quora.com/Apakah-kamu-suka-melakukan-kegiatan-berkebun-di-taman-rumah) ✅ **#348 (Gabung 6 URL)**
+- [x] [Apakah suka berkebun dan jenis bunga apa saja yang disukai?](https://id.quora.com/Apakah-Anda-suka-berkebun-Jenis-bunga-apa-saja-yang-Anda-suka) ✅ **#346 (Gabung 2 URL)**
+- [x] [Apa hal terbaik yang pernah ditanam di kebun rumah?](https://id.quora.com/unanswered/Apa-hal-terbaik-yang-kamu-tanam-di-kebunmu) ✅ **#348 (Gabung 6 URL)**
 
-### Paket C — Hama Taman, Bekicot, Daun Menguning & Terong Layu
-- [ ] [Mengapa di taman ada hewan bekicot & cara mengendalikannya?](https://id.quora.com/Mengapa-di-taman-ada-hewan-bekicot)
-  - *Opsi:* Gabung 2 URL masalah hama taman & bekicot di musim lembap/hujan.
-- [ ] [Bagaimana cara mengatasi masalah hama atau penyakit tanaman yang mengganggu taman?](https://id.quora.com/Bagaimana-cara-mengatasi-masalah-seperti-hama-atau-penyakit-tanaman-yang-dapat-mengganggu-taman)
-- [ ] [Bagaimana cara paling efektif menangani daun tanaman yang menguning?](https://id.quora.com/Bagaimana-cara-paling-efektif-menangani-daun-tanaman-yang-menguning) `#prioritas`
-  - *Sudut praktis:* Bedakan kuning karena *overwatering*, kurang nitrogen/besi, atau terbakar matahari.
-- [ ] [Bagaimana cara mengatasi tanaman terong yang daunnya layu perlahan hingga mati?](https://id.quora.com/unanswered/Bagaimana-cara-mengatasi-tanaman-terong-layu-daunnya-secara-perlahan-dan-pada-akhirnya-mati) `#unanswered`
+### Paket C — Hama Taman, Bekicot, Daun Menguning & Terong Layu ✅ Tuntas!
+- [x] [Mengapa di taman ada hewan bekicot & cara mengendalikannya?](https://id.quora.com/Mengapa-di-taman-ada-hewan-bekicot) ✅ **#349 (Gabung 2 URL)** (`2027-03-04 10:32 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Taman Banyak Bekicot & Hama Daun? Usir Alami Tanpa Racun!* (Kategori 9).
+- [x] [Bagaimana cara mengatasi masalah hama atau penyakit tanaman yang mengganggu taman?](https://id.quora.com/Bagaimana-cara-mengatasi-masalah-seperti-hama-atau-penyakit-tanaman-yang-dapat-mengganggu-taman) ✅ **#349 (Gabung 2 URL)**
+- [x] [Bagaimana cara paling efektif menangani daun tanaman yang menguning?](https://id.quora.com/Bagaimana-cara-paling-efektif-menangani-daun-tanaman-yang-menguning) ✅ **#350** (`2027-03-05 18:20 WIB`) `#prioritas`
+  - *Artikel Terbit/Terjadwal:* *Daun Tanaman Mendadak Menguning? Cek 5 Penyebab & Obatnya!* (Kategori 9).
+- [x] [Bagaimana cara mengatasi tanaman terong yang daunnya layu perlahan hingga mati?](https://id.quora.com/unanswered/Bagaimana-cara-mengatasi-tanaman-terong-layu-daunnya-secara-perlahan-dan-pada-akhirnya-mati) ✅ **#347** (`2027-03-06 08:55 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Terong & Sayur Pot Layu Pelan Lalu Mati? Cek Akarnya Dulu!* (Kategori 9).
 
 ---
 
@@ -317,17 +345,17 @@ done_urls: 67
 
 ---
 
-## 🧭 Klaster 10: Perlu Keputusan (`Off-Niche` / Bahasa / Kuliner — `8`)
+## 🧭 Klaster 10: Keputusan Final (`1` Selesai · `7` Ditutup sebagai `#skip-off-niche`)
 
-> Delapan URL dari tambahan `16:54 WIB` berikut berada di luar fokus utama arsitektur, desain hunian, & perawatan rumah. Tandai `[x]` atau hapus nanti bila Bos memutuskan untuk dilewati (`skip`), kecuali ingin diambil sedikit sisipannya:
-- [ ] [Apa saja sayur-sayuran yang tahan di suhu ruang tanpa kulkas?](https://id.quora.com/Apa-saja-sayur-sayuran-yang-tahan-di-suhu-ruang-tanpa-disimpan-di-kulkas) `#off-niche` *(penyimpanan bahan dapur)*
-- [ ] [Apa saja makanan yang bisa dibuat dari singkong?](https://id.quora.com/Apa-saja-makanan-yang-bisa-dibuat-dari-singkong) `#off-niche` *(kuliner / resep)*
-- [ ] [Bunga jenis apa saja yang bisa dan aman dikonsumsi?](https://id.quora.com/Bunga-jenis-apa-saja-yang-bisa-dan-aman-dikonsumsi) `#off-niche` *(bisa masuk sisipan edible garden atau skip)*
-- [ ] [Apa manfaat menanam tebu di taman rumah?](https://id.quora.com/Apa-manfaat-menanam-tebu-di-taman-rumah) `#off-niche` *(spesifik budidaya tebu)*
-- [ ] [Tanaman jenis apa yang paling menguntungkan untuk bisnis tanaman?](https://id.quora.com/Tanaman-jenis-apa-yang-paling-menguntungkan-untuk-bisnis-tanaman) `#off-niche` *(peluang usaha pembibitan)*
-- [ ] [Apa bedanya tumbuhan dan tanaman?](https://id.quora.com/Apa-bedanya-tumbuhan-dan-tanaman) `#off-niche` *(kosakata umum)*
-- [ ] [Apa perbedaan kata kebun dan taman?](https://id.quora.com/Apa-perbedaan-kata-kebun-dan-taman) `#off-niche` *(kosakata umum)*
-- [ ] [Apa perbedaan Park dan Garden karena keduanya bermakna Taman?](https://id.quora.com/Apa-perbedaan-Park-dan-Garden-karena-keduanya-sama-sama-bermakna-Taman) `#off-niche` *(terjemahan bahasa Inggris)*
+> Satu topik relevan (*bunga aman dikonsumsi*) telah digabung dan terbit di **#344**. Tujuh URL berikut resmi ditutup permanen sebagai `#skip-off-niche` karena di luar fokus arsitektur, desain hunian, & perawatan rumah:
+- [ ] [Apa saja sayur-sayuran yang tahan di suhu ruang tanpa kulkas?](https://id.quora.com/Apa-saja-sayur-sayuran-yang-tahan-di-suhu-ruang-tanpa-disimpan-di-kulkas) `#skip-off-niche` *(penyimpanan bahan dapur)*
+- [ ] [Apa saja makanan yang bisa dibuat dari singkong?](https://id.quora.com/Apa-saja-makanan-yang-bisa-dibuat-dari-singkong) `#skip-off-niche` *(kuliner / resep)*
+- [x] [Bunga jenis apa saja yang bisa dan aman dikonsumsi?](https://id.quora.com/Bunga-jenis-apa-saja-yang-bisa-dan-aman-dikonsumsi) ✅ **#344 (Gabung 2 URL)** (`2027-02-27 08:46 WIB`, *edible garden*)
+- [ ] [Apa manfaat menanam tebu di taman rumah?](https://id.quora.com/Apa-manfaat-menanam-tebu-di-taman-rumah) `#skip-off-niche` *(spesifik budidaya tebu)*
+- [ ] [Tanaman jenis apa yang paling menguntungkan untuk bisnis tanaman?](https://id.quora.com/Tanaman-jenis-apa-yang-paling-menguntungkan-untuk-bisnis-tanaman) `#skip-off-niche` *(peluang usaha pembibitan)*
+- [ ] [Apa bedanya tumbuhan dan tanaman?](https://id.quora.com/Apa-bedanya-tumbuhan-dan-tanaman) `#skip-off-niche` *(kosakata umum)*
+- [ ] [Apa perbedaan kata kebun dan taman?](https://id.quora.com/Apa-perbedaan-kata-kebun-dan-taman) `#skip-off-niche` *(kosakata umum)*
+- [ ] [Apa perbedaan Park dan Garden karena keduanya bermakna Taman?](https://id.quora.com/Apa-perbedaan-Park-dan-Garden-karena-keduanya-sama-sama-bermakna-Taman) `#skip-off-niche` *(terjemahan bahasa Inggris)*
 
 ---
 

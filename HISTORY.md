@@ -2,6 +2,22 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-31 (01:20 WIB) — BACKLOG QUORA TUNTAS 100% ON-NICHE! (`#341–#350` · `90/97` URL UNIK)
+- **Status Selesai:** Dua batch penutup Klaster 7 & sisipan *Edible Garden* (`23` URL Quora Indonesia digabung bersih menjadi `10` artikel: `#341–#350`, terjadwal `2027-02-25` s.d. `2027-03-06` WIB) rampung 100% melewati validasi Gravy, generasi Digen hemat kredit, inspeksi visual **50/50** gambar (`349_inline2` sempat digenerate ulang guna memvisualisasikan *rootbound* jelas + seluruh petani mengikuti `Local Human Casting Policy`), upload R2 `1280x720` AVIF, insert D1 (`status='scheduled'`, `author_id=3`), dan auto-linking (`INTERNAL-LINK-ENGINE-1`):
+  - **Batch `#341–#345` (Klaster 7 Paket A & Hidroponik):**
+    - **#341** (`2027-02-25 10:18 WIB`, Gabung 5 URL): *Sayuran Paling Gampang Ditanam di Pot: Cocok Lahan Sempit!* (`1.049` kata)
+    - **#342** (`2027-02-26 18:24 WIB`): *Tanam Selada di Kota Panas 31°C? Bisa Subur, Ini Rahasianya!* (`1.010` kata, `+6` tautan)
+    - **#344** (`2027-02-27 08:46 WIB`, Gabung 2 URL + *Edible Flower* Klaster 10): *Taman Rumah Bisa Dimakan! 9 Bunga & Tumbuhan Aman Dikonsumsi* (`1.104` kata, `+6` tautan)
+    - **#343** (`2027-02-28 15:52 WIB`, Gabung 2 URL): *Hidroponik vs Organik vs Tanah Biasa: Mana Paling Pas buatmu?* (`1.079` kata)
+    - **#345** (`2027-03-01 10:12 WIB`): *Bunga Hias Ditanam Hidroponik? Cek Syarat Biar Rajin Mekar!* (`1.023` kata, `+6` tautan)
+  - **Batch `#346–#350` (Klaster 7 Paket B & C — Penutup Total Backlog!):**
+    - **#346** (`2027-03-02 09:45 WIB`, Gabung 2 URL): *Tanaman Hias Pemula Anti Mati: Kenali Bedanya yang Suka Terik!* (`1.034` kata, `+6` tautan)
+    - **#348** (`2027-03-03 15:15 WIB`, Gabung 6 URL): *Mulai Berkebun di Halaman Rumah: Starter Pack Praktis Pemula!* (`1.013` kata, `+6` tautan)
+    - **#349** (`2027-03-04 10:32 WIB`, Gabung 2 URL): *Taman Banyak Bekicot & Hama Daun? Usir Alami Tanpa Racun!* (`1.010` kata, `+6` tautan)
+    - **#350** (`2027-03-05 18:20 WIB`): *Daun Tanaman Mendadak Menguning? Cek 5 Penyebab & Obatnya!* (`1.052` kata, `+6` tautan)
+    - **#347** (`2027-03-06 08:55 WIB`): *Terong & Sayur Pot Layu Pelan Lalu Mati? Cek Akarnya Dulu!* (`1.005` kata, `+6` tautan)
+- **Verifikasi Produksi Final:** `50/50` URL R2 AVIF (`#341–#350`) mengembalikan `HTTP 200 image/avif` (`R2_FAIL_COUNT=0`), audit HTML D1 (`has_h2=1, fig_cnt=4, has_defect=0`), total database aktif naik menjadi **`343` artikel** (`78 published`, `265 scheduled`) dan **`1.299` tautan internal `ACTIVE`**. Seluruh backlog **`97` URL** tuntas tanpa sisa topik *on-niche* (`90/97` URL selesai/dilebur menjadi `56` artikel, `7` URL non-hunian Klaster 10 ditutup sebagai `#skip-off-niche`).
+
 ## 2026-12-31 (01:00 WIB) — BATCH ARTIKEL QUORA `#336–#340` (`67/97` URL UNIK · KLASTER 1 & 6 TUNTAS!)
 - **Status Selesai:** 5 artikel riset Quora-First (`10` URL diselesaikan menjadi `5` artikel + deduplikasi `#275`/`#311`: `#336–#340`) berhasil lolos validasi Gravy, generasi Digen (`9` kredit/artikel), inspeksi visual **25/25** gambar, upload R2 `1280x720` AVIF, insert D1 (`status='scheduled'`, `author_id=3`), dan auto-linking (`INTERNAL-LINK-ENGINE-1`):
   - **#336** (`2027-02-20 09:42 WIB`, Cat 6): *Kamar Tidur Kedap Suara Tanpa Bongkar Tembok: 7 Trik Ampuh!* (`cara-membuat-kamar-tidur-kedap-suara-tanpa-bongkar`, `1.040` kata, `+6` tautan — **Klaster 1 Tuntas 100%!**)
