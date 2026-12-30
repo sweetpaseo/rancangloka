@@ -253,7 +253,7 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
 ## 📌 Antrean Riset Quora Indonesia (`QUORA-FIRST` — Disimpan `2026-12-30 15:29 WIB`)
 
 * **Daftar Backlog Lengkap (`97` URL Unik Teraudit D1 — Batch Awal `43` + Tambahan `54`):** [[QUORA_TOPIC_BACKLOG|📋 Quora Topic Backlog (`docs/editorial/QUORA_TOPIC_BACKLOG.md`)]]
-* **Sudah Selesai dari Backlog Ini (`30 / 97` URL → `21` Artikel):**
+* **Sudah Selesai dari Backlog Ini (`35 / 97` URL → `26` Artikel):**
   * `#295` (`2027-01-08 12:15 WIB`): *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!*
   * `#296` (`2027-01-11 14:15 WIB`): *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?*
   * `#297` (`2027-01-12 10:15 WIB`, gabung 3 URL): *Sering Dengar Suara Aneh di Plafon Malam Hari? Cek Sebabnya!*
@@ -275,4 +275,9 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
   * `#313` (`2027-01-28 02:31 WIB`): *Dinding Rumah Cepat Retak? Ini Beda Retak Aman dan Bahaya!*
   * `#314` (`2027-01-29 07:40 WIB`): *Bangun Rumah Ekonomis Tanpa Terlihat Murahan? Ini Triknya!*
   * `#315` (`2027-01-30 14:46 WIB`): *Kenapa Rumah Indonesia Jarang Pakai Kayu Seperti Luar Negeri?*
-* **Total Artikel Produksi Aktif:** `308` artikel (`78 published`, `230 scheduled`, `1.120` tautan internal `ACTIVE`).
+  * `#316` (`2027-01-31 15:10 WIB`): *Manfaat Lampu Taman LED di Teras: Hemat Listrik & Bikin Aman!*
+  * `#317` (`2027-02-02 12:59 WIB`): *Kaca Jendela & Dinding Bergetar Kena Bass? Ini Penyebabnya!*
+  * `#318` (`2027-02-01 20:07 WIB`): *Pasang Genting di Atap Curam Biar Tak Melorot? Ini Caranya!*
+  * `#319` (`2027-02-03 11:06 WIB`): *Membangun Rumah Tumbuh Bertahap Anti Boros: Mulai Dari Mana?*
+  * `#320` (`2027-02-04 14:13 WIB`): *Rumah 1 Lantai vs 2 Lantai: Mana Paling Nyaman Jangka Panjang?*
+* **Total Artikel Produksi Aktif:** `313` artikel (`78 published`, `235 scheduled`, `1.150` tautan internal `ACTIVE`).

@@ -2,6 +2,15 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-30 (23:08 WIB) — BATCH ARTIKEL QUORA `#316–#320` (`35/97` URL UNIK)
+- **Status Selesai:** 5 artikel riset Quora-First (`#316–#320`) berhasil melewati validasi Gravy (`>= 1000` kata, `<= 2` kalimat/paragraf, bebas em-dash/`Anda`/harga nominal), inspeksi visual manual **25/25** gambar Digen (`Local Human Casting Policy` terverifikasi pada pekerja atap `#318` dan figur lansia Indonesia `#320`), upload R2 `1280x720` AVIF + watermark transparan, insert ke `rancangloka_db` (`status='scheduled'`, `author_id=3`), dan penautan internal otomatis (`INTERNAL-LINK-ENGINE-1`):
+  - **#316** (`2027-01-31 15:10 WIB`, Cat 7): *Manfaat Lampu Taman LED di Teras: Hemat Listrik & Bikin Aman!* (`manfaat-lampu-taman-led-di-teras-rumah-tropis`, `1030` kata, `+6` tautan — **Menuntaskan Klaster 8 100%**)
+  - **#318** (`2027-02-01 20:07 WIB`, Cat 8): *Pasang Genting di Atap Curam Biar Tak Melorot? Ini Caranya!* (`teknik-pemasangan-genting-atap-curam-tahan-angin`, `1010` kata, `+6` tautan — **Menuntaskan Klaster 3 100%**)
+  - **#317** (`2027-02-02 12:59 WIB`, Cat 6): *Kaca Jendela & Dinding Bergetar Kena Bass? Ini Penyebabnya!* (`kenapa-dinding-dan-kaca-bergetar-kena-suara-bass`, `1028` kata, `+6` tautan)
+  - **#319** (`2027-02-03 11:06 WIB`, Cat 3): *Membangun Rumah Tumbuh Bertahap Anti Boros: Mulai Dari Mana?* (`konsep-rumah-tumbuh-bertahap-tanpa-bongkar-boros`, `1008` kata, `+6` tautan)
+  - **#320** (`2027-02-04 14:13 WIB`, Cat 3): *Rumah 1 Lantai vs 2 Lantai: Mana Paling Nyaman Jangka Panjang?* (`rumah-1-lantai-vs-2-lantai-mana-lebih-nyaman`, `1046` kata, `+6` tautan)
+- **Verifikasi Produksi:** `25/25` URL R2 AVIF mengembalikan `HTTP 200 image/avif`, audit HTML D1 (`has_h2=1, fig_cnt=4, has_defect=0`), total artikel aktif naik menjadi **`313` artikel** (`78 published`, `235 scheduled`) dan **`1.150` tautan internal `ACTIVE`**.
+
 ## 2026-12-30 (22:28 WIB) — BATCH ARTIKEL QUORA `#313–#315` (`30/97` URL UNIK)
 
 - **Status Database Produksi (`rancangloka_db`):** **`308` artikel aktif** (`78 published`, `230 scheduled`), **`1.120` tautan internal `ACTIVE`** (`PLANE_A_DYNAMIC`).

@@ -7,15 +7,15 @@ tags:
 updated: 2026-12-30
 total_input_urls: 103
 total_unique_urls: 97
-done_urls: 30
+done_urls: 35
 ---
 
 # 📋 Quora Topic Backlog — RancangLoka Editorial Queue
 
 > [!info] Ringkasan Progres & Audit `rancangloka_db`
-> - **Progres Saat Ini:** `30 / 97` URL unik selesai (`#295`–`#315` · **Klaster 5 tuntas 100%, Klaster 3 & Klaster 8 masing-masing sisa 1, Klaster 1 sisa 2**)
+> - **Progres Saat Ini:** `35 / 97` URL unik selesai (`#295`–`#320` · **Klaster 3, 5, & 8 tuntas 100%; Klaster 1 sisa 1 (`/unanswered/`)**)
 > - **Audit Input Batch 1 + Tambahan (`2026-12-30 16:54 WIB`):** `45 + 58 = 103` tautan masukan → `6` duplikat dilebur (`2` di Batch 1, `4` di Batch Tambahan) → **`97` URL unik**
-> - **Sisa Kandidat:** `67` URL belum dieksekusi (`8` di antaranya status `/unanswered/` & `8` ditandai `#off-niche` untuk pertimbangan lewati/skip).
+> - **Sisa Kandidat:** `62` URL belum dieksekusi (`8` di antaranya status `/unanswered/` & `8` ditandai `#off-niche` untuk pertimbangan lewati/skip).
 > - **Kembali ke Indeks:** [[HOME|🏛️ RancangLoka Knowledge Hub]]
 
 ---
@@ -34,7 +34,7 @@ done_urls: 30
 
 ---
 
-## ✅ Sudah Selesai Diproduksi (`30 URL → 21 Artikel`)
+## ✅ Sudah Selesai Diproduksi (`35 URL → 26 Artikel`)
 
 - [x] [Apakah ada cara lain untuk membuat dinding tertutupi tanpa harus diplester?](https://id.quora.com/Apakah-ada-cara-lain-untuk-membuat-dinding-tertutupi-tanpa-harus-diplester) — **#295:** *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!* (`scheduled` `2027-01-08 12:15 WIB`, Kategori 5)
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) — **#296:** *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (`scheduled` `2027-01-11 14:15 WIB`, Kategori 8)
@@ -66,10 +66,15 @@ done_urls: 30
 - [x] [Mengapa dinding bangunan khususnya rumah mudah retak?](https://id.quora.com/Mengapa-dinding-bangunan-khususnya-rumah-mudah-retak) — **#313:** *Dinding Rumah Cepat Retak? Ini Beda Retak Aman dan Bahaya!* (`scheduled` `2027-01-28 02:31 WIB`, Kategori 8)
 - [x] [Apa saja tips untuk membangun rumah yang ekonomis?](https://id.quora.com/Apa-saja-tips-untuk-membangun-rumah-yang-ekononomis) — **#314:** *Bangun Rumah Ekonomis Tanpa Terlihat Murahan? Ini Triknya!* (`scheduled` `2027-01-29 07:40 WIB`, Kategori 3)
 - [x] [Mengapa rumah di Indonesia tidak terbuat dari kayu seperti di luar negeri?](https://id.quora.com/Mengapa-rumah-di-Indonesia-tidak-terbuat-dari-kayu-seperti-di-luar-negeri) — **#315:** *Kenapa Rumah Indonesia Jarang Pakai Kayu Seperti Luar Negeri?* (`scheduled` `2027-01-30 14:46 WIB`, Kategori 5)
+- [x] [Apa manfaat lampu taman LED di teras rumah?](https://id.quora.com/Apa-manfaat-lampu-taman-LED-di-teras-rumah) — **#316:** *Manfaat Lampu Taman LED di Teras: Hemat Listrik & Bikin Aman!* (`scheduled` `2027-01-31 15:10 WIB`, Kategori 7)
+- [x] [Mengapa dinding rumah dan kaca bisa bergetar karena suara bass?](https://id.quora.com/Mengapa-dinding-rumah-dan-kaca-bisa-bergetar-karena-suara-bass) — **#317:** *Kaca Jendela & Dinding Bergetar Kena Bass? Ini Penyebabnya!* (`scheduled` `2027-02-02 12:59 WIB`, Kategori 6)
+- [x] [Bagaimana teknik pemasangan genting pada atap yang memiliki sudut sangat curam?](https://id.quora.com/Bagaimana-teknik-pemasangan-genting-pada-atap-yang-memiliki-sudut-sangat-curam) — **#318:** *Pasang Genting di Atap Curam Biar Tak Melorot? Ini Caranya!* (`scheduled` `2027-02-01 20:07 WIB`, Kategori 8)
+- [x] [Adakah yang membuat rumah dengan konsep rumah tumbuh?](https://id.quora.com/Adakah-disini-yang-membuat-rumah-dengan-konsep-rumah-tumbuh) — **#319:** *Membangun Rumah Tumbuh Bertahap Anti Boros: Mulai Dari Mana?* (`scheduled` `2027-02-03 11:06 WIB`, Kategori 3)
+- [x] [Manakah yang lebih baik: rumah 1 lantai atau 2 lantai?](https://id.quora.com/Manakah-yang-lebih-baik-rumah-1-lantai-atau-2-lantai) — **#320:** *Rumah 1 Lantai vs 2 Lantai: Mana Paling Nyaman Jangka Panjang?* (`scheduled` `2027-02-04 14:13 WIB`, Kategori 3)
 
 ---
 
-## 🔊 Klaster 1: Akustik, Kebisingan & Suara Aneh Malam Hari (`9` · `7` Selesai)
+## 🔊 Klaster 1: Akustik, Kebisingan & Suara Aneh Malam Hari (`9` · `8` Selesai)
 
 ### Paket A — *Myth-Busting* Fisika Bangunan: Suara Aneh Malam Hari ✅ `#297`
 > Gabungan 3 pertanyaan di bawah sudah diproduksi menjadi **#297** (*Sering Dengar Suara Aneh di Plafon Malam Hari? Cek Sebabnya!* — `2027-01-12 10:15 WIB`):
@@ -82,8 +87,8 @@ done_urls: 30
   - *Artikel Terbit/Terjadwal:* *Suara Tetangga Tembus Tembok Hebel Ganda? Ini Cara Redamnya* (Kategori 6).
 - [x] [Bagaimana cara meredam suara dari luar rumah karena suara tetangga sering tembus masuk?](https://id.quora.com/Bagaimana-cara-meredam-suara-dari-luar-rumah-Karena-suara-tetangga-sering-tembus-masuk-ke-dalam-rumah) ✅ **#308 (Gabung 3 URL)**
 - [x] [Berapa ketebalan yang dibutuhkan oleh dinding agar suara dari ruangan tidak terdengar keluar?](https://id.quora.com/Berapa-ketebalan-yang-dibutuhkan-oleh-dinding-agar-suara-dari-ruangan-tidak-terdengar-keluar) ✅ **#308 (Gabung 3 URL)**
-- [ ] [Mengapa dinding rumah dan kaca bisa bergetar karena suara bass?](https://id.quora.com/Mengapa-dinding-rumah-dan-kaca-bisa-bergetar-karena-suara-bass)
-  - *Sudut unik:* Resonansi frekuensi rendah (*bass*), kaca bergetar, dan cara meredam getarannya.
+- [x] [Mengapa dinding rumah dan kaca bisa bergetar karena suara bass?](https://id.quora.com/Mengapa-dinding-rumah-dan-kaca-bisa-bergetar-karena-suara-bass) ✅ **#317** (`2027-02-02 12:59 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Kaca Jendela & Dinding Bergetar Kena Bass? Ini Penyebabnya!* (Kategori 6).
 
 ### Paket C — Peredaman Alat & Kamar Tidur
 - [x] [Bagaimana cara meredam bunyi pompa air yang berisik?](https://id.quora.com/Bagaimana-cara-meredam-bunyi-pompa-air-yang-berisik) ✅ **#298** (`2027-01-13 18:15 WIB`)
@@ -130,7 +135,7 @@ done_urls: 30
 
 ---
 
-## 💧 Klaster 3: Dinding Rembes, Ruangan Berjamur, Retak & Atap Curam (`5` · `4` Selesai)
+## 💧 Klaster 3: Dinding Rembes, Ruangan Berjamur, Retak & Atap Curam (`5` · `5` Selesai ✅ TUNTAS!)
 
 - [x] [Bagaimana solusi dinding yang rembes akibat hujan & kriteria plesteran/acian yang baik?](https://id.quora.com/Bagaimana-solusi-dinding-yang-rembes-akibat-hujan-Apa-kriteria-plesteran-dan-acian-yang-baik-sehingga-dinding-tidak-mengalami-rembesan) ✅ **#300 (Gabung 2 URL)** (`2027-01-15 10:15 WIB`)
   - *Artikel Terbit/Terjadwal:* *Dinding Rembes Hujan Terus? Ini Kriteria Plester & Solusinya!* (Kategori 5).
@@ -139,12 +144,12 @@ done_urls: 30
   - *Artikel Terbit/Terjadwal:* *Kamar Lembap Bikin Dinding & Barang Berjamur? Atasi Sekarang!* (Kategori 6).
 - [x] [Mengapa dinding bangunan khususnya rumah mudah retak?](https://id.quora.com/Mengapa-dinding-bangunan-khususnya-rumah-mudah-retak) ✅ **#313** (`2027-01-28 02:31 WIB`)
   - *Artikel Terbit/Terjadwal:* *Dinding Rumah Cepat Retak? Ini Beda Retak Aman dan Bahaya!* (Kategori 8).
-- [ ] [Bagaimana teknik pemasangan genting pada atap yang memiliki sudut sangat curam?](https://id.quora.com/Bagaimana-teknik-pemasangan-genting-pada-atap-yang-memiliki-sudut-sangat-curam)
-  - *Sudut:* Teknik mengikat/mengait genteng agar tidak merosot saat pasang atap curam & tahan angin.
+- [x] [Bagaimana teknik pemasangan genting pada atap yang memiliki sudut sangat curam?](https://id.quora.com/Bagaimana-teknik-pemasangan-genting-pada-atap-yang-memiliki-sudut-sangat-curam) ✅ **#318** (`2027-02-01 20:07 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Pasang Genting di Atap Curam Biar Tak Melorot? Ini Caranya!* (Kategori 8).
 
 ---
 
-## 🏠 Klaster 4: Konsep Bangunan, Renovasi Bertingkat, Loteng & Ilmu Struktur (`10` · `3` Selesai)
+## 🏠 Klaster 4: Konsep Bangunan, Renovasi Bertingkat, Loteng & Ilmu Struktur (`10` · `5` Selesai)
 
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) ✅ **#296** (`2027-01-11 14:15 WIB`)
   - *Artikel Terbit/Terjadwal:* *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (Kategori 8).
@@ -152,12 +157,12 @@ done_urls: 30
   - *Artikel Terbit/Terjadwal:* *Kenapa Rumah Indonesia Jarang Pakai Loteng Seperti Barat?* (Kategori 3).
 - [x] [Mengapa tidak banyak yang membuat bangunan bertingkat ke bawah tanah (basement)?](https://id.quora.com/Mengapa-tidak-banyak-yang-membuat-bangunan-bertingkat-ke-bawah-tanah-Bukankah-lebih-hemat) ✅ **#307** (`2027-01-22 07:28 WIB`)
   - *Artikel Terbit/Terjadwal:* *Kenapa Rumah Indonesia Jarang Pakai Basement? Ini Sebabnya* (Kategori 3).
-- [ ] [Adakah yang membuat rumah dengan konsep rumah tumbuh?](https://id.quora.com/Adakah-disini-yang-membuat-rumah-dengan-konsep-rumah-tumbuh)
-  - *Sudut:* Pengalaman nyata membangun **rumah tumbuh** bertahap tanpa bongkar-pasang boros.
+- [x] [Adakah yang membuat rumah dengan konsep rumah tumbuh?](https://id.quora.com/Adakah-disini-yang-membuat-rumah-dengan-konsep-rumah-tumbuh) ✅ **#319** (`2027-02-03 11:06 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Membangun Rumah Tumbuh Bertahap Anti Boros: Mulai Dari Mana?* (Kategori 3).
 - [ ] [Apa kelebihan rumah model panggung dibanding rumah biasa?](https://id.quora.com/Apa-kelebihan-rumah-model-panggung-dengan-rumah-biasa)
   - *Sudut:* Kelebihan & kekurangan **rumah panggung** di iklim lembap/rawan banjir modern vs rumah tapak.
-- [ ] [Manakah yang lebih baik: rumah 1 lantai atau 2 lantai?](https://id.quora.com/Manakah-yang-lebih-baik-rumah-1-lantai-atau-2-lantai)
-  - *Sudut:* Dilema nyata biaya, perawatan lansia, keterbatasan lahan, dan panas ruangan.
+- [x] [Manakah yang lebih baik: rumah 1 lantai atau 2 lantai?](https://id.quora.com/Manakah-yang-lebih-baik-rumah-1-lantai-atau-2-lantai) ✅ **#320** (`2027-02-04 14:13 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Rumah 1 Lantai vs 2 Lantai: Mana Paling Nyaman Jangka Panjang?* (Kategori 3).
 - [ ] [Apa yang mengakibatkan konstruksi sebuah bangunan bisa ambruk?](https://id.quora.com/Apa-yang-mengakibatkan-konstruksi-sebuah-bangunan-bisa-ambruk)
   - *Sudut:* Penyebab umum kegagalan struktur bangunan (pengurangan ukuran besi, salah pondasi, cor terlalu cepat dibuka).
 - [ ] [Apa perbedaan struktur konstruksi dan arsitektur di dalam sebuah bangunan?](https://id.quora.com/Apa-perbedaan-struktur-konstruksi-dan-arsitektur-di-dalam-sebuah-bangunan)
@@ -265,13 +270,13 @@ done_urls: 30
 
 ---
 
-## 💡 Klaster 8: Pencahayaan LED Rumah & Lampu Taman (`3` · `2` Selesai)
+## 💡 Klaster 8: Pencahayaan LED Rumah & Lampu Taman (`3` · `3` Selesai ✅ TUNTAS!)
 
 - [x] [Lampu LED cepat mati (6–12 bulan) padahal klaim 10 tahun: penyebab & faktor listrik?](https://id.quora.com/Saya-mengganti-lampu-seluruh-rumah-saya-dengan-lampu-LED-dan-ternyata-hanya-bertahan-6-12-bulan-saja-Padahal-klaim-pabrik-bisa-hingga-10-tahun-Apa-penyebab-umur-LED-sangat-pendek-Apa-karena-kualitas-listrik-di) ✅ **#306 (Gabung 2 URL)** (`2027-01-21 14:19 WIB`) `#prioritas` `#viral` `#affiliate`
   - *Artikel Terbit/Terjadwal:* *Lampu LED Mati Sebelum Setahun? Ini Biang Kerok & Obatnya!* (Kategori 8).
 - [x] [Apakah kekurangan penggunaan lampu LED sebagai penerangan?](https://id.quora.com/Apakah-kekurangan-penggunaan-lampu-LED-sebagai-penerangan) ✅ **#306 (Gabung 2 URL)**
-- [ ] [Apa manfaat lampu taman LED di teras rumah?](https://id.quora.com/Apa-manfaat-lampu-taman-LED-di-teras-rumah) `#affiliate`
-  - *Catatan D1:* Lengkapi `#67` (*lampu taman samping*) dengan fokus keamanan teras, efisiensi daya, dan sensor cahaya.
+- [x] [Apa manfaat lampu taman LED di teras rumah?](https://id.quora.com/Apa-manfaat-lampu-taman-LED-di-teras-rumah) ✅ **#316** (`2027-01-31 15:10 WIB`) `#affiliate`
+  - *Artikel Terbit/Terjadwal:* *Manfaat Lampu Taman LED di Teras: Hemat Listrik & Bikin Aman!* (Kategori 7).
 
 ---
 
