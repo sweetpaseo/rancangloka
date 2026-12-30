@@ -1,19 +1,18 @@
 ---
 import AdminLayout from '../../layouts/AdminLayout.astro';
-import { getDb, getAllArticles } from '../../lib/db';
+import { getDb, getSeoAuditArticles } from '../../lib/db';
 
 const db = await getDb(Astro.locals);
-const articles = await getAllArticles(db, 1000, 0, 'all');
+const articles = await getSeoAuditArticles(db, 1000);
 
 // Compute SEO Audit Metrics for each article
 const auditedArticles = articles.map((article) => {
-  const content = article.content_md || '';
-  const words = content.trim().split(/\s+/).filter(Boolean).length;
+  const words = article.words;
   const desc = article.description || '';
   const title = article.title || '';
   const hasCover = Boolean(article.featured_image);
   const isR2Cover = hasCover && article.featured_image.includes('/media/');
-  const h2Count = (content.match(/^##\s+/gm) || []).length;
+  const h2Count = article.h2Count;
   const focusKeyword = article.focus_keyword || '';
 
   let score = 0;
@@ -213,7 +212,7 @@ const avgScore = totalCount > 0 ? Math.round(auditedArticles.reduce((acc, a) => 
                   <!-- Cover Status -->
                   <td class="px-5 py-4 text-center whitespace-nowrap">
                     {article.isR2Cover ? (
-                      <span class="text-emerald-600 font-semibold" title="R2 WebP Active">✅ R2 WebP</span>
+                      <span class="text-emerald-600 font-semibold" title="R2 Media Active">✅ R2 Media</span>
                     ) : article.hasCover ? (
                       <span class="text-amber-600 font-semibold" title="External URL">⚠️ External</span>
                     ) : (

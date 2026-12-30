@@ -2,6 +2,15 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-30 (18:44 WIB) — PERBAIKAN DASHBOARD ADMIN `/admin` & `/admin/seo-audit` (`55374839`)
+
+- **Akar Masalah:** `getAllArticles()` di `src/lib/db.ts` mengosongkan kolom teks (`'' as content_md`) demi efisiensi row-read D1, sementara `/admin` (`LIMIT 100`) dan `/admin/seo-audit` menghitung panjang kata dari field kosong tersebut sehingga muncul angka macet `100 (+0 pub)` dan `0% siap konten`, ditambah 2 kartu mati (`Newsletter Readers` yang belum ada tabel `subscribers`-nya dan `Pageviews Tersimpan` yang memang tidak dicatat ke D1).
+- **Perbaikan (`src/lib/db.ts`, `src/pages/admin/index.astro`, `src/pages/admin/seo-audit.astro`):**
+  - Menambahkan `getAdminDashboardMetrics(db)` (agregasi SQL ringan mencakup total seluruh artikel, status `published`/`scheduled`/`draft`, kelengkapan cover/meta/key_takeaways/kata >= 800, dan jumlah `article_internal_links` `ACTIVE`).
+  - Memperbaiki `/admin` agar menampilkan **`298` (+`78` pub)**, **`ESTIMASI SEO KONTEN` nyata (`100%`)**, **`ANTREAN TERJADWAL` (`220`)**, **`TAUTAN INTERNAL` (`1.075` links `PLANE_A`)**, serta menyinkronkan panel *Intelligence Auditor* kanan ke data D1 asli.
+  - Menambahkan `getSeoAuditArticles(db)` pada `/admin/seo-audit` agar jumlah kata dan sub-bab (`## `) dihitung langsung secara akurat di SQLite tanpa mengirim body Markdown penuh lewat *wire*.
+- **Verifikasi & Deploy:** `npx astro build`, `test-gravy-pipeline.mjs` (4/4), `test-content-quarantine.js` (19/19), dan `test-article-render-integrity.js` (6/6) lulus; di-deploy ke Cloudflare Workers (`Version ID: 55374839-5401-4941-a3af-933ef4ad68cf`).
+
 ## 2026-12-30 (16:56 WIB) — QUORA BACKLOG OBSIDIAN INTERAKTIF & BATCH `#295–#305` (`16/43` URL UNIK)
 
 - **Status Database Produksi (`rancangloka_db`):** **`298` artikel aktif** (`77 published`, `221 scheduled`), **`1.075` tautan internal `ACTIVE`** (`PLANE_A_DYNAMIC`) + `1 STALE`.

@@ -3053,3 +3053,170 @@ export async function insertHermesArticleAndReceipt(
     receipt: persistedReceipt
   };
 }
+
+export interface AdminDashboardMetrics {
+  totalArticles: number;
+  publishedCount: number;
+  scheduledCount: number;
+  draftCount: number;
+  activeInternalLinks: number;
+  seoReadyCount: number;
+  seoHealthPercent: number;
+  coverReadyPercent: number;
+  metaReadyPercent: number;
+  schemaReadyPercent: number;
+  words800Percent: number;
+}
+
+function pctOf(part: number, total: number): number {
+  return total > 0 ? Math.round((part / total) * 100) : 0;
+}
+
+/** Compute live editorial dashboard aggregates without transferring article body text over the wire. */
+export async function getAdminDashboardMetrics(db: any): Promise<AdminDashboardMetrics> {
+  if (db && typeof db.prepare === 'function') {
+    try {
+      await promoteDueScheduledArticles(db);
+      const row = await db.prepare(`
+        SELECT
+          COUNT(*) AS totalArticles,
+          SUM(CASE WHEN status = 'published' THEN 1 ELSE 0 END) AS publishedCount,
+          SUM(CASE WHEN status = 'scheduled' THEN 1 ELSE 0 END) AS scheduledCount,
+          SUM(CASE WHEN status = 'draft' THEN 1 ELSE 0 END) AS draftCount,
+          SUM(CASE WHEN COALESCE(featured_image, '') != '' THEN 1 ELSE 0 END) AS coverReadyCount,
+          SUM(CASE WHEN LENGTH(COALESCE(description, '')) >= 60 AND COALESCE(focus_keyword, '') != '' THEN 1 ELSE 0 END) AS metaReadyCount,
+          SUM(CASE WHEN COALESCE(key_takeaways, '') != '' THEN 1 ELSE 0 END) AS schemaReadyCount,
+          SUM(CASE WHEN (LENGTH(TRIM(COALESCE(content_md, ''))) - LENGTH(REPLACE(TRIM(COALESCE(content_md, '')), ' ', '')) + 1) >= 800 OR COALESCE(reading_time_minutes, 0) >= 4 THEN 1 ELSE 0 END) AS words800Count,
+          SUM(CASE WHEN COALESCE(featured_image, '') != '' AND LENGTH(COALESCE(description, '')) >= 60 AND ((LENGTH(TRIM(COALESCE(content_md, ''))) - LENGTH(REPLACE(TRIM(COALESCE(content_md, '')), ' ', '')) + 1) >= 800 OR COALESCE(reading_time_minutes, 0) >= 4) THEN 1 ELSE 0 END) AS seoReadyCount
+        FROM articles
+      `).first<Record<string, number>>();
+
+      let activeInternalLinks = 0;
+      try {
+        const linkRow = await db
+          .prepare(`SELECT COUNT(*) AS cnt FROM article_internal_links WHERE status = 'ACTIVE'`)
+          .first<{ cnt: number }>();
+        activeInternalLinks = Number(linkRow?.cnt || 0);
+      } catch {
+        activeInternalLinks = 0;
+      }
+
+      const totalArticles = Number(row?.totalArticles || 0);
+      const seoReadyCount = Number(row?.seoReadyCount || 0);
+      return {
+        totalArticles,
+        publishedCount: Number(row?.publishedCount || 0),
+        scheduledCount: Number(row?.scheduledCount || 0),
+        draftCount: Number(row?.draftCount || 0),
+        activeInternalLinks,
+        seoReadyCount,
+        seoHealthPercent: pctOf(seoReadyCount, totalArticles),
+        coverReadyPercent: pctOf(Number(row?.coverReadyCount || 0), totalArticles),
+        metaReadyPercent: pctOf(Number(row?.metaReadyCount || 0), totalArticles),
+        schemaReadyPercent: pctOf(Number(row?.schemaReadyCount || 0), totalArticles),
+        words800Percent: pctOf(Number(row?.words800Count || 0), totalArticles)
+      };
+    } catch (e) {
+      console.warn('D1 getAdminDashboardMetrics fallback:', e);
+    }
+  }
+
+  const totalArticles = inMemoryArticles.length;
+  const publishedCount = inMemoryArticles.filter((a) => a.status === 'published').length;
+  const scheduledCount = inMemoryArticles.filter((a) => a.status === 'scheduled').length;
+  const draftCount = inMemoryArticles.filter((a) => a.status === 'draft').length;
+  const countWords = (a: Article) => (a.content_md || '').trim().split(/\s+/).filter(Boolean).length;
+  const coverReadyCount = inMemoryArticles.filter((a) => Boolean(a.featured_image)).length;
+  const metaReadyCount = inMemoryArticles.filter((a) => (a.description || '').length >= 60 && Boolean(a.focus_keyword)).length;
+  const schemaReadyCount = inMemoryArticles.filter((a) => Boolean(a.key_takeaways)).length;
+  const words800Count = inMemoryArticles.filter((a) => countWords(a) >= 800 || (a.reading_time_minutes || 0) >= 4).length;
+  const seoReadyCount = inMemoryArticles.filter(
+    (a) => Boolean(a.featured_image) && (a.description || '').length >= 60 && (countWords(a) >= 800 || (a.reading_time_minutes || 0) >= 4)
+  ).length;
+
+  return {
+    totalArticles,
+    publishedCount,
+    scheduledCount,
+    draftCount,
+    activeInternalLinks: 0,
+    seoReadyCount,
+    seoHealthPercent: pctOf(seoReadyCount, totalArticles),
+    coverReadyPercent: pctOf(coverReadyCount, totalArticles),
+    metaReadyPercent: pctOf(metaReadyCount, totalArticles),
+    schemaReadyPercent: pctOf(schemaReadyCount, totalArticles),
+    words800Percent: pctOf(words800Count, totalArticles)
+  };
+}
+
+export interface SeoAuditRow {
+  id: number;
+  slug: string;
+  title: string;
+  description: string;
+  featured_image: string;
+  focus_keyword: string;
+  status: string;
+  category_name: string;
+  words: number;
+  h2Count: number;
+}
+
+/** Fetch lightweight SEO audit summaries with SQL-computed word and H2 counts. */
+export async function getSeoAuditArticles(db: any, limit = 1000): Promise<SeoAuditRow[]> {
+  if (db && typeof db.prepare === 'function') {
+    try {
+      await promoteDueScheduledArticles(db);
+      const { results } = await db.prepare(`
+        SELECT
+          a.id,
+          a.slug,
+          a.title,
+          COALESCE(a.description, '') AS description,
+          COALESCE(a.featured_image, '') AS featured_image,
+          COALESCE(a.focus_keyword, '') AS focus_keyword,
+          a.status,
+          COALESCE(c.name, 'Uncategorized') AS category_name,
+          CASE
+            WHEN TRIM(COALESCE(a.content_md, '')) = '' THEN 0
+            ELSE LENGTH(TRIM(a.content_md)) - LENGTH(REPLACE(TRIM(a.content_md), ' ', '')) + 1
+          END AS words,
+          CAST((LENGTH(COALESCE(a.content_md, '')) - LENGTH(REPLACE(COALESCE(a.content_md, ''), '## ', ''))) / 3 AS INTEGER) AS h2Count
+        FROM articles a
+        LEFT JOIN categories c ON a.category_id = c.id
+        ORDER BY CASE a.status WHEN 'draft' THEN 0 WHEN 'scheduled' THEN 1 WHEN 'published' THEN 2 ELSE 3 END ASC, a.published_at DESC, a.id DESC
+        LIMIT ?
+      `).bind(limit).all();
+
+      if (results) {
+        return (results as any[]).map((r) => ({
+          id: Number(r.id),
+          slug: String(r.slug || ''),
+          title: String(r.title || ''),
+          description: String(r.description || ''),
+          featured_image: String(r.featured_image || ''),
+          focus_keyword: String(r.focus_keyword || ''),
+          status: String(r.status || 'draft'),
+          category_name: String(r.category_name || 'Uncategorized'),
+          words: Number(r.words || 0),
+          h2Count: Number(r.h2Count || 0)
+        }));
+      }
+    } catch (e) {
+      console.warn('D1 getSeoAuditArticles fallback:', e);
+    }
+  }
+
+  return inMemoryArticles.slice(0, limit).map((a) => ({
+    id: a.id,
+    slug: a.slug,
+    title: a.title,
+    description: a.description || '',
+    featured_image: a.featured_image || '',
+    focus_keyword: a.focus_keyword || '',
+    status: a.status,
+    category_name: a.category_name || 'Uncategorized',
+    words: (a.content_md || '').trim().split(/\s+/).filter(Boolean).length,
+    h2Count: ((a.content_md || '').match(/^##\s+/gm) || []).length
+  }));
+}
