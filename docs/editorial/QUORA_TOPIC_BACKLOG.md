@@ -7,15 +7,15 @@ tags:
 updated: 2026-12-30
 total_input_urls: 45
 total_unique_urls: 43
-done_urls: 11
+done_urls: 14
 ---
 
 # 📋 Quora Topic Backlog — RancangLoka Editorial Queue
 
 > [!info] Ringkasan Progres & Audit `rancangloka_db`
-> - **Progres Saat Ini:** `11 / 43` URL unik selesai (`#295`–`#301`)
+> - **Progres Saat Ini:** `14 / 43` URL unik selesai (`#295`–`#303` · **Klaster 5 tuntas 100%!**)
 > - **Pembersihan Input Awal:** `45` tautan masukan → `2` duplikat persis dilebur → **`43` URL unik**
-> - **Sisa Kandidat:** `32` URL belum dieksekusi (`31` siap riset Quora + `1` status `/unanswered/`), dipetakan menjadi **~26–28 artikel** bebas kanibalisasi.
+> - **Sisa Kandidat:** `29` URL belum dieksekusi (`28` siap riset Quora + `1` status `/unanswered/`), dipetakan menjadi **~24–26 artikel** bebas kanibalisasi.
 > - **Kembali ke Indeks:** [[HOME|🏛️ RancangLoka Knowledge Hub]]
 
 ---
@@ -30,7 +30,7 @@ done_urls: 11
 
 ---
 
-## ✅ Sudah Selesai Diproduksi (`11 URL → 7 Artikel`)
+## ✅ Sudah Selesai Diproduksi (`14 URL → 9 Artikel`)
 
 - [x] [Apakah ada cara lain untuk membuat dinding tertutupi tanpa harus diplester?](https://id.quora.com/Apakah-ada-cara-lain-untuk-membuat-dinding-tertutupi-tanpa-harus-diplester) — **#295:** *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!* (`scheduled` `2027-01-08 12:15 WIB`, Kategori 5)
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) — **#296:** *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (`scheduled` `2027-01-11 14:15 WIB`, Kategori 8)
@@ -43,6 +43,9 @@ done_urls: 11
 - [x] [Bagaimana solusi dinding yang rembes akibat hujan & kriteria plesteran/acian yang baik?](https://id.quora.com/Bagaimana-solusi-dinding-yang-rembes-akibat-hujan-Apa-kriteria-plesteran-dan-acian-yang-baik-sehingga-dinding-tidak-mengalami-rembesan) — **#300 (Gabung 2 URL):** *Dinding Rembes Hujan Terus? Ini Kriteria Plester & Solusinya!* (`scheduled` `2027-01-15 10:15 WIB`, Kategori 5)
 - [x] [Bagaimana cara menanggulangi air yang merembes dari dinding rumah?](https://id.quora.com/Bagaimana-cara-menanggulangi-air-yang-merembes-dari-dinding-rumah) — **#300 (Gabung 2 URL)**
 - [x] [Bagaimana cara mengatasi ruangan yang sangat lembab sehingga membuat dinding serta barang berjamur?](https://id.quora.com/Bagaimana-cara-mengatasi-ruangan-yang-sangat-lembab-sehingga-membuat-dinding-serta-barang-barang-di-ruangan-tersebut-berjamur) — **#301:** *Kamar Lembap Bikin Dinding & Barang Berjamur? Atasi Sekarang!* (`scheduled` `2027-01-16 18:15 WIB`, Kategori 6)
+- [x] [Bagaimana cara mengetahui tukang bangunan yang berkualitas?](https://id.quora.com/Bagaimana-cara-mengetahui-tukang-bangunan-yang-berkualitas) — **#302 (Gabung 2 URL):** *Cara Cek Kualitas Tukang Bangunan: Tes Hari Pertama Anti Zonk!* (`scheduled` `2027-01-17 16:30 WIB`, Kategori 3)
+- [x] [Bagaimana tips mencari tukang untuk membangun rumah?](https://id.quora.com/Bagaimana-tips-mencari-tukang-untuk-membangun-rumah) — **#302 (Gabung 2 URL)**
+- [x] [Apa saja kekurangan rumah dengan bata ringan?](https://id.quora.com/Apa-saja-kekurangan-rumah-dengan-bata-ringan) — **#303:** *Jujur Soal Kekurangan Rumah Bata Ringan Hebel: Wajib Tahu!* (`scheduled` `2027-01-18 15:15 WIB`, Kategori 5)
 
 ---
 
@@ -72,11 +75,11 @@ done_urls: 11
 
 ---
 
-## 🧱 Klaster 2: Material Dinding — Bata, Hebel, Batako, Kayu, Gypsum & Beton (`14`)
+## 🧱 Klaster 2: Material Dinding — Bata, Hebel, Batako, Kayu, Gypsum & Beton (`14` · `1` Selesai)
 
 ### Paket A — Bata Ringan (Hebel) vs Bata Merah vs Batako
-- [ ] [Apa saja kekurangan rumah dengan bata ringan?](https://id.quora.com/Apa-saja-kekurangan-rumah-dengan-bata-ringan) `#prioritas`
-  - *Catatan D1:* Kupas jujur keluhan nyata pemilik rumah hebel (susah dipaku beban berat, mudah rembes jika tanpa plester khusus, gema suara); lengkapi `#77` tanpa duplikasi.
+- [x] [Apa saja kekurangan rumah dengan bata ringan?](https://id.quora.com/Apa-saja-kekurangan-rumah-dengan-bata-ringan) ✅ **#303** (`2027-01-18 15:15 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Jujur Soal Kekurangan Rumah Bata Ringan Hebel: Wajib Tahu!* (Kategori 5).
 - [ ] [Mana yang lebih kokoh: bata ringan hebel atau bata merah?](https://id.quora.com/Mana-yang-lebih-kokoh-bata-ringan-hebel-atau-bata-merah)
   - *Catatan:* Gabungkan riset forum ini dengan URL di bawah jika sudutnya sama; jaga agar tidak menabrak `#77`.
 - [ ] [Mana yang lebih bagus untuk membuat dinding rumah: bata merah atau bata ringan?](https://id.quora.com/Mana-yang-lebih-bagus-untuk-membuat-dinding-rumah-bata-merah-atau-bata-ringan)
@@ -147,17 +150,17 @@ done_urls: 11
 
 ---
 
-## 🛠️ Klaster 5: Manajemen Tukang, Pemborong & Anti Tertipu Proyek (`4` · `2` Selesai)
+## 🛠️ Klaster 5: Manajemen Tukang, Pemborong & Anti Tertipu Proyek (`4` · `4` Selesai ✅ TUNTAS!)
 
 ### Paket A — Panduan Anti-Tipu Pemborong & Tukang ✅ `#299`
 > Gabungan 2 URL berikut sudah diproduksi menjadi **#299** (*Renovasi Rumah Aman! Jurus Anti-Tipu Tukang & Pemborong* — `2027-01-14 15:30 WIB`, Kategori 3):
 - [x] [Apakah ada tips agar tidak ditipu tukang bangunan/pemborong saat membangun atau renovasi rumah?](https://id.quora.com/Apakah-ada-tips-yang-bisa-dibagikan-agar-tidak-ditipu-tukang-bangunan-pemborong-saat-membangun-renovasi-rumah)
 - [x] [Apa saja kiat agar tidak tertipu tukang bangunan atau pemborong jasa kontraktor?](https://id.quora.com/Apa-saja-kiat-yang-bisa-dibagikan-agar-tidak-tertipu-tukang-bangunan-atau-pemborong-jasa-kontraktor)
 
-### Paket B — Checklist Cek Kualitas Tukang di Lapangan
-> Gabung 2 URL berikut menjadi 1 *checklist* praktis (tes awal minggu pertama, hasil siku/level, kerapian adukan semen):
-- [ ] [Bagaimana cara mengetahui tukang bangunan yang berkualitas?](https://id.quora.com/Bagaimana-cara-mengetahui-tukang-bangunan-yang-berkualitas)
-- [ ] [Bagaimana tips mencari tukang untuk membangun rumah?](https://id.quora.com/Bagaimana-tips-mencari-tukang-untuk-membangun-rumah)
+### Paket B — Checklist Cek Kualitas Tukang di Lapangan ✅ `#302`
+> Gabungan 2 URL berikut sudah diproduksi menjadi **#302** (*Cara Cek Kualitas Tukang Bangunan: Tes Hari Pertama Anti Zonk!* — `2027-01-17 16:30 WIB`, Kategori 3):
+- [x] [Bagaimana cara mengetahui tukang bangunan yang berkualitas?](https://id.quora.com/Bagaimana-cara-mengetahui-tukang-bangunan-yang-berkualitas)
+- [x] [Bagaimana tips mencari tukang untuk membangun rumah?](https://id.quora.com/Bagaimana-tips-mencari-tukang-untuk-membangun-rumah)
 
 ---
 
