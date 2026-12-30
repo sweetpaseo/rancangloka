@@ -7,15 +7,15 @@ tags:
 updated: 2026-12-30
 total_input_urls: 103
 total_unique_urls: 97
-done_urls: 41
+done_urls: 48
 ---
 
 # 📋 Quora Topic Backlog — RancangLoka Editorial Queue
 
 > [!info] Ringkasan Progres & Audit `rancangloka_db`
-> - **Progres Saat Ini:** `41 / 97` URL unik selesai (`#295`–`#325` · **Klaster 3, 5, 8, & 9 tuntas 100%; Klaster 4 sisa 2 URL (1 artikel peran teknik sipil vs arsitek)**)
+> - **Progres Saat Ini:** `48 / 97` URL unik selesai (`#295`–`#330` · **Klaster 3, 4, 5, 8, & 9 tuntas 100%; Klaster 2 sisa 4 URL**)
 > - **Audit Input Batch 1 + Tambahan (`2026-12-30 16:54 WIB`):** `45 + 58 = 103` tautan masukan → `6` duplikat dilebur (`2` di Batch 1, `4` di Batch Tambahan) → **`97` URL unik**
-> - **Sisa Kandidat:** `56` URL belum dieksekusi (`8` di antaranya status `/unanswered/` & `8` ditandai `#off-niche` untuk pertimbangan lewati/skip).
+> - **Sisa Kandidat:** `49` URL belum dieksekusi (`8` di antaranya status `/unanswered/` & `8` ditandai `#off-niche` untuk pertimbangan lewati/skip).
 > - **Kembali ke Indeks:** [[HOME|🏛️ RancangLoka Knowledge Hub]]
 
 ---
@@ -34,7 +34,7 @@ done_urls: 41
 
 ---
 
-## ✅ Sudah Selesai Diproduksi (`41 URL → 31 Artikel`)
+## ✅ Sudah Selesai Diproduksi (`48 URL → 36 Artikel`)
 
 - [x] [Apakah ada cara lain untuk membuat dinding tertutupi tanpa harus diplester?](https://id.quora.com/Apakah-ada-cara-lain-untuk-membuat-dinding-tertutupi-tanpa-harus-diplester) — **#295:** *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!* (`scheduled` `2027-01-08 12:15 WIB`, Kategori 5)
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) — **#296:** *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (`scheduled` `2027-01-11 14:15 WIB`, Kategori 8)
@@ -77,6 +77,13 @@ done_urls: 41
 - [x] [Apa fungsi dari denah cetak biru (blueprint) sebuah gedung atau bangunan?](https://id.quora.com/Apa-fungsi-dari-denah-cetak-biru-sebuah-gedung-atau-bangunan) — **#322:** *Fungsi Denah Cetak Biru Rumah: Senjata Wajib Saat Renovasi!* (`scheduled` `2027-02-08 09:33 WIB`, Kategori 3)
 - [x] [Mengapa batu bata dalam konstruksi bangunan tidak disusun secara sejajar?](https://id.quora.com/Mengapa-batu-bata-dalam-konstruksi-bangunan-tidak-disusun-secara-sejajar) — **#325 (Gabung 2 URL):** *Kenapa Bata Disusun Selang-Seling & Direndam Air? Cek Sainsnya!* (`scheduled` `2027-02-09 13:25 WIB`, Kategori 5)
 - [x] [Mengapa batu bata disiram air bahkan direndam sebelum dipasang?](https://id.quora.com/Mengapa-batu-bata-disiram-air-bahkan-kadang-direndam-sebelum-dipasang-di-bangunan) — **#325 (Gabung 2 URL)**
+- [x] [Apa perbedaan struktur konstruksi dan arsitektur di dalam sebuah bangunan?](https://id.quora.com/Apa-perbedaan-struktur-konstruksi-dan-arsitektur-di-dalam-sebuah-bangunan) — **#326 (Gabung 2 URL):** *Beda Arsitek vs Teknik Sipil di Proyek Rumah: Kenali Perannya!* (`scheduled` `2027-02-10 13:18 WIB`, Kategori 3)
+- [x] [Apa perbedaan antara teknik sipil dan arsitektur?](https://id.quora.com/Apa-perbedaan-antara-teknik-sipil-dan-arsitektur) — **#326 (Gabung 2 URL)**
+- [x] [Mengapa batu bata merah buatan Indonesia tidak rata seperti bata ekspos di luar negeri?](https://id.quora.com/Mengapa-batu-bata-merah-buatan-Indonesia-tidak-rata-seperti-bata-ekspos-sementara-di-luar-negeri-biasanya-rapi-dan-bagus) — **#328:** *Kenapa Bata Merah Indonesia Kurang Rata? Ini Rahasia Pabriknya!* (`scheduled` `2027-02-11 18:46 WIB`, Kategori 5)
+- [x] [Berapa lama ketahanan dinding gypsum?](https://id.quora.com/Berapa-lama-ketahanan-dinding-gypsum) — **#327:** *Partisi Gypsum Tahan Berapa Lama? Cek Usia Pakai & Risikonya!* (`scheduled` `2027-02-12 20:35 WIB`, Kategori 5)
+- [x] [Apakah triplek dan gypsum bisa dicat dengan cat tembok?](https://id.quora.com/Apakah-triplek-dan-gypsum-bisa-dicat-dengan-cat-tembok) — **#329:** *Triplek & Gypsum Bisa Pakai Cat Tembok? Ini Trik Anti Ngelupas!* (`scheduled` `2027-02-13 08:09 WIB`, Kategori 5)
+- [x] [Apa kelebihan beton dibandingkan bahan bangunan lainnya?](https://id.quora.com/Apa-kelebihan-beton-dibandingkan-bahan-bangunan-lainnya) — **#330 (Gabung 2 URL):** *Rahasia Beton Kuat & Lama Kering 7, 14, 28 Hari: Cek Aturannya!* (`scheduled` `2027-02-14 18:06 WIB`, Kategori 8)
+- [x] [Berapa lama waktu pengeringan adonan beton?](https://id.quora.com/Berapa-lama-waktu-pengeringan-adonan-beton) — **#330 (Gabung 2 URL)**
 
 ---
 
@@ -104,7 +111,7 @@ done_urls: 41
 
 ---
 
-## 🧱 Klaster 2: Material Dinding — Bata, Hebel, Batako, Kayu, Gypsum & Beton (`14` · `5` Selesai)
+## 🧱 Klaster 2: Material Dinding — Bata, Hebel, Batako, Kayu, Gypsum & Beton (`14` · `10` Selesai)
 
 ### Paket A — Bata Ringan (Hebel) vs Bata Merah vs Batako
 - [x] [Apa saja kekurangan rumah dengan bata ringan?](https://id.quora.com/Apa-saja-kekurangan-rumah-dengan-bata-ringan) ✅ **#303** (`2027-01-18 15:15 WIB`)
@@ -120,23 +127,22 @@ done_urls: 41
 ### Paket B — Teknik Tukang Pasang Bata & Material Alternatif
 - [x] [Mengapa batu bata dalam konstruksi bangunan tidak disusun secara sejajar?](https://id.quora.com/Mengapa-batu-bata-dalam-konstruksi-bangunan-tidak-disusun-secara-sejajar) ✅ **#325 (Gabung 2 URL)** (`2027-02-09 13:25 WIB`)
   - *Artikel Terbit/Terjadwal:* *Kenapa Bata Disusun Selang-Seling & Direndam Air? Cek Sainsnya!* (Kategori 5).
-- [ ] [Mengapa batu bata merah buatan Indonesia tidak rata seperti bata ekspos di luar negeri?](https://id.quora.com/Mengapa-batu-bata-merah-buatan-Indonesia-tidak-rata-seperti-bata-ekspos-sementara-di-luar-negeri-biasanya-rapi-dan-bagus)
-  - *Sudut:* Fakta pembakaran & cetakan tradisional Indonesia vs *extruded brick* pabrik luar negeri.
+- [x] [Mengapa batu bata merah buatan Indonesia tidak rata seperti bata ekspos di luar negeri?](https://id.quora.com/Mengapa-batu-bata-merah-buatan-Indonesia-tidak-rata-seperti-bata-ekspos-sementara-di-luar-negeri-biasanya-rapi-dan-bagus) ✅ **#328** (`2027-02-11 18:46 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Kenapa Bata Merah Indonesia Kurang Rata? Ini Rahasia Pabriknya!* (Kategori 5).
 - [x] [Mengapa batu bata disiram air bahkan direndam sebelum dipasang?](https://id.quora.com/Mengapa-batu-bata-disiram-air-bahkan-kadang-direndam-sebelum-dipasang-di-bangunan) ✅ **#325 (Gabung 2 URL)**
 - [x] [Mengapa rumah di Indonesia tidak terbuat dari kayu seperti di luar negeri?](https://id.quora.com/Mengapa-rumah-di-Indonesia-tidak-terbuat-dari-kayu-seperti-di-luar-negeri) ✅ **#315** (`2027-01-30 14:46 WIB`)
   - *Artikel Terbit/Terjadwal:* *Kenapa Rumah Indonesia Jarang Pakai Kayu Seperti Luar Negeri?* (Kategori 5).
 - [ ] [Apa bahan pengganti batu bata untuk dinding rumah di negara lain?](https://id.quora.com/Apa-bahan-pengganti-batu-bata-untuk-dinding-rumah-di-negara-lain)
   - *Sudut:* Mengenal alternatif dinding modern (*wood frame*, *drywall*, *precast*, *ICF*) dan kecocokannya di Indonesia.
 
-### Paket C — Gypsum, Triplek & Beton
-- [ ] [Berapa lama ketahanan dinding gypsum?](https://id.quora.com/Berapa-lama-ketahanan-dinding-gypsum)
-  - *Sudut:* Umur pakai, ketahanan benturan/air, dan perbaikan mudah dinding *gypsum* *(tautkan ke `#21`)*.
-- [ ] [Apakah triplek dan gypsum bisa dicat dengan cat tembok?](https://id.quora.com/Apakah-triplek-dan-gypsum-bisa-dicat-dengan-cat-tembok)
-  - *Sudut:* Panduan *primer / alkali sealer* & kompon supaya cat tembok menempel mulus tanpa mengelupas.
-- [ ] [Apa kelebihan beton dibandingkan bahan bangunan lainnya?](https://id.quora.com/Apa-kelebihan-beton-dibandingkan-bahan-bangunan-lainnya)
-  - *Sudut:* Kelebihan struktur beton di iklim tropis beserta catatan kekurangannya.
-- [ ] [Berapa lama waktu pengeringan adonan beton?](https://id.quora.com/Berapa-lama-waktu-pengeringan-adonan-beton)
-  - *Sudut:* Panduan **7 / 14 / 28 hari** pengeringan & *curing* beton sebelum aman buka bekisting atau dibebani.
+### Paket C — Gypsum, Triplek & Beton ✅ Tuntas!
+- [x] [Berapa lama ketahanan dinding gypsum?](https://id.quora.com/Berapa-lama-ketahanan-dinding-gypsum) ✅ **#327** (`2027-02-12 20:35 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Partisi Gypsum Tahan Berapa Lama? Cek Usia Pakai & Risikonya!* (Kategori 5).
+- [x] [Apakah triplek dan gypsum bisa dicat dengan cat tembok?](https://id.quora.com/Apakah-triplek-dan-gypsum-bisa-dicat-dengan-cat-tembok) ✅ **#329** (`2027-02-13 08:09 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Triplek & Gypsum Bisa Pakai Cat Tembok? Ini Trik Anti Ngelupas!* (Kategori 5).
+- [x] [Apa kelebihan beton dibandingkan bahan bangunan lainnya?](https://id.quora.com/Apa-kelebihan-beton-dibandingkan-bahan-bangunan-lainnya) ✅ **#330 (Gabung 2 URL)** (`2027-02-14 18:06 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Rahasia Beton Kuat & Lama Kering 7, 14, 28 Hari: Cek Aturannya!* (Kategori 8).
+- [x] [Berapa lama waktu pengeringan adonan beton?](https://id.quora.com/Berapa-lama-waktu-pengeringan-adonan-beton) ✅ **#330 (Gabung 2 URL)**
 
 ---
 
@@ -154,7 +160,7 @@ done_urls: 41
 
 ---
 
-## 🏠 Klaster 4: Konsep Bangunan, Renovasi Bertingkat, Loteng & Ilmu Struktur (`10` · `8` Selesai)
+## 🏠 Klaster 4: Konsep Bangunan, Renovasi Bertingkat, Loteng & Ilmu Struktur (`10` · `10` Selesai ✅ TUNTAS!)
 
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) ✅ **#296** (`2027-01-11 14:15 WIB`)
   - *Artikel Terbit/Terjadwal:* *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (Kategori 8).
@@ -170,9 +176,9 @@ done_urls: 41
   - *Artikel Terbit/Terjadwal:* *Rumah 1 Lantai vs 2 Lantai: Mana Paling Nyaman Jangka Panjang?* (Kategori 3).
 - [x] [Apa yang mengakibatkan konstruksi sebuah bangunan bisa ambruk?](https://id.quora.com/Apa-yang-mengakibatkan-konstruksi-sebuah-bangunan-bisa-ambruk) ✅ **#321** (`2027-02-07 16:38 WIB`)
   - *Artikel Terbit/Terjadwal:* *Kenapa Bangunan Rumah Bisa Ambruk? Ini 6 Biang Kerok Teknisnya!* (Kategori 8).
-- [ ] [Apa perbedaan struktur konstruksi dan arsitektur di dalam sebuah bangunan?](https://id.quora.com/Apa-perbedaan-struktur-konstruksi-dan-arsitektur-di-dalam-sebuah-bangunan)
-  - *Gabung dengan URL di bawah ini:* Edukasi pemula mengenal peran arsitek, teknik sipil, struktur, dan arsitektur sebelum bangun rumah.
-- [ ] [Apa perbedaan antara teknik sipil dan arsitektur?](https://id.quora.com/Apa-perbedaan-antara-teknik-sipil-dan-arsitektur) *(Pasangan penggabungan edukasi peran tim proyek)*
+- [x] [Apa perbedaan struktur konstruksi dan arsitektur di dalam sebuah bangunan?](https://id.quora.com/Apa-perbedaan-struktur-konstruksi-dan-arsitektur-di-dalam-sebuah-bangunan) ✅ **#326 (Gabung 2 URL)** (`2027-02-10 13:18 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Beda Arsitek vs Teknik Sipil di Proyek Rumah: Kenali Perannya!* (Kategori 3).
+- [x] [Apa perbedaan antara teknik sipil dan arsitektur?](https://id.quora.com/Apa-perbedaan-antara-teknik-sipil-dan-arsitektur) ✅ **#326 (Gabung 2 URL)**
 - [x] [Apa fungsi dari denah cetak biru (blueprint) sebuah gedung atau bangunan?](https://id.quora.com/Apa-fungsi-dari-denah-cetak-biru-sebuah-gedung-atau-bangunan) ✅ **#322** (`2027-02-08 09:33 WIB`)
   - *Artikel Terbit/Terjadwal:* *Fungsi Denah Cetak Biru Rumah: Senjata Wajib Saat Renovasi!* (Kategori 3).
 

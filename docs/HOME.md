@@ -253,7 +253,7 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
 ## 📌 Antrean Riset Quora Indonesia (`QUORA-FIRST` — Disimpan `2026-12-30 15:29 WIB`)
 
 * **Daftar Backlog Lengkap (`97` URL Unik Teraudit D1 — Batch Awal `43` + Tambahan `54`):** [[QUORA_TOPIC_BACKLOG|📋 Quora Topic Backlog (`docs/editorial/QUORA_TOPIC_BACKLOG.md`)]]
-* **Sudah Selesai dari Backlog Ini (`41 / 97` URL → `31` Artikel):**
+* **Sudah Selesai dari Backlog Ini (`48 / 97` URL → `36` Artikel):**
   * `#295` (`2027-01-08 12:15 WIB`): *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!*
   * `#296` (`2027-01-11 14:15 WIB`): *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?*
   * `#297` (`2027-01-12 10:15 WIB`, gabung 3 URL): *Sering Dengar Suara Aneh di Plafon Malam Hari? Cek Sebabnya!*
@@ -285,4 +285,9 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
   * `#321` (`2027-02-07 16:38 WIB`): *Kenapa Bangunan Rumah Bisa Ambruk? Ini 6 Biang Kerok Teknisnya!*
   * `#322` (`2027-02-08 09:33 WIB`): *Fungsi Denah Cetak Biru Rumah: Senjata Wajib Saat Renovasi!*
   * `#325` (`2027-02-09 13:25 WIB`, Gabung 2 URL): *Kenapa Bata Disusun Selang-Seling & Direndam Air? Cek Sainsnya!*
-* **Total Artikel Produksi Aktif:** `318` artikel (`78 published`, `240 scheduled`, `1.173` tautan internal `ACTIVE`).
+  * `#326` (`2027-02-10 13:18 WIB`, Gabung 2 URL): *Beda Arsitek vs Teknik Sipil di Proyek Rumah: Kenali Perannya!*
+  * `#328` (`2027-02-11 18:46 WIB`): *Kenapa Bata Merah Indonesia Kurang Rata? Ini Rahasia Pabriknya!*
+  * `#327` (`2027-02-12 20:35 WIB`): *Partisi Gypsum Tahan Berapa Lama? Cek Usia Pakai & Risikonya!*
+  * `#329` (`2027-02-13 08:09 WIB`): *Triplek & Gypsum Bisa Pakai Cat Tembok? Ini Trik Anti Ngelupas!*
+  * `#330` (`2027-02-14 18:06 WIB`, Gabung 2 URL): *Rahasia Beton Kuat & Lama Kering 7, 14, 28 Hari: Cek Aturannya!*
+* **Total Artikel Produksi Aktif:** `323` artikel (`78 published`, `245 scheduled`, `1.197` tautan internal `ACTIVE`).
