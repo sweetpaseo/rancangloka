@@ -2,6 +2,19 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-30 (12:40 WIB) — UPGRADE GRAVY PIPELINE, QUORA/MARKETPLACE DISCOVERY & OTOMASI `INTERNAL-LINK-ENGINE-1` (`bdab71b8`)
+
+- **Deployment Produksi:** `npx astro build && npx wrangler deploy` sukses ke Cloudflare Workers (`https://rancangloka.chandrajoyko.workers.dev`, Version ID: `bdab71b8-0a28-406f-9673-0635f22a4bb7`).
+- **Ekstensi `INTERNAL-LINK-ENGINE-1` (`src/lib/internal-link/service.ts` & `types.ts`):**
+  - Memperkaya `ARCHITECTURAL_TAXONOMY` & `ARCHITECTURAL_SUBSYSTEMS` dengan kosakata hunian, utilitas air/sanitasi (`toren`, `sumur`, `pompa air`, `filter air`, `septic tank`, `drainase`), kelistrikan/smart home, lanskap, dan iklim (`kekeringan`, `keramik terangkat`, `lumut`).
+  - Menambahkan `autoLinkArticlePlaneA()` yang mengeksekusi `discoverBidirectionalCandidates()` secara deterministik (threshold `>= 0.78`, `maxForward=3`, `maxBacklinks=3`), mempertahankan `NO_MECHANICAL_INTERNAL_LINK_QUOTA`, menolak slug karantina (`#6` + 20 prototipe), mencegah duplikasi, serta menghormati baris berstatus `REJECTED`.
+- **Otomasi Upload & Backfill D1 (`scripts/auto-link-articles.mjs`, `scripts/publish-gravy-local.mjs`, `scripts/gravy-post-template.mjs`):**
+  - Memperbaiki `mdToHtml()` dan `validateArticle()` pada `scripts/gravy-post-template.mjs` agar mendukung konversi tautan Markdown `[anchor](/slug)`, daftar, tabel, penegakan anti-karantina, larangan `"Anda"`, larangan `## Penutup:`, serta output `1280x720` AVIF watermark transparan `rancangloka.com`.
+  - Menerbitkan `scripts/publish-gravy-local.mjs` (runner *end-to-end* R2 + D1 + auto-link otomatis) dan `scripts/auto-link-articles.mjs`.
+  - Menjalankan *backfill* pada `rancangloka_db`: menyuntikkan **`956` baris `PLANE_A_DYNAMIC` `ACTIVE`** (total `964 ACTIVE`, `168` pasangan publikasi langsung aktif) dan menyaring `51.310` kandidat lemah serta `278` referensi karantina.
+- **Aturan Baru Gravy Pipeline (`AGENTS.md` §3.9 & `docs/GRAVY_POST_PIPELINE_CODEX_OPENCODE.md`):** Pra-riset anti-kanibalisasi D1, prioritas GSC Content Gap (`11–20`), *topic cluster* kategori tipis (`#6`, `#5`, `#8`), buffer musiman 2–3 minggu, dan riset pertanyaan nyata dari **Quora Indonesia**, **PAA**, serta **komentar/ulasan Shopee & Tokopedia** (siap afiliasi tanpa melanggar *Monetary Silence*).
+- **Verifikasi:** `node scripts/test-gravy-pipeline.mjs` (4/4 PASS), `test-content-quarantine.js` (19/19 PASS), `test-article-render-integrity.js` (6/6 PASS), `test-article-persistence.js` (7/7 PASS).
+
 ## 2026-12-30 (12:18 WIB) — INTEGRASI DIGEN AI HYBRID, ARTIKEL #275 & SERI EL NIÑO 2027 (`#276–#285`)
 
 - **Status Database Produksi (`rancangloka_db`):** Total **278 artikel aktif** (`75` `published` ID 4–81; `203` `scheduled` ID 82–285).

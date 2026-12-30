@@ -105,3 +105,30 @@ export interface InternalLinkActionableState {
   link_id?: number;
   severity: 'info' | 'warning' | 'action_required';
 }
+
+export interface AutoLinkPlaneAOptions {
+  minConfidence?: number;
+  maxForward?: number;
+  maxBacklinks?: number;
+  includeScheduled?: boolean;
+  dryRun?: boolean;
+  reviewer?: string;
+}
+
+export interface AutoLinkPlaneAResult {
+  article_id: number;
+  inserted: number;
+  skipped_existing: number;
+  quarantined_skipped: number;
+  below_threshold: number;
+  planned: Array<{
+    direction: 'FORWARD' | 'BACKLINK';
+    source_article_id: number;
+    target_article_id: number;
+    relationship_type: RelationshipType;
+    reader_reason: string;
+    confidence_score: number;
+    inserted: boolean;
+    id?: number;
+  }>;
+}

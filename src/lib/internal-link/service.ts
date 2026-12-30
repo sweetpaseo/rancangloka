@@ -26,7 +26,9 @@ import {
   type ResolvedPlaneALink,
   type OrphanDiagnosticResult,
   type DiscoveryCandidate,
-  type InternalLinkActionableState
+  type InternalLinkActionableState,
+  type AutoLinkPlaneAOptions,
+  type AutoLinkPlaneAResult
 } from './types.ts';
 import { isQuarantined } from '../quarantine.ts';
 
@@ -753,19 +755,28 @@ export const ARCHITECTURAL_TAXONOMY = {
   problems: [
     'bocor', 'rembes', 'pengap', 'lembab', 'lembap', 'bising', 'kebisingan',
     'panas', 'silau', 'retak', 'kondensasi', 'embun', 'jamur', 'tampias', 'tempias',
-    'hawa panas', 'kurang angin', 'suhu tinggi', 'kelembapan'
+    'hawa panas', 'kurang angin', 'suhu tinggi', 'kelembapan',
+    'kekeringan', 'kering', 'sumur kering', 'air keruh', 'bau got', 'mampet',
+    'tersumbat', 'korsleting', 'keramik terangkat', 'popping', 'mengelupas',
+    'lumut', 'lapuk', 'rayap', 'karat', 'berkarat', 'bau apek', 'debu', 'tergenang'
   ],
   systems: [
     'atap', 'plafon', 'talang', 'ventilasi', 'fasad', 'dinding', 'kusen',
     'jendela', 'pintu', 'dak beton', 'dak', 'kanopi', 'skylight', 'peneduh',
     'shading', 'louver', 'secondary skin', 'overhang', 'exhaust', 'dapur',
-    'kamar mandi', 'bovenly', 'roster', 'insulasi atap'
+    'kamar mandi', 'bovenly', 'roster', 'insulasi atap',
+    'toren', 'tangki air', 'sumur', 'pompa air', 'filter air', 'septic tank',
+    'drainase', 'biopori', 'listrik', 'mcb', 'panel surya', 'water heater',
+    'smart lock', 'smart home', 'pagar', 'carport', 'garasi', 'taman',
+    'teras', 'fondasi', 'pondasi', 'pipa'
   ],
   materials: [
-    'kaca', 'aluminium', 'upvc', 'kayu', 'beton', 'bata ringan', 'bata merah',
+    'kaca', 'aluminium', 'alumunium', 'upvc', 'kayu', 'beton', 'bata ringan', 'bata merah',
     'waterproofing', 'membran', 'sealant', 'insulasi', 'rockwool', 'glasswool',
     'genteng', 'galvalum', 'spandek', 'keramik', 'granit', 'baja ringan',
-    'double glazed', 'laminated'
+    'double glazed', 'laminated',
+    'cat eksterior', 'cat waterproofing', 'plafon pvc', 'gypsum', 'epoxy',
+    'teraso', 'ulin', 'wpc', 'conwood', 'tempered', 'mulsa', 'tanaman', 'pohon'
   ]
 };
 
@@ -773,19 +784,35 @@ export const ARCHITECTURAL_SUBSYSTEMS: Record<string, string[]> = {
   envelope: [
     'fasad', 'dinding', 'kusen', 'jendela', 'pintu', 'peneduh',
     'shading', 'louver', 'secondary skin', 'overhang', 'kanopi',
-    'kaca', 'aluminium', 'upvc', 'kayu', 'secondary facade', 'facade'
+    'kaca', 'aluminium', 'alumunium', 'upvc', 'kayu', 'secondary facade', 'facade',
+    'cat eksterior', 'wpc', 'conwood', 'pagar', 'teras'
   ],
   roofing: [
-    'atap', 'dak beton', 'dak', 'plafon', 'talang', 'waterproofing',
-    'membran', 'genteng', 'galvalum', 'spandek', 'insulasi atap'
+    'atap', 'dak beton', 'dak', 'plafon', 'plafon pvc', 'gypsum', 'talang', 'waterproofing',
+    'membran', 'genteng', 'galvalum', 'spandek', 'insulasi atap', 'baja ringan'
   ],
   air_and_moisture: [
     'ventilasi', 'exhaust', 'roster', 'bovenly', 'sirkulasi',
-    'pengap', 'lembab', 'lembap', 'kelembapan', 'kondensasi', 'embun', 'jamur'
+    'pengap', 'lembab', 'lembap', 'kelembapan', 'kondensasi', 'embun', 'jamur',
+    'bau apek', 'lumut'
   ],
   thermal_acoustics: [
     'panas', 'suhu tinggi', 'suhu', 'bising', 'kebisingan', 'silau',
-    'insulasi', 'rockwool', 'glasswool', 'thermal bridge', 'double glazed', 'laminated', 'kedap suara'
+    'insulasi', 'rockwool', 'glasswool', 'thermal bridge', 'double glazed', 'laminated', 'kedap suara',
+    'hawa panas', 'kekeringan', 'keramik terangkat', 'popping'
+  ],
+  water_and_sanitation: [
+    'toren', 'tangki air', 'sumur', 'sumur kering', 'pompa air', 'filter air',
+    'air keruh', 'septic tank', 'drainase', 'biopori', 'talang', 'pipa', 'mampet',
+    'tersumbat', 'bau got', 'kamar mandi', 'tergenang'
+  ],
+  electrical_and_smart: [
+    'listrik', 'korsleting', 'mcb', 'panel surya', 'smart lock', 'smart home',
+    'water heater', 'exhaust'
+  ],
+  site_and_landscape: [
+    'taman', 'tanaman', 'pohon', 'mulsa', 'kekeringan', 'pondasi', 'fondasi',
+    'pagar', 'carport', 'garasi', 'teras', 'keramik', 'granit', 'epoxy', 'teraso'
   ]
 };
 
@@ -1100,4 +1127,189 @@ export async function deriveInternalLinkActionableStates(
   }
 
   return actionableStates;
+}
+
+/**
+ * Deterministically discovers and activates high-confidence bidirectional
+ * PLANE_A_DYNAMIC semantic links for a newly uploaded or backfilled article.
+ * Preserves NO_MECHANICAL_INTERNAL_LINK_QUOTA (never pads with low-confidence matches),
+ * respects quarantine exclusions, and deduplicates against existing rows.
+ */
+export async function autoLinkArticlePlaneA(
+  db: any,
+  article: {
+    id: number;
+    slug?: string;
+    title: string;
+    focus_keyword?: string;
+    category_id?: number;
+    description?: string;
+    pillar_role?: string;
+    status?: string;
+  },
+  options: AutoLinkPlaneAOptions = {}
+): Promise<AutoLinkPlaneAResult> {
+  const minConfidence = options.minConfidence ?? 0.78;
+  const maxForward = options.maxForward ?? 3;
+  const maxBacklinks = options.maxBacklinks ?? 3;
+  const includeScheduled = options.includeScheduled !== false;
+  const dryRun = options.dryRun === true;
+  const reviewer = options.reviewer || 'INTERNAL-LINK-AUTO';
+
+  if (!article?.id || (article.slug && isQuarantined(article.slug))) {
+    return {
+      article_id: article?.id || 0,
+      inserted: 0,
+      skipped_existing: 0,
+      quarantined_skipped: article?.slug && isQuarantined(article.slug) ? 1 : 0,
+      below_threshold: 0,
+      planned: []
+    };
+  }
+
+  const statusFilter = includeScheduled ? `status IN ('published', 'scheduled')` : `status = 'published'`;
+  const poolRes = await db.prepare(`
+    SELECT id, title, slug, focus_keyword, category_id, description, pillar_role, status, published_at
+    FROM articles
+    WHERE id != ? AND ${statusFilter}
+  `).bind(article.id).all();
+  const rawPool = poolRes.results || poolRes || [];
+
+  let quarantinedSkipped = 0;
+  const cleanPool: any[] = [];
+  const poolById = new Map<number, any>();
+  for (const row of rawPool) {
+    if (row.slug && isQuarantined(row.slug)) {
+      quarantinedSkipped++;
+      continue;
+    }
+    cleanPool.push(row);
+    poolById.set(row.id, row);
+  }
+  poolById.set(article.id, article);
+
+  const existingRes = await db.prepare(`
+    SELECT source_article_id, target_article_id, status
+    FROM article_internal_links
+    WHERE placement_plane = 'PLANE_A_DYNAMIC'
+      AND (source_article_id = ? OR target_article_id = ?)
+  `).bind(article.id, article.id).all();
+  const existingRows = existingRes.results || existingRes || [];
+
+  const existingPairs = new Set<string>();
+  let existingActiveForward = 0;
+  let existingActiveBacklink = 0;
+  for (const row of existingRows) {
+    existingPairs.add(`${row.source_article_id}:${row.target_article_id}`);
+    if (row.status === 'ACTIVE') {
+      if (row.source_article_id === article.id) existingActiveForward++;
+      if (row.target_article_id === article.id) existingActiveBacklink++;
+    }
+  }
+
+  const candidates = await discoverBidirectionalCandidates(db, article, cleanPool);
+  let belowThreshold = 0;
+  let skippedExisting = 0;
+
+  const eligibleForward: DiscoveryCandidate[] = [];
+  const eligibleBacklink: DiscoveryCandidate[] = [];
+
+  for (const cand of candidates) {
+    if (cand.confidence_score < minConfidence) {
+      belowThreshold++;
+      continue;
+    }
+    const pairKey = `${cand.source_article_id}:${cand.target_article_id}`;
+    if (existingPairs.has(pairKey)) {
+      skippedExisting++;
+      continue;
+    }
+    if (cand.direction === 'FORWARD') {
+      eligibleForward.push(cand);
+    } else {
+      eligibleBacklink.push(cand);
+    }
+  }
+
+  const rankCandidate = (a: DiscoveryCandidate, b: DiscoveryCandidate) => {
+    if (b.confidence_score !== a.confidence_score) {
+      return b.confidence_score - a.confidence_score;
+    }
+    const aPeerId = a.direction === 'FORWARD' ? a.target_article_id : a.source_article_id;
+    const bPeerId = b.direction === 'FORWARD' ? b.target_article_id : b.source_article_id;
+    const aPub = poolById.get(aPeerId)?.status === 'published' ? 1 : 0;
+    const bPub = poolById.get(bPeerId)?.status === 'published' ? 1 : 0;
+    if (bPub !== aPub) return bPub - aPub;
+    return bPeerId - aPeerId;
+  };
+
+  eligibleForward.sort(rankCandidate);
+  eligibleBacklink.sort(rankCandidate);
+
+  const forwardBudget = Math.max(0, maxForward - existingActiveForward);
+  const backlinkBudget = Math.max(0, maxBacklinks - existingActiveBacklink);
+  const chosen = [
+    ...eligibleForward.slice(0, forwardBudget),
+    ...eligibleBacklink.slice(0, backlinkBudget)
+  ];
+
+  const planned: AutoLinkPlaneAResult['planned'] = [];
+  let inserted = 0;
+
+  for (const cand of chosen) {
+    if (dryRun) {
+      planned.push({
+        direction: cand.direction,
+        source_article_id: cand.source_article_id,
+        target_article_id: cand.target_article_id,
+        relationship_type: cand.relationship_type,
+        reader_reason: cand.reader_reason,
+        confidence_score: cand.confidence_score,
+        inserted: false
+      });
+      continue;
+    }
+
+    const sourceArt = poolById.get(cand.source_article_id);
+    const targetArt = poolById.get(cand.target_article_id);
+    const res = await createLinkCandidate(
+      db,
+      {
+        source_article_id: cand.source_article_id,
+        target_article_id: cand.target_article_id,
+        relationship_type: cand.relationship_type,
+        reader_reason: cand.reader_reason,
+        placement_plane: 'PLANE_A_DYNAMIC',
+        confidence_score: cand.confidence_score,
+        status: 'ACTIVE',
+        reviewed_by: reviewer
+      },
+      sourceArt,
+      targetArt
+    );
+
+    if (res.success) {
+      inserted++;
+      existingPairs.add(`${cand.source_article_id}:${cand.target_article_id}`);
+      planned.push({
+        direction: cand.direction,
+        source_article_id: cand.source_article_id,
+        target_article_id: cand.target_article_id,
+        relationship_type: cand.relationship_type,
+        reader_reason: cand.reader_reason,
+        confidence_score: cand.confidence_score,
+        inserted: true,
+        id: res.id
+      });
+    }
+  }
+
+  return {
+    article_id: article.id,
+    inserted,
+    skipped_existing: skippedExisting,
+    quarantined_skipped: quarantinedSkipped,
+    below_threshold: belowThreshold,
+    planned
+  };
 }

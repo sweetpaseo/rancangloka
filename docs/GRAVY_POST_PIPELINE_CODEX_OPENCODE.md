@@ -41,6 +41,9 @@ Sebelum Codex atau OpenCode menjalankan pipeline apa pun di workspace `d:\antigr
    - **Evidence-First & Monetary Silence:** Dilarang mengarang angka statistik/uji lab atau menyebut estimasi harga/biaya tanpa sumber empiris.
    - **Standar Media (5 Gambar):** **1 Cover + 4 Inline** beresolusi **1280x720** format **`.avif`**, watermark teks putih transparan dengan bayangan halus **`rancangloka.com`** di pojok kanan bawah (tanpa kotak solid), seluruh URL memakai path relatif **`/media/articles/<slug>/<nama>.avif`**.
    - **Local Human Casting Policy:** Jika gambar menampilkan manusia (penghuni, keluarga, tukang, arsitek), wajib berpenampilan **orang Indonesia / Asia Tenggara / Asia** dalam busana dan konteks rumah Indonesia yang wajar.
+   - **Riset Topik, Quora, Ulasan Marketplace & Affiliate-Ready:** Utamakan masalah rumah tropis Indonesia dan komparasi spesifikasi `[A] vs [B]`; gali pertanyaan nyata pemilik rumah/pembeli dari **Quora Indonesia**, Google *People Also Ask*, serta **kolom komentar/ulasan Shopee & Tokopedia** (keluhan pasang, daya tahan, selisih ukuran) sebagai bekal panduan produk/afiliasi yang jujur.
+   - **Cluster, GSC Gap & Buffer Musiman:** Fokus melengkapi *topic cluster* kategori yang masih tipis (mis. `#6`, `#5`, `#8`), garap kueri GSC posisi `11–20`, dan jadwalkan topik musiman **2–3 minggu lebih awal** sebelum puncak pencarian.
+   - **Otomasi Internal Link (`INTERNAL-LINK-ENGINE-1`):** Setelah insert ke D1, skrip otomatis menjalankan `scripts/auto-link-articles.mjs --slug <slug>` untuk menyambungkan kartu pendukung `PLANE_A_DYNAMIC` dua arah ke artikel terkait (anti-karantina & bebas kuota mekanis). Jika memakai tautan inline `[anchor](/slug)` dalam naskah, pastikan target relevan dan bukan artikel karantina.
 
 ---
 
@@ -77,10 +80,11 @@ npx wrangler d1 execute rancangloka_db --remote --command "SELECT id, title, slu
 npx wrangler d1 execute rancangloka_db --remote --command "SELECT id, title, slug, status FROM articles WHERE title LIKE '%KATA_KUNCI%' OR slug LIKE '%kata-kunci%'"
 ```
 
-### Langkah 2: Riset Gap & Usulan 3 Judul ke Owner
-1. Lakukan riset web / baca referensi untuk menemukan celah informasi yang relevan bagi rumah iklim tropis Indonesia.
-2. Ajukan ke Owner: ringkasan hasil cek duplikat D1, gap konten, kategori usulan, serta **3 opsi judul (40–65 karakter)**.
-3. Tunggu konfirmasi Owner sebelum mengeksekusi penulisan & upload (kecuali Owner sudah memberi persetujuan topik sebelumnya).
+### Langkah 2: Riset Gap, Quora/Marketplace, & Usulan 3 Judul ke Owner
+1. Lakukan riset web untuk menemukan celah informasi yang relevan bagi rumah iklim tropis Indonesia: cek Google *People Also Ask*, thread **Quora Indonesia**, dan pertanyaan nyata calon pembeli di **kolom komentar/ulasan produk Shopee/Tokopedia** (untuk topik material, perlengkapan rumah, atau panduan belanja *affiliate-ready* tanpa melanggar *Monetary Silence*).
+2. Prioritaskan topik dalam *topic cluster* kategori yang perlu penguatan atau kueri GSC yang tertahan di posisi `11–20`, dan sisipkan buffer jadwal **2–3 minggu** lebih awal untuk topik musiman.
+3. Ajukan ke Owner: ringkasan hasil cek duplikat D1, gap/sumber keluhan pembaca, kategori usulan, serta **3 opsi judul (40–65 karakter)**.
+4. Tunggu konfirmasi Owner sebelum mengeksekusi penulisan & upload (kecuali Owner sudah memberi persetujuan topik sebelumnya).
 
 ### Langkah 3: Siapkan 5 Gambar Mentah (1 Cover + 4 Inline)
 Pastikan rasio **16:9 landscape** tanpa teks, tanpa logo, tanpa watermark bawaan generator:
@@ -147,250 +151,45 @@ Contoh struktur `artXXX.json`:
 
 > **Penting:** Jangan menuliskan tag gambar `![...](...)` maupun placeholder `{{inline1}}` secara manual di dalam `content_md`, karena skrip pemroses akan menyisipkan 4 tag `<figure>` secara otomatis dan presisi setelah heading `##` pada posisi ~20%, ~40%, ~60%, dan ~80%.
 
-### Langkah 5–7: Jalankan Skrip Watermark, Upload R2, Konversi HTML, dan Insert D1
-Gunakan skrip Node.js self-contained pada **Bagian 5** di bawah ini (simpan misalnya sementara atau di `rancangloka-astro/scripts/` sesuai izin kerja, lalu jalankan):
+### Langkah 5–7: Jalankan Skrip Runner (`publish-gravy-local.mjs`)
+Gunakan skrip resmi yang sudah tersedia di `rancangloka-astro/scripts/publish-gravy-local.mjs` (menggunakan helper `gravy-post-template.mjs` dan `auto-link-articles.mjs`):
 
 ```powershell
-node "d:\antigravity\rancangloka\rancangloka-astro\scripts\publish-gravy-local.mjs" "D:\antigravity\rancangloka\tmp-gravy\artXXX\artXXX.json"
+Set-Location "d:\antigravity\rancangloka\rancangloka-astro"
+node scripts/publish-gravy-local.mjs "D:\antigravity\rancangloka\tmp-gravy\artXXX\artXXX.json"
 ```
 
 Apa yang dikerjakan skrip secara berurutan:
-1. **Validasi Keras:** Mengecek nol em-dash (`—`), nol `"Anda"`, nol awalan `## Penutup:`, panjang judul 40–65 karakter, panjang meta description 100–160 karakter, tidak ada paragraf >2 kalimat, minimal 1.000 kata, 5 gambar tersedia di disk, dan keberadaan `focus_keyword` di paragraf pembuka & penutup.
+1. **Pra-Validasi Ketat:** Mengecek nol em-dash (`—`), nol `"Anda"`, nol awalan `## Penutup:`, panjang judul 40–65 karakter, panjang meta description 100–160 karakter, tidak ada paragraf >2 kalimat, minimal 1.000 kata, keberadaan `focus_keyword` di paragraf pembuka & penutup, dan nol tautan ke slug karantina **sebelum** mengunggah aset apa pun ke R2.
 2. **Olahan `sharp`:** Resize setiap gambar ke **`1280x720`** (`fit: 'cover'`), menempelkan watermark SVG transparan **`rancangloka.com`** (putih 85% opacity dengan bayangan hitam halus 45% opacity di pojok kanan bawah), lalu mengompresi menjadi **`.avif`** (`quality: 75`).
 3. **Upload R2:** Menjalankan `npx wrangler r2 object put rancangloka-media/articles/<slug>/<name>.avif --file=... --content-type=image/avif --remote` untuk semua 5 aset.
-4. **Penyisipan Inline & Konversi HTML:** Menyisipkan `<figure><img src="/media/articles/<slug>/inlineN.avif" ...><figcaption>...</figcaption></figure>` ke `content_md`, lalu mengonversi seluruh blok Markdown (`##`, `###`, `-`, `1.`, `|table|`, `**bold**`, `*italic*`, `<figure>`) menjadi **`content_html` valid** (bukan Markdown mentah).
-5. **Insert D1 Remote:** Membuat file SQL dan mengeksekusi `npx wrangler d1 execute rancangloka_db --remote --file=...` ke tabel `articles` dengan `author_id = 3` dan `status = 'scheduled'`.
+4. **Penyisipan Inline & Konversi HTML:** Menyisipkan `<figure><img src="/media/articles/<slug>/inlineN.avif" ...><figcaption>...</figcaption></figure>` ke `content_md`, lalu mengonversi seluruh blok Markdown (`##`, `###`, `[anchor](/slug)`, `-`, `1.`, `|table|`, `***`, `**bold**`, `*italic*`, `<figure>`) menjadi **`content_html` valid** (bukan Markdown mentah).
+5. **Insert D1 Remote:** Menulis SQL sementara dan mengeksekusi `npx wrangler d1 execute rancangloka_db --remote --file=...` ke tabel `articles` dengan `author_id = 3` dan `status = 'scheduled'` (atau `'draft'`).
+6. **Otomasi Internal Link (`INTERNAL-LINK-ENGINE-1`):** Menjalankan `node scripts/auto-link-articles.mjs --slug <slug>` untuk menyambungkan kartu `PLANE_A_DYNAMIC` dua arah ke artikel terkait di `article_internal_links`.
 
 ### Langkah 8: Verifikasi Wajib di Remote D1
-Setelah skrip sukses, wajib verifikasi hasil aktual di database remote:
+Setelah skrip sukses, wajib verifikasi hasil aktual artikel beserta tautan internalnya di database remote:
 
 ```powershell
 Set-Location "d:\antigravity\rancangloka\rancangloka-astro"
 npx wrangler d1 execute rancangloka_db --remote --command "SELECT id, title, slug, status, category_id, published_at, (CASE WHEN content_html LIKE '%<h2>%' THEN 1 ELSE 0 END) as has_h2, (CASE WHEN content_html LIKE '%inline4.avif%' THEN 1 ELSE 0 END) as has_inline4, (CASE WHEN content_md GLOB '*—*' OR content_md GLOB '*Penutup:*' OR content_html GLOB '*![*' OR content_md GLOB '* Anda[ ,.!?]*' THEN 1 ELSE 0 END) as has_defect FROM articles WHERE slug = 'SLUG_ARTIKEL'"
+npx wrangler d1 execute rancangloka_db --remote --command "SELECT l.id, l.source_article_id, l.target_article_id, l.relationship_type, l.confidence_score, l.status FROM article_internal_links l JOIN articles a ON (a.id = l.source_article_id OR a.id = l.target_article_id) WHERE a.slug = 'SLUG_ARTIKEL'"
 ```
 
-Pastikan output menampilkan **`has_h2: 1`**, **`has_inline4: 1`**, **`has_defect: 0`**, **`status: "scheduled"`** (atau `"draft"`), dan **`author_id = 3`**.
+Pastikan output menampilkan **`has_h2: 1`**, **`has_inline4: 1`**, **`has_defect: 0`**, **`status: "scheduled"`** (atau `"draft"`), **`author_id = 3`**, dan baris `PLANE_A_DYNAMIC` sudah tercatat jika ditemukan kecocokan semantik `>= 0.78`.
 
 ---
 
-## 5. Kode Skrip Runner Siap Pakai (`publish-gravy-local.mjs`)
+## 5. Skrip Pipeline Resmi di Repository
+Seluruh logika skrip berada di direktori `rancangloka-astro/scripts/` (jangan menduplikasi logika manual):
+- `scripts/gravy-post-template.mjs` (`validateArticle`, `mdToHtml`, `applyWatermark`, `buildInsertSql`)
+- `scripts/auto-link-articles.mjs` (CLI auto-linker berbasis `src/lib/internal-link/service.ts` -> `autoLinkArticlePlaneA`)
+- `scripts/publish-gravy-local.mjs` (runner *end-to-end* R2 + D1 + auto-link)
 
-Codex / OpenCode dapat menyalin kode berikut ke dalam `rancangloka-astro/scripts/publish-gravy-local.mjs` (pastikan tidak meng-commit file payload sementara/gambar ke Git):
-
-```javascript
-import fs from 'node:fs';
-import path from 'node:path';
-import { execSync } from 'node:child_process';
-import { createRequire } from 'node:module';
-
-const require = createRequire('d:/antigravity/rancangloka/rancangloka-astro/package.json');
-const sharp = require('sharp');
-
-const payloadPath = process.argv[2];
-if (!payloadPath) {
-  console.error('Usage: node publish-gravy-local.mjs <payload.json>');
-  process.exit(1);
-}
-
-const data = JSON.parse(fs.readFileSync(payloadPath, 'utf8'));
-const workDir = path.dirname(payloadPath);
-const astroDir = 'd:/antigravity/rancangloka/rancangloka-astro';
-
-// 1. Validasi Ketat Editorial & SEO
-if (data.content_md.includes('—') || data.title.includes('—') || data.description.includes('—')) {
-  throw new Error('Em-dash (—) detected!');
-}
-if (/\bAnda\b/.test(data.content_md)) {
-  throw new Error('Formal "Anda" detected in content_md! Use "kamu" instead.');
-}
-if (/^#{1,6}\s+Penutup\s*[:\-]/im.test(data.content_md)) {
-  throw new Error('Heading prefix "Penutup:" detected! Use a natural flowing heading instead.');
-}
-if (data.title.length < 40 || data.title.length > 65) {
-  throw new Error(`Title length ${data.title.length} out of range (40-65)`);
-}
-if (data.description.length < 100 || data.description.length > 160) {
-  throw new Error(`Description length ${data.description.length} out of range (100-160)`);
-}
-if (!Array.isArray(data.images) || data.images.length !== 5) {
-  throw new Error('Exactly 5 images (1 cover + 4 inline) are required!');
-}
-for (const img of data.images) {
-  if (!fs.existsSync(img.src)) {
-    throw new Error(`Missing source image file: ${img.src}`);
-  }
-}
-
-const paras = data.content_md
-  .split(/\n\n+/)
-  .filter(x => !x.startsWith('#') && !x.startsWith('**') && !x.startsWith('*') && !x.startsWith('-') && !/^\d+\./.test(x) && !x.startsWith('|'));
-
-const longParas = paras.filter(x => x.split(/[.!?]+/).filter(z => z.trim().length > 0).length > 2);
-if (longParas.length > 0) {
-  throw new Error(`Found ${longParas.length} paragraphs with >2 sentences!`);
-}
-const words = data.content_md.trim().split(/\s+/).length;
-if (words < 1000) {
-  throw new Error(`Word count too low: ${words} (min 1000)`);
-}
-const kw = data.focus_keyword.toLowerCase();
-if (!paras[0].toLowerCase().includes(kw) || !paras[paras.length - 1].toLowerCase().includes(kw)) {
-  throw new Error(`Focus keyword "${data.focus_keyword}" must appear in both opening and closing paragraphs!`);
-}
-
-// 2. Watermark transparan & konversi 1280x720 AVIF, upload ke R2
-const watermarkSvg = Buffer.from(`
-<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
-  <text x="1248" y="692" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="rgba(0,0,0,0.45)" text-anchor="end">rancangloka.com</text>
-  <text x="1246" y="690" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="rgba(255,255,255,0.85)" text-anchor="end">rancangloka.com</text>
-</svg>`);
-
-const r2Base = '/media';
-const uploadedUrls = [];
-
-for (let i = 0; i < data.images.length; i++) {
-  const img = data.images[i];
-  const r2Key = `articles/${data.slug}/${img.name}.avif`;
-  const outAvif = path.join(workDir, `${data.slug}_${img.name}.avif`);
-
-  await sharp(img.src)
-    .resize(1280, 720, { fit: 'cover' })
-    .composite([{ input: watermarkSvg, top: 0, left: 0 }])
-    .avif({ quality: 75 })
-    .toFile(outAvif);
-
-  execSync(`npx wrangler r2 object put rancangloka-media/${r2Key} --file="${outAvif}" --content-type=image/avif --remote`, {
-    cwd: astroDir,
-    stdio: 'inherit'
-  });
-  uploadedUrls.push(`${r2Base}/${r2Key}`);
-}
-
-const coverUrl = uploadedUrls[0];
-const inlineUrls = uploadedUrls.slice(1);
-
-// 3. Sisipkan 4 inline images di ~20%, ~40%, ~60%, ~80% posisi heading ##
-const lines = data.content_md
-  .split('\n')
-  .filter(l => !/^\{\{inline\d+\}\}$/.test(l.trim()));
-const h2Indices = [];
-for (let i = 0; i < lines.length; i++) {
-  if (lines[i].startsWith('## ')) h2Indices.push(i);
-}
-
-const positions = [0.2, 0.4, 0.6, 0.8].map(p =>
-  Math.min(h2Indices.length - 1, Math.max(0, Math.floor(h2Indices.length * p)))
-);
-for (let i = 1; i < positions.length; i++) {
-  if (positions[i] <= positions[i - 1]) positions[i] = Math.min(h2Indices.length - 1, positions[i - 1] + 1);
-}
-
-const insertedMap = new Map();
-for (let i = 0; i < inlineUrls.length; i++) {
-  const h2LineIdx = h2Indices[positions[i]];
-  insertedMap.set(h2LineIdx, {
-    url: inlineUrls[i],
-    alt: data.images[i + 1].alt || data.images[i + 1].caption || data.title,
-    caption: data.images[i + 1].caption
-  });
-}
-
-const finalMdLines = [];
-for (let i = 0; i < lines.length; i++) {
-  finalMdLines.push(lines[i]);
-  if (insertedMap.has(i)) {
-    const item = insertedMap.get(i);
-    finalMdLines.push('');
-    finalMdLines.push(`<figure><img src="${item.url}" alt="${item.alt}" loading="lazy" /><figcaption style="font-size:0.8125rem;color:#64748b;margin-top:0.5rem;text-align:center;">${item.caption}</figcaption></figure>`);
-    finalMdLines.push('');
-  }
-}
-const finalMd = finalMdLines.join('\n');
-
-// 4. Konversi Markdown ke HTML ter-render
-function inlineFmt(s) {
-  return s
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
-}
-
-function mdToHtml(md) {
-  const blocks = md.split(/\n\n+/);
-  const html = [];
-  for (let b of blocks) {
-    b = b.trim();
-    if (!b) continue;
-    if (b.startsWith('## ')) {
-      html.push(`<h2>${inlineFmt(b.slice(3).trim())}</h2>`);
-    } else if (b.startsWith('### ')) {
-      html.push(`<h3>${inlineFmt(b.slice(4).trim())}</h3>`);
-    } else if (b.startsWith('<figure')) {
-      html.push(b);
-    } else if (b.startsWith('![')) {
-      const m = b.match(/^!\[([^\]]*)\]\(([^)]+)\)(?:\n\*([^*]+)\*)?/);
-      if (m) {
-        const cap = m[3] ? `<figcaption>${inlineFmt(m[3])}</figcaption>` : '';
-        html.push(`<figure><img src="${m[2]}" alt="${m[1]}" loading="lazy" />${cap}</figure>`);
-      }
-    } else if (b.startsWith('|')) {
-      const rows = b.split('\n').filter(r => r.trim().startsWith('|'));
-      if (rows.length >= 2) {
-        const headers = rows[0].split('|').slice(1, -1).map(c => `<th>${inlineFmt(c.trim())}</th>`).join('');
-        const bodyRows = rows.slice(2).map(r => {
-          const cells = r.split('|').slice(1, -1).map(c => `<td>${inlineFmt(c.trim())}</td>`).join('');
-          return `<tr>${cells}</tr>`;
-        }).join('');
-        html.push(`<table><thead><tr>${headers}</tr></thead><tbody>${bodyRows}</tbody></table>`);
-      }
-    } else if (/^[-*] /.test(b)) {
-      const items = b.split('\n').map(l => `<li>${inlineFmt(l.replace(/^[-*]\s+/, '').trim())}</li>`).join('');
-      html.push(`<ul>${items}</ul>`);
-    } else if (/^\d+\.\s/.test(b)) {
-      const items = b.split('\n').map(l => `<li>${inlineFmt(l.replace(/^\d+\.\s+/, '').trim())}</li>`).join('');
-      html.push(`<ol>${items}</ol>`);
-    } else {
-      html.push(`<p>${inlineFmt(b.replace(/\n/g, ' '))}</p>`);
-    }
-  }
-  return html.join('\n');
-}
-
-const contentHtml = mdToHtml(finalMd);
-const readingTime = Math.max(4, Math.ceil(words / 200));
-const esc = (s) => String(s).replace(/'/g, "''");
-
-const sql = `INSERT INTO articles (
-  slug, title, description, content_md, content_html,
-  featured_image, image_alt, category_id, author_id, status,
-  reading_time_minutes, key_takeaways, focus_keyword, published_at, created_at, updated_at
-) VALUES (
-  '${esc(data.slug)}',
-  '${esc(data.title)}',
-  '${esc(data.description)}',
-  '${esc(finalMd)}',
-  '${esc(contentHtml)}',
-  '${esc(coverUrl)}',
-  '${esc(data.images[0].alt)}',
-  ${data.category_id},
-  3,
-  'scheduled',
-  ${readingTime},
-  '${esc(JSON.stringify(data.key_takeaways))}',
-  '${esc(data.focus_keyword)}',
-  '${esc(data.published_at)}',
-  datetime('now'),
-  datetime('now')
-);`;
-
-const sqlPath = path.join(workDir, `${data.slug}.sql`);
-fs.writeFileSync(sqlPath, sql, 'utf8');
-
-execSync(`npx wrangler d1 execute rancangloka_db --remote --file="${sqlPath}"`, {
-  cwd: astroDir,
-  stdio: 'inherit'
-});
-
-console.log(`SUCCESS: ${data.title} (${words} words) scheduled at ${data.published_at}`);
+```
+# Backfill manual seluruh artikel published & scheduled yang belum terhubung:
+node scripts/auto-link-articles.mjs --all --dry-run
+node scripts/auto-link-articles.mjs --all
 ```
 
 ---

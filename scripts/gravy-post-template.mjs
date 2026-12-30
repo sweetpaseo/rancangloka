@@ -1,16 +1,33 @@
 /**
- * Gravy Post Pipeline — Standard Validation, Watermark & SQL Builder
- * Enforces all RancangLoka editorial & SEO invariants before D1 insert/update.
+ * Gravy Post Pipeline — Standard Validation, Watermark, HTML Converter & SQL Builder
+ * Enforces all RancangLoka editorial, SEO, quarantine, and media invariants before D1 insert/update.
  */
 import sharp from 'sharp';
+import { isQuarantined } from '../src/lib/quarantine.ts';
 
 export function countWords(markdown) {
-  return markdown.replace(/!\[.*?\]\(.*?\)/g, '').trim().split(/\s+/).filter(Boolean).length;
+  return String(markdown || '')
+    .replace(/!\[.*?\]\(.*?\)/g, '')
+    .replace(/<figure[\s\S]*?<\/figure>/gi, '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+export function extractMarkdownLinks(markdown) {
+  const links = [];
+  const regex = /(?<!!)\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g;
+  let match;
+  while ((match = regex.exec(String(markdown || ''))) !== null) {
+    links.push({ anchor: match[1], href: match[2], title: match[3] || '' });
+  }
+  return links;
 }
 
 export function validateArticle(article) {
   const errors = [];
   const { title, slug, description, focusKeyword, keyTakeaways, content_md, featured_image } = article;
+  const md = String(content_md || '');
 
   if (!title || title.length < 40 || title.length > 65) {
     errors.push(`Title length must be 40-65 chars (got ${title?.length ?? 0})`);
@@ -25,26 +42,55 @@ export function validateArticle(article) {
     errors.push('keyTakeaways must be a non-empty array');
   }
 
-  const words = countWords(content_md || '');
+  if ([title, description, md].some((s) => String(s || '').includes('—'))) {
+    errors.push('Em-dash (—) is strictly forbidden');
+  }
+  if (/\bAnda\b/.test(md) || /\bAnda\b/.test(String(title || '')) || /\bAnda\b/.test(String(description || ''))) {
+    errors.push('Formal "Anda" is forbidden in Gravy voice (use "kamu" or "kita")');
+  }
+  if (/^#{1,6}\s+Penutup\s*[:\-]/im.test(md)) {
+    errors.push('Heading prefix "Penutup:" is forbidden (use natural flowing heading)');
+  }
+
+  const words = countWords(md);
   if (words < 1000) {
     errors.push(`Article must be >= 1000 words (got ${words})`);
   }
-  const inlineCount = ((content_md || '').match(/!\[[^\]]*\]\([^)]+\)/g) || []).length;
+
+  const mdImages = (md.match(/!\[[^\]]*\]\([^)]+\)/g) || []).length;
+  const figureImages = (md.match(/<figure[\s\S]*?<img\b[^>]*>/gi) || []).length;
+  const inlineCount = mdImages + figureImages;
   if (inlineCount < 4) {
     errors.push(`Article must have at least 4 inline images (got ${inlineCount})`);
   }
-  if ((content_md || '').includes('—')) {
-    errors.push('Em-dash (—) is strictly forbidden');
+
+  const proseParas = md
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter((p) => p && !p.startsWith('#') && !p.startsWith('<figure') && !p.startsWith('![') && !p.startsWith('|') && !/^[-*]\s+/.test(p) && !/^\d+\.\s+/.test(p));
+
+  const longParas = proseParas.filter((p) => p.split(/[.!?]+/).filter((z) => z.trim().length > 0).length > 2);
+  if (longParas.length > 0) {
+    errors.push(`Found ${longParas.length} paragraphs exceeding max 2 sentences`);
   }
 
-  const paragraphs = (content_md || '').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
-  if (paragraphs.length > 0 && focusKeyword) {
+  if (proseParas.length > 0 && focusKeyword) {
     const kw = focusKeyword.toLowerCase();
-    if (!paragraphs[0].toLowerCase().includes(kw)) {
+    if (!proseParas[0].toLowerCase().includes(kw)) {
       errors.push(`Focus keyword "${focusKeyword}" missing from opening paragraph`);
     }
-    if (!paragraphs[paragraphs.length - 1].toLowerCase().includes(kw)) {
+    if (!proseParas[proseParas.length - 1].toLowerCase().includes(kw)) {
       errors.push(`Focus keyword "${focusKeyword}" missing from closing paragraph`);
+    }
+  }
+
+  for (const link of extractMarkdownLinks(md)) {
+    if (/^(javascript|data|vbscript):/i.test(link.href)) {
+      errors.push(`Unsafe link scheme detected: ${link.href}`);
+    }
+    const cleanSlug = link.href.replace(/^https?:\/\/rancangloka\.com/i, '').replace(/^\/+/, '').split(/[?#]/)[0];
+    if (cleanSlug && isQuarantined(cleanSlug)) {
+      errors.push(`Quarantined internal link target forbidden: ${link.href}`);
     }
   }
 
@@ -54,45 +100,92 @@ export function validateArticle(article) {
   return { valid: true, words };
 }
 
-export function mdToHtml(markdown) {
-  const blocks = markdown.replace(/\r\n/g, '\n').split(/\n{2,}/);
-  return blocks.map((b) => {
-    const t = b.trim();
-    if (!t) return '';
-    if (t.startsWith('## ')) return `<h2>${t.slice(3)}</h2>`;
-    if (t.startsWith('### ')) return `<h3>${t.slice(4)}</h3>`;
-    const imgM = t.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
-    if (imgM) {
-      return `<figure><img src="${imgM[2]}" alt="${imgM[1]}" loading="lazy" /><figcaption>${imgM[1]}</figcaption></figure>`;
-    }
-    const inline = t
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*([^*]+)\*/g, '<em>$1</em>');
-    return `<p>${inline}</p>`;
-  }).filter(Boolean).join('\n');
+function escapeHtmlAttr(value) {
+  return String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
 }
 
-export async function applyWatermark(input, outPath, width = 1200) {
-  const resized = await sharp(input).resize(width).toBuffer();
+export function formatInlineMarkdown(text) {
+  let out = String(text || '');
+  out = out.replace(/(?<!!)\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (_, anchor, rawHref, title) => {
+    const href = /^(javascript|data|vbscript):/i.test(rawHref) ? '#' : rawHref;
+    const titleAttr = title ? ` title="${escapeHtmlAttr(title)}"` : '';
+    return `<a href="${escapeHtmlAttr(href)}"${titleAttr}>${anchor}</a>`;
+  });
+  return out
+    .replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+
+export function mdToHtml(markdown) {
+  const blocks = String(markdown || '').replace(/\r\n/g, '\n').split(/\n{2,}/);
+  return blocks
+    .map((b) => {
+      const t = b.trim();
+      if (!t) return '';
+      if (t.startsWith('## ')) return `<h2>${formatInlineMarkdown(t.slice(3).trim())}</h2>`;
+      if (t.startsWith('### ')) return `<h3>${formatInlineMarkdown(t.slice(4).trim())}</h3>`;
+      if (t.startsWith('<figure')) return t;
+      const imgM = t.match(/^!\[([^\]]*)\]\(([^)]+)\)(?:\n\*([^*]+)\*)?$/);
+      if (imgM) {
+        const caption = imgM[3] ? `<figcaption>${formatInlineMarkdown(imgM[3])}</figcaption>` : `<figcaption>${escapeHtmlAttr(imgM[1])}</figcaption>`;
+        return `<figure><img src="${escapeHtmlAttr(imgM[2])}" alt="${escapeHtmlAttr(imgM[1])}" loading="lazy" />${caption}</figure>`;
+      }
+      if (t.startsWith('|')) {
+        const rows = t.split('\n').filter((r) => r.trim().startsWith('|'));
+        if (rows.length >= 2) {
+          const headers = rows[0].split('|').slice(1, -1).map((c) => `<th>${formatInlineMarkdown(c.trim())}</th>`).join('');
+          const bodyRows = rows.slice(2).map((r) => {
+            const cells = r.split('|').slice(1, -1).map((c) => `<td>${formatInlineMarkdown(c.trim())}</td>`).join('');
+            return `<tr>${cells}</tr>`;
+          }).join('');
+          return `<table><thead><tr>${headers}</tr></thead><tbody>${bodyRows}</tbody></table>`;
+        }
+      }
+      if (/^[-*] /.test(t)) {
+        const items = t.split('\n').map((l) => `<li>${formatInlineMarkdown(l.replace(/^[-*]\s+/, '').trim())}</li>`).join('');
+        return `<ul>${items}</ul>`;
+      }
+      if (/^\d+\.\s/.test(t)) {
+        const items = t.split('\n').map((l) => `<li>${formatInlineMarkdown(l.replace(/^\d+\.\s+/, '').trim())}</li>`).join('');
+        return `<ol>${items}</ol>`;
+      }
+      return `<p>${formatInlineMarkdown(t.replace(/\n/g, ' '))}</p>`;
+    })
+    .filter(Boolean)
+    .join('\n');
+}
+
+export async function applyWatermark(input, outPath, width = 1280, height = 720) {
+  const resized = await sharp(input).resize(width, height, { fit: 'cover' }).toBuffer();
   const meta = await sharp(resized).metadata();
   const w = meta.width || width;
-  const h = meta.height || Math.round((w * 9) / 16);
-  const fontSize = Math.round(w * 0.022);
-  const marginX = Math.round(w * 0.022);
-  const marginY = Math.round(h * 0.028);
+  const h = meta.height || height;
+  const fontSize = Math.round(w * 0.02);
+  const marginX = Math.round(w * 0.025);
+  const marginY = Math.round(h * 0.04);
 
   const svg = Buffer.from(`<svg width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">
-  <text x="${w - marginX}" y="${h - marginY}" text-anchor="end"
-    font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+  <text x="${w - marginX + 2}" y="${h - marginY + 2}" text-anchor="end"
+    font-family="Arial, system-ui, -apple-system, sans-serif"
     font-size="${fontSize}" font-weight="700"
-    fill="rgba(255,255,255,0.82)"
-    stroke="rgba(0,0,0,0.45)" stroke-width="1.5" paint-order="stroke">rancangloka.com</text>
+    fill="rgba(0,0,0,0.45)">rancangloka.com</text>
+  <text x="${w - marginX}" y="${h - marginY}" text-anchor="end"
+    font-family="Arial, system-ui, -apple-system, sans-serif"
+    font-size="${fontSize}" font-weight="700"
+    fill="rgba(255,255,255,0.85)">rancangloka.com</text>
 </svg>`);
 
-  await sharp(resized)
-    .composite([{ input: svg, top: 0, left: 0 }])
-    .webp({ quality: 75 })
-    .toFile(outPath);
+  const pipeline = sharp(resized).composite([{ input: svg, top: 0, left: 0 }]);
+  if (String(outPath).toLowerCase().endsWith('.webp')) {
+    await pipeline.webp({ quality: 75 }).toFile(outPath);
+  } else {
+    await pipeline.avif({ quality: 75 }).toFile(outPath);
+  }
   return outPath;
 }
 
