@@ -7,15 +7,15 @@ tags:
 updated: 2026-12-30
 total_input_urls: 103
 total_unique_urls: 97
-done_urls: 48
+done_urls: 57
 ---
 
 # 📋 Quora Topic Backlog — RancangLoka Editorial Queue
 
 > [!info] Ringkasan Progres & Audit `rancangloka_db`
-> - **Progres Saat Ini:** `48 / 97` URL unik selesai (`#295`–`#330` · **Klaster 3, 4, 5, 8, & 9 tuntas 100%; Klaster 2 sisa 4 URL**)
+> - **Progres Saat Ini:** `57 / 97` URL unik selesai (`#295`–`#335` · **Klaster 2, 3, 4, 5, 8, & 9 tuntas 100%!**)
 > - **Audit Input Batch 1 + Tambahan (`2026-12-30 16:54 WIB`):** `45 + 58 = 103` tautan masukan → `6` duplikat dilebur (`2` di Batch 1, `4` di Batch Tambahan) → **`97` URL unik**
-> - **Sisa Kandidat:** `49` URL belum dieksekusi (`8` di antaranya status `/unanswered/` & `8` ditandai `#off-niche` untuk pertimbangan lewati/skip).
+> - **Sisa Kandidat:** `40` URL belum dieksekusi (`8` di antaranya status `/unanswered/` & `8` ditandai `#off-niche` untuk pertimbangan lewati/skip).
 > - **Kembali ke Indeks:** [[HOME|🏛️ RancangLoka Knowledge Hub]]
 
 ---
@@ -34,7 +34,7 @@ done_urls: 48
 
 ---
 
-## ✅ Sudah Selesai Diproduksi (`48 URL → 36 Artikel`)
+## ✅ Sudah Selesai Diproduksi (`57 URL → 41 Artikel`)
 
 - [x] [Apakah ada cara lain untuk membuat dinding tertutupi tanpa harus diplester?](https://id.quora.com/Apakah-ada-cara-lain-untuk-membuat-dinding-tertutupi-tanpa-harus-diplester) — **#295:** *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!* (`scheduled` `2027-01-08 12:15 WIB`, Kategori 5)
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) — **#296:** *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (`scheduled` `2027-01-11 14:15 WIB`, Kategori 8)
@@ -84,6 +84,15 @@ done_urls: 48
 - [x] [Apakah triplek dan gypsum bisa dicat dengan cat tembok?](https://id.quora.com/Apakah-triplek-dan-gypsum-bisa-dicat-dengan-cat-tembok) — **#329:** *Triplek & Gypsum Bisa Pakai Cat Tembok? Ini Trik Anti Ngelupas!* (`scheduled` `2027-02-13 08:09 WIB`, Kategori 5)
 - [x] [Apa kelebihan beton dibandingkan bahan bangunan lainnya?](https://id.quora.com/Apa-kelebihan-beton-dibandingkan-bahan-bangunan-lainnya) — **#330 (Gabung 2 URL):** *Rahasia Beton Kuat & Lama Kering 7, 14, 28 Hari: Cek Aturannya!* (`scheduled` `2027-02-14 18:06 WIB`, Kategori 8)
 - [x] [Berapa lama waktu pengeringan adonan beton?](https://id.quora.com/Berapa-lama-waktu-pengeringan-adonan-beton) — **#330 (Gabung 2 URL)**
+- [x] [Apakah dinding rumahmu terbuat dari bata merah?](https://id.quora.com/Apakah-dinding-rumahmu-terbuat-dari-bata-merah) — **#333 (Gabung 3 URL):** *Dinding Bata Merah atau Hebel? Cek Pengalaman Penghuni & Triknya!* (`scheduled` `2027-02-15 09:27 WIB`, Kategori 5)
+- [x] [Mana yang lebih kokoh: bata ringan hebel atau bata merah?](https://id.quora.com/Mana-yang-lebih-kokoh-bata-ringan-hebel-atau-bata-merah) — **#333 (Gabung 3 URL)**
+- [x] [Mana yang lebih bagus untuk membuat dinding rumah: bata merah atau bata ringan?](https://id.quora.com/Mana-yang-lebih-bagus-untuk-membuat-dinding-rumah-bata-merah-atau-bata-ringan) — **#333 (Gabung 3 URL)**
+- [x] [Apa bahan pengganti batu bata untuk dinding rumah di negara lain?](https://id.quora.com/Apa-bahan-pengganti-batu-bata-untuk-dinding-rumah-di-negara-lain) — **#332:** *Luar Negeri Jarang Pakai Bata Merah! Kenali 5 Penggantinya Ini* (`scheduled` `2027-02-16 18:37 WIB`, Kategori 5)
+- [x] [Jenis rumput apa yang cocok untuk taman indoor?](https://id.quora.com/Jenis-rumput-apa-yang-cocok-untuk-taman-indoor) — **#331:** *Rumput Taman Indoor Hidup vs Sintetis: Pilih Mana Biar Awet?* (`scheduled` `2027-02-17 10:37 WIB`, Kategori 9)
+- [x] [Pohon apa yang cocok ditanam di taman dalam rumah?](https://id.quora.com/Pohon-apa-yang-cocok-ditanam-di-taman-dalam-rumah) — **#335 (Gabung 2 URL):** *Pohon & Tanaman Taman Dalam Rumah: Pilih yang Aman bagi Dinding!* (`scheduled` `2027-02-18 12:28 WIB`, Kategori 9)
+- [x] [Rekomendasi tanaman apa untuk taman indoor?](https://id.quora.com/Rekomendasi-tanaman-apa-menurut-anda-untuk-taman-indoor) — **#335 (Gabung 2 URL)**
+- [x] [Apa tumbuhan terbaik untuk taman kecil?](https://id.quora.com/Apa-tumbuhan-terbaik-untuk-taman-kecil) — **#334 (Gabung 2 URL):** *Taman Kecil Minim Sinar: 8 Tumbuhan & Bunga Tahan Teduh!* (`scheduled` `2027-02-19 16:12 WIB`, Kategori 9)
+- [x] [Jenis bunga apa yang cocok ditanam di tempat teduh?](https://id.quora.com/Jenis-bunga-yang-bagaimana-yang-cocok-ditanam-di-tempat-teduh) — **#334 (Gabung 2 URL)**
 
 ---
 
@@ -111,16 +120,15 @@ done_urls: 48
 
 ---
 
-## 🧱 Klaster 2: Material Dinding — Bata, Hebel, Batako, Kayu, Gypsum & Beton (`14` · `10` Selesai)
+## 🧱 Klaster 2: Material Dinding — Bata, Hebel, Batako, Kayu, Gypsum & Beton (`14` · `14` Selesai ✅ TUNTAS!)
 
 ### Paket A — Bata Ringan (Hebel) vs Bata Merah vs Batako
 - [x] [Apa saja kekurangan rumah dengan bata ringan?](https://id.quora.com/Apa-saja-kekurangan-rumah-dengan-bata-ringan) ✅ **#303** (`2027-01-18 15:15 WIB`)
   - *Artikel Terbit/Terjadwal:* *Jujur Soal Kekurangan Rumah Bata Ringan Hebel: Wajib Tahu!* (Kategori 5).
-- [ ] [Mana yang lebih kokoh: bata ringan hebel atau bata merah?](https://id.quora.com/Mana-yang-lebih-kokoh-bata-ringan-hebel-atau-bata-merah)
-  - *Catatan:* Gabungkan riset forum ini dengan URL di bawah jika sudutnya sama; jaga agar tidak menabrak `#77`.
-- [ ] [Mana yang lebih bagus untuk membuat dinding rumah: bata merah atau bata ringan?](https://id.quora.com/Mana-yang-lebih-bagus-untuk-membuat-dinding-rumah-bata-merah-atau-bata-ringan)
-- [ ] [Apakah dinding rumahmu terbuat dari bata merah?](https://id.quora.com/Apakah-dinding-rumahmu-terbuat-dari-bata-merah)
-  - *Sudut:* Cerita pilihan material nyata penghuni Indonesia (*survei opini & alasan memilih material*).
+- [x] [Mana yang lebih kokoh: bata ringan hebel atau bata merah?](https://id.quora.com/Mana-yang-lebih-kokoh-bata-ringan-hebel-atau-bata-merah) ✅ **#333 (Gabung 3 URL)** (`2027-02-15 09:27 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Dinding Bata Merah atau Hebel? Cek Pengalaman Penghuni & Triknya!* (Kategori 5).
+- [x] [Mana yang lebih bagus untuk membuat dinding rumah: bata merah atau bata ringan?](https://id.quora.com/Mana-yang-lebih-bagus-untuk-membuat-dinding-rumah-bata-merah-atau-bata-ringan) ✅ **#333 (Gabung 3 URL)**
+- [x] [Apakah dinding rumahmu terbuat dari bata merah?](https://id.quora.com/Apakah-dinding-rumahmu-terbuat-dari-bata-merah) ✅ **#333 (Gabung 3 URL)**
 - [x] [Manakah yang lebih kuat struktur bangunan: bata merah atau batako?](https://id.quora.com/Manakah-yang-lebih-kuat-struktur-bangunan-yang-menggunakan-bata-merah-atau-batako) ✅ **#304** (`2027-01-19 10:15 WIB`)
   - *Artikel Terbit/Terjadwal:* *Bata Merah vs Batako: Mana yang Lebih Kuat untuk Rumah?* (Kategori 5).
 
@@ -132,8 +140,8 @@ done_urls: 48
 - [x] [Mengapa batu bata disiram air bahkan direndam sebelum dipasang?](https://id.quora.com/Mengapa-batu-bata-disiram-air-bahkan-kadang-direndam-sebelum-dipasang-di-bangunan) ✅ **#325 (Gabung 2 URL)**
 - [x] [Mengapa rumah di Indonesia tidak terbuat dari kayu seperti di luar negeri?](https://id.quora.com/Mengapa-rumah-di-Indonesia-tidak-terbuat-dari-kayu-seperti-di-luar-negeri) ✅ **#315** (`2027-01-30 14:46 WIB`)
   - *Artikel Terbit/Terjadwal:* *Kenapa Rumah Indonesia Jarang Pakai Kayu Seperti Luar Negeri?* (Kategori 5).
-- [ ] [Apa bahan pengganti batu bata untuk dinding rumah di negara lain?](https://id.quora.com/Apa-bahan-pengganti-batu-bata-untuk-dinding-rumah-di-negara-lain)
-  - *Sudut:* Mengenal alternatif dinding modern (*wood frame*, *drywall*, *precast*, *ICF*) dan kecocokannya di Indonesia.
+- [x] [Apa bahan pengganti batu bata untuk dinding rumah di negara lain?](https://id.quora.com/Apa-bahan-pengganti-batu-bata-untuk-dinding-rumah-di-negara-lain) ✅ **#332** (`2027-02-16 18:37 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Luar Negeri Jarang Pakai Bata Merah! Kenali 5 Penggantinya Ini* (Kategori 5).
 
 ### Paket C — Gypsum, Triplek & Beton ✅ Tuntas!
 - [x] [Berapa lama ketahanan dinding gypsum?](https://id.quora.com/Berapa-lama-ketahanan-dinding-gypsum) ✅ **#327** (`2027-02-12 20:35 WIB`)
@@ -198,14 +206,14 @@ done_urls: 48
 
 ---
 
-## 🌿 Klaster 6: Taman Rumah, *Indoor Garden*, Taman Vertikal, *Rooftop* & Pohon (`19` · `5` Selesai)
+## 🌿 Klaster 6: Taman Rumah, *Indoor Garden*, Taman Vertikal, *Rooftop* & Pohon (`19` · `10` Selesai)
 
 ### Paket A — *Indoor Garden*, Rumput & Pohon Dalam Rumah
-- [ ] [Jenis rumput apa yang cocok untuk taman indoor?](https://id.quora.com/Jenis-rumput-apa-yang-cocok-untuk-taman-indoor) `#taman-indoor`
-  - *Catatan D1:* Fokus pemeliharaan rumput hidup di area semi-teduh vs sintetis + drainase dalam rumah *(bedakan dari `#186` rumput taman luar)*.
-- [ ] [Pohon apa yang cocok ditanam di taman dalam rumah?](https://id.quora.com/Pohon-apa-yang-cocok-ditanam-di-taman-dalam-rumah) `#taman-indoor`
-  - *Opsi:* Bisa digabung sudutnya dengan rekomendasi tanaman *indoor* di bawah *(bedakan dari `#201` tanaman pot tahan AC)*.
-- [ ] [Rekomendasi tanaman apa untuk taman indoor?](https://id.quora.com/Rekomendasi-tanaman-apa-menurut-anda-untuk-taman-indoor)
+- [x] [Jenis rumput apa yang cocok untuk taman indoor?](https://id.quora.com/Jenis-rumput-apa-yang-cocok-untuk-taman-indoor) ✅ **#331** (`2027-02-17 10:37 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Rumput Taman Indoor Hidup vs Sintetis: Pilih Mana Biar Awet?* (Kategori 9).
+- [x] [Pohon apa yang cocok ditanam di taman dalam rumah?](https://id.quora.com/Pohon-apa-yang-cocok-ditanam-di-taman-dalam-rumah) ✅ **#335 (Gabung 2 URL)** (`2027-02-18 12:28 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Pohon & Tanaman Taman Dalam Rumah: Pilih yang Aman bagi Dinding!* (Kategori 9).
+- [x] [Rekomendasi tanaman apa untuk taman indoor?](https://id.quora.com/Rekomendasi-tanaman-apa-menurut-anda-untuk-taman-indoor) ✅ **#335 (Gabung 2 URL)**
 - [ ] [Apa yang harus diperhatikan untuk membuat taman di dalam rumah?](https://id.quora.com/unanswered/Apa-yang-harus-diperhatikan-untuk-membuat-taman-di-dalam-rumah) `#unanswered`
   - *Catatan D1:* Cek ulang status jawaban nanti atau fokus ke aspek teknis *skylight*, *waterproofing* bak taman, dan anti-nyamuk *(bedakan dari `#64` taman samping kaca)*.
 
@@ -214,11 +222,10 @@ done_urls: 48
   - *Artikel Terbit/Terjadwal:* *Bangunan Besar Taman Kecil atau Sebaliknya? Cek Plus Minusnya!* (Kategori 3).
 - [x] [Manakah yang jauh lebih baik: taman di depan rumah atau di belakang rumah?](https://id.quora.com/Manakah-yang-jauh-lebih-baik-taman-di-depan-rumah-atau-taman-di-belakang-rumah) ✅ **#310** (`2027-01-25 06:02 WIB`) `#prioritas`
   - *Artikel Terbit/Terjadwal:* *Taman Depan vs Taman Belakang Rumah: Mana Paling Nyaman?* (Kategori 9).
-- [ ] [Apa tumbuhan terbaik untuk taman kecil?](https://id.quora.com/Apa-tumbuhan-terbaik-untuk-taman-kecil)
-  - *Opsi:* Gabung 2 URL pemilihan tanaman taman mungil agar tidak tumpang tindih dengan `#222` (*taman minimalis low budget*).
+- [x] [Apa tumbuhan terbaik untuk taman kecil?](https://id.quora.com/Apa-tumbuhan-terbaik-untuk-taman-kecil) ✅ **#334 (Gabung 2 URL)** (`2027-02-19 16:12 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Taman Kecil Minim Sinar: 8 Tumbuhan & Bunga Tahan Teduh!* (Kategori 9).
 - [ ] [Bagaimana memilih jenis tanaman dan bunga untuk ditanam di taman?](https://id.quora.com/Bagaimana-Anda-memilih-jenis-tanaman-dan-bunga-yang-akan-ditanam-di-taman-tersebut)
-- [ ] [Jenis bunga apa yang cocok ditanam di tempat teduh?](https://id.quora.com/Jenis-bunga-yang-bagaimana-yang-cocok-ditanam-di-tempat-teduh)
-  - *Catatan D1:* Lengkapi `#63` (*7 tanaman teduh*) dengan fokus tanaman **berbunga** tahan minim matahari.
+- [x] [Jenis bunga apa yang cocok ditanam di tempat teduh?](https://id.quora.com/Jenis-bunga-yang-bagaimana-yang-cocok-ditanam-di-tempat-teduh) ✅ **#334 (Gabung 2 URL)**
 
 ### Paket C — Taman Vertikal (*Vertical Garden*) & Tanaman Gantung
 - [ ] [Apa saja jenis tanaman yang cocok untuk kebun vertikal?](https://id.quora.com/Apa-saja-jenis-tanaman-yang-cocok-untuk-kebun-vertikal)
@@ -322,3 +329,6 @@ done_urls: 48
   2. `Apakah-tips-berkebun-di-halaman-rumah` (muncul 2 kali).
   3. `Apa-saja-tanaman-yang-ada-di-kebun-di-taman-rumahmu` (muncul polos dan dengan `?topAns=1477743819361665`).
   4. `Apa-tumbuhan-terbaik-untuk-taman-kecil` (muncul polos dan dengan `?topAns=349981191`).
+
+
+31-12-2026 00.24

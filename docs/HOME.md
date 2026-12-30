@@ -253,7 +253,7 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
 ## 📌 Antrean Riset Quora Indonesia (`QUORA-FIRST` — Disimpan `2026-12-30 15:29 WIB`)
 
 * **Daftar Backlog Lengkap (`97` URL Unik Teraudit D1 — Batch Awal `43` + Tambahan `54`):** [[QUORA_TOPIC_BACKLOG|📋 Quora Topic Backlog (`docs/editorial/QUORA_TOPIC_BACKLOG.md`)]]
-* **Sudah Selesai dari Backlog Ini (`48 / 97` URL → `36` Artikel):**
+* **Sudah Selesai dari Backlog Ini (`57 / 97` URL → `41` Artikel):**
   * `#295` (`2027-01-08 12:15 WIB`): *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!*
   * `#296` (`2027-01-11 14:15 WIB`): *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?*
   * `#297` (`2027-01-12 10:15 WIB`, gabung 3 URL): *Sering Dengar Suara Aneh di Plafon Malam Hari? Cek Sebabnya!*
@@ -290,4 +290,9 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
   * `#327` (`2027-02-12 20:35 WIB`): *Partisi Gypsum Tahan Berapa Lama? Cek Usia Pakai & Risikonya!*
   * `#329` (`2027-02-13 08:09 WIB`): *Triplek & Gypsum Bisa Pakai Cat Tembok? Ini Trik Anti Ngelupas!*
   * `#330` (`2027-02-14 18:06 WIB`, Gabung 2 URL): *Rahasia Beton Kuat & Lama Kering 7, 14, 28 Hari: Cek Aturannya!*
-* **Total Artikel Produksi Aktif:** `323` artikel (`78 published`, `245 scheduled`, `1.197` tautan internal `ACTIVE`).
+  * `#333` (`2027-02-15 09:27 WIB`, Gabung 3 URL): *Dinding Bata Merah atau Hebel? Cek Pengalaman Penghuni & Triknya!*
+  * `#332` (`2027-02-16 18:37 WIB`): *Luar Negeri Jarang Pakai Bata Merah! Kenali 5 Penggantinya Ini*
+  * `#331` (`2027-02-17 10:37 WIB`): *Rumput Taman Indoor Hidup vs Sintetis: Pilih Mana Biar Awet?*
+  * `#335` (`2027-02-18 12:28 WIB`, Gabung 2 URL): *Pohon & Tanaman Taman Dalam Rumah: Pilih yang Aman bagi Dinding!*
+  * `#334` (`2027-02-19 16:12 WIB`, Gabung 2 URL): *Taman Kecil Minim Sinar: 8 Tumbuhan & Bunga Tahan Teduh!*
+* **Total Artikel Produksi Aktif:** `328` artikel (`78 published`, `250 scheduled`, `1.227` tautan internal `ACTIVE`).
