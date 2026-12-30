@@ -7,15 +7,15 @@ tags:
 updated: 2026-12-30
 total_input_urls: 45
 total_unique_urls: 43
-done_urls: 5
+done_urls: 8
 ---
 
 # 📋 Quora Topic Backlog — RancangLoka Editorial Queue
 
 > [!info] Ringkasan Progres & Audit `rancangloka_db`
-> - **Progres Saat Ini:** `5 / 43` URL unik selesai (`#295`, `#296`, `#297`)
+> - **Progres Saat Ini:** `8 / 43` URL unik selesai (`#295`, `#296`, `#297`, `#298`, `#299`)
 > - **Pembersihan Input Awal:** `45` tautan masukan → `2` duplikat persis dilebur → **`43` URL unik**
-> - **Sisa Kandidat:** `38` URL belum dieksekusi (`37` siap riset Quora + `1` status `/unanswered/`), dipetakan menjadi **~30–32 artikel** bebas kanibalisasi.
+> - **Sisa Kandidat:** `35` URL belum dieksekusi (`34` siap riset Quora + `1` status `/unanswered/`), dipetakan menjadi **~28–30 artikel** bebas kanibalisasi.
 > - **Kembali ke Indeks:** [[HOME|🏛️ RancangLoka Knowledge Hub]]
 
 ---
@@ -24,23 +24,26 @@ done_urls: 5
 
 1. ~~**Rumah Subsidi/Murah Ditingkat 2 Lantai**~~ ✅ **#296** (`2027-01-11 14:15 WIB`)
 2. ~~**Suara Aneh Malam Hari di Plafon & Genteng (3 URL Gabung)**~~ ✅ **#297** (`2027-01-12 10:15 WIB`)
-3. **Meredam Bunyi Pompa Air Berisik** `#prioritas` `#affiliate` → *(lihat Klaster 1)*
-4. **Anti-Tipu Tukang & Pemborong (2 URL Gabung)** `#prioritas` `#checklist` → *(lihat Klaster 5)*
+3. ~~**Meredam Bunyi Pompa Air Berisik**~~ ✅ **#298** (`2027-01-13 18:15 WIB`)
+4. ~~**Anti-Tipu Tukang & Pemborong (2 URL Gabung)**~~ ✅ **#299** (`2027-01-14 15:30 WIB`)
 5. **Solusi Dinding Rembes Hujan (2 URL Gabung)** & **Kamar Lembap Berjamur** `#prioritas` → *(lihat Klaster 3)*
 
 ---
 
-## ✅ Sudah Selesai Diproduksi (`5 URL → 3 Artikel`)
+## ✅ Sudah Selesai Diproduksi (`8 URL → 5 Artikel`)
 
 - [x] [Apakah ada cara lain untuk membuat dinding tertutupi tanpa harus diplester?](https://id.quora.com/Apakah-ada-cara-lain-untuk-membuat-dinding-tertutupi-tanpa-harus-diplester) — **#295:** *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!* (`scheduled` `2027-01-08 12:15 WIB`, Kategori 5)
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) — **#296:** *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (`scheduled` `2027-01-11 14:15 WIB`, Kategori 8)
 - [x] [Mengapa terkadang di malam hari ada suara ketokan palu ke kayu seolah-olah ada konstruksi?](https://id.quora.com/Mengapa-terkadang-di-malam-hari-ada-suara-ketokan-palu-ke-kayu-seolah-olah-ada-konstruksi) — **#297 (Gabung 3 URL):** *Sering Dengar Suara Aneh di Plafon Malam Hari? Cek Sebabnya!* (`scheduled` `2027-01-12 10:15 WIB`, Kategori 6)
 - [x] [Mengapa ada suara seperti dilempar batu yang sangat keras di plafon rumah bahkan sampai dua kali saat malam hari?](https://id.quora.com/Mengapa-ada-suara-seperti-dilempar-batu-yang-sangat-keras-di-plafon-rumah-bahkan-sampai-dua-kali-saat-malam-hari) — **#297 (Gabung 3 URL)**
 - [x] [Ada yang pernah ngerasain suara berisik di genteng seperti orang jalan sekitar jam 11 malam ke atas?](https://id.quora.com/Ada-yang-pernah-ngerasain-ga-tersengar-suara-berisik-digenteng-rumah-seperti-ada-orang-jalan-atau-melakukan-aktivitas-tpi-terdengar-saat-malam-hari-sekitar-jam-11-keatas) — **#297 (Gabung 3 URL)**
+- [x] [Bagaimana cara meredam bunyi pompa air yang berisik?](https://id.quora.com/Bagaimana-cara-meredam-bunyi-pompa-air-yang-berisik) — **#298:** *Pompa Air Berisik Bikin Susah Tidur? Ini Trik Meredamnya!* (`scheduled` `2027-01-13 18:15 WIB`, Kategori 6)
+- [x] [Apakah ada tips agar tidak ditipu tukang bangunan/pemborong saat membangun atau renovasi rumah?](https://id.quora.com/Apakah-ada-tips-yang-bisa-dibagikan-agar-tidak-ditipu-tukang-bangunan-pemborong-saat-membangun-renovasi-rumah) — **#299 (Gabung 2 URL):** *Renovasi Rumah Aman! Jurus Anti-Tipu Tukang & Pemborong* (`scheduled` `2027-01-14 15:30 WIB`, Kategori 3)
+- [x] [Apa saja kiat agar tidak tertipu tukang bangunan atau pemborong jasa kontraktor?](https://id.quora.com/Apa-saja-kiat-yang-bisa-dibagikan-agar-tidak-tertipu-tukang-bangunan-atau-pemborong-jasa-kontraktor) — **#299 (Gabung 2 URL)**
 
 ---
 
-## 🔊 Klaster 1: Akustik, Kebisingan & Suara Aneh Malam Hari (`9` · `3` Selesai)
+## 🔊 Klaster 1: Akustik, Kebisingan & Suara Aneh Malam Hari (`9` · `4` Selesai)
 
 ### Paket A — *Myth-Busting* Fisika Bangunan: Suara Aneh Malam Hari ✅ `#297`
 > Gabungan 3 pertanyaan di bawah sudah diproduksi menjadi **#297** (*Sering Dengar Suara Aneh di Plafon Malam Hari? Cek Sebabnya!* — `2027-01-12 10:15 WIB`):
@@ -59,8 +62,8 @@ done_urls: 5
   - *Sudut unik:* Resonansi frekuensi rendah (*bass*), kaca bergetar, dan cara meredam getarannya.
 
 ### Paket C — Peredaman Alat & Kamar Tidur
-- [ ] [Bagaimana cara meredam bunyi pompa air yang berisik?](https://id.quora.com/Bagaimana-cara-meredam-bunyi-pompa-air-yang-berisik) `#prioritas` `#affiliate`
-  - *Sudut:* Boks peredam pompa, dudukan karet anti-getar, dan ciri pompa senyap (siap arahkan ke riset ulasan Shopee/Tokopedia).
+- [x] [Bagaimana cara meredam bunyi pompa air yang berisik?](https://id.quora.com/Bagaimana-cara-meredam-bunyi-pompa-air-yang-berisik) ✅ **#298** (`2027-01-13 18:15 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Pompa Air Berisik Bikin Susah Tidur? Ini Trik Meredamnya!* (Kategori 6).
 - [ ] [Bagaimana cara membuat kamar tidur kedap suara?](https://id.quora.com/unanswered/Bagaimana-cara-membuat-kamar-tidur-kedap-suara) `#unanswered`
   - *Catatan:* Status Quora masih `/unanswered/` saat diaudit; cek ulang jawaban baru saat dieksekusi, atau padukan Google PAA + komentar peredam suara marketplace (hindari duplikasi `#19`).
 
@@ -141,12 +144,12 @@ done_urls: 5
 
 ---
 
-## 🛠️ Klaster 5: Manajemen Tukang, Pemborong & Anti Tertipu Proyek (`4`)
+## 🛠️ Klaster 5: Manajemen Tukang, Pemborong & Anti Tertipu Proyek (`4` · `2` Selesai)
 
-### Paket A — Panduan Anti-Tipu Pemborong & Tukang `#prioritas` `#checklist`
-> Gabung 2 URL berikut menjadi 1 panduan lengkap (termin bayar, kontrol material, nota belanja, ciri pemborong kabur — bedakan sudut dari `#230` kontraktor profesional):
-- [ ] [Apakah ada tips agar tidak ditipu tukang bangunan/pemborong saat membangun atau renovasi rumah?](https://id.quora.com/Apakah-ada-tips-yang-bisa-dibagikan-agar-tidak-ditipu-tukang-bangunan-pemborong-saat-membangun-renovasi-rumah)
-- [ ] [Apa saja kiat agar tidak tertipu tukang bangunan atau pemborong jasa kontraktor?](https://id.quora.com/Apa-saja-kiat-yang-bisa-dibagikan-agar-tidak-tertipu-tukang-bangunan-atau-pemborong-jasa-kontraktor)
+### Paket A — Panduan Anti-Tipu Pemborong & Tukang ✅ `#299`
+> Gabungan 2 URL berikut sudah diproduksi menjadi **#299** (*Renovasi Rumah Aman! Jurus Anti-Tipu Tukang & Pemborong* — `2027-01-14 15:30 WIB`, Kategori 3):
+- [x] [Apakah ada tips agar tidak ditipu tukang bangunan/pemborong saat membangun atau renovasi rumah?](https://id.quora.com/Apakah-ada-tips-yang-bisa-dibagikan-agar-tidak-ditipu-tukang-bangunan-pemborong-saat-membangun-renovasi-rumah)
+- [x] [Apa saja kiat agar tidak tertipu tukang bangunan atau pemborong jasa kontraktor?](https://id.quora.com/Apa-saja-kiat-yang-bisa-dibagikan-agar-tidak-tertipu-tukang-bangunan-atau-pemborong-jasa-kontraktor)
 
 ### Paket B — Checklist Cek Kualitas Tukang di Lapangan
 > Gabung 2 URL berikut menjadi 1 *checklist* praktis (tes awal minggu pertama, hasil siku/level, kerapian adukan semen):
