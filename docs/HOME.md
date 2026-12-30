@@ -253,7 +253,7 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
 ## 📌 Antrean Riset Quora Indonesia (`QUORA-FIRST` — Disimpan `2026-12-30 15:29 WIB`)
 
 * **Daftar Backlog Lengkap (43 URL Unik Teraudit D1):** [[QUORA_TOPIC_BACKLOG|📋 Quora Topic Backlog (`docs/editorial/QUORA_TOPIC_BACKLOG.md`)]]
-* **Sudah Selesai dari Backlog Ini (`14 / 43` URL → `9` Artikel):**
+* **Sudah Selesai dari Backlog Ini (`16 / 43` URL → `11` Artikel):**
   * `#295` (`2027-01-08 12:15 WIB`): *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!*
   * `#296` (`2027-01-11 14:15 WIB`): *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?*
   * `#297` (`2027-01-12 10:15 WIB`, gabung 3 URL): *Sering Dengar Suara Aneh di Plafon Malam Hari? Cek Sebabnya!*
@@ -263,4 +263,6 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
   * `#301` (`2027-01-16 18:15 WIB`): *Kamar Lembap Bikin Dinding & Barang Berjamur? Atasi Sekarang!*
   * `#302` (`2027-01-17 16:30 WIB`, gabung 2 URL): *Cara Cek Kualitas Tukang Bangunan: Tes Hari Pertama Anti Zonk!*
   * `#303` (`2027-01-18 15:15 WIB`): *Jujur Soal Kekurangan Rumah Bata Ringan Hebel: Wajib Tahu!*
-* **Total Artikel Produksi Aktif:** `296` artikel (`77 published`, `219 scheduled` termasuk batch `#286–#303`).
+  * `#304` (`2027-01-19 10:15 WIB`): *Bata Merah vs Batako: Mana yang Lebih Kuat untuk Rumah?*
+  * `#305` (`2027-01-20 11:30 WIB`): *Kenapa Rumah Indonesia Jarang Pakai Loteng Seperti Barat?*
+* **Total Artikel Produksi Aktif:** `298` artikel (`77 published`, `221 scheduled` termasuk batch `#286–#305`).

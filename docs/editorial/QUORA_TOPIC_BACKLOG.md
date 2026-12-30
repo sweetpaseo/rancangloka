@@ -7,15 +7,15 @@ tags:
 updated: 2026-12-30
 total_input_urls: 45
 total_unique_urls: 43
-done_urls: 14
+done_urls: 16
 ---
 
 # 📋 Quora Topic Backlog — RancangLoka Editorial Queue
 
 > [!info] Ringkasan Progres & Audit `rancangloka_db`
-> - **Progres Saat Ini:** `14 / 43` URL unik selesai (`#295`–`#303` · **Klaster 5 tuntas 100%!**)
+> - **Progres Saat Ini:** `16 / 43` URL unik selesai (`#295`–`#305` · **Klaster 5 tuntas 100%!**)
 > - **Pembersihan Input Awal:** `45` tautan masukan → `2` duplikat persis dilebur → **`43` URL unik**
-> - **Sisa Kandidat:** `29` URL belum dieksekusi (`28` siap riset Quora + `1` status `/unanswered/`), dipetakan menjadi **~24–26 artikel** bebas kanibalisasi.
+> - **Sisa Kandidat:** `27` URL belum dieksekusi (`26` siap riset Quora + `1` status `/unanswered/`), dipetakan menjadi **~22–24 artikel** bebas kanibalisasi.
 > - **Kembali ke Indeks:** [[HOME|🏛️ RancangLoka Knowledge Hub]]
 
 ---
@@ -30,7 +30,7 @@ done_urls: 14
 
 ---
 
-## ✅ Sudah Selesai Diproduksi (`14 URL → 9 Artikel`)
+## ✅ Sudah Selesai Diproduksi (`16 URL → 11 Artikel`)
 
 - [x] [Apakah ada cara lain untuk membuat dinding tertutupi tanpa harus diplester?](https://id.quora.com/Apakah-ada-cara-lain-untuk-membuat-dinding-tertutupi-tanpa-harus-diplester) — **#295:** *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!* (`scheduled` `2027-01-08 12:15 WIB`, Kategori 5)
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) — **#296:** *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (`scheduled` `2027-01-11 14:15 WIB`, Kategori 8)
@@ -46,6 +46,8 @@ done_urls: 14
 - [x] [Bagaimana cara mengetahui tukang bangunan yang berkualitas?](https://id.quora.com/Bagaimana-cara-mengetahui-tukang-bangunan-yang-berkualitas) — **#302 (Gabung 2 URL):** *Cara Cek Kualitas Tukang Bangunan: Tes Hari Pertama Anti Zonk!* (`scheduled` `2027-01-17 16:30 WIB`, Kategori 3)
 - [x] [Bagaimana tips mencari tukang untuk membangun rumah?](https://id.quora.com/Bagaimana-tips-mencari-tukang-untuk-membangun-rumah) — **#302 (Gabung 2 URL)**
 - [x] [Apa saja kekurangan rumah dengan bata ringan?](https://id.quora.com/Apa-saja-kekurangan-rumah-dengan-bata-ringan) — **#303:** *Jujur Soal Kekurangan Rumah Bata Ringan Hebel: Wajib Tahu!* (`scheduled` `2027-01-18 15:15 WIB`, Kategori 5)
+- [x] [Manakah yang lebih kuat struktur bangunan: bata merah atau batako?](https://id.quora.com/Manakah-yang-lebih-kuat-struktur-bangunan-yang-menggunakan-bata-merah-atau-batako) — **#304:** *Bata Merah vs Batako: Mana yang Lebih Kuat untuk Rumah?* (`scheduled` `2027-01-19 10:15 WIB`, Kategori 5)
+- [x] [Mengapa rumah di Indonesia tidak memanfaatkan loteng sebagai ruangan padahal plafon 2,4 m?](https://id.quora.com/Mengapa-rumah-di-Indonesia-tidak-memanfaatkan-loteng-sebagai-ruangan-Bukankah-itu-menghemat-biaya-untuk-orang-yang-ingin-memiliki-rumah-2-lantai-dengan-uang-yang-pas-pasan-Apalagi-jika-tinggi-plafonnya-hanya-2-4-m) — **#305:** *Kenapa Rumah Indonesia Jarang Pakai Loteng Seperti Barat?* (`scheduled` `2027-01-20 11:30 WIB`, Kategori 3)
 
 ---
 
@@ -75,7 +77,7 @@ done_urls: 14
 
 ---
 
-## 🧱 Klaster 2: Material Dinding — Bata, Hebel, Batako, Kayu, Gypsum & Beton (`14` · `1` Selesai)
+## 🧱 Klaster 2: Material Dinding — Bata, Hebel, Batako, Kayu, Gypsum & Beton (`14` · `2` Selesai)
 
 ### Paket A — Bata Ringan (Hebel) vs Bata Merah vs Batako
 - [x] [Apa saja kekurangan rumah dengan bata ringan?](https://id.quora.com/Apa-saja-kekurangan-rumah-dengan-bata-ringan) ✅ **#303** (`2027-01-18 15:15 WIB`)
@@ -85,8 +87,8 @@ done_urls: 14
 - [ ] [Mana yang lebih bagus untuk membuat dinding rumah: bata merah atau bata ringan?](https://id.quora.com/Mana-yang-lebih-bagus-untuk-membuat-dinding-rumah-bata-merah-atau-bata-ringan)
 - [ ] [Apakah dinding rumahmu terbuat dari bata merah?](https://id.quora.com/Apakah-dinding-rumahmu-terbuat-dari-bata-merah)
   - *Sudut:* Cerita pilihan material nyata penghuni Indonesia (*survei opini & alasan memilih material*).
-- [ ] [Manakah yang lebih kuat struktur bangunan: bata merah atau batako?](https://id.quora.com/Manakah-yang-lebih-kuat-struktur-bangunan-yang-menggunakan-bata-merah-atau-batako) `#gap-d1`
-  - *Sudut:* Komparasi teknis **Bata Merah vs Batako** + penjelasan peran kolom praktis sebagai penopang utama.
+- [x] [Manakah yang lebih kuat struktur bangunan: bata merah atau batako?](https://id.quora.com/Manakah-yang-lebih-kuat-struktur-bangunan-yang-menggunakan-bata-merah-atau-batako) ✅ **#304** (`2027-01-19 10:15 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Bata Merah vs Batako: Mana yang Lebih Kuat untuk Rumah?* (Kategori 5).
 
 ### Paket B — Teknik Tukang Pasang Bata & Material Alternatif
 - [ ] [Mengapa batu bata dalam konstruksi bangunan tidak disusun secara sejajar?](https://id.quora.com/Mengapa-batu-bata-dalam-konstruksi-bangunan-tidak-disusun-secara-sejajar)
@@ -126,12 +128,12 @@ done_urls: 14
 
 ---
 
-## 🏠 Klaster 4: Konsep Bangunan, Renovasi Bertingkat, Loteng & Ilmu Struktur (`10` · `1` Selesai)
+## 🏠 Klaster 4: Konsep Bangunan, Renovasi Bertingkat, Loteng & Ilmu Struktur (`10` · `2` Selesai)
 
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) ✅ **#296** (`2027-01-11 14:15 WIB`)
   - *Artikel Terbit/Terjadwal:* *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (Kategori 8).
-- [ ] [Mengapa rumah di Indonesia tidak memanfaatkan loteng sebagai ruangan padahal plafon 2,4 m?](https://id.quora.com/Mengapa-rumah-di-Indonesia-tidak-memanfaatkan-loteng-sebagai-ruangan-Bukankah-itu-menghemat-biaya-untuk-orang-yang-ingin-memiliki-rumah-2-lantai-dengan-uang-yang-pas-pasan-Apalagi-jika-tinggi-plafonnya-hanya-2-4-m)
-  - *Sudut:* Beda loteng negara 4 musim vs plafon rendah 2,4 m & panas atap tropis (kapan *mezzanine* layak dibuat?).
+- [x] [Mengapa rumah di Indonesia tidak memanfaatkan loteng sebagai ruangan padahal plafon 2,4 m?](https://id.quora.com/Mengapa-rumah-di-Indonesia-tidak-memanfaatkan-loteng-sebagai-ruangan-Bukankah-itu-menghemat-biaya-untuk-orang-yang-ingin-memiliki-rumah-2-lantai-dengan-uang-yang-pas-pasan-Apalagi-jika-tinggi-plafonnya-hanya-2-4-m) ✅ **#305** (`2027-01-20 11:30 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Kenapa Rumah Indonesia Jarang Pakai Loteng Seperti Barat?* (Kategori 3).
 - [ ] [Mengapa tidak banyak yang membuat bangunan bertingkat ke bawah tanah (basement)?](https://id.quora.com/Mengapa-tidak-banyak-yang-membuat-bangunan-bertingkat-ke-bawah-tanah-Bukankah-lebih-hemat)
   - *Sudut:* Realitas bangun *basement* di Indonesia: muka air tanah tinggi, banjir, pompa, & risiko rembesan.
 - [ ] [Adakah yang membuat rumah dengan konsep rumah tumbuh?](https://id.quora.com/Adakah-disini-yang-membuat-rumah-dengan-konsep-rumah-tumbuh)
