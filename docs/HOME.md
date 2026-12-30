@@ -253,10 +253,12 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
 ## 📌 Antrean Riset Quora Indonesia (`QUORA-FIRST` — Disimpan `2026-12-30 15:29 WIB`)
 
 * **Daftar Backlog Lengkap (43 URL Unik Teraudit D1):** [[QUORA_TOPIC_BACKLOG|📋 Quora Topic Backlog (`docs/editorial/QUORA_TOPIC_BACKLOG.md`)]]
-* **Sudah Selesai dari Backlog Ini (`8 / 43` URL → `5` Artikel):**
+* **Sudah Selesai dari Backlog Ini (`11 / 43` URL → `7` Artikel):**
   * `#295` (`2027-01-08 12:15 WIB`): *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!*
   * `#296` (`2027-01-11 14:15 WIB`): *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?*
   * `#297` (`2027-01-12 10:15 WIB`, gabung 3 URL): *Sering Dengar Suara Aneh di Plafon Malam Hari? Cek Sebabnya!*
   * `#298` (`2027-01-13 18:15 WIB`): *Pompa Air Berisik Bikin Susah Tidur? Ini Trik Meredamnya!*
   * `#299` (`2027-01-14 15:30 WIB`, gabung 2 URL): *Renovasi Rumah Aman! Jurus Anti-Tipu Tukang & Pemborong*
-* **Total Artikel Produksi Aktif:** `292` artikel (`77 published`, `215 scheduled` termasuk batch `#286–#299`).
+  * `#300` (`2027-01-15 10:15 WIB`, gabung 2 URL): *Dinding Rembes Hujan Terus? Ini Kriteria Plester & Solusinya!*
+  * `#301` (`2027-01-16 18:15 WIB`): *Kamar Lembap Bikin Dinding & Barang Berjamur? Atasi Sekarang!*
+* **Total Artikel Produksi Aktif:** `294` artikel (`77 published`, `217 scheduled` termasuk batch `#286–#301`).

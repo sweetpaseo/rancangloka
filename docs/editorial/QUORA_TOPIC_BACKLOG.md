@@ -7,15 +7,15 @@ tags:
 updated: 2026-12-30
 total_input_urls: 45
 total_unique_urls: 43
-done_urls: 8
+done_urls: 11
 ---
 
 # 📋 Quora Topic Backlog — RancangLoka Editorial Queue
 
 > [!info] Ringkasan Progres & Audit `rancangloka_db`
-> - **Progres Saat Ini:** `8 / 43` URL unik selesai (`#295`, `#296`, `#297`, `#298`, `#299`)
+> - **Progres Saat Ini:** `11 / 43` URL unik selesai (`#295`–`#301`)
 > - **Pembersihan Input Awal:** `45` tautan masukan → `2` duplikat persis dilebur → **`43` URL unik**
-> - **Sisa Kandidat:** `35` URL belum dieksekusi (`34` siap riset Quora + `1` status `/unanswered/`), dipetakan menjadi **~28–30 artikel** bebas kanibalisasi.
+> - **Sisa Kandidat:** `32` URL belum dieksekusi (`31` siap riset Quora + `1` status `/unanswered/`), dipetakan menjadi **~26–28 artikel** bebas kanibalisasi.
 > - **Kembali ke Indeks:** [[HOME|🏛️ RancangLoka Knowledge Hub]]
 
 ---
@@ -26,11 +26,11 @@ done_urls: 8
 2. ~~**Suara Aneh Malam Hari di Plafon & Genteng (3 URL Gabung)**~~ ✅ **#297** (`2027-01-12 10:15 WIB`)
 3. ~~**Meredam Bunyi Pompa Air Berisik**~~ ✅ **#298** (`2027-01-13 18:15 WIB`)
 4. ~~**Anti-Tipu Tukang & Pemborong (2 URL Gabung)**~~ ✅ **#299** (`2027-01-14 15:30 WIB`)
-5. **Solusi Dinding Rembes Hujan (2 URL Gabung)** & **Kamar Lembap Berjamur** `#prioritas` → *(lihat Klaster 3)*
+5. ~~**Solusi Dinding Rembes Hujan (2 URL Gabung)** & **Kamar Lembap Berjamur**~~ ✅ **#300 & #301** (`2027-01-15`–`16`)
 
 ---
 
-## ✅ Sudah Selesai Diproduksi (`8 URL → 5 Artikel`)
+## ✅ Sudah Selesai Diproduksi (`11 URL → 7 Artikel`)
 
 - [x] [Apakah ada cara lain untuk membuat dinding tertutupi tanpa harus diplester?](https://id.quora.com/Apakah-ada-cara-lain-untuk-membuat-dinding-tertutupi-tanpa-harus-diplester) — **#295:** *Malas Ngaduk Semen? 6 Cara Tutup Dinding Tanpa Diplester!* (`scheduled` `2027-01-08 12:15 WIB`, Kategori 5)
 - [x] [Apakah perumahan murah mempunyai struktur bangunan yang bagus? Jika ditingkat apakah perlu dibongkar?](https://id.quora.com/Apakah-perumahan-murah-itu-mempunyai-struktur-bangunan-yang-bagus-Jika-ditingkat-apakah-tidak-perlu-dibongkar) — **#296:** *Rumah Subsidi Ditingkat 2 Lantai: Harus Bongkar atau Aman?* (`scheduled` `2027-01-11 14:15 WIB`, Kategori 8)
@@ -40,6 +40,9 @@ done_urls: 8
 - [x] [Bagaimana cara meredam bunyi pompa air yang berisik?](https://id.quora.com/Bagaimana-cara-meredam-bunyi-pompa-air-yang-berisik) — **#298:** *Pompa Air Berisik Bikin Susah Tidur? Ini Trik Meredamnya!* (`scheduled` `2027-01-13 18:15 WIB`, Kategori 6)
 - [x] [Apakah ada tips agar tidak ditipu tukang bangunan/pemborong saat membangun atau renovasi rumah?](https://id.quora.com/Apakah-ada-tips-yang-bisa-dibagikan-agar-tidak-ditipu-tukang-bangunan-pemborong-saat-membangun-renovasi-rumah) — **#299 (Gabung 2 URL):** *Renovasi Rumah Aman! Jurus Anti-Tipu Tukang & Pemborong* (`scheduled` `2027-01-14 15:30 WIB`, Kategori 3)
 - [x] [Apa saja kiat agar tidak tertipu tukang bangunan atau pemborong jasa kontraktor?](https://id.quora.com/Apa-saja-kiat-yang-bisa-dibagikan-agar-tidak-tertipu-tukang-bangunan-atau-pemborong-jasa-kontraktor) — **#299 (Gabung 2 URL)**
+- [x] [Bagaimana solusi dinding yang rembes akibat hujan & kriteria plesteran/acian yang baik?](https://id.quora.com/Bagaimana-solusi-dinding-yang-rembes-akibat-hujan-Apa-kriteria-plesteran-dan-acian-yang-baik-sehingga-dinding-tidak-mengalami-rembesan) — **#300 (Gabung 2 URL):** *Dinding Rembes Hujan Terus? Ini Kriteria Plester & Solusinya!* (`scheduled` `2027-01-15 10:15 WIB`, Kategori 5)
+- [x] [Bagaimana cara menanggulangi air yang merembes dari dinding rumah?](https://id.quora.com/Bagaimana-cara-menanggulangi-air-yang-merembes-dari-dinding-rumah) — **#300 (Gabung 2 URL)**
+- [x] [Bagaimana cara mengatasi ruangan yang sangat lembab sehingga membuat dinding serta barang berjamur?](https://id.quora.com/Bagaimana-cara-mengatasi-ruangan-yang-sangat-lembab-sehingga-membuat-dinding-serta-barang-barang-di-ruangan-tersebut-berjamur) — **#301:** *Kamar Lembap Bikin Dinding & Barang Berjamur? Atasi Sekarang!* (`scheduled` `2027-01-16 18:15 WIB`, Kategori 6)
 
 ---
 
@@ -106,13 +109,13 @@ done_urls: 8
 
 ---
 
-## 💧 Klaster 3: Dinding Rembes, Ruangan Berjamur, Retak & Atap Curam (`5`)
+## 💧 Klaster 3: Dinding Rembes, Ruangan Berjamur, Retak & Atap Curam (`5` · `3` Selesai)
 
-- [ ] [Bagaimana solusi dinding yang rembes akibat hujan & kriteria plesteran/acian yang baik?](https://id.quora.com/Bagaimana-solusi-dinding-yang-rembes-akibat-hujan-Apa-kriteria-plesteran-dan-acian-yang-baik-sehingga-dinding-tidak-mengalami-rembesan) `#prioritas`
-  - *Gabung dengan URL di bawah ini:* Diagnosa & perbaikan tuntas dinding rembes hujan (*bedakan dari `#294` pencegahan saat awal bangun*).
-- [ ] [Bagaimana cara menanggulangi air yang merembes dari dinding rumah?](https://id.quora.com/Bagaimana-cara-menanggulangi-air-yang-merembes-dari-dinding-rumah) *(Pasangan penggabungan masalah rembes dinding)*
-- [ ] [Bagaimana cara mengatasi ruangan yang sangat lembab sehingga membuat dinding serta barang berjamur?](https://id.quora.com/Bagaimana-cara-mengatasi-ruangan-yang-sangat-lembab-sehingga-membuat-dinding-serta-barang-barang-di-ruangan-tersebut-berjamur) `#prioritas`
-  - *Catatan D1:* Selamatkan dinding, lemari, sepatu, dan pakaian dari jamur di kamar lembap (*bedakan dari `#91` bau apek musim hujan*).
+- [x] [Bagaimana solusi dinding yang rembes akibat hujan & kriteria plesteran/acian yang baik?](https://id.quora.com/Bagaimana-solusi-dinding-yang-rembes-akibat-hujan-Apa-kriteria-plesteran-dan-acian-yang-baik-sehingga-dinding-tidak-mengalami-rembesan) ✅ **#300 (Gabung 2 URL)** (`2027-01-15 10:15 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Dinding Rembes Hujan Terus? Ini Kriteria Plester & Solusinya!* (Kategori 5).
+- [x] [Bagaimana cara menanggulangi air yang merembes dari dinding rumah?](https://id.quora.com/Bagaimana-cara-menanggulangi-air-yang-merembes-dari-dinding-rumah) ✅ **#300 (Gabung 2 URL)**
+- [x] [Bagaimana cara mengatasi ruangan yang sangat lembab sehingga membuat dinding serta barang berjamur?](https://id.quora.com/Bagaimana-cara-mengatasi-ruangan-yang-sangat-lembab-sehingga-membuat-dinding-serta-barang-barang-di-ruangan-tersebut-berjamur) ✅ **#301** (`2027-01-16 18:15 WIB`)
+  - *Artikel Terbit/Terjadwal:* *Kamar Lembap Bikin Dinding & Barang Berjamur? Atasi Sekarang!* (Kategori 6).
 - [ ] [Mengapa dinding bangunan khususnya rumah mudah retak?](https://id.quora.com/Mengapa-dinding-bangunan-khususnya-rumah-mudah-retak)
   - *Catatan D1:* Fokus membedakan retak rambut acian (*non-struktural*) vs retak miring berbahaya (*bedakan sudut dari `#248` & `#276`*).
 - [ ] [Bagaimana teknik pemasangan genting pada atap yang memiliki sudut sangat curam?](https://id.quora.com/Bagaimana-teknik-pemasangan-genting-pada-atap-yang-memiliki-sudut-sangat-curam)
