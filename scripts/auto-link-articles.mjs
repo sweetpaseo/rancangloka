@@ -151,9 +151,11 @@ async function main() {
   const articles = queryD1Json(`
     SELECT id, title, slug, focus_keyword, category_id, description, pillar_role, status, published_at
     FROM articles
-    WHERE status IN ('published', 'scheduled')
+    WHERE status IN ('published', 'scheduled', 'draft')
     ORDER BY id ASC
   `);
+
+  const candidatePoolArticles = articles.filter((a) => a.status === 'published' || a.status === 'scheduled');
 
   const existingLinks = queryD1Json(`
     SELECT id, source_article_id, target_article_id, relationship_type, placement_plane, confidence_score, status
@@ -167,7 +169,7 @@ async function main() {
   } else if (opts.id) {
     targets = articles.filter((a) => a.id === opts.id);
   } else if (opts.all) {
-    targets = opts.publishedOnly ? articles.filter((a) => a.status === 'published') : articles;
+    targets = opts.publishedOnly ? candidatePoolArticles.filter((a) => a.status === 'published') : candidatePoolArticles;
   }
 
   if (targets.length === 0) {
@@ -175,7 +177,7 @@ async function main() {
     process.exit(1);
   }
 
-  const db = createSnapshotDb(articles, existingLinks);
+  const db = createSnapshotDb(candidatePoolArticles, existingLinks);
   let totalPlanned = 0;
   let totalQuarantinedSkipped = 0;
   let totalBelowThreshold = 0;
