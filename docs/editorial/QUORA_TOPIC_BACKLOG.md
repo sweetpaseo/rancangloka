@@ -549,26 +549,43 @@ skipped_off_niche: 7
 - [x] [Mengapa pohon bisa rubuh?](https://id.quora.com/Mengapa-pohon-bisa-rubuh) `#dedup` *(keamanan pohon halaman sudah dibahas di `#275` & `#339`)*
 - [x] [Apakah paku yang menancap di pohon mengganggu perkembangan?](https://id.quora.com/Apakah-paku-yang-menancap-di-pohon-bisa-mengganggu-perkembangan-pohon-tersebut) `#dedup`
 
-### Biologi Murni / Kehutanan / Non-Hunian (`22` URL — Ditutup `#skip-off-niche`)
-- `Bagaimana-tanaman-bisa-memiliki-daun-bertambah-tinggi-akar-memanjang-Apakah-dipengaruhi-oleh-proses-pembelahan-sel` `#skip-off-niche`
-- `Pohon-apa-yang-memiliki-akar-terdalam` `#skip-off-niche`
-- `Apakah-pohon-bisa-berganti-kulit` `#skip-off-niche`
-- `Bagaimana-mungkin-pohon-bodhi-mengeluarkan-oksigen-sepanjang-waktu` `#skip-off-niche`
-- `Apa-sajak-yang-diperlukan-pohon-pohon-dalam-menghasilkan-oksigen` `#skip-off-niche`
-- `Jam-berapa-tumbuhan-mulai-mengeluarkan-oksigen` `#skip-off-niche`
-- `Apakah-pohon-penghasil-oksigen-terbesar-di-Bumi` `#skip-off-niche`
+---
+
+## 🌳 Klaster 14: Pertamanan Halaman Rumah — Sains Oksigen, Pohon Halaman & Hortikultura (`16` URL ➔ `3` Artikel `#370–#372`, Kategori `#9` ✅ TUNTAS!)
+
+> Dipindahkan dari `#skip-off-niche` ke kategori `#9 Taman & Berkebun` atas arahan Owner agar dikemas dari sudut pandang pemilik rumah dan pekebun pekarangan.
+
+### Paket 14A — Jam Kerja Oksigen Taman Rumah (`#370`) ✅
+- [x] [Apakah rumput menghasilkan oksigen?](https://id.quora.com/Apakah-rumput-menghasilkan-oksigen) ✅ **#370 (Gabung 6 URL)** (`2027-03-26 09:30 WIB`)
+  - *Artikel Terjadwal:* *Jam Kerja Oksigen Taman Rumah: Peran Rumput, Daun & Cahaya!* (Kategori 9).
+- [x] [Jam berapa tumbuhan mulai mengeluarkan oksigen?](https://id.quora.com/Jam-berapa-tumbuhan-mulai-mengeluarkan-oksigen) ✅ **#370 (Gabung 6 URL)**
+- [x] [Apa saja yang diperlukan pohon-pohon dalam menghasilkan oksigen?](https://id.quora.com/Apa-sajak-yang-diperlukan-pohon-pohon-dalam-menghasilkan-oksigen) ✅ **#370 (Gabung 6 URL)**
+- [x] [Apakah setiap daun pada tumbuhan bisa menghasilkan oksigen?](https://id.quora.com/Apakah-setiap-daun-pada-tumbuhan-bisa-menghasilkan-oksigen-atau-hanya-beberapa-saja) ✅ **#370 (Gabung 6 URL)**
+- [x] [Bagian manakah dari tumbuhan yang mengeluarkan oksigen saat fotosintesis?](https://id.quora.com/unanswered/Bagian-manakah-dari-tumbuhan-yang-mengeluarkan-oksigen-saat-fotosintesis-dan-ke-arah-mana) ✅ **#370 (Gabung 6 URL)**
+- [x] [Bagaimana mungkin pohon bodhi mengeluarkan oksigen sepanjang waktu?](https://id.quora.com/Bagaimana-mungkin-pohon-bodhi-mengeluarkan-oksigen-sepanjang-waktu) ✅ **#370 (Gabung 6 URL)**
+
+### Paket 14B — Akar Pohon Halaman, Cemara vs Pinus & Trik Pangkas (`#371`) ✅
+- [x] [Pohon apa yang memiliki akar terdalam?](https://id.quora.com/Pohon-apa-yang-memiliki-akar-terdalam) ✅ **#371 (Gabung 6 URL)** (`2027-03-27 13:15 WIB`)
+  - *Artikel Terjadwal:* *Akar Pohon Halaman, Cemara vs Pinus & Trik Pangkas Anti Mati!* (Kategori 9).
+- [x] [Apakah pohon bisa berganti kulit?](https://id.quora.com/Apakah-pohon-bisa-berganti-kulit) ✅ **#371 (Gabung 6 URL)**
+- [x] [Apakah pohon akan mati jika kita memotong semua daunnya?](https://id.quora.com/unanswered/Apakah-pohon-akan-mati-jika-kita-memotong-semua-daunnya) ✅ **#371 (Gabung 6 URL)**
+- [x] [Bagaimana tanaman bertambah tinggi & akar memanjang (pembelahan sel)?](https://id.quora.com/Bagaimana-tanaman-bisa-memiliki-daun-bertambah-tinggi-akar-memanjang-Apakah-dipengaruhi-oleh-proses-pembelahan-sel) ✅ **#371 (Gabung 6 URL)**
+- [x] [Apa perbedaan pohon cemara dan pohon pinus?](https://id.quora.com/Apa-perbedaan-pohon-cemara-dan-pohon-pinus) ✅ **#371 (Gabung 6 URL)**
+- [x] [Mengapa pohon di sepanjang jalan bukan pohon yang dapat berbuah?](https://id.quora.com/Mengapa-pohon-yang-ditanam-di-sepanjang-jalan-bukan-pohon-yang-dapat-berbuah) ✅ **#371 (Gabung 6 URL)**
+
+### Paket 14C — Hortikultura Pekarangan, Akar Tanpa Daun & Mikroplastik Pot (`#372`) ✅
+- [x] [Apa yang dimaksud dengan tanaman Hortikultura?](https://id.quora.com/Apa-yang-dimaksud-dengan-tanaman-Holtikultura) ✅ **#372 (Gabung 4 URL)** (`2027-03-28 17:10 WIB`)
+  - *Artikel Terjadwal:* *Hortikultura Rumah: Kenapa Tumbuh Akar Saja & Mikroplastik Pot* (Kategori 9).
+- [x] [Mengapa tanaman saya hanya tumbuh akar dan bukan daun baru?](https://id.quora.com/unanswered/Mengapa-tanaman-saya-hanya-tumbuh-akar-dan-bukan-daun-baru) ✅ **#372 (Gabung 4 URL)**
+- [x] [Mengapa hama dan penyakit tertarik dengan tanaman berkadar air tinggi?](https://id.quora.com/unanswered/Mengapa-hama-dan-penyakit-pada-tanaman-lebih-tertarik-dengan-tanaman-yang-memiliki-kadar-air-yang-tinggi) ✅ **#372 (Gabung 4 URL)**
+- [x] [Apakah tanaman bisa menyerap mikroplastik?](https://id.quora.com/Apakah-tanaman-bisa-menyerap-mikroplastik) ✅ **#372 (Gabung 4 URL)**
+
+---
+
+### Biologi Murni / Trivia Non-Hunian (`6` URL — Tetap `#skip-off-niche`)
 - `Jika-plankton-merupakan-penyumbang-Oksigen-terbesar-didunia-mengapa-masih-berharap-dengan-pohon` `#skip-off-niche`
-- `Apakah-rumput-menghasilkan-oksigen` `#skip-off-niche`
-- `Apakah-setiap-daun-pada-tumbuhan-bisa-menghasilkan-oksigen-atau-hanya-beberapa-saja` `#skip-off-niche`
-- `unanswered/Bagian-manakah-dari-tumbuhan-yang-mengeluarkan-oksigen-saat-fotosintesis-dan-ke-arah-mana` `#skip-off-niche`
+- `Apakah-pohon-penghasil-oksigen-terbesar-di-Bumi` `#skip-off-niche`
 - `Apa-spesies-pohon-paling-menyeramkan-di-dunia` `#skip-off-niche`
-- `unanswered/Apakah-pohon-bisa-hidup-selamanya` `#skip-off-niche`
-- `Apakah-tanaman-pohon-bisa-melihat` `#skip-off-niche`
-- `unanswered/Apakah-pohon-akan-mati-jika-kita-memotong-semua-daunnya` `#skip-off-niche`
 - `Pohon-apa-yang-memiliki-pola-pertumbuhan-paling-aneh` `#skip-off-niche`
-- `Apa-perbedaan-pohon-cemara-dan-pohon-pinus` `#skip-off-niche`
-- `Mengapa-pohon-yang-ditanam-di-sepanjang-jalan-bukan-pohon-yang-dapat-berbuah` `#skip-off-niche`
-- `Apakah-tanaman-bisa-menyerap-mikroplastik` `#skip-off-niche`
-- `Apakah-daun-berbicara-dengan-daun-yang-lain` `#skip-off-niche`
-- `Apa-yang-dimaksud-dengan-tanaman-Holtikultura` `#skip-off-niche`
-- `unanswered/Mengapa-hama-dan-penyakit-pada-tanaman-lebih-tertarik-dengan-tanaman-yang-memiliki-kadar-air-yang-tinggi` / `unanswered/Mengapa-tanaman-saya-hanya-tumbuh-akar-dan-bukan-daun-baru` `#skip-off-niche`
+- `unanswered/Apakah-pohon-bisa-hidup-selamanya` `#skip-off-niche`
+- `Apakah-tanaman-pohon-bisa-melihat` / `Apakah-daun-berbicara-dengan-daun-yang-lain` `#skip-off-niche`

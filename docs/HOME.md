@@ -332,4 +332,8 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
     * `#367` (`2027-03-23 18:20 WIB`, Gabung 9 URL): *Monstera & Tanaman Hias Kamar Kos: Cara Rawat Anti Layu!*
     * `#368` (`2027-03-24 15:25 WIB`, Gabung 10 URL): *Disiram Tiap Hari Layu, Kena Hujan Subur: Ini Sainsnya!*
     * `#369` (`2027-03-25 17:10 WIB`, Gabung 4 URL): *Anggrek Layu & Terkena Jamur Fusarium? Ini Cara Selamatkannya!*
-* **Total Artikel Produksi Aktif:** `362` artikel (`79 published`, `283 scheduled`, `1.365` tautan internal `ACTIVE`).
+  * **Gelombang 3 — Klaster 14: Pertamanan Halaman Rumah (Sains Oksigen, Akar & Hortikultura `#370–#372` · `16` URL Diselamatkan dari `#skip-off-niche` ✅ TUNTAS!):**
+    * `#370` (`2027-03-26 09:30 WIB`, Gabung 6 URL): *Jam Kerja Oksigen Taman Rumah: Peran Rumput, Daun & Cahaya!*
+    * `#371` (`2027-03-27 13:15 WIB`, Gabung 6 URL): *Akar Pohon Halaman, Cemara vs Pinus & Trik Pangkas Anti Mati!*
+    * `#372` (`2027-03-28 17:10 WIB`, Gabung 4 URL): *Hortikultura Rumah: Kenapa Cuma Tumbuh Akar & Isu Mikroplastik Pot!*
+* **Total Artikel Produksi Aktif:** `365` artikel (`79 published`, `286 scheduled`, `1.383` tautan internal `ACTIVE`).

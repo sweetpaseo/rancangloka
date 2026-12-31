@@ -2,6 +2,14 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-31 (03:44 WIB) — KLASTER 14 PERTAMANAN TUNTAS (`#370–#372` · `16` URL DISELAMATKAN)
+- **Reklasifikasi & Produksi Klaster 14 (`16` URL ➔ `3` Artikel Kategori `#9 Taman & Berkebun`):**
+  - Atas arahan Owner, `16` dari `22` URL bertema taman, rumput halaman, akar pohon, cemara vs pinus, dan hortikultura pekarangan dipindahkan dari `#skip-off-niche` ke **Klaster 14 (`#370–#372`)**, menyisakan hanya `6` trivia biologi non-hunian (plankton laut, pohon paling menyeramkan, pohon melihat, dll.).
+  - **#370** (`2027-03-26 09:30 WIB`, Gabung 6 URL): *Jam Kerja Oksigen Taman Rumah: Peran Rumput, Daun & Cahaya!* (`1.023` kata)
+  - **#371** (`2027-03-27 13:15 WIB`, Gabung 6 URL): *Akar Pohon Halaman, Cemara vs Pinus & Trik Pangkas Anti Mati!* (`1.039` kata)
+  - **#372** (`2027-03-28 17:10 WIB`, Gabung 4 URL): *Hortikultura Rumah: Kenapa Tumbuh Akar Saja & Mikroplastik Pot* (`1.004` kata)
+- **Audit Produksi & Live:** **15/15** gambar lolos inspeksi visual + konversi `1280x720` AVIF ke R2 (`R2_FAIL_COUNT=0`), audit D1 `#370–#372` lulus penuh (`has_h2=1`, `fig_cnt=4`, `has_defect=0`). Total aktif kini **`365` artikel** (`79 published`, `286 scheduled`, **`1.383` tautan internal `ACTIVE`**).
+
 ## 2026-12-31 (03:20 WIB) — HUTANG BACKLOG OBSIDIAN LUNAS 100%! (`#364–#369` · KLASTER 12 & 13)
 - **Ekstraksi Batch 2 (`14` Thread Quora + Komentar Pembaca via `inherit`):**
   - Menuntaskan seluruh sisa antrean panen Owner (`31-12-2026 07:39`) di `docs/editorial/QUORA_TOPIC_BACKLOG.md` termasuk penggalian komentar pembaca (sirkulasi teknis 5 poin modern, bahaya getah monstera bagi kucing, kandungan Nitrogen air hujan, serta penyelamatan anggrek online tanpa akar).
