@@ -628,6 +628,32 @@ skipped_off_niche: 7
 - https://id.quora.com/Saya-lupa-mematikan-kompor-ketika-melepas-gas-yang-sudah-habis-dan-sekarang-setelah-gas-sudah-diganti-kompornya-tidak-bisa-menyala-apa-yang-harus-saya-lakukan `#done` (`#380`)
 - https://id.quora.com/Apa-penyebab-sehingga-knop-tombol-kompor-tanam-harus-terus-ditekan-agar-api-tetap-menyala-Apakah-perlu-diperbaiki `#done` (`#380`)
 
+## Gelombang 6 — Kenyamanan Rumah (`#381–#384` · `16` URL Quora Selesai)
+
+### `#381` — *Rumah Panas Atap Dak & Seng? Cek Turbin, Foil & Dinding Barat!* (`2027-04-06 09:30 WIB`, Kat `#6`, `done`)
+- https://id.quora.com/Bagaimana-cara-mengatasi-rumah-yang-panas-karena-atap-dak-beton `#done` (`#381`)
+- https://id.quora.com/Rumah-saya-2-lantai-terasa-panas-terutama-siang-hari-Apakah-pemasangan-turbin-ventilator-membantu-mengurangi-panas `#done` (`#381`)
+- https://id.quora.com/Bagaimana-cara-menghilangkan-mengurangi-panas-di-rumah-beratap-seng `#done` (`#381`)
+- https://id.quora.com/Apa-saja-tips-untuk-membuat-rumah-lebih-sejuk-tanpa-menggunakan-AC-terutama-untuk-rumah-yang-berada-di-lokasi-yang-memiliki-suhu-udara-yang-panas `#done` (`#381`)
+- https://id.quora.com/Bagaimana-cara-agar-dinding-rumah-tidak-panas-terkena-matahari `#done` (`#381`)
+
+### `#382` — *Kamar Pengap Meski Ada Exhaust Fan? Ini Kesalahan Sirkulasi!* (`2027-04-07 14:20 WIB`, Kat `#6`, `done`)
+- https://id.quora.com/Solusi-agar-kamar-yang-minim-jendela-ventilasi-jadi-tidak-pengap-dan-lembab `#done` (`#382`)
+- https://id.quora.com/Apakah-exhaust-fan-dapat-mengatasi-pengap-di-kamar-yang-minim-fentilasi-dan-terpasang-plafon-jika-pembuangan-udaranya-diarahkan-ke-atas-plafon `#done` (`#382`)
+- https://id.quora.com/Mengapa-kamar-kos-tetap-panas-udaranya-padahal-sudah-ada-exhaust-fan-dan-kondisi-kamar-tertutup-rapat `#done` (`#382`)
+
+### `#383` — *Rumah Bising Jalan Raya & Genteng Metal? Ini Trik Peredamnya!* (`2027-04-08 11:15 WIB`, Kat `#6`, `done`)
+- https://id.quora.com/Bagaimana-cara-meredam-suara-dari-bising-jalan-raya-apabila-rumah-kita-berada-di-pinggir-jalan-raya-yang-cukup-ramai `#done` (`#383`)
+- https://id.quora.com/Saya-membeli-rumah-single-dinding-KPR-BTN-bagaimana-agar-saya-bisa-tinggal-nyaman-di-rumah-tanpa-suara-bising-tetangga-kanan-dan-kiri `#done` (`#383`)
+- https://id.quora.com/Bagaimana-cara-meredam-suara-bising-dari-luar-rumah `#done` (`#383`)
+- https://id.quora.com/Bagaimana-cara-mengatasi-suara-bising-pada-genteng-metal-saat-musim-hujan `#done` (`#383`)
+- https://id.quora.com/Bagaimana-cara-meredam-bunyi-pompa-air-yang-berisik `#done` (`#383`)
+
+### `#384` — *Rumah Bebas Nyamuk Tanpa Obat Kimia: Cek Desain & Kebiasaan!* (`2027-04-09 16:40 WIB`, Kat `#6`, `done`)
+- https://id.quora.com/Bagaimana-cara-mengusir-banyak-nyamuk-di-rumah-selain-obat-nyamuk `#done` (`#384`)
+- https://id.quora.com/Bagaimana-tips-agar-di-rumah-tidak-banyak-nyamuk-Apakah-menanam-tanaman-tertentu-berpengaruh-mengurangi-nyamuk `#done` (`#384`)
+- https://id.quora.com/Adakah-tips-trik-agar-rumah-bebas-dari-nyamuk `#done` (`#384`)
+
 ### Biologi Murni / Trivia Non-Hunian (`6` URL — Tetap `#skip-off-niche`)
 - `Jika-plankton-merupakan-penyumbang-Oksigen-terbesar-didunia-mengapa-masih-berharap-dengan-pohon` `#skip-off-niche`
 - `Apakah-pohon-penghasil-oksigen-terbesar-di-Bumi` `#skip-off-niche`

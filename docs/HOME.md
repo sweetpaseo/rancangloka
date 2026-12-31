@@ -346,4 +346,9 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
     * `#378` (`2027-04-03 14:15 WIB`, Kat `#11`, Gabung 5 URL): *Kitchen Set Anti Kecoak: HPL, Cor Beton, Duco atau Stainless?*
     * `#379` (`2027-04-04 11:20 WIB`, Kat `#11`, Gabung 3 URL): *Rahasia Dapur Anti Berantakan: Konsep Pawon & Meja Makan Lega!*
     * `#380` (`2027-04-05 16:30 WIB`, Kat `#8`, Gabung 3 URL): *Wastafel Mampet Jelantah & Regulator Gas Macet: Ini Solusinya!*
-* **Total Artikel Produksi Aktif:** `373` artikel (`79 published`, `294 scheduled`, `1.430` tautan internal `ACTIVE`).
+  * **Gelombang 6 — Kenyamanan Rumah (`#381–#384` · `16` URL Quora ✅ TUNTAS!):**
+    * `#381` (`2027-04-06 09:30 WIB`, Kat `#6`, Gabung 5 URL): *Rumah Panas Atap Dak & Seng? Cek Turbin, Foil & Dinding Barat!*
+    * `#382` (`2027-04-07 14:20 WIB`, Kat `#6`, Gabung 3 URL): *Kamar Pengap Meski Ada Exhaust Fan? Ini Kesalahan Sirkulasi!*
+    * `#383` (`2027-04-08 11:15 WIB`, Kat `#6`, Gabung 5 URL): *Rumah Bising Jalan Raya & Genteng Metal? Ini Trik Peredamnya!*
+    * `#384` (`2027-04-09 16:40 WIB`, Kat `#6`, Gabung 3 URL): *Rumah Bebas Nyamuk Tanpa Obat Kimia: Cek Desain & Kebiasaan!*
+* **Total Artikel Produksi Aktif:** `377` artikel (`79 published`, `298 scheduled`, `1.454` tautan internal `ACTIVE`).

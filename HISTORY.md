@@ -2,6 +2,19 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-31 (13:01 WIB) — GELOMBANG 6 KENYAMANAN RUMAH TUNTAS (`#381–#384` · `16` URL QUORA)
+
+* **Ringkasan Eksekusi:**
+  * Memproduksi, mengecek visual `20/20` gambar Digen AI (`4` cover + `16` inline), mengunggah `20` aset AVIF ke R2 (`R2_FAIL_COUNT=0`), menerbitkan berurutan ke D1 `rancangloka_db` (`status='scheduled'`), dan menautkan internal link semantik otomatis (`INTERNAL-LINK-ENGINE-1`) untuk `4` artikel hasil harvest Quora Indonesia (`16` URL + debat praktisi):
+    * `#381` (`2027-04-06 09:30 WIB`, Kat `#6`): `rumah-panas-atap-dak-dan-seng-cek-turbin-foil-dan-dinding-barat` (`1.032` kata)
+    * `#382` (`2027-04-07 14:20 WIB`, Kat `#6`): `kamar-pengap-meski-ada-exhaust-fan-ini-kesalahan-sirkulasi` (`1.007` kata)
+    * `#383` (`2027-04-08 11:15 WIB`, Kat `#6`): `rumah-bising-jalan-raya-dan-genteng-metal-ini-trik-peredamnya` (`1.017` kata)
+    * `#384` (`2027-04-09 16:40 WIB`, Kat `#6`): `rumah-bebas-nyamuk-tanpa-obat-kimia-cek-desain-dan-kebiasaan` (`1.025` kata)
+  * **Audit D1 & R2:** `4/4` artikel lolos `has_h2=1`, `fig_cnt=4`, `has_emdash=0`, `has_anda=0`. Total aktif di D1 kini **`377` artikel** (`79 published`, `298 scheduled`) dan **`1.454` tautan internal `ACTIVE`**.
+  * **Rule Update:** Memperbarui `AGENTS.md` Rule 9.8 & 9.12 menjadi `UNCAPPED-SEO-DEPTH` (minimal wajib `1.000` kata, plafon atas *unlimited*).
+
+---
+
 ## 2026-12-31 (12:27 WIB) — GELOMBANG 5 DAPUR & RUANG MAKAN TUNTAS (`#377–#380` · `14` URL QUORA)
 
 * **Ringkasan Eksekusi:**
