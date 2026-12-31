@@ -201,6 +201,51 @@ export function randomPublishTime(dateStr) {
   return `${dateStr} ${hour}:${min}:00`;
 }
 
+/**
+ * Allocates the earliest date >= startDateYmd that has fewer than target (3-5) articles,
+ * picking a randomized UTC time (01:00 - 14:59 UTC = 08:00 - 21:59 WIB) spaced >= 90 min apart.
+ */
+export function allocateDailyScheduleSlot(existingPublishedAts = [], startDateYmd, minPerDay = 3, maxPerDay = 5) {
+  const byDay = new Map();
+  for (const ts of existingPublishedAts) {
+    const s = String(ts || '').trim();
+    if (s.length < 10) continue;
+    const day = s.slice(0, 10);
+    const timePart = s.slice(11, 16);
+    const [hh, mm] = timePart.split(':').map(Number);
+    const mins = Number.isFinite(hh) && Number.isFinite(mm) ? hh * 60 + mm : 360;
+    if (!byDay.has(day)) byDay.set(day, []);
+    byDay.get(day).push(mins);
+  }
+
+  let cur = new Date(`${startDateYmd}T00:00:00Z`);
+  for (let d = 0; d < 730; d++) {
+    const ymd = cur.toISOString().slice(0, 10);
+    const used = byDay.get(ymd) || [];
+    // Deterministic 3-5 daily target per date hash so days naturally vary 3, 4, or 5
+    const seed = ymd.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    const dayTarget = minPerDay + (seed % (maxPerDay - minPerDay + 1));
+    if (used.length < dayTarget) {
+      let chosen = null;
+      for (let attempt = 0; attempt < 40; attempt++) {
+        const cand = 60 + Math.floor(Math.random() * (14 * 60)); // 01:00..14:59 UTC (08:00..21:59 WIB)
+        if (used.every((u) => Math.abs(u - cand) >= 90)) {
+          chosen = cand;
+          break;
+        }
+      }
+      if (chosen === null) {
+        chosen = 60 + Math.floor(Math.random() * (14 * 60));
+      }
+      const hh = String(Math.floor(chosen / 60)).padStart(2, '0');
+      const mm = String(chosen % 60).padStart(2, '0');
+      return `${ymd} ${hh}:${mm}:00`;
+    }
+    cur.setUTCDate(cur.getUTCDate() + 1);
+  }
+  return randomPublishTime(startDateYmd);
+}
+
 export function buildInsertSql(article) {
   validateArticle(article);
   const html = mdToHtml(article.content_md);

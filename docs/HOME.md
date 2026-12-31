@@ -353,4 +353,5 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
     * `#384` (`2027-04-09 16:40 WIB`, Kat `#6`, Gabung 3 URL): *Rumah Bebas Nyamuk Tanpa Obat Kimia: Cek Desain & Kebiasaan!*
 * **Taksonomi Multi-Kategori Berbasis Ruang (`#16–#19`):**
   * `#16 Kamar Tidur` (`28` multi-kategori, `10` utama), `#17 Kamar Mandi & Sanitasi` (`6` multi-kategori, `4` utama), `#18 Ruang Tamu & Keluarga` (`25` multi-kategori, `19` utama), `#19 Garasi & Carport` (`13` multi-kategori, `10` utama), plus `#11 Dapur & Ruang Makan` (`26` multi-kategori, `22` utama) via tabel relasi `article_categories`.
+* **Ritme Jadwal Rutin (`DAILY-CADENCE-3-5`):** `3–5` artikel/hari acak jam tayang (`08:00–21:59 WIB`, jeda `>= 90` menit). `296` antrean `scheduled` dipadatkan menjadi **`2027-01-01` s/d `2027-03-15`** (`74` hari).
 * **Total Artikel Produksi Aktif:** `377` artikel (`79 published`, `298 scheduled`, `1.454` tautan internal `ACTIVE`).

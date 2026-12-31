@@ -2,6 +2,14 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-31 (13:29 WIB) — REKALKULASI JADWAL RUTIN `3–5` ARTIKEL/HARI (`DAILY-CADENCE-3-5`)
+
+* **Rule & Pipeline:**
+  * Menambahkan Rule 9.19 (`DAILY-CADENCE-3-5`) di `AGENTS.md` dan helper `allocateDailyScheduleSlot` di `scripts/gravy-post-template.mjs` + `scripts/publish-gravy-local.mjs` untuk menjadwalkan **`3–5` artikel/hari** dengan jam tayang acak `08:00–21:59 WIB` (`01:00–14:59 UTC`) berjeda minimal `90` menit.
+  * Mengalkulasi ulang `296` artikel `scheduled` di D1 (`2027-01-01` s/d `2027-03-15`, `74` hari, `min=3`, `max=5` artikel/hari; `2` artikel hari ini `2026-12-31` tetap).
+
+---
+
 ## 2026-12-31 (13:25 WIB) — TAKSONOMI KATEGORI RUANG & MULTI-KATEGORI (`#16–#19`)
 
 * **Arsitektur & D1:**

@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import {
+  allocateDailyScheduleSlot,
   applyWatermark,
   countWords,
   mdToHtml,
@@ -121,7 +122,15 @@ const { words } = validateArticle(validationInput);
 const contentHtml = mdToHtml(finalMd);
 const readingTime = Math.max(4, Math.ceil(words / 200));
 const status = data.status === 'scheduled' ? 'scheduled' : 'draft';
-const pubAt = data.published_at?.length === 10 ? randomPublishTime(data.published_at) : (data.published_at || '');
+let pubAt = '';
+if (data.published_at && data.published_at !== 'auto') {
+  pubAt = data.published_at.length === 10 ? randomPublishTime(data.published_at) : data.published_at;
+} else if (status === 'scheduled') {
+  const rawSched = execSync('npx wrangler d1 execute rancangloka_db --remote --command "SELECT published_at FROM articles WHERE status=\'scheduled\';" --json', { cwd: astroDir, encoding: 'utf8' });
+  const existing = JSON.parse(rawSched)[0]?.results?.map((r) => r.published_at) || [];
+  const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+  pubAt = allocateDailyScheduleSlot(existing, tomorrow, 3, 5);
+}
 const esc = (s) => String(s ?? '').replace(/'/g, "''");
 
 const sql = `INSERT INTO articles (
