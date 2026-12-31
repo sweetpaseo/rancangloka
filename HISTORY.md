@@ -2,6 +2,15 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-31 (13:25 WIB) — TAKSONOMI KATEGORI RUANG & MULTI-KATEGORI (`#16–#19`)
+
+* **Arsitektur & D1:**
+  * Menambahkan `4` kategori berbasis ruang di D1 `categories`: `#16 Kamar Tidur` (`kamar-tidur`), `#17 Kamar Mandi & Sanitasi` (`kamar-mandi-sanitasi`), `#18 Ruang Tamu & Keluarga` (`ruang-tamu-keluarga`), dan `#19 Garasi & Carport` (`garasi-carport`).
+  * Membuat tabel relasi `article_categories` dan memperbarui `getAllArticles` (`src/lib/db.ts`) serta `scripts/publish-gravy-local.mjs` agar 1 artikel dapat terhubung ke beberapa kategori sekaligus tanpa mengubah URL `/[slug]`.
+  * Merapikan `377` artikel (`published` & `scheduled`): `50` artikel di-update `category_id` utamanya ke kategori ruang spesifik sambil mempertahankan kategori lamanya di `article_categories` (`#16`: 28, `#17`: 6, `#18`: 25, `#19`: 13, `#11`: 26).
+
+---
+
 ## 2026-12-31 (13:01 WIB) — GELOMBANG 6 KENYAMANAN RUMAH TUNTAS (`#381–#384` · `16` URL QUORA)
 
 * **Ringkasan Eksekusi:**

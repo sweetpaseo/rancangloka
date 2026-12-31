@@ -351,4 +351,6 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
     * `#382` (`2027-04-07 14:20 WIB`, Kat `#6`, Gabung 3 URL): *Kamar Pengap Meski Ada Exhaust Fan? Ini Kesalahan Sirkulasi!*
     * `#383` (`2027-04-08 11:15 WIB`, Kat `#6`, Gabung 5 URL): *Rumah Bising Jalan Raya & Genteng Metal? Ini Trik Peredamnya!*
     * `#384` (`2027-04-09 16:40 WIB`, Kat `#6`, Gabung 3 URL): *Rumah Bebas Nyamuk Tanpa Obat Kimia: Cek Desain & Kebiasaan!*
+* **Taksonomi Multi-Kategori Berbasis Ruang (`#16–#19`):**
+  * `#16 Kamar Tidur` (`28` multi-kategori, `10` utama), `#17 Kamar Mandi & Sanitasi` (`6` multi-kategori, `4` utama), `#18 Ruang Tamu & Keluarga` (`25` multi-kategori, `19` utama), `#19 Garasi & Carport` (`13` multi-kategori, `10` utama), plus `#11 Dapur & Ruang Makan` (`26` multi-kategori, `22` utama) via tabel relasi `article_categories`.
 * **Total Artikel Produksi Aktif:** `377` artikel (`79 published`, `298 scheduled`, `1.454` tautan internal `ACTIVE`).

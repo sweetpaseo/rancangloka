@@ -978,8 +978,10 @@ export async function getAllArticles(
       }
 
       if (options?.category && options.category !== 'all') {
-        whereClauses.push('(c.slug = ? OR a.category_id = ?)');
-        bindings.push(options.category, options.category);
+        whereClauses.push(
+          '(c.slug = ? OR a.category_id = ? OR EXISTS (SELECT 1 FROM article_categories ac JOIN categories c2 ON c2.id = ac.category_id WHERE ac.article_id = a.id AND (c2.slug = ? OR ac.category_id = ?)))'
+        );
+        bindings.push(options.category, options.category, options.category, options.category);
       }
 
       if (options?.q) {

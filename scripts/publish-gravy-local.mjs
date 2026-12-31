@@ -145,7 +145,16 @@ const sql = `INSERT INTO articles (
   '${esc(pubAt)}',
   datetime('now'),
   datetime('now')
-);`;
+);
+INSERT OR IGNORE INTO article_categories (article_id, category_id, is_primary)
+SELECT id, category_id, 1 FROM articles WHERE slug = '${esc(data.slug)}';`;
+
+if (Array.isArray(data.secondary_categories) && data.secondary_categories.length > 0) {
+  const secSql = data.secondary_categories
+    .map((cid) => `INSERT OR IGNORE INTO article_categories (article_id, category_id, is_primary) SELECT id, ${Number(cid)}, 0 FROM articles WHERE slug = '${esc(data.slug)}';`)
+    .join('\n');
+  sql += `\n${secSql}`;
+}
 
 const sqlPath = path.join(workDir, `${data.slug}.sql`);
 fs.writeFileSync(sqlPath, sql, 'utf8');
