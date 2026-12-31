@@ -604,6 +604,30 @@ skipped_off_niche: 7
 - https://id.quora.com/Bagaimana-cara-menegur-tetangga-yang-tidak-punya-garasi-tapi-punya-mobil-sehingga-parkirnya-menutup-jalan `#done` (`#376`)
 - https://id.quora.com/Mengapa-Anda-setuju-dengan-peraturan-pemilik-mobil-harus-punya-garasi-untuk-setiap-mobil-yang-dimiliki `#done` (`#376`)
 
+## Gelombang 5 — Dapur & Ruang Makan (`#377–#380` · `14` URL Quora Selesai)
+
+### `#377` — *Dapur di Lantai 2 & Masalah Asap: Cek Void dan Pipa Exhaust!* (`2027-04-02 09:30 WIB`, Kat `#11`, `done`)
+- https://id.quora.com/Saya-sedang-merenovasi-rumah-dan-dapurnya-berada-di-bagian-belakang-lantai-2-apakah-ini-bagus-Apa-plus-minusnya `#done` (`#377`)
+- https://id.quora.com/Apa-saja-tips-membuat-desain-dapur-yang-minimalis `#done` (`#377`)
+- https://id.quora.com/Perlukah-dibuat-exhaust-pada-dapur `#done` (`#377`)
+
+### `#378` — *Kitchen Set Anti Kecoak: HPL, Cor Beton, Duco atau Stainless?* (`2027-04-03 14:15 WIB`, Kat `#11`, `done`)
+- https://id.quora.com/Bagaimana-caranya-agar-kitchen-set-bawah-selamat-dari-kecoak `#done` (`#378`)
+- https://id.quora.com/Mana-yang-lebih-baik-meja-dapur-HPL-atau-beton `#done` (`#378`)
+- https://id.quora.com/Apa-saran-dalam-membeli-memasang-kitchen-set `#done` (`#378`)
+- https://id.quora.com/Kitchen-set-kalian-terbuat-dari-bahan-apa-Maukah-kalian-memberi-review-Terima-kasih `#done` (`#378`)
+- https://id.quora.com/Apakah-lebih-baik-menggunakan-cat-duco-atau-HPL-untuk-finishing-kitchen-set `#done` (`#378`)
+
+### `#379` — *Rahasia Dapur Anti Berantakan: Konsep Pawon & Meja Makan Lega!* (`2027-04-04 11:20 WIB`, Kat `#11`, `done`)
+- https://id.quora.com/Mengapa-kebanyakan-rumah-di-daerah-Jawa-Tengah-ada-pintu-yang-memisahkan-antara-dapur-dan-ruang-lain `#done` (`#379`)
+- https://id.quora.com/Bagaimana-desain-dapurmu `#done` (`#379`)
+- https://id.quora.com/Apa-sajakah-tips-seputar-dapur-yang-sudah-anda-coba-dan-bagaimana-hasilnya `#done` (`#379`)
+
+### `#380` — *Wastafel Mampet Jelantah & Regulator Gas Macet: Ini Solusinya!* (`2027-04-05 16:30 WIB`, Kat `#8`, `done`)
+- https://id.quora.com/Apakah-membuang-minyak-jelantah-di-bak-cuci-piring-memang-bisa-membuat-saluran-mampet-di-kondisi-negara-kita-yang-tidak-mengenal-musim-dingin-ini `#done` (`#380`)
+- https://id.quora.com/Saya-lupa-mematikan-kompor-ketika-melepas-gas-yang-sudah-habis-dan-sekarang-setelah-gas-sudah-diganti-kompornya-tidak-bisa-menyala-apa-yang-harus-saya-lakukan `#done` (`#380`)
+- https://id.quora.com/Apa-penyebab-sehingga-knop-tombol-kompor-tanam-harus-terus-ditekan-agar-api-tetap-menyala-Apakah-perlu-diperbaiki `#done` (`#380`)
+
 ### Biologi Murni / Trivia Non-Hunian (`6` URL — Tetap `#skip-off-niche`)
 - `Jika-plankton-merupakan-penyumbang-Oksigen-terbesar-didunia-mengapa-masih-berharap-dengan-pohon` `#skip-off-niche`
 - `Apakah-pohon-penghasil-oksigen-terbesar-di-Bumi` `#skip-off-niche`

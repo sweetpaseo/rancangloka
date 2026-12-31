@@ -341,4 +341,9 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
     * `#374` (`2027-03-30 14:20 WIB`, Kat `#3`, Gabung 2 URL): *Rumah 2 Lantai Full Garasi di Bawah: Struktur & Tanjakan Ramp!*
     * `#375` (`2027-04-01 11:15 WIB`, Kat `#8`, Gabung 3 URL): *Paving K300 vs Manual, Carport Miring 5° & Tenda Kanopi Aman!*
     * `#376` (`2027-04-01 16:40 WIB`, Kat `#4`, Gabung 3 URL): *Punya Mobil Tanpa Garasi di Komplek: Solusi Lahan & Etika Parkir!*
-* **Total Artikel Produksi Aktif:** `369` artikel (`79 published`, `290 scheduled`, `1.407` tautan internal `ACTIVE`).
+  * **Gelombang 5 — Dapur & Ruang Makan (`#377–#380` · `14` URL Quora ✅ TUNTAS!):**
+    * `#377` (`2027-04-02 09:30 WIB`, Kat `#11`, Gabung 3 URL): *Dapur di Lantai 2 & Masalah Asap: Cek Void dan Pipa Exhaust!*
+    * `#378` (`2027-04-03 14:15 WIB`, Kat `#11`, Gabung 5 URL): *Kitchen Set Anti Kecoak: HPL, Cor Beton, Duco atau Stainless?*
+    * `#379` (`2027-04-04 11:20 WIB`, Kat `#11`, Gabung 3 URL): *Rahasia Dapur Anti Berantakan: Konsep Pawon & Meja Makan Lega!*
+    * `#380` (`2027-04-05 16:30 WIB`, Kat `#8`, Gabung 3 URL): *Wastafel Mampet Jelantah & Regulator Gas Macet: Ini Solusinya!*
+* **Total Artikel Produksi Aktif:** `373` artikel (`79 published`, `294 scheduled`, `1.430` tautan internal `ACTIVE`).
