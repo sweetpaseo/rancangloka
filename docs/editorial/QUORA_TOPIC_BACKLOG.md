@@ -465,67 +465,73 @@ skipped_off_niche: 7
 
 ---
 
-## 🏮 Klaster 12: Fengshui Lanjutan, Sains vs Mitos & Kesehatan Kamar Tidur (`16` URL Baru ➔ `2` Artikel `#364–#365`, Kategori `#15`)
+## 🏮 Klaster 12: Fengshui Lanjutan, Sains vs Mitos & Kesehatan Kamar Tidur (`16` URL Baru ➔ `2` Artikel `#364–#365`, Kategori `#15` ✅ TUNTAS!)
 
-### Paket 12A — Fengshui vs Sains & Ciri Properti Nyaman Saat Survei (`#364`)
-- [ ] [Apakah ada kaitannya ilmu Fengshui dengan Sains atau saling kontradiksi?](https://id.quora.com/Apakah-ada-kaitannya-ilmu-Fengshui-dengan-Sains-atau-mereka-saling-kontradiksi)
-- [ ] [Apakah fengshui itu nyata? Apa buktinya?](https://id.quora.com/Apakah-fengshui-itu-nyata-Apa-buktinya)
-- [ ] [Apakah rancangan rumah dalam Fengsui benar mempengaruhi rezeki dan lainnya?](https://id.quora.com/Apakah-rancangan-rumah-dalam-Fengsui-benar-mempengaruhi-kita-rezeki-dan-lainnya)
-- [ ] [Apa saja tanda paling mudah mengetahui kualitas fengshui sebuah properti?](https://id.quora.com/Apa-saja-tanda-tanda-paling-mudah-untuk-mengetahui-kualitas-feng-shui-sebuah-properti)
-- [ ] [Apa 10 pertanyaan yang ingin kamu ajukan ke pakar Feng Shui?](https://id.quora.com/Apa-10-pertanyaan-yang-dari-dulu-ingin-kamu-ajukan-ke-pakar-Feng-Shui)
-- [ ] [Apa itu Fengshui dan hal apa yang patut diketahui?](https://id.quora.com/unanswered/Apa-itu-Feng-shui-dan-hal-apa-saja-yang-patut-diketahui-masalah-Feng-Shui)
-- [ ] [Apa yang mendasari terbentuknya Feng Shui?](https://id.quora.com/unanswered/Apa-yang-mendasari-terbentuknya-Feng-Shui)
+### Paket 12A — Fengshui vs Sains & Ciri Properti Nyaman Saat Survei (`#364`) ✅
+- [x] [Apakah ada kaitannya ilmu Fengshui dengan Sains atau saling kontradiksi?](https://id.quora.com/Apakah-ada-kaitannya-ilmu-Fengshui-dengan-Sains-atau-mereka-saling-kontradiksi) ✅ **#364 (Gabung 7 URL)** (`2027-03-20 09:30 WIB`)
+  - *Artikel Terjadwal:* *Fengshui dan Sains: Mitos Mistis atau Logika Tata Ruang?* (Kategori 15).
+- [x] [Apakah fengshui itu nyata? Apa buktinya?](https://id.quora.com/Apakah-fengshui-itu-nyata-Apa-buktinya) ✅ **#364 (Gabung 7 URL)**
+- [x] [Apakah rancangan rumah dalam Fengsui benar mempengaruhi rezeki dan lainnya?](https://id.quora.com/Apakah-rancangan-rumah-dalam-Fengsui-benar-mempengaruhi-kita-rezeki-dan-lainnya) ✅ **#364 (Gabung 7 URL)**
+- [x] [Apa saja tanda paling mudah mengetahui kualitas fengshui sebuah properti?](https://id.quora.com/Apa-saja-tanda-tanda-paling-mudah-untuk-mengetahui-kualitas-feng-shui-sebuah-properti) ✅ **#364 (Gabung 7 URL)**
+- [x] [Apa 10 pertanyaan yang ingin kamu ajukan ke pakar Feng Shui?](https://id.quora.com/Apa-10-pertanyaan-yang-dari-dulu-ingin-kamu-ajukan-ke-pakar-Feng-Shui) ✅ **#364 (Gabung 7 URL)**
+- [x] [Apa itu Fengshui dan hal apa yang patut diketahui?](https://id.quora.com/unanswered/Apa-itu-Feng-shui-dan-hal-apa-saja-yang-patut-diketahui-masalah-Feng-Shui) ✅ **#364 (Gabung 7 URL)**
+- [x] [Apa yang mendasari terbentuknya Feng Shui?](https://id.quora.com/unanswered/Apa-yang-mendasari-terbentuknya-Feng-Shui) ✅ **#364 (Gabung 7 URL)**
 
-### Paket 12B — Fengshui Kamar Tidur untuk Kesehatan & Dekorasi Nyata Penghuni (`#365`)
-- [ ] [Bagaimana fengshui kamar tidur untuk kesehatan?](https://id.quora.com/Bagaimana-feng-shui-kamar-tidur-untuk-kesehatan)
-- [ ] [Bagaimana fengshui kamar tidur yang baik untuk rezeki?](https://id.quora.com/Bagaimana-feng-shui-kamar-tidur-yang-baik-untuk-Rejeki)
-- [ ] [Bagaimana pengaruh Feng Shui dalam seni Interior & dampak positifnya?](https://id.quora.com/Bagaimana-pengaruh-Feng-Shui-dalam-seni-Interior-Apa-dampak-positifnya-terhadap-penghuni-rumah-tersebut)
-- [ ] [Apa saja fengshui dekorasi rumah yang Anda ikuti?](https://id.quora.com/Apa-saja-feng-shui-dekorasi-rumah-yang-anda-ikuti)
-- [ ] [Prinsip fengshui apa yang Anda percayai dan terapkan hingga saat ini?](https://id.quora.com/Prinsip-fengshui-apa-yang-Anda-percayai-dan-terapkan-hingga-saat-ini)
-- [ ] [Apa saja tips Feng Shui sederhana yang pernah Anda praktikkan?](https://id.quora.com/Apa-saja-tips-Feng-Shui-sederhana-yang-pernah-Anda-praktekkan-dalam-hal-pengaturan-rumah-tinggal-pribadi)
-- [ ] [Apa pengalaman mengesankan terkait fengshui atau hongshui?](https://id.quora.com/Apa-pengalaman-mengesankan-mu-terkait-fengshui-atau-hongshui)
-- [ ] [Apa saja fengshui yang membawa hoki?](https://id.quora.com/Apa-saja-fengshui-yang-membawa-hoki)
-- [ ] [Apa yang membuat kamu mempercayai fengshui?](https://id.quora.com/unanswered/Apa-yang-membuat-kamu-mempercayai-fengshui)
+### Paket 12B — Fengshui Kamar Tidur untuk Kesehatan & Dekorasi Nyata Penghuni (`#365`) ✅
+- [x] [Bagaimana fengshui kamar tidur untuk kesehatan?](https://id.quora.com/Bagaimana-feng-shui-kamar-tidur-untuk-kesehatan) ✅ **#365 (Gabung 9 URL)** (`2027-03-21 16:40 WIB`)
+  - *Artikel Terjadwal:* *Fengshui Kamar Tidur untuk Kesehatan: Mana Logis & Mana Mitos?* (Kategori 15).
+- [x] [Bagaimana fengshui kamar tidur yang baik untuk rezeki?](https://id.quora.com/Bagaimana-feng-shui-kamar-tidur-yang-baik-untuk-Rejeki) ✅ **#365 (Gabung 9 URL)**
+- [x] [Bagaimana pengaruh Feng Shui dalam seni Interior & dampak positifnya?](https://id.quora.com/Bagaimana-pengaruh-Feng-Shui-dalam-seni-Interior-Apa-dampak-positifnya-terhadap-penghuni-rumah-tersebut) ✅ **#365 (Gabung 9 URL)**
+- [x] [Apa saja fengshui dekorasi rumah yang Anda ikuti?](https://id.quora.com/Apa-saja-feng-shui-dekorasi-rumah-yang-anda-ikuti) ✅ **#365 (Gabung 9 URL)**
+- [x] [Prinsip fengshui apa yang Anda percayai dan terapkan hingga saat ini?](https://id.quora.com/Prinsip-fengshui-apa-yang-Anda-percayai-dan-terapkan-hingga-saat-ini) ✅ **#365 (Gabung 9 URL)**
+- [x] [Apa saja tips Feng Shui sederhana yang pernah Anda praktikkan?](https://id.quora.com/Apa-saja-tips-Feng-Shui-sederhana-yang-pernah-Anda-praktekkan-dalam-hal-pengaturan-rumah-tinggal-pribadi) ✅ **#365 (Gabung 9 URL)**
+- [x] [Apa pengalaman mengesankan terkait fengshui atau hongshui?](https://id.quora.com/Apa-pengalaman-mengesankan-mu-terkait-fengshui-atau-hongshui) ✅ **#365 (Gabung 9 URL)**
+- [x] [Apa saja fengshui yang membawa hoki?](https://id.quora.com/Apa-saja-fengshui-yang-membawa-hoki) ✅ **#365 (Gabung 9 URL)**
+- [x] [Apa yang membuat kamu mempercayai fengshui?](https://id.quora.com/unanswered/Apa-yang-membuat-kamu-mempercayai-fengshui) ✅ **#365 (Gabung 9 URL)**
 
 ---
 
-## 🌿 Klaster 13: Tanaman Kamar Tidur (Sains Oksigen), Monstera, Air Hujan & Anggrek (`28` URL Aktif ➔ `4` Artikel `#366–#369`, Kategori `#9`)
+## 🌿 Klaster 13: Tanaman Kamar Tidur (Sains Oksigen), Monstera, Air Hujan & Anggrek (`28` URL Aktif ➔ `4` Artikel `#366–#369`, Kategori `#9` ✅ TUNTAS!)
 
-### Paket 13A — Tanaman di Kamar Tidur Kurangi Oksigen atau Menyegarkan Udara? (`#366`)
-- [ ] [Apa saja tanaman yang kaya oksigen untuk di kamar tidur?](https://id.quora.com/Apa-saja-tanaman-yang-kaya-oksigen-untuk-dikamar-tidur)
-- [ ] [Apakah tanaman dalam ruangan (succulents, dll) meningkatkan kualitas udara?](https://id.quora.com/Apakah-tanaman-dalam-ruangan-succulents-dll-meningkatkan-kualitas-udara)
-- [ ] [Apakah ada tanaman dalam ruangan yang dapat mengurangi bau?](https://id.quora.com/Apakah-ada-tanaman-dalam-ruangan-yang-dapat-mengurangi-bau)
-- [ ] [Benarkah tidur dengan tanaman di kamar justru mengurangi jatah oksigen?](https://id.quora.com/unanswered/Benarkah-jika-kita-tidur-dengan-tanaman-di-kamar-kita-justru-tanaman-tersebut-akan-mengurangi-jatah-oksigen-kita)
-- [ ] [Tanaman apa saja yang ada di dalam kamar tidurmu?](https://id.quora.com/unanswered/Tanaman-apa-saja-yang-ada-di-dalam-kamar-tidurmu)
+### Paket 13A — Tanaman di Kamar Tidur Kurangi Oksigen atau Menyegarkan Udara? (`#366`) ✅
+- [x] [Apa saja tanaman yang kaya oksigen untuk di kamar tidur?](https://id.quora.com/Apa-saja-tanaman-yang-kaya-oksigen-untuk-dikamar-tidur) ✅ **#366 (Gabung 5 URL)** (`2027-03-22 11:15 WIB`)
+  - *Artikel Terjadwal:* *Tanaman di Kamar Tidur: Bikin Segar atau Kurangi Oksigen?* (Kategori 9).
+- [x] [Apakah tanaman dalam ruangan (succulents, dll) meningkatkan kualitas udara?](https://id.quora.com/Apakah-tanaman-dalam-ruangan-succulents-dll-meningkatkan-kualitas-udara) ✅ **#366 (Gabung 5 URL)**
+- [x] [Apakah ada tanaman dalam ruangan yang dapat mengurangi bau?](https://id.quora.com/Apakah-ada-tanaman-dalam-ruangan-yang-dapat-mengurangi-bau) ✅ **#366 (Gabung 5 URL)**
+- [x] [Benarkah tidur dengan tanaman di kamar justru mengurangi jatah oksigen?](https://id.quora.com/unanswered/Benarkah-jika-kita-tidur-dengan-tanaman-di-kamar-kita-justru-tanaman-tersebut-akan-mengurangi-jatah-oksigen-kita) ✅ **#366 (Gabung 5 URL)**
+- [x] [Tanaman apa saja yang ada di dalam kamar tidurmu?](https://id.quora.com/unanswered/Tanaman-apa-saja-yang-ada-di-dalam-kamar-tidurmu) ✅ **#366 (Gabung 5 URL)**
 
-### Paket 13B — Monstera & Menata Tanaman Hias Kamar Kos / Indoor (`#367`)
-- [ ] [Apa keistimewaan tanaman monstera untuk dekorasi dalam ruangan?](https://id.quora.com/Apa-keistimewaan-tanaman-monstera-yang-sering-dijadikan-tanaman-hias-dalam-ruangan)
-- [ ] [Mengapa tanaman dalam ruangan penting untuk dekorasi & cara merencanakannya?](https://id.quora.com/Mengapa-tanaman-dalam-ruangan-penting-untuk-dekorasi-rumah-Bagaimana-saya-merencanakannya)
-- [ ] [Apakah tanaman dalam ruangan mempercantik dekorasi rumah?](https://id.quora.com/Apakah-tanaman-yang-baik-untuk-di-dalam-ruangan-mempercantik-dekorasi-rumah)
-- [ ] [Rekomendasi tanaman hias untuk kamar kos?](https://id.quora.com/Rekomendasi-tanaman-hias-untuk-kamar-kos)
-- [ ] [Tanaman apa saja yang cocok untuk dirawat di kamar kos?](https://id.quora.com/Tanaman-apa-saja-yang-cocok-untuk-dirawat-di-kamar-kos)
-- [ ] [Apa saja tanaman yang cocok ditaruh di dalam rumah?](https://id.quora.com/Apa-saja-tanaman-yang-cocok-ditaruh-di-dalam-rumah)
-- [ ] [Apa saja jenis tanaman yang bagus untuk ruangan indoor?](https://id.quora.com/Apa-saja-jenis-tanaman-yang-bagus-untuk-ruangan-indoor)
-- [ ] [Apa saja perbedaan tanaman dalam dan luar ruangan?](https://id.quora.com/Apa-saja-perbedaan-tanaman-dalam-dan-luar-ruangan)
-- [ ] [Bagaimana cara merawat tanaman dalam ruangan?](https://id.quora.com/unanswered/Bagaimana-cara-merawat-tanaman-dalam-ruangan)
+### Paket 13B — Monstera & Menata Tanaman Hias Kamar Kos / Indoor (`#367`) ✅
+- [x] [Apa keistimewaan tanaman monstera untuk dekorasi dalam ruangan?](https://id.quora.com/Apa-keistimewaan-tanaman-monstera-yang-sering-dijadikan-tanaman-hias-dalam-ruangan) ✅ **#367 (Gabung 9 URL)** (`2027-03-23 18:20 WIB`)
+  - *Artikel Terjadwal:* *Monstera & Tanaman Hias Kamar Kos: Cara Rawat Anti Layu!* (Kategori 9).
+- [x] [Mengapa tanaman dalam ruangan penting untuk dekorasi & cara merencanakannya?](https://id.quora.com/Mengapa-tanaman-dalam-ruangan-penting-untuk-dekorasi-rumah-Bagaimana-saya-merencanakannya) ✅ **#367 (Gabung 9 URL)**
+- [x] [Apakah tanaman dalam ruangan mempercantik dekorasi rumah?](https://id.quora.com/Apakah-tanaman-yang-baik-untuk-di-dalam-ruangan-mempercantik-dekorasi-rumah) ✅ **#367 (Gabung 9 URL)**
+- [x] [Rekomendasi tanaman hias untuk kamar kos?](https://id.quora.com/Rekomendasi-tanaman-hias-untuk-kamar-kos) ✅ **#367 (Gabung 9 URL)**
+- [x] [Tanaman apa saja yang cocok untuk dirawat di kamar kos?](https://id.quora.com/Tanaman-apa-saja-yang-cocok-untuk-dirawat-di-kamar-kos) ✅ **#367 (Gabung 9 URL)**
+- [x] [Apa saja tanaman yang cocok ditaruh di dalam rumah?](https://id.quora.com/Apa-saja-tanaman-yang-cocok-ditaruh-di-dalam-rumah) ✅ **#367 (Gabung 9 URL)**
+- [x] [Apa saja jenis tanaman yang bagus untuk ruangan indoor?](https://id.quora.com/Apa-saja-jenis-tanaman-yang-bagus-untuk-ruangan-indoor) ✅ **#367 (Gabung 9 URL)**
+- [x] [Apa saja perbedaan tanaman dalam dan luar ruangan?](https://id.quora.com/Apa-saja-perbedaan-tanaman-dalam-dan-luar-ruangan) ✅ **#367 (Gabung 9 URL)**
+- [x] [Bagaimana cara merawat tanaman dalam ruangan?](https://id.quora.com/unanswered/Bagaimana-cara-merawat-tanaman-dalam-ruangan) ✅ **#367 (Gabung 9 URL)**
 
-### Paket 13C — Air Hujan vs Air PAM & Sains Menyiram Tanaman Rumah (`#368`)
-- [ ] [Mengapa tanaman disiram tiap hari malah mati, sedangkan yang kena hujan terus tetap segar?](https://id.quora.com/Mengapa-tanaman-yang-saya-siram-tiap-hari-malah-layu-dan-mati-sedangkan-tanaman-yang-saya-tak-siram-karena-tiap-hari-sudah-kena-air-hujan-masih-hidup-dan-segar)
-- [ ] [Apakah perlu menyiram tanaman setelah hujan?](https://id.quora.com/Apakah-perlu-menyiram-tanaman-setelan-hujan-Kenapa-saya-lihat-ada-orang-yang-seperti-itu)
-- [ ] [Apakah air hujan menyuburkan tanaman?](https://id.quora.com/Apakah-air-hujan-menyuburkan-tanaman)
-- [ ] [Mengapa air hujan lebih cepat menumbuhkan tanaman daripada air PAM?](https://id.quora.com/unanswered/Mengapa-air-hujan-lebih-cepat-menumbuhkan-tanaman-daripada-air-PAM)
-- [ ] [Apakah menyiram tanaman di sore hari dapat membuat tanaman mati?](https://id.quora.com/Apakah-menyiram-tanaman-di-sore-hari-dapat-membuat-tanaman-mati)
-- [ ] [Apakah menyiram bagian daun sama manfaatnya dengan menyiram bagian akar tanah?](https://id.quora.com/Apakah-menyiram-tanaman-hanya-pada-bagian-daun-sama-manfaatnya-seperti-menyiram-pada-bagian-akar-tanah)
-- [ ] [Bagaimana cara menyiram tanaman yang baik?](https://id.quora.com/Bagaimana-cara-menyiram-tanaman-yang-baik)
-- [ ] [Kapan waktu yang tepat untuk menyiram tanaman?](https://id.quora.com/Kapan-waktu-yang-tepat-untuk-menyiram-tanaman)
-- [ ] [Mengapa tanaman yang disiram air kotor tumbuh lebih bagus?](https://id.quora.com/Mengapa-tanaman-yang-disiram-air-kotor-tumbuh-lebih-bagus)
-- [ ] [Faktor tanaman kekurangan air terlihat dari keadaan daun yang bagaimana?](https://id.quora.com/unanswered/Salah-satu-faktor-tanaman-kekurangan-air-terlihat-dari-keadaan-daun-yang-bagaimana)
+### Paket 13C — Air Hujan vs Air PAM & Sains Menyiram Tanaman Rumah (`#368`) ✅
+- [x] [Mengapa tanaman disiram tiap hari malah mati, sedangkan yang kena hujan terus tetap segar?](https://id.quora.com/Mengapa-tanaman-yang-saya-siram-tiap-hari-malah-layu-dan-mati-sedangkan-tanaman-yang-saya-tak-siram-karena-tiap-hari-sudah-kena-air-hujan-masih-hidup-dan-segar) ✅ **#368 (Gabung 10 URL)** (`2027-03-24 15:25 WIB`)
+  - *Artikel Terjadwal:* *Disiram Tiap Hari Layu, Kena Hujan Subur: Ini Sainsnya!* (Kategori 9).
+- [x] [Apakah perlu menyiram tanaman setelah hujan?](https://id.quora.com/Apakah-perlu-menyiram-tanaman-setelan-hujan-Kenapa-saya-lihat-ada-orang-yang-seperti-itu) ✅ **#368 (Gabung 10 URL)**
+- [x] [Apakah air hujan menyuburkan tanaman?](https://id.quora.com/Apakah-air-hujan-menyuburkan-tanaman) ✅ **#368 (Gabung 10 URL)**
+- [x] [Mengapa air hujan lebih cepat menumbuhkan tanaman daripada air PAM?](https://id.quora.com/unanswered/Mengapa-air-hujan-lebih-cepat-menumbuhkan-tanaman-daripada-air-PAM) ✅ **#368 (Gabung 10 URL)**
+- [x] [Apakah menyiram tanaman di sore hari dapat membuat tanaman mati?](https://id.quora.com/Apakah-menyiram-tanaman-di-sore-hari-dapat-membuat-tanaman-mati) ✅ **#368 (Gabung 10 URL)**
+- [x] [Apakah menyiram bagian daun sama manfaatnya dengan menyiram bagian akar tanah?](https://id.quora.com/Apakah-menyiram-tanaman-hanya-pada-bagian-daun-sama-manfaatnya-seperti-menyiram-pada-bagian-akar-tanah) ✅ **#368 (Gabung 10 URL)**
+- [x] [Bagaimana cara menyiram tanaman yang baik?](https://id.quora.com/Bagaimana-cara-menyiram-tanaman-yang-baik) ✅ **#368 (Gabung 10 URL)**
+- [x] [Kapan waktu yang tepat untuk menyiram tanaman?](https://id.quora.com/Kapan-waktu-yang-tepat-untuk-menyiram-tanaman) ✅ **#368 (Gabung 10 URL)**
+- [x] [Mengapa tanaman yang disiram air kotor tumbuh lebih bagus?](https://id.quora.com/Mengapa-tanaman-yang-disiram-air-kotor-tumbuh-lebih-bagus) ✅ **#368 (Gabung 10 URL)**
+- [x] [Faktor tanaman kekurangan air terlihat dari keadaan daun yang bagaimana?](https://id.quora.com/unanswered/Salah-satu-faktor-tanaman-kekurangan-air-terlihat-dari-keadaan-daun-yang-bagaimana) ✅ **#368 (Gabung 10 URL)**
 
-### Paket 13D — Cara Merawat Anggrek Berbunga Lama & Atasi Jamur Akar Fusarium (`#369`)
-- [ ] [Berapa lama sebuah tanaman anggrek dapat hidup?](https://id.quora.com/Berapa-lama-sebuah-tanaman-anggrek-dapat-hidup)
-- [ ] [Bagaimana mencegah dan mengobati penyakit layu fusarium pada tanaman anggrek?](https://id.quora.com/Bagaimana-mencegah-dan-mengobati-penyakit-layu-fusarium-pada-tanaman-anggrek)
-- [ ] [Obat tanaman yang menghilangkan penyakit jamur pada tanaman baru tumbuh?](https://id.quora.com/Obat-tanaman-yang-bisa-menghilangkan-penyakit-jamur-pada-tanaman-yang-baru-tumbuh)
-- [ ] [Bagaimana cara menyuburkan tanaman?](https://id.quora.com/Bagaimana-cara-menyuburkan-tanaman)
+### Paket 13D — Cara Merawat Anggrek Berbunga Lama & Atasi Jamur Akar Fusarium (`#369`) ✅
+- [x] [Berapa lama sebuah tanaman anggrek dapat hidup?](https://id.quora.com/Berapa-lama-sebuah-tanaman-anggrek-dapat-hidup) ✅ **#369 (Gabung 4 URL)** (`2027-03-25 17:10 WIB`)
+  - *Artikel Terjadwal:* *Anggrek Layu & Terkena Jamur Fusarium? Ini Cara Selamatkannya!* (Kategori 9).
+- [x] [Bagaimana mencegah dan mengobati penyakit layu fusarium pada tanaman anggrek?](https://id.quora.com/Bagaimana-mencegah-dan-mengobati-penyakit-layu-fusarium-pada-tanaman-anggrek) ✅ **#369 (Gabung 4 URL)**
+- [x] [Obat tanaman yang menghilangkan penyakit jamur pada tanaman baru tumbuh?](https://id.quora.com/Obat-tanaman-yang-bisa-menghilangkan-penyakit-jamur-pada-tanaman-yang-baru-tumbuh) ✅ **#369 (Gabung 4 URL)**
+- [x] [Bagaimana cara menyuburkan tanaman?](https://id.quora.com/Bagaimana-cara-menyuburkan-tanaman) ✅ **#369 (Gabung 4 URL)**
 
 ---
 

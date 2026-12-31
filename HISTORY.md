@@ -2,6 +2,18 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-31 (03:20 WIB) — HUTANG BACKLOG OBSIDIAN LUNAS 100%! (`#364–#369` · KLASTER 12 & 13)
+- **Ekstraksi Batch 2 (`14` Thread Quora + Komentar Pembaca via `inherit`):**
+  - Menuntaskan seluruh sisa antrean panen Owner (`31-12-2026 07:39`) di `docs/editorial/QUORA_TOPIC_BACKLOG.md` termasuk penggalian komentar pembaca (sirkulasi teknis 5 poin modern, bahaya getah monstera bagi kucing, kandungan Nitrogen air hujan, serta penyelamatan anggrek online tanpa akar).
+- **Produksi & Penerbitan Batch 2 (`#364–#369`):**
+  - **#364** (`2027-03-20 09:30 WIB`, Kat `#15`): *Fengshui dan Sains: Mitos Mistis atau Logika Tata Ruang?* (`1.048` kata)
+  - **#365** (`2027-03-21 16:40 WIB`, Kat `#15`): *Fengshui Kamar Tidur untuk Kesehatan: Mana Logis & Mana Mitos?* (`1.017` kata)
+  - **#366** (`2027-03-22 11:15 WIB`, Kat `#9`): *Tanaman di Kamar Tidur: Bikin Segar atau Kurangi Oksigen?* (`1.049` kata)
+  - **#367** (`2027-03-23 18:20 WIB`, Kat `#9`): *Monstera & Tanaman Hias Kamar Kos: Cara Rawat Anti Layu!* (`1.033` kata)
+  - **#368** (`2027-03-24 15:25 WIB`, Kat `#9`): *Disiram Tiap Hari Layu, Kena Hujan Subur: Ini Sainsnya!* (`1.001` kata)
+  - **#369** (`2027-03-25 17:10 WIB`, Kat `#9`): *Anggrek Layu & Terkena Jamur Fusarium? Ini Cara Selamatkannya!* (`1.017` kata)
+- **Audit Produksi & Live:** **30/30** gambar Digen lolos inspeksi visual + konversi `1280x720` AVIF ke R2 (`R2_FAIL_COUNT=0`), audit D1 `#364–#369` lulus penuh (`has_h2=1`, `fig_cnt=4`, `has_defect=0`). Total aktif kini **`362` artikel** (`79 published`, `283 scheduled`, **`1.365` tautan internal `ACTIVE`**). Seluruh hutang topik Obsidian **NOL SISA**.
+
 ## 2026-12-31 (02:45 WIB) — PEMBERSIHAN BACKLOG OBSIDIAN (`124` URL) & TERBIT BATCH 1 (`#357–#363`)
 - **Audit & Penataan Backlog Quora Owner (`docs/editorial/QUORA_TOPIC_BACKLOG.md`):**
   - Merapikan `124` URL panen Owner tertanggal `31-12-2026 07:39` menjadi `111` URL unik: menyatukan `12` duplikat berulang/`?topAns=`, `1` URL sudah terbit di `#355`, `10` URL duplikat topik (`#275/#339/#341–#350`), menutup `22` topik biologi/kehutanan murni (`#skip-off-niche`), dan mengelompokkan sisanya ke **Klaster 11–13 (`#357–#369`)**.

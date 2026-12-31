@@ -325,4 +325,11 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
     * `#361` (`2027-03-17 08:20 WIB`, Gabung 10 URL): *7 Kesalahan Fatal Dekorasi Rumah Kecil & Cara Mulai yang Benar*
     * `#362` (`2027-03-18 11:05 WIB`, Gabung 2 URL): *Seni Lukisan & Hiasan Dinding: Bikin Ruangan Berkarakter!*
     * `#363` (`2027-03-19 15:50 WIB`, Gabung 2 URL): *Rahasia Interior Kafe Bikin Betah & Psikologi Warna Ruang Makan*
-* **Total Artikel Produksi Aktif:** `356` artikel (`78 published`, `278 scheduled`, `1.341` tautan internal `ACTIVE`).
+  * **Gelombang 3 — Klaster 12 & 13: Fengshui Lanjutan, Tanaman Kamar, Air Hujan & Anggrek (`#364–#369` · `44` URL Backlog Obsidian TUNTAS 100%):**
+    * `#364` (`2027-03-20 09:30 WIB`, Gabung 7 URL): *Fengshui dan Sains: Mitos Mistis atau Logika Tata Ruang?*
+    * `#365` (`2027-03-21 16:40 WIB`, Gabung 9 URL): *Fengshui Kamar Tidur untuk Kesehatan: Mana Logis & Mana Mitos?*
+    * `#366` (`2027-03-22 11:15 WIB`, Gabung 5 URL): *Tanaman di Kamar Tidur: Bikin Segar atau Kurangi Oksigen?*
+    * `#367` (`2027-03-23 18:20 WIB`, Gabung 9 URL): *Monstera & Tanaman Hias Kamar Kos: Cara Rawat Anti Layu!*
+    * `#368` (`2027-03-24 15:25 WIB`, Gabung 10 URL): *Disiram Tiap Hari Layu, Kena Hujan Subur: Ini Sainsnya!*
+    * `#369` (`2027-03-25 17:10 WIB`, Gabung 4 URL): *Anggrek Layu & Terkena Jamur Fusarium? Ini Cara Selamatkannya!*
+* **Total Artikel Produksi Aktif:** `362` artikel (`79 published`, `283 scheduled`, `1.365` tautan internal `ACTIVE`).
