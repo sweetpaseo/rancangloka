@@ -2,6 +2,20 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-31 (02:45 WIB) — PEMBERSIHAN BACKLOG OBSIDIAN (`124` URL) & TERBIT BATCH 1 (`#357–#363`)
+- **Audit & Penataan Backlog Quora Owner (`docs/editorial/QUORA_TOPIC_BACKLOG.md`):**
+  - Merapikan `124` URL panen Owner tertanggal `31-12-2026 07:39` menjadi `111` URL unik: menyatukan `12` duplikat berulang/`?topAns=`, `1` URL sudah terbit di `#355`, `10` URL duplikat topik (`#275/#339/#341–#350`), menutup `22` topik biologi/kehutanan murni (`#skip-off-niche`), dan mengelompokkan sisanya ke **Klaster 11–13 (`#357–#369`)**.
+- **Produksi & Penerbitan Batch 1 — Klaster 11 (`35` URL ➔ `7` Artikel `#357–#363`):**
+  - **#357** (`2027-03-13 09:25 WIB`, Gabung 4 URL): *Kamar Tanpa Jendela & Penuh Barang: Trik Dekorasi Tetap Lega!* (`1.050` kata)
+  - **#358** (`2027-03-14 14:10 WIB`, Gabung 8 URL): *Dekorasi Kamar Kos 3x3 Estetik Anti Boncos: Ini Trik Anak Rantau!* (`1.027` kata)
+  - **#359** (`2027-03-15 10:35 WIB`, Gabung 5 URL): *Cara Bikin Kamar Tamu Terlihat Mewah & Kamar Unik Tetap Cozy!* (`1.052` kata)
+  - **#360** (`2027-03-16 17:45 WIB`, Gabung 4 URL): *Wallpaper vs Cat Tembok vs Cat Kiloan: Mana Paling Awet & Aman?* (`1.008` kata)
+  - **#361** (`2027-03-17 08:20 WIB`, Gabung 10 URL): *7 Kesalahan Fatal Dekorasi Rumah Kecil & Cara Mulai yang Benar* (`1.056` kata)
+  - **#362** (`2027-03-18 11:05 WIB`, Gabung 2 URL): *Seni Lukisan & Hiasan Dinding: Bikin Ruangan Berkarakter!* (`1.078` kata)
+  - **#363** (`2027-03-19 15:50 WIB`, Gabung 2 URL): *Rahasia Interior Kafe Bikin Betah & Psikologi Warna Ruang Makan* (`1.011` kata)
+- **Audit Produksi & Live:** **35/35** gambar Digen lolos inspeksi visual + konversi `1280x720` AVIF ke R2 (`R2_FAIL_COUNT=0`, `35/35` live `200|image/avif`), audit D1 `#357–#363` lulus penuh (`has_h2=1`, `fig_cnt=4`, `has_defect=0`). Total aktif kini **`356` artikel** (`78 published`, `278 scheduled`, **`1.341` tautan internal `ACTIVE`**).
+- **Status Sisa Antrean (Klaster 12–13 · `#364–#369`):** Menunggu konfirmasi Owner terkait pemilihan model subagent browser karena kuota model bawaan `flash` mencapai batas sementara (`RESOURCE_EXHAUSTED`).
+
 ## 2026-12-31 (02:02 WIB) — RULE QUORA AUTO-HARVESTER & FENGSHUI BATCH PERDANA (`#351–#356` · KATEGORI `#15`)
 - **Rule & SOP Resmi Baru (`QUORA-HARVEST-1` & `Quora Comment-Mining Rule`):**
   - Disinkronkan ke `AGENTS.md` (root & `rancangloka-astro/AGENTS.md` Pasal 3.9 poin 14/17) serta dibukukan dalam `docs/editorial/QUORA_AUTO_HARVESTER_WORKFLOW.md`.

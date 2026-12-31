@@ -317,4 +317,12 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
     * `#354` (`2027-03-10 18:10 WIB`): *Pintu Kamar Hadap Ruang Tamu: Trik Privat Tanpa Bongkar Tembok!*
     * `#355` (`2027-03-11 08:45 WIB`, Gabung 2 URL): *Tata Letak Dapur, Ranjang & Cermin Fengshui Tanpa Renovasi!*
     * `#356` (`2027-03-12 14:25 WIB`): *Mengenal Primbon Bangun Rumah, Pranata Mangsa & Pawukon Jawa*
-* **Total Artikel Produksi Aktif:** `349` artikel (`78 published`, `271 scheduled`, `1.317` tautan internal `ACTIVE`).
+  * **Gelombang 3 — Klaster 11: Dekorasi Kamar Kos, Kamar Tanpa Jendela, Wallpaper vs Cat & Interior Kafe (`#357–#363` · `35` URL dari Backlog Obsidian Owner `31-12-2026 07:39`):**
+    * `#357` (`2027-03-13 09:25 WIB`, Gabung 4 URL): *Kamar Tanpa Jendela & Penuh Barang: Trik Dekorasi Tetap Lega!*
+    * `#358` (`2027-03-14 14:10 WIB`, Gabung 8 URL): *Dekorasi Kamar Kos 3x3 Estetik Anti Boncos: Ini Trik Anak Rantau!*
+    * `#359` (`2027-03-15 10:35 WIB`, Gabung 5 URL): *Cara Bikin Kamar Tamu Terlihat Mewah & Kamar Unik Tetap Cozy!*
+    * `#360` (`2027-03-16 17:45 WIB`, Gabung 4 URL): *Wallpaper vs Cat Tembok vs Cat Kiloan: Mana Paling Awet & Aman?*
+    * `#361` (`2027-03-17 08:20 WIB`, Gabung 10 URL): *7 Kesalahan Fatal Dekorasi Rumah Kecil & Cara Mulai yang Benar*
+    * `#362` (`2027-03-18 11:05 WIB`, Gabung 2 URL): *Seni Lukisan & Hiasan Dinding: Bikin Ruangan Berkarakter!*
+    * `#363` (`2027-03-19 15:50 WIB`, Gabung 2 URL): *Rahasia Interior Kafe Bikin Betah & Psikologi Warna Ruang Makan*
+* **Total Artikel Produksi Aktif:** `356` artikel (`78 published`, `278 scheduled`, `1.341` tautan internal `ACTIVE`).
