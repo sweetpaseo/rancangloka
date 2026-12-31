@@ -2,6 +2,24 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-31 (02:02 WIB) — RULE QUORA AUTO-HARVESTER & FENGSHUI BATCH PERDANA (`#351–#356` · KATEGORI `#15`)
+- **Rule & SOP Resmi Baru (`QUORA-HARVEST-1` & `Quora Comment-Mining Rule`):**
+  - Disinkronkan ke `AGENTS.md` (root & `rancangloka-astro/AGENTS.md` Pasal 3.9 poin 14/17) serta dibukukan dalam `docs/editorial/QUORA_AUTO_HARVESTER_WORKFLOW.md`.
+  - Mewajibkan pencarian otomatis Quora memakai kueri pendek `2–3` kata pada sesi terautentikasi (`id.quora.com/search?q=...&type=question`) + kotak *Pertanyaan terkait*, deduplikasi otomatis terhadap `rancangloka_db` & arsip backlog, serta ekstraksi jawaban **sekaligus kolom komentar pembaca/praktisi** sebagai *angle* pembeda yang tetap mematuhi *Evidence-First* & *Monetary Silence*.
+- **Manajemen Kategori D1 (`rancangloka_db`):**
+  - Menghapus kategori duplikat `#14 Dekorasi Rumah` (tumpang tindih dengan `#1` & `#10`).
+  - Membuat kategori baru **`#15 Fengshui & Kearifan Hunian`** (`slug: fengshui-hunian`, `color_badge: #b45309`, `show_on_home: 1`, `display_order: 8`, `layout_style: bento`), terverifikasi live `200 OK`.
+- **Produksi & Penerbitan Batch `#351–#356` (`11` Thread Quora + Komentar Pembaca -> `6` Artikel):**
+  - **#351** (`2027-03-07 09:30 WIB`, Gabung 3 URL): *Rumah Tusuk Sate Benarkah Sial? Cek Fakta Teknis & Solusinya!* (`1.013` kata)
+  - **#352** (`2027-03-08 15:20 WIB`, Gabung 3 URL): *Arah Hadap Rumah Terbaik di Indonesia: Pilih Sesuai Iklim!* (`1.034` kata)
+  - **#353** (`2027-03-09 10:15 WIB`): *Pintu Utama Lurus Pintu Belakang: Pamali atau Soal Sirkulasi?* (`1.103` kata)
+  - **#354** (`2027-03-10 18:10 WIB`): *Pintu Kamar Hadap Ruang Tamu: Trik Privat Tanpa Bongkar Tembok!* (`1.063` kata)
+  - **#355** (`2027-03-11 08:45 WIB`, Gabung 2 URL): *Tata Letak Dapur, Ranjang & Cermin Fengshui Tanpa Renovasi!* (`1.020` kata)
+  - **#356** (`2027-03-12 14:25 WIB`): *Mengenal Primbon Bangun Rumah, Pranata Mangsa & Pawukon Jawa* (`1.106` kata)
+- **Audit Produksi & Live:**
+  - **30/30** gambar Digen (`cover` & `inline1..4`) diperiksa secara visual (`355_cover.jpg` sempat di-regenerate ulang agar bebas furnitur kamar tidur di dapur), seluruhnya lolos menjadi `1280x720` AVIF ber-watermark transparan di R2 (**`30/30` live `200|image/avif`**, `R2_FAIL_COUNT=0`).
+  - Audit D1: `#351–#356` terkonfirmasi `status='scheduled'`, `category_id=15`, `has_h2=1`, `fig_cnt=4`, `has_defect=0`. Total database aktif kini **`349` artikel** (`78 published`, `271 scheduled`, **`1.317` tautan internal `ACTIVE`**).
+
 ## 2026-12-31 (01:20 WIB) — BACKLOG QUORA TUNTAS 100% ON-NICHE! (`#341–#350` · `90/97` URL UNIK)
 - **Status Selesai:** Dua batch penutup Klaster 7 & sisipan *Edible Garden* (`23` URL Quora Indonesia digabung bersih menjadi `10` artikel: `#341–#350`, terjadwal `2027-02-25` s.d. `2027-03-06` WIB) rampung 100% melewati validasi Gravy, generasi Digen hemat kredit, inspeksi visual **50/50** gambar (`349_inline2` sempat digenerate ulang guna memvisualisasikan *rootbound* jelas + seluruh petani mengikuti `Local Human Casting Policy`), upload R2 `1280x720` AVIF, insert D1 (`status='scheduled'`, `author_id=3`), dan auto-linking (`INTERNAL-LINK-ENGINE-1`):
   - **Batch `#341–#345` (Klaster 7 Paket A & Hidroponik):**

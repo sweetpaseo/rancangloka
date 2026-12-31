@@ -310,4 +310,11 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
   * `#349` (`2027-03-04 10:32 WIB`, Gabung 2 URL): *Taman Banyak Bekicot & Hama Daun? Usir Alami Tanpa Racun!*
   * `#350` (`2027-03-05 18:20 WIB`): *Daun Tanaman Mendadak Menguning? Cek 5 Penyebab & Obatnya!*
   * `#347` (`2027-03-06 08:55 WIB`): *Terong & Sayur Pot Layu Pelan Lalu Mati? Cek Akarnya Dulu!*
-* **Total Artikel Produksi Aktif:** `343` artikel (`78 published`, `265 scheduled`, `1.299` tautan internal `ACTIVE`).
+  * **Gelombang Quora Auto-Harvester — Kategori `#15 Fengshui & Kearifan Hunian` (`#351–#356` · 11 URL Terautentikasi + Komentar Pembaca, SOP: [QUORA_AUTO_HARVESTER_WORKFLOW.md](file:///d:/antigravity/rancangloka/rancangloka-astro/docs/editorial/QUORA_AUTO_HARVESTER_WORKFLOW.md)):**
+    * `#351` (`2027-03-07 09:30 WIB`, Gabung 3 URL): *Rumah Tusuk Sate Benarkah Sial? Cek Fakta Teknis & Solusinya!*
+    * `#352` (`2027-03-08 15:20 WIB`, Gabung 3 URL): *Arah Hadap Rumah Terbaik di Indonesia: Pilih Sesuai Iklim!*
+    * `#353` (`2027-03-09 10:15 WIB`): *Pintu Utama Lurus Pintu Belakang: Pamali atau Soal Sirkulasi?*
+    * `#354` (`2027-03-10 18:10 WIB`): *Pintu Kamar Hadap Ruang Tamu: Trik Privat Tanpa Bongkar Tembok!*
+    * `#355` (`2027-03-11 08:45 WIB`, Gabung 2 URL): *Tata Letak Dapur, Ranjang & Cermin Fengshui Tanpa Renovasi!*
+    * `#356` (`2027-03-12 14:25 WIB`): *Mengenal Primbon Bangun Rumah, Pranata Mangsa & Pawukon Jawa*
+* **Total Artikel Produksi Aktif:** `349` artikel (`78 published`, `271 scheduled`, `1.317` tautan internal `ACTIVE`).

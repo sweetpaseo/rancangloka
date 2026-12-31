@@ -111,7 +111,28 @@ Proyek ini terdiri dari 4 lapisan teknologi yang saling terhubung:
    * **Receipt Wajib untuk Klaim Selesai:** Setiap klaim remote completion wajib menyertakan receipt eksekusi autentik yang memuat server task ID (`task-...`), timestamp, status, dan exit code. Dokumen JSON lokal tanpa server task ID ditolak sebagai bukti eksekusi remote.
    * **Topologi Port Dashboard & A2A:** Domain publik berakhiran `-8765` memetakan ke port internal `9119` (Hermes Web Dashboard UI). Port publik `8642` telah ditutup. Port `9900` adalah kanal A2A JSON-RPC terautentikasi resmi.
    * **Status Native A2A V1:** `ACCEPTED & FROZEN` (Server Task `task-1a0af2c2f6e94142` terverifikasi). Dilarang membangun bridge baru, middleware redundan, atau memutar ulang uji infrastruktur yang telah sukses.
-9. **Invarian Sinkronisasi Produksi Cloudflare <-> GitHub (`CLOUDFLARE_GITHUB_SYNC`):**
+9. **Gravy Post Pipeline (Pipeline Langsung Antigravity -> RancangLoka.com):**
+   * **Definisi & Jalur:** Ketika Owner meminta produksi artikel langsung dari Antigravity tanpa melalui container Hermes, alur resmi disebut **Gravy Post Pipeline** (riset & penulisan oleh Gravy -> pembuatan & optimasi gambar AVIF `1280x720` + upload R2 -> insert/update ke D1 `rancangloka_db` dengan `status = 'scheduled'/'draft'` dan `author_id = 3`).
+   * **Aturan Gaya Bahasa Wajib (Strict Enforcement):**
+     1. **Nada Periang, Hangat & Optimistis:** Menulis seperti teman yang antusias, ramah, dan memberi semangat—bukan nada informatif datar atau kaku.
+     2. **Kosakata Sehari-hari Indonesia (Anti-Terjemahan):** Gunakan diksi yang benar-benar diucapkan orang Indonesia di rumah. Dilarang memakai frasa kaku/terjemahan/brosur atau kata ganti formal `Anda`.
+     3. **Paragraf Pendek (Maksimal 2 Kalimat):** Setiap paragraf wajib ringkas (maksimal 2 kalimat) agar ringan dibaca di layar ponsel.
+     4. **Variasi Tanda Baca Hidup:** Wajib memvariasikan tanda baca secara natural—tanda tanya (`?`), tanda seru (`!`), titik dua (`:`), dan tanda kurung (`(...)`)—agar ritme tidak monoton.
+     5. **Zero Em-Dash (`—`):** Dilarang keras menggunakan tanda pisah panjang (`—`).
+     6. **Focus Keyword:** Wajib muncul secara natural di paragraf pembuka dan paragraf penutup.
+     7. **Evidence-First & Monetary Silence:** Dilarang mengarang klaim teknis/statistik atau melempar estimasi harga/biaya tanpa sumber akurat.
+     8. **Minimal 1.000 Kata (SEO Depth):** Setiap artikel wajib memiliki panjang minimal 1.000 kata dari kedalaman kerangka materi (`8–10` sub-judul `## `), dilarang menambal kalimat ke paragraf penutup.
+     9. **Kelengkapan SEO Wajib & Judul Catchy:** Judul `40–65` karakter jujur mengundang rasa penasaran, `focus_keyword` terisi, `description` `100–160` karakter, Cover HD terpasang, dan `key_takeaways` berformat JSON array.
+     10. **Invarian `content_html` Wajib HTML Ter-render:** Dilarang mengisi `content_html` dengan Markdown mentah; gunakan `publish-gravy-local.mjs` (`mdToHtml` + `validateArticle`).
+     11. **Standar 4 Inline Images Proporsional:** Setiap artikel memiliki **1 cover + 4 inline images** ber-watermark transparan `rancangloka.com` di pojok kanan bawah (`1280x720` AVIF, path relatif `/media/articles/<slug>/...`), disisipkan pada ~20%, ~40%, ~60%, dan ~80% posisi sub-judul.
+     12. **Wajib Inspeksi Visual Gambar & `Local Human Casting Policy`:** Setiap gambar hasil generate wajib dicek visualnya sebelum upload; karakter manusia di konteks rumah Indonesia wajib menampilkan figur ras Indonesia / Asia Tenggara / Asia.
+     13. **Pra-Riset Deduplikasi D1 & Topic Cluster:** Wajib memeriksa `rancangloka_db` (`published` & `scheduled`) sebelum produksi topik baru agar nol kanibalisasi; garap kategori per *topic cluster* secara terstruktur.
+     14. **Riset Pertanyaan Nyata & Quora Auto-Harvester (`QUORA-HARVEST-1`, Google PAA & Komentar Marketplace):**
+         * **Pencarian Otomatis & Filter:** Gunakan mode *Quora Auto-Harvester* (`docs/editorial/QUORA_AUTO_HARVESTER_WORKFLOW.md`) memakai kueri pendek `2–3` kata pada `id.quora.com/search?q=...&type=question` terautentikasi plus ekspansi kotak *Pertanyaan terkait*. Saring thread dengan `>= 1` jawaban substansial, buang `/unanswered/` kosong maupun terjemahan mesin asing non-konteks Indonesia, lalu **deduplikasi otomatis** terhadap `rancangloka_db` dan arsip backlog sebelum produksi.
+         * **Wajib Ekstrak Kolom Komentar Pembaca (`Quora Comment-Mining Rule`):** Setiap riset thread Quora WAJIB mengekstrak jawaban teratas **sekaligus kolom komentar pembaca/debat praktisi**. Pengalaman nyata penghuni, sanggahan ahli (arsitek/sipil/tukang), dan kasus spesifik dari komentar wajib dijadikan *angle* unik pembeda artikel (tetap patuh pada *Evidence-First* & *Monetary Silence*).
+         * **Sumber Pendukung Lain:** Padukan dengan *People Also Ask / Related Searches* Google serta kolom diskusi/ulasan Shopee & Tokopedia.
+     15. **Otomasi Internal Link Semantik (`INTERNAL-LINK-ENGINE-1`):** Setiap upload artikel Gravy wajib mengeksekusi `scripts/auto-link-articles.mjs --slug <slug>` (`autoLinkArticlePlaneA`).
+10. **Invarian Sinkronisasi Produksi Cloudflare <-> GitHub (`CLOUDFLARE_GITHUB_SYNC`):**
    * **Wajib Push Setelah Deploy:** Setiap deployment kode ke Cloudflare Workers produksi (`npm run deploy` / `npx wrangler deploy`) WAJIB diikuti `git commit` selektif dan `git push` ke repository GitHub (`origin/feat/jev-lokamedia-integration`) dalam sesi yang sama agar kondisi source code di GitHub selalu identik 1:1 dengan yang aktif di Cloudflare untuk audit dan *rollback*.
    * **Staging Selektif & Bebas Rahasia:** Sebelum `git commit`, AI agent wajib memindai diff untuk memastikan `.env`, API key/token, file sementara `.tmp-*`, cookies, atau log audit mentah tidak ikut ter-commit.
 
