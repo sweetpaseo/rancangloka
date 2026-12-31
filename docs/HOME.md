@@ -336,4 +336,9 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
     * `#370` (`2027-03-26 09:30 WIB`, Gabung 6 URL): *Jam Kerja Oksigen Taman Rumah: Peran Rumput, Daun & Cahaya!*
     * `#371` (`2027-03-27 13:15 WIB`, Gabung 6 URL): *Akar Pohon Halaman, Cemara vs Pinus & Trik Pangkas Anti Mati!*
     * `#372` (`2027-03-28 17:10 WIB`, Gabung 4 URL): *Hortikultura Rumah: Kenapa Cuma Tumbuh Akar & Isu Mikroplastik Pot!*
-* **Total Artikel Produksi Aktif:** `365` artikel (`79 published`, `286 scheduled`, `1.383` tautan internal `ACTIVE`).
+  * **Gelombang 4 — Garasi & Carport (`#373–#376` · `12` URL Quora ✅ TUNTAS!):**
+    * `#373` (`2027-03-29 09:30 WIB`, Kat `#3`, Gabung 4 URL): *Ukuran Garasi & Carport Ideal di Jalan 3 Meter + Mobil Nongol!*
+    * `#374` (`2027-03-30 14:20 WIB`, Kat `#3`, Gabung 2 URL): *Rumah 2 Lantai Full Garasi di Bawah: Struktur & Tanjakan Ramp!*
+    * `#375` (`2027-04-01 11:15 WIB`, Kat `#8`, Gabung 3 URL): *Paving K300 vs Manual, Carport Miring 5° & Tenda Kanopi Aman!*
+    * `#376` (`2027-04-01 16:40 WIB`, Kat `#4`, Gabung 3 URL): *Punya Mobil Tanpa Garasi di Komplek: Solusi Lahan & Etika Parkir!*
+* **Total Artikel Produksi Aktif:** `369` artikel (`79 published`, `290 scheduled`, `1.407` tautan internal `ACTIVE`).

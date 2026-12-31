@@ -2,6 +2,18 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2026-12-31 (11:48 WIB) — GELOMBANG 4 GARASI & CARPORT TUNTAS (`#373–#376` · `12` URL QUORA)
+
+* **Ringkasan Eksekusi:**
+  * Memproduksi, mengecek visual `20/20` gambar Digen AI (`4` cover + `16` inline), mengunggah `20` aset AVIF ke R2 (`R2_FAIL_COUNT=0`), menerbitkan berurutan ke D1 `rancangloka_db`, dan menautkan internal link semantik otomatis (`INTERNAL-LINK-ENGINE-1`) untuk `4` artikel hasil harvest Quora Indonesia (`12` URL + komentar pembaca):
+    * `#373` (`2027-03-29 09:30 WIB`, Kat `#3`): `ukuran-garasi-dan-carport-ideal-di-jalan-3-meter-dan-solusi-mobil-nongol` (`1.065` kata)
+    * `#374` (`2027-03-30 14:20 WIB`, Kat `#3`): `rumah-2-lantai-full-garasi-di-bawah-struktur-dan-tanjakan-ramp` (`1.030` kata)
+    * `#375` (`2027-04-01 11:15 WIB`, Kat `#8`): `paving-k300-vs-manual-efek-carport-miring-dan-tenda-kanopi` (`1.058` kata)
+    * `#376` (`2027-04-01 16:40 WIB`, Kat `#4`): `punya-mobil-tanpa-garasi-di-komplek-solusi-lahan-dan-etika-parkir` (`1.075` kata)
+  * **Audit D1 & R2:** `4/4` artikel lolos `has_h2=1`, `fig_cnt=4`, `has_emdash=0`, `has_anda=0`. Total aktif di D1 kini **`369` artikel** (`79 published`, `290 scheduled`) dan **`1.407` tautan internal `ACTIVE`**.
+
+---
+
 ## 2026-12-31 (03:44 WIB) — KLASTER 14 PERTAMANAN TUNTAS (`#370–#372` · `16` URL DISELAMATKAN)
 - **Reklasifikasi & Produksi Klaster 14 (`16` URL ➔ `3` Artikel Kategori `#9 Taman & Berkebun`):**
   - Atas arahan Owner, `16` dari `22` URL bertema taman, rumput halaman, akar pohon, cemara vs pinus, dan hortikultura pekarangan dipindahkan dari `#skip-off-niche` ke **Klaster 14 (`#370–#372`)**, menyisakan hanya `6` trivia biologi non-hunian (plankton laut, pohon paling menyeramkan, pohon melihat, dll.).

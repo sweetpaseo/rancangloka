@@ -582,6 +582,28 @@ skipped_off_niche: 7
 
 ---
 
+## Gelombang 4 — Garasi & Carport (`#373–#376` · `12` URL Quora Selesai)
+
+### `#373` — *Ukuran Garasi & Carport Ideal di Jalan 3 Meter + Mobil Nongol!* (`2027-03-29 09:30 WIB`, Kat `#3`, `done`)
+- https://id.quora.com/Berapakah-ukuran-garasi-mobil-yang-optimal-agar-tidak-terlalu-memakan-luas-tanah-terlalu-banyak-dan-terlalu-sempit-untuk-bisa-diparkirkan-mobil `#done` (`#373`)
+- https://id.quora.com/Saya-mempunyai-mobil-Kijang-LGX-Berapa-meter-yang-saya-butuhkan-untuk-membuat-garasi-mobil-dengan-luas-jalan-depan-perumahan-3-meter `#done` (`#373`)
+- https://id.quora.com/Garasi-mobil-saya-awalnya-berukuran-4-meter-lebih-sedikit-Jika-saya-mau-menambahkan-panjang-garasi-1-meter-dari-luas-tanah-karena-ingin-ganti-mobil-yang-lebih-panjang-apakah-diperbolehkan `#done` (`#373`)
+- https://id.quora.com/Bagaimana-desain-garasi-mobil-yang-kekecilan-mobilnya-nongol-supaya-tetap-rapi-dan-ketutup-depannya `#done` (`#373`)
+
+### `#374` — *Rumah 2 Lantai Full Garasi di Bawah: Struktur & Tanjakan Ramp!* (`2027-03-30 14:20 WIB`, Kat `#3`, `done`)
+- https://id.quora.com/Bolehkah-design-rumah-2-lantai-dg-lantai-1-sebagai-garasi-total `#done` (`#374`)
+- https://id.quora.com/Mobil-jenis-apa-saja-yang-dimensi-bodinya-harus-jadi-pertimbangan-kalau-garasi-rumah-memiliki-tanjakan-cukup-curam `#done` (`#374`)
+
+### `#375` — *Paving K300 vs Manual, Carport Miring 5° & Tenda Kanopi Aman!* (`2027-04-01 11:15 WIB`, Kat `#8`, `done`)
+- https://id.quora.com/Pakah-worth-it-menggunakan-paving-block-mutu-K300-untuk-garasi-rumah-pribadi-atau-cukup-pakai-yang-press-manual-saja `#done` (`#375`)
+- https://id.quora.com/Apakah-tenda-berukuran-4-5-%C3%97-3-m-layak-untuk-dijadikan-pengganti-garasi-kanopi-rumah `#done` (`#375`)
+- https://id.quora.com/Apakah-permukaan-carport-yang-miring-5-derajat-akan-mempengaruhi-mobil-yang-diparkir-terus-menerus `#done` (`#375`)
+
+### `#376` — *Punya Mobil Tanpa Garasi di Komplek: Solusi Lahan & Etika Parkir!* (`2027-04-01 16:40 WIB`, Kat `#4`, `done`)
+- https://id.quora.com/Apakah-yang-harus-saya-lakukan-ketika-ingin-memiliki-mobil-tetapi-tidak-memiliki-garasi-dan-lahan-parkir-di-rumah `#done` (`#376`)
+- https://id.quora.com/Bagaimana-cara-menegur-tetangga-yang-tidak-punya-garasi-tapi-punya-mobil-sehingga-parkirnya-menutup-jalan `#done` (`#376`)
+- https://id.quora.com/Mengapa-Anda-setuju-dengan-peraturan-pemilik-mobil-harus-punya-garasi-untuk-setiap-mobil-yang-dimiliki `#done` (`#376`)
+
 ### Biologi Murni / Trivia Non-Hunian (`6` URL — Tetap `#skip-off-niche`)
 - `Jika-plankton-merupakan-penyumbang-Oksigen-terbesar-didunia-mengapa-masih-berharap-dengan-pohon` `#skip-off-niche`
 - `Apakah-pohon-penghasil-oksigen-terbesar-di-Bumi` `#skip-off-niche`
