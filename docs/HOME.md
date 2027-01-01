@@ -359,7 +359,12 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
     * `#428` (`2027-03-16 08:09 WIB`, Kat `#17`, multi `#8, #6`, Gabung 4 URL): *Septic Tank Bau & Dekat Sumur? Cek Aturan SNI dan Pipa Hawa!*
     * `#429` (`2027-03-16 14:51 WIB`, Kat `#17`, multi `#8, #5`, Gabung 4 URL): *WC Mampet Tisu & Bau Got Floor Drain? Ini Akar Masalahnya!*
     * `#430` (`2027-03-16 11:16 WIB`, Kat `#17`, multi `#5, #3, #8`, Gabung 4 URL): *Kamar Mandi Lantai 2 Bocor & Pintu Cepat Lapuk? Ini Solusinya!*
-* **Total Artikel Produksi Aktif:** `423` artikel (`85 published`, `338 scheduled`, `1.490` tautan internal `ACTIVE`).
+  * **Gelombang 8 — Kamar Tidur (`#431–#434` · `16` URL Quora ✅ TUNTAS!):**
+    * `#431` (`2027-03-17 13:43 WIB`, Kat `#16`, multi `#6, #5`, Gabung 4 URL): *Kasur di Lantai vs Dipan, Busa, Pegas atau Latex? Ini Faktanya!*
+    * `#432` (`2027-03-17 09:30 WIB`, Kat `#16`, multi `#5, #10`, Gabung 4 URL): *Lemari Pakaian Berjamur & Serbuk Kayu? Cek Bahan Paling Awet!*
+    * `#433` (`2027-03-17 17:48 WIB`, Kat `#16`, multi `#6, #1`, Gabung 4 URL): *Lampu Tidur, Cat Kamar Kecil & Posisi AC: Biar Pulas Tanpa Gerah!*
+    * `#434` (`2027-03-17 20:36 WIB`, Kat `#16`, multi `#1, #4`, Gabung 4 URL): *Menata Kamar Tidur Sempit & Kamar Anak: Bebas Debu & Nyaman!*
+* **Total Artikel Produksi Aktif:** `427` artikel (`86 published`, `341 scheduled`, `1.502` tautan internal `ACTIVE`).
 
 ## Checkpoint Gravy Gaya Hidup & Hunian (2027-01-01)
 

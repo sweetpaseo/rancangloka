@@ -680,6 +680,32 @@ skipped_off_niche: 7
 - https://id.quora.com/Pintu-geser-vs-pintu-ayun-mana-yang-lebih-cocok-buat-kamar-mandi `#done` (`#430`)
 - https://id.quora.com/Apa-bahan-pintu-yang-awet-murah-tidak-mudah-keropos-dan-tahan-rayap-Berapa-biayanya `#done` (`#430`)
 
+## Gelombang 8 — Kamar Tidur (`#431–#434` · `16` URL Quora Selesai)
+
+### `#431` — *Kasur di Lantai vs Dipan, Busa, Pegas atau Latex? Ini Faktanya!* (`2027-03-17 13:43 WIB`, Kat `#16`, `done`)
+- https://id.quora.com/Mana-yang-lebih-baik-untuk-kesehatan-tidur-di-ranjang-atau-di-lantai-beralaskan-kasur `#done` (`#431`)
+- https://id.quora.com/Menurutmu-mending-beli-kasur-busa-atau-kasur-pegas `#done` (`#431`)
+- https://id.quora.com/Manakah-jenis-kasur-yang-terbaik-kasur-kapuk-pegas-air-dakron-atau-latex `#done` (`#431`)
+- https://id.quora.com/Merk-kasur-apa-yang-bagus-namun-harganya-cukup-terjangkau `#done` (`#431`)
+
+### `#432` — *Lemari Pakaian Berjamur & Serbuk Kayu? Cek Bahan Paling Awet!* (`2027-03-17 09:30 WIB`, Kat `#16`, `done`)
+- https://id.quora.com/Bagaimana-cara-mengatasi-lemari-pakaian-yang-lembap-dan-berjamur `#done` (`#432`)
+- https://id.quora.com/Bagaimana-keadaan-lemari-pakaianmu `#done` (`#432`)
+- https://id.quora.com/Bagaimana-pendapat-Anda-tentang-furnitur-berbahan-kayu-partikel-yang-banyak-dijual-di-supermarket `#done` (`#432`)
+- https://id.quora.com/Mengapa-di-bawah-perabotan-kayu-sering-ada-serbuk-kayunya-Bagaimana-cara-mengatasinya `#done` (`#432`)
+
+### `#433` — *Lampu Tidur, Cat Kamar Kecil & Posisi AC: Biar Pulas Tanpa Gerah!* (`2027-03-17 17:48 WIB`, Kat `#16`, `done`)
+- https://id.quora.com/Apakah-kamu-lebih-suka-tidur-dengan-lampu-yang-menyala-ataupun-dengan-lampu-dimatikan-dan-apakah-alasannya `#done` (`#433`)
+- https://id.quora.com/Berapa-watt-lampu-untuk-kamar-tidur `#done` (`#433`)
+- https://id.quora.com/Apa-warna-cat-terbaik-untuk-ruangan-kecil-mengapa `#done` (`#433`)
+- https://id.quora.com/Di-mana-posisi-AC-terbaik-untuk-kamar-tidur `#done` (`#433`)
+
+### `#434` — *Menata Kamar Tidur Sempit & Kamar Anak: Bebas Debu & Nyaman!* (`2027-03-17 20:36 WIB`, Kat `#16`, `done`)
+- https://id.quora.com/Maukah-kamu-membagikan-foto-kamar-tidurmu-dan-apa-yang-paling-kamu-suka-dari-kamarmu `#done` (`#434`)
+- https://id.quora.com/Seperti-apakah-desain-kamar-tidur-impianmu `#done` (`#434`)
+- https://id.quora.com/Bagaimana-cara-menata-kamar-tidur-agar-terasa-nyaman-dan-tidak-terasa-sempit `#done` (`#434`)
+- https://id.quora.com/Bagaimana-caramu-menata-kamar-yang-berukuran-kecil `#done` (`#434`)
+
 ### Biologi Murni / Trivia Non-Hunian (`6` URL — Tetap `#skip-off-niche`)
 - `Jika-plankton-merupakan-penyumbang-Oksigen-terbesar-didunia-mengapa-masih-berharap-dengan-pohon` `#skip-off-niche`
 - `Apakah-pohon-penghasil-oksigen-terbesar-di-Bumi` `#skip-off-niche`

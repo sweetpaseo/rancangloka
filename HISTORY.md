@@ -2,6 +2,18 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2027-01-01 (21:24 WIB) — GELOMBANG 8 KAMAR TIDUR TUNTAS (`#431–#434` · `16` URL QUORA)
+
+* **Ringkasan Eksekusi:**
+  * Memproduksi, mengecek visual `20/20` gambar Digen AI (`krea-2`, termasuk regenerasi `392_inline4.jpg` agar akses ranjang bawah terbuka), mengunggah `20` aset AVIF ke R2 (`R2_FAIL_COUNT=0`), menerbitkan berurutan ke D1 `rancangloka_db` (`status='scheduled'` via `DAILY-CADENCE-3-5` + multi-kategori `article_categories`), dan menautkan internal link semantik (`INTERNAL-LINK-ENGINE-1`) untuk `4` artikel hasil harvest Quora Indonesia (`16` URL + debat praktisi):
+    * `#431` (`2027-03-17 13:43 WIB`, Kat `#16`): `kasur-di-lantai-vs-dipan-busa-pegas-atau-latex` (`1.048` kata)
+    * `#432` (`2027-03-17 09:30 WIB`, Kat `#16`): `lemari-pakaian-berjamur-dan-serbuk-kayu-cek-bahan-paling-awet` (`1.064` kata)
+    * `#433` (`2027-03-17 17:48 WIB`, Kat `#16`): `lampu-tidur-cat-kamar-kecil-dan-posisi-ac-biar-pulas` (`1.022` kata)
+    * `#434` (`2027-03-17 20:36 WIB`, Kat `#16`): `menata-kamar-tidur-sempit-dan-kamar-anak-bebas-debu` (`1.009` kata)
+  * **Audit D1 & R2:** `4/4` artikel lolos `has_h2=1`, `fig_cnt=4`, `has_emdash=0`, `has_anda=0`. Total aktif di D1 kini **`427` artikel** (`86 published`, `341 scheduled`) dan **`1.502` tautan internal `ACTIVE`**.
+
+---
+
 ## 2027-01-01 — Audit persona Gravy Gaya Hidup & Hunian (#385–#406)
 
 Audit 22 artikel di D1 produksi. Revisi persona #385–#405 mencakup pembuka, subjudul, contoh, penutup, dan variasi tanda baca. #406 sudah sesuai revisi sebelumnya. Verifikasi ulang memastikan Markdown serta HTML sesuai hasil penyuntingan, dan status, jadwal, cover, serta empat gambar inline per artikel cocok dengan snapshot awal.
