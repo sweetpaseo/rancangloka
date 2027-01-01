@@ -2,6 +2,12 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2027-01-01 — Audit persona Gravy Gaya Hidup & Hunian (#385–#406)
+
+Audit 22 artikel di D1 produksi. Revisi persona #385–#405 mencakup pembuka, subjudul, contoh, penutup, dan variasi tanda baca. #406 sudah sesuai revisi sebelumnya. Verifikasi ulang memastikan Markdown serta HTML sesuai hasil penyuntingan, dan status, jadwal, cover, serta empat gambar inline per artikel cocok dengan snapshot awal.
+
+---
+
 ## 2027-01-01 — Batch Gravy Gaya Hidup & Hunian (#397–#406)
 
 Sepuluh artikel Gaya Hidup & Hunian (#397–#406) terverifikasi terjadwal di D1 produksi pada 13–22 Januari 2027. Sebanyak 50 gambar AVIF diunggah ke R2. Setiap artikel memiliki satu cover dan empat gambar inline. Audit menonaktifkan 18 tautan otomatis yang tidak relevan. Naskah publik tidak memuat blok keterangan sumber.
