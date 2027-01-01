@@ -5281,3 +5281,21 @@ V2 regression 155/155; canonical Astro bundle and zero-JS fixture verified. Defa
 - **Admin CMS:** Added `Tanggal Publish` field (`#post-published-at`), header `Publish` button next to `+ Buat Artikel`, renamed buttons to `Simpan Draft` / `Publish`, and fixed `updateArticle` in `src/lib/db.ts` + `src/pages/api/admin/posts.ts` to persist `published_at` and `created_at`.
 - **Editorial Voice:** Upgraded `scripts/simple-draft.mjs` with cheerful/optimistic persona, concrete Indonesian spoken examples, and anti-translationese rules.
 - **Articles & Media:** Produced Posts #30–#34 with AVIF+WebP derivatives (`public/media/articles/20002`–`20006`) and canonical `media_assets`/`article_media` bindings.
+
+
+## Gravy — Batch Gaya Hidup & Hunian (#407–#416)
+
+Gravy Pipeline menjadwalkan 10 artikel di Cloudflare D1 produksi, kategori 4. Setiap artikel memiliki satu cover dan empat gambar inline, dengan persona dan variasi tanda baca sesuai AGENTS.md, tanpa blok sumber. Pemeriksaan produksi mengonfirmasi status scheduled untuk seluruh batch dan 24 tautan otomatis yang tidak relevan dinonaktifkan.
+
+| ID | Judul | Jadwal WIB |
+| --- | --- | --- |
+| 407 | Galon Selalu Habis Pas Mau Minum? Bagi Giliran Isinya | 2027-01-24 08:00 |
+| 408 | Pulang Kehujanan? Taruh Jas Hujan Basah di Mana? | 2027-01-24 09:30 |
+| 409 | Satu Mesin Cuci Dipakai Bareng? Biar Nggak Saling Tunggu | 2027-01-25 08:00 |
+| 410 | Rebutan TV di Ruang Keluarga? Cari Giliran yang Enak | 2027-01-27 08:00 |
+| 411 | Kakak Adik Satu Kamar? Bagi Ruang Tanpa Bikin Sekat | 2027-01-27 14:30 |
+| 412 | Butuh Dokumen Rumah Dadakan? Jangan Bongkar Semua Laci! | 2027-01-28 10:30 |
+| 413 | Mau Olahraga di Rumah? Cari Sudut yang Gampang Dibereskan | 2027-01-30 08:00 |
+| 414 | Hobi Jahit di Meja Makan? Simpan Proyek Sekali Angkat | 2027-01-30 09:30 |
+| 415 | Baru Pindah? Kenalan dengan Tetangga Tanpa Canggung | 2027-01-31 14:00 |
+| 416 | Sepeda Masuk Rumah? Cari Tempat yang Nggak Nutup Pintu | 2027-02-02 08:00 |

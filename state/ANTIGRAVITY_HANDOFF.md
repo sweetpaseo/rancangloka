@@ -1031,3 +1031,6 @@ Batch #387–#396 terverifikasi terjadwal di D1 produksi untuk 3–12 Januari 20
 ## Batch Gravy Gaya Hidup & Hunian (#397–#406)
 
 Sepuluh artikel Gaya Hidup & Hunian (#397–#406) terverifikasi terjadwal di D1 produksi pada 13–22 Januari 2027. Sebanyak 50 gambar AVIF diunggah ke R2. Setiap artikel memiliki satu cover dan empat gambar inline. Audit menonaktifkan 18 tautan otomatis yang tidak relevan. Naskah publik tidak memuat blok keterangan sumber. Rincian jadwal tersedia di HISTORY.md.
+
+
+- Batch Gravy Gaya Hidup & Hunian #407–#416 terverifikasi terjadwal di produksi pada 24 Januari–2 Februari 2027 WIB. Rincian per artikel ada di HISTORY.md.
