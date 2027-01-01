@@ -654,6 +654,32 @@ skipped_off_niche: 7
 - https://id.quora.com/Bagaimana-tips-agar-di-rumah-tidak-banyak-nyamuk-Apakah-menanam-tanaman-tertentu-berpengaruh-mengurangi-nyamuk `#done` (`#384`)
 - https://id.quora.com/Adakah-tips-trik-agar-rumah-bebas-dari-nyamuk `#done` (`#384`)
 
+## Gelombang 7 — Kamar Mandi & Sanitasi (`#427–#430` · `16` URL Quora Selesai)
+
+### `#427` — *Kamar Mandi Dalam Lembab & Sempit? Cek Desain Kering Ala Hotel!* (`2027-03-15 15:02 WIB`, Kat `#17`, `done`)
+- https://id.quora.com/Bagaimana-desain-kamar-mandi-yang-baik `#done` (`#427`)
+- https://id.quora.com/Mengapa-saklar-lampu-kamar-mandi-kebanyakann-dibuat-diluar-kamar-mandinya `#done` (`#427`)
+- https://id.quora.com/Bagaimana-cara-membuat-kamar-mandi-terlihat-mewah `#done` (`#427`)
+- https://id.quora.com/Sebagai-penghuni-kos-putra-bagaimana-pengalaman-kalian-menggunakan-kamar-mandi-dalam-luar-Apa-saja-kelebihan-dan-kekurangan-kamar-mandi-dalam-dibandingkan-kamar-mandi-luar `#done` (`#427`)
+
+### `#428` — *Septic Tank Bau & Dekat Sumur? Cek Aturan SNI dan Pipa Hawa!* (`2027-03-16 08:09 WIB`, Kat `#17`, `done`)
+- https://id.quora.com/Mengapa-septic-tank-harus-kedap-air-padahal-dari-septic-tank-boleh-diresapkan-ke-dalam-tanah `#done` (`#428`)
+- https://id.quora.com/Bagaimana-solusi-sumur-air-yang-terkena-rembesan-septic-tank-karena-jaraknya-terlalu-dekat `#done` (`#428`)
+- https://id.quora.com/Jarak-minimal-antara-sumur-gali-dan-septictank-adalah-10-meter-Jika-sumurnya-adalah-sumur-bor-kedalaman-15-meter-dan-jarak-sumur-bor-dengan-septic-tank-hanya-5-meter-apakah-masih-aman `#done` (`#428`)
+- https://id.quora.com/Bagaimana-jika-bekas-sumur-yang-masih-ada-airnya-di-jadikan-septic-tank-dan-tidak-ada-lubangnya-apa-yang-terjadi `#done` (`#428`)
+
+### `#429` — *WC Mampet Tisu & Bau Got Floor Drain? Ini Akar Masalahnya!* (`2027-03-16 14:51 WIB`, Kat `#17`, `done`)
+- https://id.quora.com/Mengapa-di-Indonesia-jika-menyiram-flush-tisu-ke-dalam-kloset-bisa-membuat-WC-mampet-sementara-di-luar-negeri-disarankan-untung-membuang-tisu-toilet-ke-dalam-kloset-Apakah-ada-perbedaan-di-bahan-tisu-sistem `#done` (`#429`)
+- https://id.quora.com/Bagaimana-cara-menghilangkan-bau-tidak-sedap-pada-saluran-air-di-kamar-mandi-yang-kerap-menguap-keluar `#done` (`#429`)
+- https://id.quora.com/Bagaimana-mengatasi-saluran-kamar-mandi-yang-buntu-tanpa-bongkar-pipa-paralon `#done` (`#429`)
+- https://id.quora.com/Bagaimana-cara-memilih-keramik-kamar-mandi-Apa-saja-hal-yang-perlu-diperhatikan-Dan-motif-seperti-apa-yang-akan-awet-dan-mudah-dibersihkan `#done` (`#429`)
+
+### `#430` — *Kamar Mandi Lantai 2 Bocor & Pintu Cepat Lapuk? Ini Solusinya!* (`2027-03-16 11:16 WIB`, Kat `#17`, `done`)
+- https://id.quora.com/Mengapa-kamar-mandi-lantai-2-yang-baru-di-bangun-sudah-rembes-ke-bawah-Bagaimana-cara-memperbaikinya `#done` (`#430`)
+- https://id.quora.com/Mana-yang-lebih-baik-bagus-waterproofing-membran-aspal-atau-waterproofing-semacam-sika-deckseal-atau-no-drop-jika-keduanya-sama-sama-menawarkan-garansi `#done` (`#430`)
+- https://id.quora.com/Pintu-geser-vs-pintu-ayun-mana-yang-lebih-cocok-buat-kamar-mandi `#done` (`#430`)
+- https://id.quora.com/Apa-bahan-pintu-yang-awet-murah-tidak-mudah-keropos-dan-tahan-rayap-Berapa-biayanya `#done` (`#430`)
+
 ### Biologi Murni / Trivia Non-Hunian (`6` URL — Tetap `#skip-off-niche`)
 - `Jika-plankton-merupakan-penyumbang-Oksigen-terbesar-didunia-mengapa-masih-berharap-dengan-pohon` `#skip-off-niche`
 - `Apakah-pohon-penghasil-oksigen-terbesar-di-Bumi` `#skip-off-niche`

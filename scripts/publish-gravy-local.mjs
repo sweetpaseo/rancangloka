@@ -133,7 +133,7 @@ if (data.published_at && data.published_at !== 'auto') {
 }
 const esc = (s) => String(s ?? '').replace(/'/g, "''");
 
-const sql = `INSERT INTO articles (
+let sql = `INSERT INTO articles (
   slug, title, description, content_md, content_html,
   featured_image, image_alt, category_id, author_id, status,
   reading_time_minutes, key_takeaways, focus_keyword, published_at, created_at, updated_at

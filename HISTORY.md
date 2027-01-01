@@ -46,6 +46,19 @@ Sepuluh artikel Gaya Hidup & Hunian (#397–#406) terverifikasi terjadwal di D1 
 
 ---
 
+## 2027-01-01 (19:52 WIB) — GELOMBANG 7 KAMAR MANDI & SANITASI TUNTAS (`#427–#430` · `16` URL QUORA)
+
+* **Ringkasan Eksekusi:**
+  * Memproduksi, mengecek visual `20/20` gambar Digen AI (`krea-2`), mengunggah `20` aset AVIF ke R2 (`R2_FAIL_COUNT=0`), menerbitkan berurutan ke D1 `rancangloka_db` (`status='scheduled'` via `DAILY-CADENCE-3-5` + multi-kategori `article_categories`), dan menautkan internal link semantik (`INTERNAL-LINK-ENGINE-1`) untuk `4` artikel hasil harvest Quora Indonesia (`16` URL + debat praktisi):
+    * `#427` (`2027-03-15 15:02 WIB`, Kat `#17`): `kamar-mandi-dalam-lembab-dan-sempit-cek-desain-kering-ala-hotel` (`1.085` kata)
+    * `#428` (`2027-03-16 08:09 WIB`, Kat `#17`): `septic-tank-bau-dan-dekat-sumur-cek-aturan-sni-dan-pipa-hawa` (`1.063` kata)
+    * `#429` (`2027-03-16 14:51 WIB`, Kat `#17`): `wc-mampet-tisu-dan-bau-got-floor-drain-ini-akar-masalahnya` (`1.030` kata)
+    * `#430` (`2027-03-16 11:16 WIB`, Kat `#17`): `kamar-mandi-lantai-2-bocor-dan-pintu-cepat-lapuk-ini-solusinya` (`1.010` kata)
+  * **Perbaikan Skrip:** Memperbaiki `const sql` -> `let sql` di `scripts/publish-gravy-local.mjs` saat menyisipkan `secondary_categories`.
+  * **Audit D1 & R2:** `4/4` artikel lolos `has_h2=1`, `fig_cnt=4`, `has_emdash=0`, `has_anda=0`. Total aktif di D1 kini **`423` artikel** (`85 published`, `338 scheduled`) dan **`1.490` tautan internal `ACTIVE`**.
+
+---
+
 ## 2026-12-31 (13:29 WIB) — REKALKULASI JADWAL RUTIN `3–5` ARTIKEL/HARI (`DAILY-CADENCE-3-5`)
 
 * **Rule & Pipeline:**

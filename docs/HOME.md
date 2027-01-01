@@ -353,8 +353,13 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
     * `#384` (`2027-04-09 16:40 WIB`, Kat `#6`, Gabung 3 URL): *Rumah Bebas Nyamuk Tanpa Obat Kimia: Cek Desain & Kebiasaan!*
 * **Taksonomi Multi-Kategori Berbasis Ruang (`#16–#19`):**
   * `#16 Kamar Tidur` (`28` multi-kategori, `10` utama), `#17 Kamar Mandi & Sanitasi` (`6` multi-kategori, `4` utama), `#18 Ruang Tamu & Keluarga` (`25` multi-kategori, `19` utama), `#19 Garasi & Carport` (`13` multi-kategori, `10` utama), plus `#11 Dapur & Ruang Makan` (`26` multi-kategori, `22` utama) via tabel relasi `article_categories`.
-* **Ritme Jadwal Rutin (`DAILY-CADENCE-3-5`):** `3–5` artikel/hari acak jam tayang (`08:00–21:59 WIB`, jeda `>= 90` menit). `296` antrean `scheduled` dipadatkan menjadi **`2027-01-01` s/d `2027-03-15`** (`74` hari).
-* **Total Artikel Produksi Aktif:** `377` artikel (`79 published`, `298 scheduled`, `1.454` tautan internal `ACTIVE`).
+* **Ritme Jadwal Rutin (`DAILY-CADENCE-3-5`):** `3–5` artikel/hari acak jam tayang (`08:00–21:59 WIB`, jeda `>= 90` menit). `296` antrean `scheduled` dipadatkan menjadi **`2027-01-01` s/d `2027-03-15`** (`74` hari), dan batch baru otomatis mengisi slot `DAILY-CADENCE-3-5` berikutnya.
+  * **Gelombang 7 — Kamar Mandi & Sanitasi (`#427–#430` · `16` URL Quora ✅ TUNTAS!):**
+    * `#427` (`2027-03-15 15:02 WIB`, Kat `#17`, multi `#16, #6, #1`, Gabung 4 URL): *Kamar Mandi Dalam Lembab & Sempit? Cek Desain Kering Ala Hotel!*
+    * `#428` (`2027-03-16 08:09 WIB`, Kat `#17`, multi `#8, #6`, Gabung 4 URL): *Septic Tank Bau & Dekat Sumur? Cek Aturan SNI dan Pipa Hawa!*
+    * `#429` (`2027-03-16 14:51 WIB`, Kat `#17`, multi `#8, #5`, Gabung 4 URL): *WC Mampet Tisu & Bau Got Floor Drain? Ini Akar Masalahnya!*
+    * `#430` (`2027-03-16 11:16 WIB`, Kat `#17`, multi `#5, #3, #8`, Gabung 4 URL): *Kamar Mandi Lantai 2 Bocor & Pintu Cepat Lapuk? Ini Solusinya!*
+* **Total Artikel Produksi Aktif:** `423` artikel (`85 published`, `338 scheduled`, `1.490` tautan internal `ACTIVE`).
 
 ## Checkpoint Gravy Gaya Hidup & Hunian (2027-01-01)
 
