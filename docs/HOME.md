@@ -359,3 +359,7 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
 ## Checkpoint Gravy Gaya Hidup & Hunian (2027-01-01)
 
 Batch #387–#396 terverifikasi terjadwal di D1 produksi untuk 3–12 Januari 2027. Sebanyak 50 aset AVIF diunggah ke R2. Rincian jadwal dan audit tautan ada di HISTORY.md.
+
+## Batch Gravy Gaya Hidup & Hunian (#397–#406)
+
+Sepuluh artikel Gaya Hidup & Hunian (#397–#406) terverifikasi terjadwal di D1 produksi pada 13–22 Januari 2027. Sebanyak 50 gambar AVIF diunggah ke R2. Setiap artikel memiliki satu cover dan empat gambar inline. Audit menonaktifkan 18 tautan otomatis yang tidak relevan. Naskah publik tidak memuat blok keterangan sumber. Rincian jadwal tersedia di HISTORY.md.

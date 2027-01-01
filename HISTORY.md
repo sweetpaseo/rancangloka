@@ -2,6 +2,25 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2027-01-01 — Batch Gravy Gaya Hidup & Hunian (#397–#406)
+
+Sepuluh artikel Gaya Hidup & Hunian (#397–#406) terverifikasi terjadwal di D1 produksi pada 13–22 Januari 2027. Sebanyak 50 gambar AVIF diunggah ke R2. Setiap artikel memiliki satu cover dan empat gambar inline. Audit menonaktifkan 18 tautan otomatis yang tidak relevan. Naskah publik tidak memuat blok keterangan sumber.
+
+| ID | Artikel | Jadwal WIB |
+|---:|---|---|
+| 397 | Orang Tua Enggan Melepas Barang Lama? Mulai dari Satu Sudut | 2027-01-13 08:00 |
+| 398 | Tamu Datang Dadakan? Jaga Privasi Rumah Tanpa Sekat | 2027-01-15 10:00 |
+| 399 | Baju Baru Dipakai Sekali, Taruh di Mana Selain Kursi? | 2027-01-15 11:30 |
+| 400 | Tamu Menginap di Ruang Keluarga? Siapkan Sejak Sore | 2027-01-16 15:15 |
+| 401 | Cucian Sudah Kering tapi Tak Sampai Lemari? Atur Alurnya | 2027-01-18 08:00 |
+| 402 | Barang Belanja Bulanan Menumpuk? Cek Stok Sebelum Beli | 2027-01-18 13:15 |
+| 403 | Anak Pulang Sekolah, Tas dan Bekal Sering Tertinggal? | 2027-01-19 08:00 |
+| 404 | Bawa Barang Kerja Pulang? Bikin Rutinitas Tutup Hari | 2027-01-21 08:00 |
+| 405 | Mudik Beberapa Hari? Siapkan Rumah untuk Hari Pulang | 2027-01-21 09:30 |
+| 406 | Keluarga Sering Makan di Jam Berbeda? Atur Meja Bergantian | 2027-01-22 10:45 |
+
+---
+
 ## 2027-01-01 — Batch Gravy Gaya Hidup & Hunian (#387–#396)
 
 10 artikel kategori utama Gaya Hidup & Hunian (#4), ID #387–#396, terverifikasi `scheduled` di D1 produksi. 50 aset AVIF diunggah ke R2. Setiap artikel memiliki satu cover dan empat gambar inline. Pada tanggal yang diisi, D1 menunjukkan lima artikel per hari dan jeda minimal 90 menit. Audit menonaktifkan 30 tautan otomatis yang tidak relevan. Naskah publik mengikuti format Gravy tanpa blok keterangan sumber.
