@@ -364,7 +364,12 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
     * `#432` (`2027-03-17 09:30 WIB`, Kat `#16`, multi `#5, #10`, Gabung 4 URL): *Lemari Pakaian Berjamur & Serbuk Kayu? Cek Bahan Paling Awet!*
     * `#433` (`2027-03-17 17:48 WIB`, Kat `#16`, multi `#6, #1`, Gabung 4 URL): *Lampu Tidur, Cat Kamar Kecil & Posisi AC: Biar Pulas Tanpa Gerah!*
     * `#434` (`2027-03-17 20:36 WIB`, Kat `#16`, multi `#1, #4`, Gabung 4 URL): *Menata Kamar Tidur Sempit & Kamar Anak: Bebas Debu & Nyaman!*
-* **Total Artikel Produksi Aktif:** `427` artikel (`86 published`, `341 scheduled`, `1.502` tautan internal `ACTIVE`).
+  * **Gelombang 9 — Ruang Tamu & Keluarga (`#435–#438` · `16` URL Quora ✅ TUNTAS!):**
+    * `#435` (`2027-03-18 13:39 WIB`, Kat `#18`, multi `#3, #7`, Gabung 4 URL): *Rumah Tanpa Ruang Tamu & Teras Lebih Tinggi: Cek Risikonya!*
+    * `#436` (`2027-03-18 21:46 WIB`, Kat `#18`, multi `#10, #5`, Gabung 4 URL): *Sofa Kutu Busuk, Furnitur Ritel vs Custom & Meja Tamu Ideal!*
+    * `#437` (`2027-03-18 11:19 WIB`, Kat `#18`, multi `#6, #1`, Gabung 4 URL): *Lubangi Plafon Bikin Sejuk, AC Portabel & Posisi TV: Cek Fakta!*
+    * `#438` (`2027-03-18 18:32 WIB`, Kat `#18`, multi `#1, #7`, Gabung 4 URL): *Sekat Ruang Tamu Rumah Subsidi, Roster vs Stiker & Etika CCTV!*
+* **Total Artikel Produksi Aktif:** `431` artikel (`86 published`, `345 scheduled`, `1.520` tautan internal `ACTIVE`).
 
 ## Checkpoint Gravy Gaya Hidup & Hunian (2027-01-01)
 

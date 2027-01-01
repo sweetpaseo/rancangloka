@@ -706,6 +706,32 @@ skipped_off_niche: 7
 - https://id.quora.com/Bagaimana-cara-menata-kamar-tidur-agar-terasa-nyaman-dan-tidak-terasa-sempit `#done` (`#434`)
 - https://id.quora.com/Bagaimana-caramu-menata-kamar-yang-berukuran-kecil `#done` (`#434`)
 
+## Gelombang 9 — Ruang Tamu & Keluarga (`#435–#438` · `16` URL Quora Selesai)
+
+### `#435` — *Rumah Tanpa Ruang Tamu & Teras Lebih Tinggi: Cek Risikonya!* (`2027-03-18 13:39 WIB`, Kat `#18`, `done`)
+- https://id.quora.com/Kenapa-rumah-rumah-sekarang-mulai-meniadakan-ruang-tamu-dan-kamar-tamu `#done` (`#435`)
+- https://id.quora.com/Apakah-benar-desain-rumah-saat-ini-tidak-mengindahkan-adanya-ruang-tamu `#done` (`#435`)
+- https://id.quora.com/Mengapa-sangat-tidak-dianjurkan-membuat-teras-rumah-yang-permukaannya-lebih-tinggi-dari-ruang-tamu `#done` (`#435`)
+- https://id.quora.com/Mengapa-belum-ada-inovasi-rancangan-dari-para-arsitek-untuk-membantu-mereka-yang-masih-memasukkan-motornya-ke-ruang-tamu `#done` (`#435`)
+
+### `#436` — *Sofa Kutu Busuk, Furnitur Ritel vs Custom & Meja Tamu Ideal!* (`2027-03-18 21:46 WIB`, Kat `#18`, `done`)
+- https://id.quora.com/Apakah-menurutmu-furnitur-di-ruang-tamu-itu-penting `#done` (`#436`)
+- https://id.quora.com/Lebih-baik-membeli-furnitur-di-IKEA-Informa-atau-membuat-sendiri `#done` (`#436`)
+- https://id.quora.com/Apa-yang-sebaiknya-selalu-ada-di-ruang-tamu `#done` (`#436`)
+- https://id.quora.com/Apakah-ada-jenis-cacing-atau-larva-yang-dapat-hidup-di-ruang-kering-seperti-sofa-Saya-menemukan-adanya-beberapa-hewan-seperti-cacing-yang-sangat-kecil-sekali-di-sela-sela-kain-sofa-saya-dan-saat-dipencet-seperti `#done` (`#436`)
+
+### `#437` — *Lubangi Plafon Bikin Sejuk, AC Portabel & Posisi TV: Cek Fakta!* (`2027-03-18 11:19 WIB`, Kat `#18`, `done`)
+- https://id.quora.com/Apakah-anda-meletakkan-TV-disetiap-kamar-atau-cukup-di-ruang-keluarga-atau-di-ruang-lainnya `#done` (`#437`)
+- https://id.quora.com/Saya-ingin-membeli-AC-1-2-PK-untuk-ruang-kamar-dan-ruang-keluarga-Berhubung-dananya-masih-terbatas-ada-rencana-saya-untuk-membeli-ac-portabel-agar-bisa-dipindah2-sesuai-kebutuhan-Apakah-cara-ini-benar `#done` (`#437`)
+- https://id.quora.com/Apakah-dengan-melubangi-plafon-ruangan-akan-lebih-sejuk `#done` (`#437`)
+- https://id.quora.com/Cat-warna-apa-yang-cocok-untuk-ruang-tamu-biar-terlihat-lebih-terang-dan-luas `#done` (`#437`)
+
+### `#438` — *Sekat Ruang Tamu Rumah Subsidi, Roster vs Stiker & Etika CCTV!* (`2027-03-18 18:32 WIB`, Kat `#18`, `done`)
+- https://id.quora.com/Bagaimana-cara-menata-ruang-tamu-minimalis `#done` (`#438`)
+- https://id.quora.com/Bagaimana-desain-rumah-yang-memiliki-sirkulasi-udara-bagus-tapi-privasi-aurat-pemilik-tetap-terjaga-dengan-baik `#done` (`#438`)
+- https://id.quora.com/Apakah-Ruang-tamu-teras-dan-garasi-dapat-dijadikan-satu-tanpa-sekat `#done` (`#438`)
+- https://id.quora.com/Apakah-penting-memasang-cctv-di-ruang-tamu-rumah-tinggal `#done` (`#438`)
+
 ### Biologi Murni / Trivia Non-Hunian (`6` URL — Tetap `#skip-off-niche`)
 - `Jika-plankton-merupakan-penyumbang-Oksigen-terbesar-didunia-mengapa-masih-berharap-dengan-pohon` `#skip-off-niche`
 - `Apakah-pohon-penghasil-oksigen-terbesar-di-Bumi` `#skip-off-niche`
