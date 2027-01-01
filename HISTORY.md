@@ -2,6 +2,25 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2027-01-01 — Batch Gravy Gaya Hidup & Hunian (#387–#396)
+
+10 artikel kategori utama Gaya Hidup & Hunian (#4), ID #387–#396, terverifikasi `scheduled` di D1 produksi. 50 aset AVIF diunggah ke R2. Setiap artikel memiliki satu cover dan empat gambar inline. Pada tanggal yang diisi, D1 menunjukkan lima artikel per hari dan jeda minimal 90 menit. Audit menonaktifkan 30 tautan otomatis yang tidak relevan. Naskah publik mengikuti format Gravy tanpa blok keterangan sumber.
+
+| ID | Artikel | Jadwal WIB |
+|---:|---|---|
+| 387 | Tinggal Serumah dengan Orang Tua? Atur Ruang Bersama | 03 Januari 12.30 |
+| 388 | Cek Rumah Kontrakan di Jam Kamu Benar-Benar Tinggal | 04 Januari 11.00 |
+| 389 | Teman Serumah Sering Pinjam Barang? Sepakati Batasnya | 06 Januari 14.45 |
+| 390 | Baru Tinggal Sendiri? Siapkan Rutinitas Minggu Pertama | 06 Januari 16.15 |
+| 391 | Paket Datang Saat Rumah Kosong? Atur Cara Menerimanya | 07 Januari 13.00 |
+| 392 | Pindahan Lewat Gang Sempit? Susun Urutan Angkutnya | 09 Januari 10.30 |
+| 393 | Jam Tidur Beda? Cara Sepakati Jam Tenang di Rumah | 09 Januari 12.00 |
+| 394 | Bawa Kucing ke Rumah Sewa? Siapkan Ruang Pertamanya | 10 Januari 08.00 |
+| 395 | Satu Kamar Mandi untuk Sekeluarga? Atur Giliran Pagi | 12 Januari 08.00 |
+| 396 | Pakai Kulkas Bersama? Biar Makanan Tak Saling Tertukar | 12 Januari 12.00 |
+
+---
+
 ## 2026-12-31 (13:29 WIB) — REKALKULASI JADWAL RUTIN `3–5` ARTIKEL/HARI (`DAILY-CADENCE-3-5`)
 
 * **Rule & Pipeline:**

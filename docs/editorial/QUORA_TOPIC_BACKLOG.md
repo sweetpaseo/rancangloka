@@ -661,3 +661,7 @@ skipped_off_niche: 7
 - `Pohon-apa-yang-memiliki-pola-pertumbuhan-paling-aneh` `#skip-off-niche`
 - `unanswered/Apakah-pohon-bisa-hidup-selamanya` `#skip-off-niche`
 - `Apakah-tanaman-pohon-bisa-melihat` / `Apakah-daun-berbicara-dengan-daun-yang-lain` `#skip-off-niche`
+
+## Produksi Gaya Hidup & Hunian (2027-01-01)
+
+Batch #387–#396 terverifikasi terjadwal di D1 produksi untuk 3–12 Januari 2027. Sebanyak 50 aset AVIF diunggah ke R2. Rincian jadwal dan audit tautan ada di HISTORY.md.

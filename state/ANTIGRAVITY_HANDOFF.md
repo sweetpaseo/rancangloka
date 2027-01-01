@@ -1023,3 +1023,7 @@ V2 regression 155/155; canonical Astro bundle and zero-JS fixture verified. Defa
 - Rust/WASM is present in the production bundle, but RSRARE runtime flags remain OFF. No RSRARE migration, D1 writes, retention, escalation, or active Rust selection was enabled. Next gate: gather production resource measurements before activating flags or applying the additive metrics migration.
 - AUTO_PUBLISH and existing dashboard variables were preserved via --keep-vars. No publication-system modifications, paid service, paid inference, or secret disclosure.
 - Checkpoint: state/RSRARE_PRODUCTION_RELEASE_CHECKPOINT_20261203.md. Previous production deployment remains available in Cloudflare history; production rollback command was not exercised.
+
+## Batch Gravy Gaya Hidup & Hunian (2027-01-01)
+
+Batch #387–#396 terverifikasi terjadwal di D1 produksi untuk 3–12 Januari 2027. Sebanyak 50 aset AVIF diunggah ke R2. Rincian jadwal dan audit tautan ada di HISTORY.md.
