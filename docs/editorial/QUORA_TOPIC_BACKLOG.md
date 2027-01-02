@@ -732,6 +732,25 @@ skipped_off_niche: 7
 - https://id.quora.com/Apakah-Ruang-tamu-teras-dan-garasi-dapat-dijadikan-satu-tanpa-sekat `#done` (`#438`)
 - https://id.quora.com/Apakah-penting-memasang-cctv-di-ruang-tamu-rumah-tinggal `#done` (`#438`)
 
+### Gelombang 10 — Ruang Usaha & Komersial (`16` URL — Kat `#12`, Tuntas `#444–#447`)
+
+- https://id.quora.com/Apa-kesalahan-konstruksi-yang-paling-sering-terjadi-ketika-seseorang-akan-membangun-sebuah-gedung-kos-kosan `#done` (`#444`)
+- https://id.quora.com/Seperti-apa-layout-bangunan-paling-ideal-untuk-tempat-kos-kosan `#done` (`#444`)
+- https://id.quora.com/Bagaimana-menghitung-biaya-membangun-kos-kosan-10-pintu-2-lantai `#done` (`#444`)
+- https://id.quora.com/Mana-yang-lebih-menguntungkan-bisnis-kos-kosan-atau-kontrakan `#done` (`#444`)
+- https://id.quora.com/Mengapa-banyak-masyarakat-Tionghoa-lebih-suka-tinggal-di-ruko-daripada-rumah-bulatan `#done` (`#445`)
+- https://id.quora.com/Keahlian-saya-adalah-bidang-energi-termal-dan-ingin-membangun-ruko-yang-unik-dengan-termal-yang-baik-sehingga-nyaman-tanpa-AC-dan-menggunakan-solar-PV-untuk-listrik-Apakah-dengan-diferensiasi-ini-dapat-terjual-lebih `#done` (`#445`)
+- https://id.quora.com/Bagaimana-pendapat-anda-memgenai-menjamurnya-bangunan-ruko-rumah-toko-yang-menjamur-di-indonesia `#done` (`#445`)
+- https://id.quora.com/Apakah-ada-yang-mau-berbagi-pengalaman-menyewakan-ruko-kios-ke-Indomaret-Alfamart-Berapa-biaya-sewa-rata-rata-per-tahun `#done` (`#445`)
+- https://id.quora.com/Apa-strategi-yang-dilakukan-pemilik-kafe-agar-tidak-bangkrut-jika-para-pengunjung-kafe-hanya-sekadar-menumpang-tempat-dan-Wi-Fi-tetapi-tidak-memesan-apapun `#done` (`#446`)
+- https://id.quora.com/Mengapa-banyak-mahasiswa-yang-mengerjakan-tugas-di-kafe-Apakah-mengerjakan-tugas-di-kafe-dapat-meningkatkan-efektifitas-mereka `#done` (`#446`)
+- https://id.quora.com/Apa-yang-membuatmu-menutup-kafe-atau-warung-kopi `#done` (`#446`)
+- https://id.quora.com/Apa-saja-faktor-yang-membuatmu-memblacklist-suatu-restoran-atau-kafe `#done` (`#446`)
+- https://id.quora.com/Apakah-membangun-toko-depan-rumah-membuatmu-nyaman `#done` (`#447`)
+- https://id.quora.com/Jika-kalian-membeli-rumah-di-perumahan-posisi-mana-yang-paling-strategis-untuk-usaha-dan-hunian `#done` (`#447`)
+- https://id.quora.com/Saya-ingin-membuka-cafe-di-garasi-rumah-saya-namun-daerah-rumah-saya-jauh-dari-jalan-raya-Bisakah-kamu-memberikan-saya-saran-Apakah-saya-harus-lanjut-atau-melupakan-keinginan-saya `#done` (`#447`)
+- https://id.quora.com/Bagaimana-solusi-memakai-menyambung-arus-listrik-dari-rumah-untuk-kios-yang-posisi-nya-jauh-di-depan-rumah-dari-rumah-dan-justru-toko-dekat-dengan-tiang-listrik-nya-apakah-bisa-dibuat-arus-ke-toko-dari-induk-yang `#done` (`#447`)
+
 ### Biologi Murni / Trivia Non-Hunian (`6` URL — Tetap `#skip-off-niche`)
 - `Jika-plankton-merupakan-penyumbang-Oksigen-terbesar-didunia-mengapa-masih-berharap-dengan-pohon` `#skip-off-niche`
 - `Apakah-pohon-penghasil-oksigen-terbesar-di-Bumi` `#skip-off-niche`
