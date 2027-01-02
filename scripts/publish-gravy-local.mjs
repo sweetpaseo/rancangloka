@@ -15,6 +15,7 @@ import {
   countWords,
   mdToHtml,
   randomPublishTime,
+  splitFatParagraphs,
   validateArticle
 } from './gravy-post-template.mjs';
 
@@ -106,7 +107,7 @@ for (let i = 0; i < lines.length; i++) {
     finalMdLines.push('');
   }
 }
-const finalMd = finalMdLines.join('\n');
+const finalMd = splitFatParagraphs(finalMdLines.join('\n'));
 
 // 3. Validasi Ketat Editorial, SEO, & Karantina setelah inline terpasang
 const validationInput = {

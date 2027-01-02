@@ -24,6 +24,41 @@ export function extractMarkdownLinks(markdown) {
   return links;
 }
 
+export function splitFatParagraphs(
+  markdown,
+  { maxParagraphWords = 35, maxSentenceWords = 22 } = {}
+) {
+  const blocks = String(markdown || '').split(/\n{2,}/);
+  const out = [];
+  for (const rawBlock of blocks) {
+    const b = rawBlock.trim();
+    if (!b) continue;
+    if (
+      b.startsWith('#') ||
+      b.startsWith('<') ||
+      b.startsWith('![') ||
+      b.startsWith('|') ||
+      b.startsWith('```') ||
+      /^[-*]\s+/.test(b) ||
+      /^\d+\.\s+/.test(b)
+    ) {
+      out.push(b);
+      continue;
+    }
+    const sents = b.split(/(?<=[.!?])\s+/).filter(Boolean);
+    if (sents.length === 2) {
+      const totalWords = countWords(b);
+      const hasFatSentence = sents.some((s) => countWords(s) >= maxSentenceWords);
+      if (totalWords > maxParagraphWords || hasFatSentence) {
+        out.push(sents[0], sents[1]);
+        continue;
+      }
+    }
+    out.push(b);
+  }
+  return out.join('\n\n');
+}
+
 export function validateArticle(article) {
   const errors = [];
   const { title, slug, description, focusKeyword, keyTakeaways, content_md, featured_image } = article;
