@@ -70,6 +70,7 @@ import {
   computeCanonicalPreflightHash
 } from '../decision/publication-preflight-state.ts';
 import { invalidateArticleCache, type CachePurgeAdapter } from '../cache/index.ts';
+import { notifyIndexNow } from '../seo/indexnow.ts';
 import {
   materializePublicationDna,
   type PublicationDnaSourceSnapshot,
@@ -851,6 +852,7 @@ export async function executeAtomicPublication(
       ctx: options?.ctx,
       adapter: options?.cacheAdapter
     });
+    void notifyIndexNow([articleSlug], { ctx: options?.ctx });
     if (invRes.status !== 'SUCCESS') {
       console.warn(
         JSON.stringify({

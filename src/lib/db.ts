@@ -25,6 +25,7 @@ import { isPubliclyDiscoverable, QUARANTINE_REGISTRY } from './quarantine.ts';
 export { isPubliclyDiscoverable, isIndexableArticle, getQuarantineState } from './quarantine.ts';
 import { renderArticleMarkdownSafely, sanitizeArticleHtml } from './article/renderer.ts';
 import { invalidateArticleCache, type CachePurgeAdapter } from './cache/index.ts';
+import { notifyIndexNow } from './seo/indexnow.ts';
 
 export interface Article {
   id: number;
@@ -1454,6 +1455,15 @@ export async function promoteDueScheduledArticles(db: any): Promise<void> {
   if (now - lastScheduledPromoteAt < 30_000) return;
   lastScheduledPromoteAt = now;
   try {
+    const dueRows = await db.prepare(
+      `SELECT slug FROM articles
+       WHERE status = 'scheduled'
+         AND published_at IS NOT NULL
+         AND datetime(published_at) <= datetime('now')`
+    ).all();
+    const dueSlugs = (dueRows?.results || []).map((r: any) => String(r?.slug || '')).filter(Boolean);
+    if (dueSlugs.length === 0) return;
+
     await db.prepare(
       `UPDATE articles
        SET status = 'published', updated_at = datetime('now')
@@ -1461,6 +1471,8 @@ export async function promoteDueScheduledArticles(db: any): Promise<void> {
          AND published_at IS NOT NULL
          AND datetime(published_at) <= datetime('now')`
     ).run();
+
+    void notifyIndexNow(dueSlugs);
   } catch (e) {
     console.warn('[db] promoteDueScheduledArticles failed:', e);
   }
@@ -2500,6 +2512,9 @@ export async function updateArticle(
         ctx: options?.ctx,
         adapter: options?.cacheAdapter
       });
+      if (existing.status !== 'published' && updated.status === 'published') {
+        void notifyIndexNow([updated.slug], { ctx: options?.ctx });
+      }
       if (invRes.status !== 'SUCCESS') {
         console.warn(
           JSON.stringify({
