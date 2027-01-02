@@ -204,9 +204,6 @@ const formatStatusLabel = (status?: string | null) => {
         <a href="/admin/posts" class="flex h-10 items-center justify-center whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30">
           Reset Filter
         </a>
-        <span class="flex h-10 items-center justify-center rounded-lg bg-slate-50 px-3 text-xs font-semibold text-slate-500 whitespace-nowrap">
-          <strong class="mr-1 text-slate-950">{totalArticles}</strong> Artikel
-        </span>
       </div>
     </form>
 
@@ -233,7 +230,14 @@ const formatStatusLabel = (status?: string | null) => {
               <th class="w-10 px-4 py-3.5">
                 <input id="select-all-posts" type="checkbox" aria-label="Pilih semua artikel" class="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary/30" />
               </th>
-              <th class="w-[48%] px-5 py-3.5">Artikel</th>
+              <th class="w-[48%] px-5 py-3.5">
+                <div class="flex items-center gap-2">
+                  <span>Artikel</span>
+                  <span class="inline-flex items-center rounded-md bg-slate-200/70 px-2 py-0.5 text-[10px] font-bold normal-case tracking-normal text-slate-700">
+                    {totalArticles} Artikel
+                  </span>
+                </div>
+              </th>
               <th class="px-4 py-3.5">Status</th>
               <th class="px-4 py-3.5">Jadwal / Tayang</th>
               <th class="px-4 py-3.5">Baca</th>
