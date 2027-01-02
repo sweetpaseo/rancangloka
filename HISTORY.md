@@ -2,6 +2,11 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2027-01-02 (18:10 WIB) — GUARD INLINE IMAGE, DEDUPLIKASI `#488–#502` & VERIFIKASI KATEGORI `#21`
+- **Guard Otomatis (`40ca024`):** Menambahkan validasi URL gambar inline di `scripts/gravy-post-template.mjs` agar menolak path lokal/non-`/media/`, `.jpg`/`.png`, maupun `undefined`.
+- **Deduplikasi D1:** Membersihkan duplikat gambar inline pada `#488–#492` dan `#498–#502` (`10 rows written`, masing-masing tepat `4` gambar inline `inline1.avif..inline4.avif`).
+- **Audit Kategori & Admin:** Terverifikasi kategori baru D1 `#21 Hewan Peliharaan & Budidaya Rumahan` (`hewan-peliharaan-budidaya-rumahan`) serta commit `aebd55a` (`fix(admin): add article filter reset`).
+
 ## 2027-01-02 (17:48 WIB) — GELOMBANG 16 GUDANG & PENYIMPANAN BATCH 2 TUNTAS (`#498–#502` · `20` URL QUORA)
 - **Kategori:** `#20 Gudang & Penyimpanan` (`5` artikel, `1.000–1.028` kata, `25` gambar Digen `krea-2` terinspeksi visual & R2 AVIF `200 OK`):
   - `#498` (`2027-03-26 13:15 WIB`): *Rumah Tipe 36 Penuh Barang? Coba Trik Rak Vertikal Ini!*
@@ -115,6 +120,11 @@ Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis 
 Audit 22 artikel di D1 produksi. Revisi persona #385–#405 mencakup pembuka, subjudul, contoh, penutup, dan variasi tanda baca. #406 sudah sesuai revisi sebelumnya. Verifikasi ulang memastikan Markdown serta HTML sesuai hasil penyuntingan, dan status, jadwal, cover, serta empat gambar inline per artikel cocok dengan snapshot awal.
 
 ---
+
+## 2027-01-02 (18:02 WIB) — KATEGORI HEWAN DAN RESET FILTER CMS PRODUKSI
+
+- CMS produksi: kategori **Hewan Peliharaan & Budidaya Rumahan** dibuat melalui Kategori Topik. Slug: `hewan-peliharaan-budidaya-rumahan`. Daftar CMS menampilkan 0 artikel saat diperiksa. Deskripsi mencakup peliharaan di dalam dan luar rumah, ruang, kandang atau kolam, serta budidaya untuk usaha rumahan.
+- Artikel & Jurnal: **Reset Filter** dipush ke GitHub pada branch `feat/jev-lokamedia-integration` di commit `aebd55a` dan dideploy ke Cloudflare Worker `rancangloka` dengan versi `fcab5ed7-b712-40cd-a402-2bbb1cb659b7`. Build Astro lulus. Uji klik di CMS produksi menghapus parameter URL, mengosongkan pencarian dan tanggal, serta mengembalikan kategori, status, dan urutan ke nilai bawaan.
 
 ## 2027-01-01 — Batch Gravy Gaya Hidup & Hunian (#397–#406)
 
