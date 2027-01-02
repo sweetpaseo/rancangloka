@@ -842,6 +842,28 @@ skipped_off_niche: 7
 - https://id.quora.com/Apakah-yang-harus-dilakukan-terhadap-barang-yang-menumpuk-tetapi-sayang-untuk-dibuang-sehingga-membuat-rumah-terlihat-tidak-rapi `#done` (`#482`)
 - https://id.quora.com/Apa-saja-penyebab-barang-barang-yang-sudah-tidak-terpakai-menumpuk-di-rumah `#done` (`#482`)
 
+### Gelombang 15 — Fasilitas Publik & Sosial (`20` URL -> `#488–#492` · `#13 Fasilitas Publik & Sosial`)
+- https://id.quora.com/Bagaimanakah-cara-menentukan-arah-kiblat-ketika-akan-membangun-masjid `#done` (`#488`)
+- https://id.quora.com/Mushola-terdekat-saya-tidak-menghadap-kiblat-namun-menghadap-ke-utara-Apakah-sholatnya-tetap-sah `#done` (`#488`)
+- https://id.quora.com/Kenapa-banyak-masjid-dan-mushola-memasang-keran-agak-bawah-sehingga-orang-harus-agak-menunduk-untuk-berwudhu `#done` (`#488`)
+- https://id.quora.com/Bagaimana-mengatasi-tembok-yang-lembab-sering-menimbulkan-bau-tak-sedap-ketika-hujan-dan-suka-merembes-juga `#done` (`#488`)
+- https://id.quora.com/Perumahan-saya-ada-satpamnya-tapi-masih-sering-kemalingan-Apa-mungkin-malingnya-bersekongkol-dengan-satpam `#done` (`#489`)
+- https://id.quora.com/Apakah-perumahan-elit-dengan-security-one-gate-system-dan-CCTV-24-jam-pasti-aman-dari-kejahatan-dan-kemalingan `#done` (`#489`)
+- https://id.quora.com/Mengapa-banyak-jalan-gang-di-kampung-dan-perumahan-ditutup-portal-Bukankah-ini-mengganggu-orang-lain-yang-lewat-Apa-dasar-hukumnya `#done` (`#489`)
+- https://id.quora.com/Mengapa-ada-lampu-penerangan-jalan-yang-bisa-hidup-dan-mati-sendiri-apakah-dinyalakan-dari-pusat-PLN `#done` (`#489`)
+- https://id.quora.com/Mengapa-ruang-terbuka-hijau-taman-bermain-anak-dan-fasilitas-publik-gratis-semakin-sedikit-di-wilayah-pemukiman-padat `#done` (`#490`)
+- https://id.quora.com/Mengapa-anak-anak-di-daerah-perkotaan-sering-terlihat-bermain-sepak-bola-di-lahan-yang-sempit-seperti-di-jalan-dan-halaman-rumah `#done` (`#490`)
+- https://id.quora.com/Apakah-jika-tinggal-di-komplek-harus-selalu-memaklumi-anak-tetangga-usia-balita-main-sesukanya-sewaktu-waktu-tanpa-batasan-waktu-Orang-tuanya-membiarkan-anaknya-main-sesukanya-sewaktu2-pdhl-orang-lain-juga-butuh `#done` (`#490`)
+- https://id.quora.com/Mengapa-di-Indonesia-jika-terdapat-lahan-kosong-orang-orang-lebih-suka-membangun-ruko-atau-perumahan-ketimbang-lahan-kosong-tersebut-dijadikan-lapangan-sepak-bola `#done` (`#490`)
+- https://id.quora.com/Bagaimana-kamu-mengelola-sampah-di-rumah `#done` (`#491`)
+- https://id.quora.com/Bagaimana-pengalaman-kalian-menggunakan-komposter-untuk-sampah-organik `#done` (`#491`)
+- https://id.quora.com/Mengapa-sampah-sampah-alami-seperti-dedaunan-tidak-bau-sedangkan-sampah-rumah-tangga-sangat-bau `#done` (`#491`)
+- https://id.quora.com/Bagaimana-cara-untuk-mulai-membuat-bank-sampah-serta-bagaimana-membangun-sistemnya-agar-masyarakat-mau-berkontribusi `#done` (`#491`)
+- https://id.quora.com/Bagaimana-cara-agar-lantai-kamar-mandi-tidak-licin-Cairan-apa-yang-bisa-digunakan-efektif-untuk-masalah-ini `#done` (`#492`)
+- https://id.quora.com/Nenek-saya-sering-jatuh-saat-hendak-naik-dari-kloset-jongkoknya-karena-lututnya-sudah-lemah-tapi-tidak-mau-memasang-pegangan-di-tembok-yang-seperti-di-toilet-disabel-Apakah-ada-solusi-selain-pemasangan-pegangan-di `#done` (`#492`)
+- https://id.quora.com/Hal-apa-yang-susah-dilakukan-oleh-penyandang-disabilitas-tanpa-bantuan-orang-lain-ketika-di-masjid-atau-rumah-ibadah `#done` (`#492`)
+- https://id.quora.com/Mengapa-penyandang-disabilitas-masih-sering-kesulitan-mengakses-fasilitas-umum-dan-transportasi-publik-secara-mandiri `#done` (`#492`)
+
 ### Biologi Murni / Trivia Non-Hunian (`6` URL — Tetap `#skip-off-niche`)
 - `Jika-plankton-merupakan-penyumbang-Oksigen-terbesar-didunia-mengapa-masih-berharap-dengan-pohon` `#skip-off-niche`
 - `Apakah-pohon-penghasil-oksigen-terbesar-di-Bumi` `#skip-off-niche`
