@@ -380,7 +380,13 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
     * `#461` (`2027-03-20 16:27 WIB`, Kat `#10`, multi `#5, #1, #18`, Gabung 4 URL): *Furnitur Rotan, Jati, Multipleks atau Particle Board? Cek Ini!*
     * `#458` (`2027-03-20 19:35 WIB`, Kat `#10`, multi `#1, #6, #16`, Gabung 4 URL): *Gorden Rumah Anti Tembus Pandang: Pipa vs Rel & Trik Adem!*
     * `#462` (`2027-03-21 19:20 WIB`, Kat `#10`, multi `#1, #6, #16`, Gabung 4 URL): *Rak Buku & Lemari Bebas Jamur: Jangan Pakai Alas Koran!*
-* **Total Artikel Produksi Aktif:** `455` artikel (`87 published`, `368 scheduled`, `1.558` tautan internal `ACTIVE`).
+  * **Gelombang 12 — Kamar Mandi & Sanitasi Batch 2 (`#463–#467` · `20` URL Quora ✅ TUNTAS!):**
+    * `#464` (`2027-03-21 08:38 WIB`, Kat `#17`, multi `#5, #8, #6`, Gabung 4 URL): *Dinding Kamar Sebelah Kamar Mandi Berjamur? Ini Solusinya!*
+    * `#463` (`2027-03-21 14:36 WIB`, Kat `#17`, multi `#8, #6`, Gabung 4 URL): *Pasang Water Heater Anti Kesetrum: Cek Grounding & Pompa!*
+    * `#465` (`2027-03-21 17:37 WIB`, Kat `#17`, multi `#6, #8`, Gabung 4 URL): *Kamar Mandi Bau Got Meski Bersih? Cek Floor Drain & Exhaust!*
+    * `#466` (`2027-03-21 21:27 WIB`, Kat `#17`, multi `#8, #3`, Gabung 4 URL): *Air WC Surut, Lantai 2 Rembes & Kloset Bocor? Cek Sebabnya!*
+    * `#467` (`2027-03-22 16:34 WIB`, Kat `#17`, multi `#1, #6`, Gabung 4 URL): *Shower vs Bak Mandi atau Bathtub: Mana Lebih Irit & Aman?*
+* **Total Artikel Produksi Aktif:** `460` artikel (`87 published`, `373 scheduled`, `1.588` tautan internal `ACTIVE`).
 
 ## Checkpoint Gravy Gaya Hidup & Hunian (2027-01-01)
 

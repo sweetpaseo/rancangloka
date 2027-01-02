@@ -774,6 +774,29 @@ skipped_off_niche: 7
 - https://id.quora.com/Apakah-kayu-jati-yang-baik-merupakan-bahan-mebel-yang-terbaik-bagaimana-bahan-mebel-selain-kayu-jati `#done` (`#461`)
 - https://id.quora.com/Bagaimana-pendapat-Anda-tentang-furnitur-berbahan-kayu-partikel-yang-banyak-dijual-di-supermarket `#done` (`#461`)
 
+### Gelombang 12 — Kamar Mandi & Sanitasi Batch 2 (`20` URL — Kat `#17`, Tuntas `#463–#467`)
+
+- https://id.quora.com/Water-heater-yang-bagus-apa-ya `#done` (`#463`)
+- https://id.quora.com/Bagaimana-cara-cara-mencegah-korsleting-kesetrum-water-heater `#done` (`#463`)
+- https://id.quora.com/Apakah-dengan-menyalakan-water-heater-pada-saat-digunakan-dapat-membuatnya-rusak-Sebab-setelah-digunakan-akan-dimatikan-supaya-menghemat-listrik `#done` (`#463`)
+- https://id.quora.com/Apakah-water-heater-butuh-pompa-pendorong-yang-watt-nya-besar-agar-keluaran-air-panasnya-cukup-deras `#done` (`#463`)
+- https://id.quora.com/Bagaimana-cara-menghilangkan-bau-tidak-sedap-pada-saluran-air-di-kamar-mandi-yang-kerap-menguap-keluar `#done` (`#465`)
+- https://id.quora.com/Bagaimana-cara-agar-kamar-mandi-selalu-wangi `#done` (`#465`)
+- https://id.quora.com/Bagaimana-caranya-agar-toilet-kita-mempunyai-arom-yang-wangi `#done` (`#465`)
+- https://id.quora.com/Gan-kalo-mau-pasang-exhaust-fan-mending-hidup-24-jam-apa-sering-hidup-mati-Mana-yang-lebih-awet `#done` (`#465`)
+- https://id.quora.com/Lebih-efektif-mana-mandi-pakai-gayung-atau-pakai-shower `#done` (`#467`)
+- https://id.quora.com/Seberapa-penting-bak-mandi-bathtub-di-kamar-mandi `#done` (`#467`)
+- https://id.quora.com/Bagaimana-desain-kamar-mandi-yang-baik `#done` (`#467`)
+- https://id.quora.com/Bak-mandi-keramik-saya-bocor-tetapi-saya-tidak-bisa-menemukan-kebocorannya-Apakah-dengan-menggunakan-cat-NoDrop-bisa-menutupi-kebocoran-tersebut `#done` (`#467`)
+- https://id.quora.com/Dinding-kamar-saya-bersebelahan-dengan-kamar-mandi-mengakibatkan-dinding-kamar-basah-berjamur-dan-terkelupas-mohon-solusinya-mulai-dari-biaya-murah-sampai-biaya-sedang `#done` (`#464`)
+- https://id.quora.com/Bagaimana-cara-memilih-keramik-kamar-mandi-Apa-saja-hal-yang-perlu-diperhatikan-Dan-motif-seperti-apa-yang-akan-awet-dan-mudah-dibersihkan `#done` (`#464`)
+- https://id.quora.com/Apakah-baik-memasang-keramik-pada-dinding-rumah-karena-sering-jamuran `#done` (`#464`)
+- https://id.quora.com/Bagaimana-cara-mengatasi-ruangan-yang-sangat-lembab-sehingga-membuat-dinding-serta-barang-barang-di-ruangan-tersebut-berjamur `#done` (`#464`)
+- https://id.quora.com/Mengapa-air-wc-jongkok-surut-apakah-ada-masalah `#done` (`#466`)
+- https://id.quora.com/Mengapa-kamar-mandi-lantai-2-yang-baru-di-bangun-sudah-rembes-ke-bawah-Bagaimana-cara-memperbaikinya `#done` (`#466`)
+- https://id.quora.com/Apa-nama-merek-toilet-wc-kloset-duduk-terbagus `#done` (`#466`)
+- https://id.quora.com/Apa-solusi-pengganti-toilet-shower-selain-membawa-botol-kosong-yang-dilubangi-tutupnya-jika-bepergian-ke-tempat-tempat-tanpa-ada-toilet-shower-seperti-ke-Australia `#done` (`#466`)
+
 ### Biologi Murni / Trivia Non-Hunian (`6` URL — Tetap `#skip-off-niche`)
 - `Jika-plankton-merupakan-penyumbang-Oksigen-terbesar-didunia-mengapa-masih-berharap-dengan-pohon` `#skip-off-niche`
 - `Apakah-pohon-penghasil-oksigen-terbesar-di-Bumi` `#skip-off-niche`
