@@ -9,6 +9,14 @@ const statusParam = Astro.url.searchParams.get('status') || 'all';
 const statusFilter = ['draft', 'scheduled', 'published'].includes(statusParam) ? statusParam : 'all';
 const sortParam = Astro.url.searchParams.get('sort');
 const sort = sortParam === 'oldest' ? 'oldest' : 'newest';
+const dateParam = Astro.url.searchParams.get('date')?.trim() || '';
+const dateFilter = /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? dateParam : '';
+const todayWib = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Jakarta',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit'
+}).format(new Date());
 const pageParam = parseInt(Astro.url.searchParams.get('page') || '1', 10);
 const page = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
 const perPage = 20;
@@ -28,11 +36,15 @@ if (q) {
   countConditions.push('(a.title LIKE ? OR a.slug LIKE ?)');
   countBindings.push(`%${q}%`, `%${q}%`);
 }
+if (dateFilter) {
+  countConditions.push("date(datetime(COALESCE(a.published_at, a.created_at), '+7 hours')) = ?");
+  countBindings.push(dateFilter);
+}
 const countWhere = countConditions.length > 0 ? `WHERE ${countConditions.join(' AND ')}` : '';
 const countSql = `SELECT COUNT(*) as total FROM articles a LEFT JOIN categories c ON a.category_id = c.id ${countWhere}`;
 
 const [articles, categories, countRow] = await Promise.all([
-  getAllArticles(db, perPage, offset, statusFilter, { q, category, sort }),
+  getAllArticles(db, perPage, offset, statusFilter, { q, category, sort, date: dateFilter }),
   getAllCategories(db),
   db.prepare(countSql).bind(...countBindings).first<{ total: number }>()
 ]);
@@ -45,10 +57,23 @@ const buildPageUrl = (p: number) => {
   if (category !== 'all') params.set('category', category);
   if (statusFilter !== 'all') params.set('status', statusFilter);
   if (sort !== 'newest') params.set('sort', sort);
+  if (dateFilter) params.set('date', dateFilter);
   if (p > 1) params.set('page', String(p));
   const qs = params.toString();
   return qs ? `/admin/posts?${qs}` : '/admin/posts';
 };
+const buildDatePresetUrl = (targetDate: string) => {
+  const params = new URLSearchParams();
+  if (q) params.set('q', q);
+  if (category !== 'all') params.set('category', category);
+  if (statusFilter !== 'all') params.set('status', statusFilter);
+  if (sort !== 'newest') params.set('sort', sort);
+  if (targetDate) params.set('date', targetDate);
+  const qs = params.toString();
+  return qs ? `/admin/posts?${qs}` : '/admin/posts';
+};
+const todayPostsUrl = buildDatePresetUrl(dateFilter === todayWib ? '' : todayWib);
+const clearDateUrl = buildDatePresetUrl('');
 
 const formatCreatedAtWib = (value?: string | null) => {
   if (!value) return 'Belum diketahui';
@@ -101,7 +126,7 @@ const formatStatusLabel = (status?: string | null) => {
 
     <!-- Filter & Search Bar -->
     <form method="get" class="rounded-xl bg-white border border-slate-200 p-3.5 shadow-sm">
-      <div class="grid grid-cols-1 gap-2 md:grid-cols-[minmax(220px,1fr)_150px_170px_165px_auto_auto] md:items-center">
+      <div class="grid grid-cols-1 gap-2 lg:grid-cols-[minmax(180px,1fr)_145px_135px_150px_145px_auto_auto_auto] lg:items-center">
         <label class="sr-only" for="post-search">Cari artikel</label>
         <input
           id="post-search"
@@ -142,10 +167,41 @@ const formatStatusLabel = (status?: string | null) => {
           <option value="newest" selected={sort === 'newest'}>Urutkan: Terbaru</option>
           <option value="oldest" selected={sort === 'oldest'}>Urutkan: Terlama</option>
         </select>
+        <label class="sr-only" for="date-filter">Tanggal Tayang (WIB)</label>
+        <input
+          id="date-filter"
+          name="date"
+          type="date"
+          value={dateFilter}
+          title="Filter tanggal tayang (WIB)"
+          class="h-10 rounded-lg bg-slate-50 border border-slate-200 px-2.5 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:bg-white"
+        />
+        <div class="flex items-center gap-1.5">
+          <a
+            href={todayPostsUrl}
+            title={dateFilter === todayWib ? 'Hapus filter Hari Ini' : `Filter hari ini (${todayWib} WIB)`}
+            class={`flex h-10 items-center justify-center rounded-lg border px-3 text-xs font-semibold transition ${
+              dateFilter === todayWib
+                ? 'border-primary bg-primary/10 text-primary'
+                : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+            }`}
+          >
+            Hari Ini
+          </a>
+          {dateFilter && dateFilter !== todayWib && (
+            <a
+              href={clearDateUrl}
+              title="Reset filter tanggal"
+              class="flex h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition"
+            >
+              ✕
+            </a>
+          )}
+        </div>
         <button type="submit" class="h-10 rounded-lg bg-slate-950 px-4 text-xs font-bold text-white hover:bg-primary focus:outline-none focus:ring-2 focus:ring-primary/30 transition">
           Terapkan
         </button>
-        <span class="flex h-10 items-center justify-center rounded-lg bg-slate-50 px-3 text-xs font-semibold text-slate-500">
+        <span class="flex h-10 items-center justify-center rounded-lg bg-slate-50 px-3 text-xs font-semibold text-slate-500 whitespace-nowrap">
           <strong class="mr-1 text-slate-950">{totalArticles}</strong> Artikel
         </span>
       </div>

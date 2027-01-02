@@ -935,7 +935,7 @@ export async function getAllArticles(
   limit = 50,
   offset = 0,
   status = 'published',
-  options?: { q?: string; category?: string; sort?: string; includeQuarantined?: boolean }
+  options?: { q?: string; category?: string; sort?: string; date?: string; includeQuarantined?: boolean }
 ): Promise<Article[]> {
   const inMemFiltered = inMemoryArticles
     .filter(a => status === 'all' || a.status === status)
@@ -989,6 +989,11 @@ export async function getAllArticles(
         whereClauses.push('(LOWER(a.title) LIKE ? OR LOWER(a.slug) LIKE ? OR LOWER(a.description) LIKE ?)');
         const qTerm = `%${options.q.toLowerCase()}%`;
         bindings.push(qTerm, qTerm, qTerm);
+      }
+
+      if (options?.date && /^\d{4}-\d{2}-\d{2}$/.test(options.date)) {
+        whereClauses.push("date(datetime(COALESCE(a.published_at, a.created_at), '+7 hours')) = ?");
+        bindings.push(options.date);
       }
 
       const whereSql = whereClauses.length > 0 ? `WHERE ${whereClauses.join(' AND ')}` : '';
