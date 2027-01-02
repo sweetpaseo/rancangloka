@@ -5400,3 +5400,16 @@ Lima topik ditinjau terhadap 440 artikel D1 dan backlog. Jawaban serta komentar 
 | 449 | Kipas Dipakai Bareng? Cari Arah Angin yang Pas | 2027-02-20 08:00 |
 | 450 | Kos Sudah Ada Isinya? Pilih Barang yang Perlu Dibawa | 2027-02-20 14:45 |
 | 452 | Mau Sewa Rumah Bareng Teman? Ngobrol Dulu soal Kebiasaan | 2027-02-21 08:00 |
+
+
+## Gravy — Batch Gaya Hidup & Hunian (#453–#457)
+
+Lima topik diperiksa terhadap 445 artikel produksi dan backlog. Jawaban dan komentar forum dibaca untuk riset internal. Semua naskah lolos validator Gravy dan tidak mencantumkan keterangan sumber. Cloudflare D1 mengalokasikan ID unik. Jadwal dan 25 gambar AVIF sudah diverifikasi. Audit menonaktifkan 10 tautan otomatis yang tidak relevan.
+
+| ID | Judul | Jadwal WIB |
+| --- | --- | --- |
+| 454 | Baju Laundry Tertukar? Cek Dulu Sebelum Masuk Lemari | 2027-02-23 08:00 |
+| 455 | Mau Donasi Baju? Cek Dulu yang Bisa Langsung Dipakai | 2027-02-23 09:30 |
+| 453 | Barang Pasangan Ikut Dirapikan? Bilang Pindah ke Mana | 2027-02-24 15:45 |
+| 456 | Uang Receh Numpuk di Laci? Siapkan buat ke Warung | 2027-02-26 08:00 |
+| 457 | Lampu Padam? Simpan Senter di Tempat yang Semua Tahu | 2027-02-26 11:30 |
