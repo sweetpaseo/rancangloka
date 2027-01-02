@@ -797,6 +797,29 @@ skipped_off_niche: 7
 - https://id.quora.com/Apa-nama-merek-toilet-wc-kloset-duduk-terbagus `#done` (`#466`)
 - https://id.quora.com/Apa-solusi-pengganti-toilet-shower-selain-membawa-botol-kosong-yang-dilubangi-tutupnya-jika-bepergian-ke-tempat-tempat-tanpa-ada-toilet-shower-seperti-ke-Australia `#done` (`#466`)
 
+### Gelombang 13 — Garasi & Carport Batch 2 (`20` URL — Kat `#19`, Tuntas `#473–#477`)
+
+- https://id.quora.com/Berapa-biaya-yang-dihabiskan-untuk-membuat-pagar-rumah `#done` (`#473`)
+- https://id.quora.com/Mengapa-pintu-pagar-rumah-orang-kebanyakan-bersuara-keras-berisik `#done` (`#473`)
+- https://id.quora.com/Bagaimana-cara-membuat-pintu-pagar-rumah-terbuka-otomatis-ketika-diklakson-mau-masuk-rumah `#done` (`#473`)
+- https://id.quora.com/Apakah-bisa-pagar-rumah-menutup-dengan-sendirinya `#done` (`#473`)
+- https://id.quora.com/Apa-rekomendasi-material-yang-paling-sesuai-untuk-lantai-carport `#done` (`#474`)
+- https://id.quora.com/Berapa-harga-borongan-pasang-keramik-carport-ukuran-8x4-material-upah `#done` (`#474`)
+- https://id.quora.com/Bagaimana-cara-membersihkan-lantai-teras-dari-keramik-bermotif-batu-sungai-yg-terlihat-kusam-banget-Sudah-di-sikat-di-kasih-obat-lantai-tidak-bisa-berubah-Jika-masih-basah-klihatan-bagus-namun-setelah-kering-tampak `#done` (`#474`)
+- https://id.quora.com/Mana-yang-lebih-baik-untuk-lantai-rumah-Pakai-keramik-seperti-biasa-atau-dengan-lantai-semen-expose `#done` (`#474`)
+- https://id.quora.com/Sebagai-arsitek-adakah-klienmu-yang-memesan-rancangan-ruang-tamu-multi-fungsi-contoh-ruang-tamu-berfungsi-sebagai-garasi-motor `#done` (`#475`)
+- https://id.quora.com/Saran-apa-yang-bisa-kamu-berikan-untuk-merawat-motor-yang-akan-disimpan-dalam-jangka-waktu-yang-lama-di-garasi-sekitar-2-atau-3-tahun-Perlukan-akinya-dilepas `#done` (`#475`)
+- https://id.quora.com/Setelah-memiliki-mobil-pribadi-apakah-Anda-masih-sering-bepergian-naik-motor-dan-menyimpan-mobil-di-garasi `#done` (`#475`)
+- https://id.quora.com/Baru-baru-ini-di-dekat-rumah-saya-ada-yang-motor-dan-spion-mobilnya-dicuri-Bagaimana-cara-supaya-aman-dari-segala-kejahatan-dalam-bentuk-apapun `#done` (`#475`)
+- https://id.quora.com/Apakah-membeli-mobil-listrik-Tesla-BYD-dsb-akan-mendapatkan-kabel-cas-juga-Apakah-bisa-dicas-dengan-listrik-220-Volt-rumahan `#done` (`#476`)
+- https://id.quora.com/Bisakah-saya-ngecas-mobil-listrik-di-rumah-jika-meteran-listrik-saya-cuma-900-watt-saja `#done` (`#476`)
+- https://id.quora.com/Seberapa-cepat-portable-EV-charger-bisa-mengisi-daya-mobil-listrik `#done` (`#476`)
+- https://id.quora.com/Apakah-portable-EV-charger-bisa-digunakan-di-semua-jenis-mobil-listrik `#done` (`#476`)
+- https://id.quora.com/Selepas-berkendara-menggunakan-mobil-saat-parkir-di-garasi-saya-membuka-tutup-tanki-bahan-bakar-agar-tekanan-di-dalam-tanki-keluar-dan-menutupnya-kembali-Membuka-kap-mesin-untuk-mengeluarkan-udara-panas-mesin-Apakah `#done` (`#477`)
+- https://id.quora.com/Apakah-mobil-yang-jarang-dipakai-tetap-wajib-dipanaskan-setiap-hari `#done` (`#477`)
+- https://id.quora.com/Kenapa-mobil-parkir-yang-mesin-dan-AC-nya-dinyalakan-dan-jendela-tertutup-bisa-membuat-orang-di-dalamnya-meninggal-sementara-kalau-mobil-bergerak-dengan-AC-menyala-dan-jendela-tertutup-orang-di-dalamnya-tidak `#done` (`#477`)
+- https://id.quora.com/Mengapa-rumah-di-Indonesia-hampir-tidak-pernah-punya-attic-gudang-di-atas-plafon `#done` (`#477`)
+
 ### Biologi Murni / Trivia Non-Hunian (`6` URL — Tetap `#skip-off-niche`)
 - `Jika-plankton-merupakan-penyumbang-Oksigen-terbesar-didunia-mengapa-masih-berharap-dengan-pohon` `#skip-off-niche`
 - `Apakah-pohon-penghasil-oksigen-terbesar-di-Bumi` `#skip-off-niche`
