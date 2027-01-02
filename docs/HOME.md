@@ -431,6 +431,7 @@ Sepuluh artikel Gaya Hidup & Hunian (#397–#406) terverifikasi terjadwal di D1 
 - **Gelombang 17 (`#21 Hewan Peliharaan & Budidaya Rumahan`, `#509–#513`):** 5 artikel baru terverifikasi terjadwal merata jeda 1 hari pada `2027-01-06` s.d. `2027-01-10` WIB (`501` artikel aktif: `91 published`, `410 scheduled`). Rincian ada di HISTORY.md.
 
 - **Gelombang 18 (`#13 Fasilitas Publik & Sosial` Batch 2, `#519–#523`):** 5 artikel baru terverifikasi terjadwal pada `2027-03-27` s.d. `2027-03-28` WIB (`511` artikel aktif: `92 published`, `419 scheduled`). Rincian ada di HISTORY.md.
+- **Gelombang 19 (`#20 Gudang & Penyimpanan` Batch 3, `#529–#533`):** 5 artikel baru terverifikasi terjadwal pada `2027-03-28` s.d. `2027-03-29` WIB (`521` artikel aktif: `92 published`, `429 scheduled`). Rincian ada di HISTORY.md.
 
 
 - Batch Gravy Gaya Hidup & Hunian #493–#497 terverifikasi terjadwal di Cloudflare D1 pada 4–8 Maret 2027 WIB. Rincian ada di HISTORY.md.

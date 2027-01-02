@@ -2,6 +2,18 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2027-01-03 (00:00 WIB) — BATCH FENGSHUI & KEARIFAN HUNIAN #524–#528
+
+Lima artikel kategori D1 #15 masuk produksi via Gravy Pipeline dengan status scheduled. ID diberikan D1. Deduplikasi judul dan slug dilakukan terhadap antrean produksi. Cover dan inline diperiksa terhadap objek, tata letak, dan subjudul sebelum unggah.
+
+- #524 · 2027-01-07 16:09 WIB · Tangga Hadap Pintu Utama? Apa Kata Fengshui?
+- #525 · 2027-01-07 20:01 WIB · Kamar Mandi di Tengah Rumah? Cek dari Sisi Fengshui
+- #527 · 2027-01-08 08:11 WIB · Fengshui Meja Kerja: Perlukah Menghadap Pintu?
+- #526 · 2027-01-08 21:18 WIB · Kavling Menyempit ke Belakang? Cek Denah dan Fengshui
+- #528 · 2027-01-09 18:56 WIB · Halaman Tengah ala Natah Bali, Cocok buat Rumah Kecil?
+
+Verifikasi D1: 1 cover dan 4 gambar inline per artikel, jadwal yang diperiksa memenuhi batas 10 artikel per hari dan jarak 90 menit. Seluruh 25 URL AVIF merespons HTTP 200. Tautan otomatis yang tidak sesuai topik dinonaktifkan setelah diperiksa.
+
 ## 2027-01-02 (23:08 WIB) — BATCH LANJUTAN HEWAN PELIHARAAN & BUDIDAYA RUMAHAN #514–#518
 
 Lima artikel kategori D1 #21 masuk produksi via Gravy Pipeline dengan status scheduled. ID diberikan D1. Deduplikasi judul dan slug dilakukan terhadap antrean produksi. Cover dan inline diperiksa terhadap objek, spesies, dan subjudul sebelum unggah.
@@ -25,6 +37,16 @@ Lima artikel kategori D1 #21 masuk produksi via Gravy Pipeline dengan status sch
 - #508 · 2027-01-05 13:24 WIB · Mau Jual Lele dari Rumah? Cari Pembelinya Dulu
 
 Verifikasi D1: 1 cover dan 4 gambar inline per artikel, jadwal yang diperiksa memenuhi batas 10 artikel per hari dan jarak 90 menit. Seluruh 25 URL AVIF merespons HTTP 200. Tautan otomatis yang tidak sesuai topik dinonaktifkan setelah diperiksa.
+
+## 2027-01-03 (02:18 WIB) — GELOMBANG 19 GUDANG & PENYIMPANAN BATCH 3 TUNTAS (`#529–#533` · `20` URL QUORA · `521` ARTIKEL)
+
+1. **Produksi 5 Artikel `#20 Gudang & Penyimpanan` Batch 3 (`#529–#533`):**
+   - `#529` `pantry-dapur-simpan-beras-dan-tepung-bebas-kutu-semut` (`2027-03-28 18:15 WIB`, `html_len=8714`)
+   - `#530` `simpan-sepeda-lipat-alat-olahraga-dan-hobi-rumah-sempit` (`2027-03-29 09:15 WIB`, `html_len=8721`)
+   - `#531` `simpan-elektronik-lama-kabel-dan-baterai-agar-tidak-kembung` (`2027-03-29 13:20 WIB`, `html_len=8666`)
+   - `#532` `desain-pintu-lantai-dan-lampu-gudang-rumah-tahan-beban` (`2027-03-29 17:30 WIB`, `html_len=8574`)
+   - `#533` `simpan-kotak-p3k-obat-rumah-tangga-dan-alat-darurat` (`2027-03-29 20:50 WIB`, `html_len=8467`)
+2. **Verifikasi Media & D1:** `25/25` gambar Digen `krea-2` lulus inspeksi visual dan terverifikasi live di R2 (`200|image/avif`, `R2_FAIL_COUNT=0`). Total D1 aktif: `521` artikel (`92 published`, `429 scheduled`).
 
 ## 2027-01-02 (23:32 WIB) — GELOMBANG 18 FASILITAS PUBLIK & SOSIAL BATCH 2 TUNTAS (`#519–#523` · `20` URL QUORA · `511` ARTIKEL)
 - **Kategori:** `#13 Fasilitas Publik & Sosial` (`5` artikel, `>= 1.000` kata, `25` gambar natural `krea-2` terinspeksi visual & R2 AVIF `200 OK`):
