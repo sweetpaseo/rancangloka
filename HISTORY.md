@@ -5488,3 +5488,16 @@ Lima topik dicek terhadap 450 artikel produksi dan backlog, serta terhadap batch
 | 469 | Buku Numpuk Belum Kebaca? Mulai dari Satu di Dekat Sofa | 2027-03-01 13:45 |
 | 470 | Sepatu Sekolah Masih Basah? Atur Giliran Cucinya | 2027-03-02 14:45 |
 | 472 | Tas Belanja Sering Ketinggalan? Taruh Dekat Tas Harian | 2027-03-04 11:00 |
+
+
+## Gravy — Batch Gaya Hidup & Hunian (#493–#497)
+
+Lima topik diperiksa terhadap 480 artikel produksi dan backlog. Riset membaca jawaban dan komentar pembaca. Naskah dan HTML produksi lolos pengecekan Rule 9.3 dan 9.20. Lima ID, jadwal, dan 25 gambar AVIF terverifikasi. Audit menonaktifkan lima tautan otomatis yang tidak relevan.
+
+| ID | Judul | Jadwal WIB |
+| --- | --- | --- |
+| 493 | Titip Kucing di Rumah? Tunjukkan Dulu Letak Makanannya | 2027-03-04 17:30 |
+| 494 | Kain Pel Masih Basah? Siapkan Tempat yang Gampang Dicek | 2027-03-05 08:00 |
+| 496 | Gelas Favorit Sering Hilang? Bikin Tempat Pulang di Rak | 2027-03-07 14:15 |
+| 497 | Pinjam Kursi buat Hajatan? Hitung sebelum Dibawa Pulang | 2027-03-07 15:45 |
+| 495 | Nota Garansi Nyelip? Simpan Dekat Nama Barangnya | 2027-03-08 11:45 |

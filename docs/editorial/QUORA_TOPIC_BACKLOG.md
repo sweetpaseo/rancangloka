@@ -897,3 +897,6 @@ Sepuluh artikel Gaya Hidup & Hunian (#397–#406) terverifikasi terjadwal di D1 
 
 
 - Batch Gravy Gaya Hidup & Hunian #468–#472 terverifikasi terjadwal di Cloudflare D1 pada 27 Februari–4 Maret 2027 WIB. Rincian ada di HISTORY.md.
+
+
+- Batch Gravy Gaya Hidup & Hunian #493–#497 terverifikasi terjadwal di Cloudflare D1 pada 4–8 Maret 2027 WIB. Rincian ada di HISTORY.md.
