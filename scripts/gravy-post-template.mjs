@@ -83,6 +83,9 @@ export function validateArticle(article) {
   if (/\bAnda\b/.test(md) || /\bAnda\b/.test(String(title || '')) || /\bAnda\b/.test(String(description || ''))) {
     errors.push('Formal "Anda" is forbidden in Gravy voice (use "kamu" or "kita")');
   }
+  if ([title, description, md].some((s) => /\b(forum|quora)\b/i.test(String(s || '')))) {
+    errors.push('Source-leak words ("forum", "Quora") are strictly forbidden in article text');
+  }
   if (/^#{1,6}\s+Penutup\s*[:\-]/im.test(md)) {
     errors.push('Heading prefix "Penutup:" is forbidden (use natural flowing heading)');
   }
