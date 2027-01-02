@@ -5383,3 +5383,7 @@ Lima topik diperiksa terhadap 431 artikel D1 dan arsip backlog. Riset internal m
 | 441 | Dapat Kiriman Makanan? Biar Wadahnya Nggak Ikut Nginap | `kiriman-makanan-tetangga-kembalikan-wadah` | 2027-02-14 14:00 |
 | 442 | Kucing Tetangga Mampir ke Garasi? Mulai dari Jalurnya | `kucing-tetangga-mampir-ke-garasi-cek-jalur` | 2027-02-15 09:45 |
 | 443 | Dampingi Anak Bikin PR? Biar Orang Rumah Bisa Gantian | `dampingi-anak-bikin-pr-orang-rumah-gantian` | 2027-02-17 08:00 |
+
+## Audit bahasa Gravy Gaya Hidup & Hunian (#385–#426)
+
+Sebanyak 42 artikel direvisi dengan kosakata sehari-hari yang sopan. Semua naskah lolos validator Gravy dan teks publik tidak memuat keterangan sumber. Perbandingan D1 produksi mengonfirmasi judul, slug, gambar sampul, status, dan jadwal tetap sama. Keempat gambar inline per artikel dipertahankan.
