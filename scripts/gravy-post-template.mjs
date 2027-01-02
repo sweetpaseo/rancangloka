@@ -132,6 +132,19 @@ export function validateArticle(article) {
     }
   }
 
+  for (const m of md.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) {
+    const src = m[1].trim();
+    if (!src.startsWith('/media/') || /\.(jpg|jpeg|png)$/i.test(src) || src.includes('undefined')) {
+      errors.push(`Invalid inline image URL in content_md (must start with /media/ and not be local .jpg/.png): ${src}`);
+    }
+  }
+  for (const m of md.matchAll(/<img\b[^>]*src=["']([^"']+)["']/gi)) {
+    const src = m[1].trim();
+    if (!src.startsWith('/media/') || /\.(jpg|jpeg|png)$/i.test(src) || src.includes('undefined')) {
+      errors.push(`Invalid inline <img> URL (must start with /media/ and not be local .jpg/.png): ${src}`);
+    }
+  }
+
   if (errors.length > 0) {
     throw new Error(`GRAVY_PIPELINE_VALIDATION_FAILED:\n- ${errors.join('\n- ')}`);
   }
