@@ -5336,3 +5336,23 @@ Gravy Pipeline menjadwalkan 10 artikel di Cloudflare D1 produksi, kategori 4. Se
 | 414 | Hobi Jahit di Meja Makan? Simpan Proyek Sekali Angkat | 2027-01-30 09:30 |
 | 415 | Baru Pindah? Kenalan dengan Tetangga Tanpa Canggung | 2027-01-31 14:00 |
 | 416 | Sepeda Masuk Rumah? Cari Tempat yang Nggak Nutup Pintu | 2027-02-02 08:00 |
+
+
+## Gravy — Batch Gaya Hidup & Hunian (#417–#426)
+
+Sepuluh artikel dijadwalkan lewat Gravy Pipeline dan statusnya diperiksa di Cloudflare D1 produksi. Deduplikasi mencakup 409 artikel terbit, terjadwal, dan draf. Setiap artikel lolos validator Gravy, menyertakan satu cover dan empat gambar inline AVIF dari R2, serta tidak memuat blok keterangan sumber. Riset forum mencakup pencarian awal. Ekstraksi komentar pembaca melalui Auto-Harvester belum dilakukan untuk batch ini.
+
+| ID | Judul | Jadwal WIB |
+| --- | --- | --- |
+| 417 | Mainan Anak Menjalar ke Sofa? Bikin Tempat Pulangnya | 2027-02-02 09:30 |
+| 418 | Gambar Anak Menumpuk? Pilih yang Mau Dipajang | 2027-02-03 11:00 |
+| 419 | Kunci Rumah Sering Nyelip? Tentukan Tempat Pulangnya | 2027-02-05 08:00 |
+| 420 | Sandal Menutup Pintu? Rapikan Jalur Keluar Masuk | 2027-02-05 09:30 |
+| 421 | Koper Kosong Makan Tempat? Simpan Biar Gampang Diambil | 2027-02-06 10:00 |
+| 422 | Barang Salah Kirim? Siapkan Paket Retur Tanpa Panik | 2027-02-08 08:00 |
+| 423 | Barang Mau Diservis? Bikin Antrean yang Betul Jalan | 2027-02-08 09:30 |
+| 424 | Botol dan Kardus Menumpuk? Atur Giliran Setornya | 2027-02-09 08:00 |
+| 425 | Handuk Selalu Lembap? Coba Ubah Tempat Gantungnya | 2027-02-11 08:00 |
+| 426 | Ulang Tahun di Rumah? Biar Tamu Nyaman Meski Kecil | 2027-02-11 09:30 |
+
+Audit produksi menonaktifkan 12 tautan otomatis yang tidak relevan.
