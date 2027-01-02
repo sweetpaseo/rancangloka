@@ -21,6 +21,34 @@ skipped_off_niche: 7
 
 ---
 
+## Daftar Hewan untuk Riset Berikutnya — Kategori #21
+
+**Hewan Peliharaan & Budidaya Rumahan** (`hewan-peliharaan-budidaya-rumahan`) · dicatat 2 Januari 2027. Daftar ini berisi kandidat riset. Jumlah URL pada ringkasan di atas berasal dari batch yang sudah tercatat.
+
+| Kelompok | Hewan yang bisa ditelusuri |
+|---|---|
+| Burung peliharaan | Kenari, jalak suren, lovebird, parkit, perkutut, pleci, kacer, murai batu |
+| Ikan akuarium | Cupang, guppy, molly, platy, koki, tetra, louhan |
+| Ikan kolam | Koi, komet, nila |
+| Mamalia peliharaan | Kucing, anjing, kelinci, hamster, marmut |
+| Reptil penghobi | Leopard gecko, kura-kura air, kura-kura darat, bearded dragon, corn snake |
+| Unggas halaman | Ayam kampung, ayam hias, bebek, entok, merpati, puyuh |
+| Budidaya rumahan | Lele, nila, cupang atau guppy untuk dijual, puyuh petelur, jangkrik, cacing tanah |
+
+### Prioritas pencarian awal
+
+| Hewan | Kueri awal | Sudut bahasan yang dicari |
+|---|---|---|
+| Kenari | `kenari rumah ramai` | Letak sangkar jauh dari pintu yang sering dibuka atau televisi |
+| Jalak suren | `pakan jalak tercecer` | Cara menyiapkan tempat makan dan membereskan pakan di sekitar sangkar |
+| Hamster | `roda hamster berisik` | Letak kandang dan bunyi roda pada malam hari |
+| Kura-kura air | `tempat jemur kura-kura` | Pengaturan area kering, jalur naik, dan letak wadah di rumah |
+| Leopard gecko | `kandang leopard gecko` | Memilih letak kandang yang mudah dipantau dan dibersihkan |
+
+Saat riset, catat tautan diskusi, jawaban yang relevan, dan komentar yang menambah contoh atau kendala rumah tangga. Cek judul dan slug di D1 produksi sebelum memilih sudut artikel. Untuk gambar, cocokkan spesies, objek, dan adegan dengan judul atau subjudul yang didampingi. Simpan keterangan sumber di backlog internal.
+
+---
+
 ## 🎯 Antrean Prioritas Tinggi (Rekomendasi Eksekusi Terdekat)
 
 1. ~~**Rumah Subsidi/Murah Ditingkat 2 Lantai**~~ ✅ **#296** (`2027-01-11 14:15 WIB`)
@@ -907,6 +935,28 @@ skipped_off_niche: 7
 - https://id.quora.com/Kenapa-Bulu-kucing-rontok-setelah-diberi-dryfood `#done` (`#513`)
 - https://id.quora.com/Bagaimana-cara-membersihkan-dan-menghilangkan-bau-kencing-kucing `#done` (`#513`)
 - https://id.quora.com/Bagaimana-cara-supaya-kucing-peliharaan-tidak-kencing-di-sofa `#done` (`#513`)
+
+### Gelombang 18 — Fasilitas Publik & Sosial Batch 2 (`20` URL -> `#519–#523` · `#13 Fasilitas Publik & Sosial`)
+- https://id.quora.com/Ada-ide-gak-yah-mengatasi-tetangga-yang-sering-parkir-depan-grasi-sehingga-mobil-saya-tidak-bisa-keluar-setiap-saya-beritahu-dia-bilang-maaf-tapi-selalu-mengulanginya-lagi `#done` (`#519`)
+- https://id.quora.com/Bagaimana-cara-menegur-tetangga-yang-tidak-punya-garasi-tapi-punya-mobil-sehingga-parkirnya-menutup-jalan `#done` (`#519`)
+- https://id.quora.com/Apakah-ada-yang-bisa-memberi-tips-untuk-menghadapi-tetangga-yang-suka-parkir-di-depan-pagar-rumah-selain-ditegur `#done` (`#519`)
+- https://id.quora.com/Apakah-kamu-punya-ide-kebijakan-agar-masyarakat-tidak-parkir-mobil-sembarangan-di-jalan-raya-maupun-perumahan-dan-perkampungan `#done` (`#519`)
+- https://id.quora.com/Mengapa-hampir-semua-selokan-parit-di-Indonesia-kotor `#done` (`#520`)
+- https://id.quora.com/Bagaimana-pengelolaan-saluran-got-dinegara-maju-Mengapa-negara-maju-tidak-terlihat-ada-got-hitam-seperti-dijakarta `#done` (`#520`)
+- https://id.quora.com/Apakah-ada-cairan-bubuk-yang-dapat-mengurai-daun-pada-saluran-drainase-yang-mampet `#done` (`#520`)
+- https://id.quora.com/Di-daerah-perumahan-saya-orang-orang-berlomba-untuk-meninggikan-lantai-rumah-dan-jalan-bersamanya-untuk-mencegah-banjir-masuk-ke-dalam-rumah-Apakah-ini-langkah-yang-tepat `#done` (`#520`)
+- https://id.quora.com/Berapa-iuran-warga-atau-IPL-iuran-pemeliharaan-lingkungan-di-perumahan-mu `#done` (`#521`)
+- https://id.quora.com/Apakah-iuran-bulanan-kas-RT-di-rumah-subsidi-sebesar-40-000-wajar-atau-terlalu-besar `#done` (`#521`)
+- https://id.quora.com/Ada-pengurus-RT-rumah-komplek-yang-memungut-iuran-IPL-untuk-satpam-sampah-Semua-Kk-membayar-tapi-pemilik-rumah-kosong-yang-tidak-mau-membayar-dengan-alasan-tidak-menempati-apakah-bisa-digugat-secara-hukum-Perdata `#done` (`#521`)
+- https://id.quora.com/Berapakah-anda-membayar-iuran-sebagai-warga-RT-Apakah-anda-keberatan `#done` (`#521`)
+- https://id.quora.com/Mengapa-pemindahan-tiang-listrik-berbayar-Padahal-tiang-listrik-hanya-menumpang-dan-rumah-saya-terlebih-dahulu-di-bangun-dari-pada-tiang-listrik `#done` (`#522`)
+- https://id.quora.com/Mengapa-kabel-PLN-yang-ada-di-pinggir-jalan-terlihat-semrawut-apakah-tidak-ada-solusi-lain-atau-itu-merupakan-hal-yang-normal `#done` (`#522`)
+- https://id.quora.com/Kenapa-kabel-listrik-semrawut-di-jalanan-sulit-diberantas-Malah-masih-ada-operator-yang-memasang-kabel-di-tiang-listrik-yang-sudah-semrawut `#done` (`#522`)
+- https://id.quora.com/Apakah-tiang-wifi-yang-tiba-tiba-dipasang-provider-dengan-izin-desa-di-depan-rumah-kita-bisa-di-cabut-dipindah `#done` (`#522`)
+- https://id.quora.com/Menghadapi-tetangga-berisik-tengah-malam `#done` (`#523`)
+- https://id.quora.com/Kenapa-orang-Indonesia-jika-tetangganya-berisik-cuma-ngomel2-di-belakang-nggak-berani-bilang-langsung-4-mata `#done` (`#523`)
+- https://id.quora.com/Apa-satu-kata-yang-pantas-untuk-orang-yang-mengadakan-hajatan-dengan-menutup-jalan-umum `#done` (`#523`)
+- https://id.quora.com/Mengapa-polisi-tidak-melarang-produksi-dan-penjualan-knalpot-brong-jika-penggunaanya-di-jalan-dilarang `#done` (`#523`)
 
 ### Biologi Murni / Trivia Non-Hunian (`6` URL — Tetap `#skip-off-niche`)
 - `Jika-plankton-merupakan-penyumbang-Oksigen-terbesar-didunia-mengapa-masih-berharap-dengan-pohon` `#skip-off-niche`

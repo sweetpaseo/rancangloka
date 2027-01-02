@@ -2,6 +2,18 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2027-01-02 (23:08 WIB) — BATCH LANJUTAN HEWAN PELIHARAAN & BUDIDAYA RUMAHAN #514–#518
+
+Lima artikel kategori D1 #21 masuk produksi via Gravy Pipeline dengan status scheduled. ID diberikan D1. Deduplikasi judul dan slug dilakukan terhadap antrean produksi. Cover dan inline diperiksa terhadap objek, spesies, dan subjudul sebelum unggah.
+
+- #515 · 2027-01-05 08:12 WIB · Jangkrik Ternak Bersuara? Cek Letak Kotaknya Dulu
+- #514 · 2027-01-05 11:39 WIB · Kucing Betah di Balkon? Cek Celah Sebelum Buka Pintu
+- #516 · 2027-01-06 18:02 WIB · Jual Telur Puyuh dari Rumah? Rapikan Dulu Pesanannya
+- #517 · 2027-01-06 20:19 WIB · Ikan Melompat dari Akuarium? Cek Celah Tutupnya
+- #518 · 2027-01-06 21:56 WIB · Anjing Takut Petir? Siapkan Sudut Tenang di Rumah
+
+Verifikasi D1: 1 cover dan 4 gambar inline per artikel, jadwal yang diperiksa memenuhi batas 10 artikel per hari dan jarak 90 menit. Seluruh 25 URL AVIF merespons HTTP 200. Tautan otomatis yang tidak sesuai topik dinonaktifkan setelah diperiksa.
+
 ## 2027-01-02 (18:39 WIB) — BATCH HEWAN PELIHARAAN & BUDIDAYA RUMAHAN #504–#508
 
 Lima artikel kategori D1 #21 masuk produksi via Gravy Pipeline dengan status scheduled. ID diberikan D1. Deduplikasi judul dan slug dilakukan terhadap antrean produksi.
@@ -13,6 +25,14 @@ Lima artikel kategori D1 #21 masuk produksi via Gravy Pipeline dengan status sch
 - #508 · 2027-01-05 13:24 WIB · Mau Jual Lele dari Rumah? Cari Pembelinya Dulu
 
 Verifikasi D1: 1 cover dan 4 gambar inline per artikel, jadwal yang diperiksa memenuhi batas 10 artikel per hari dan jarak 90 menit. Seluruh 25 URL AVIF merespons HTTP 200. Tautan otomatis yang tidak sesuai topik dinonaktifkan setelah diperiksa.
+
+## 2027-01-02 (23:32 WIB) — GELOMBANG 18 FASILITAS PUBLIK & SOSIAL BATCH 2 TUNTAS (`#519–#523` · `20` URL QUORA · `511` ARTIKEL)
+- **Kategori:** `#13 Fasilitas Publik & Sosial` (`5` artikel, `>= 1.000` kata, `25` gambar natural `krea-2` terinspeksi visual & R2 AVIF `200 OK`):
+  - `#519` (`2027-03-27 13:25 WIB`): *Tetangga Parkir Depan Pagar? Ini Aturan & Solusi Elegannya!*
+  - `#520` (`2027-03-27 17:10 WIB`): *Selokan Mampet & Banjir Komplek? Ini Solusi Drainase Warga!*
+  - `#521` (`2027-03-27 20:45 WIB`): *Iuran IPL & Kas RT Sering Jadi Debat? Ini Cara Transparannya!*
+  - `#522` (`2027-03-28 10:30 WIB`): *Kabel Semrawut & Tiang WiFi Depan Pagar: Cara Lapornya!*
+  - `#523` (`2027-03-28 14:50 WIB`): *Tetangga Berisik & Hajatan Tutup Jalan: Ini Aturannya!*
 
 ## 2027-01-02 (19:34 WIB) — GELOMBANG 17 HEWAN PELIHARAAN & BUDIDAYA RUMAHAN TUNTAS (`#509–#513` · `20` URL QUORA · `501` ARTIKEL)
 - **Kategori:** `#21 Hewan Peliharaan & Budidaya Rumahan` (`5` artikel, `>= 1.000` kata, `25` gambar Digen `krea-2` terinspeksi visual & R2 AVIF `200 OK`, jadwal jeda 1 hari merata dari `#508`):
