@@ -428,5 +428,7 @@ Sepuluh artikel Gaya Hidup & Hunian (#397–#406) terverifikasi terjadwal di D1 
 
 - **Checkpoint 2027-01-02 (18:10 WIB):** Guard `/media/` inline image aktif di `scripts/gravy-post-template.mjs` (`40ca024`), deduplikasi gambar `#488–#492` & `#498–#502` tuntas (`inline_count=4`), serta kategori baru `#21 Hewan Peliharaan & Budidaya Rumahan` (`hewan-peliharaan-budidaya-rumahan`) terverifikasi di D1.
 
+- **Gelombang 17 (`#21 Hewan Peliharaan & Budidaya Rumahan`, `#509–#513`):** 5 artikel baru terverifikasi terjadwal merata jeda 1 hari pada `2027-01-06` s.d. `2027-01-10` WIB (`501` artikel aktif: `91 published`, `410 scheduled`). Rincian ada di HISTORY.md.
+
 
 - Batch Gravy Gaya Hidup & Hunian #493–#497 terverifikasi terjadwal di Cloudflare D1 pada 4–8 Maret 2027 WIB. Rincian ada di HISTORY.md.

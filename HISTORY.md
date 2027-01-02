@@ -2,6 +2,26 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2027-01-02 (18:39 WIB) — BATCH HEWAN PELIHARAAN & BUDIDAYA RUMAHAN #504–#508
+
+Lima artikel kategori D1 #21 masuk produksi via Gravy Pipeline dengan status scheduled. ID diberikan D1. Deduplikasi judul dan slug dilakukan terhadap antrean produksi.
+
+- #504 · 2027-01-03 19:42 WIB · Kucing Garuk Sofa? Coba Geser Tiang Garuknya Dulu
+- #505 · 2027-01-03 21:53 WIB · Anjing Pulang dari Halaman? Siapkan Sudut Lap Kaki
+- #506 · 2027-01-04 17:21 WIB · Kelinci Main di Halaman? Siapkan Tempat Berteduh
+- #507 · 2027-01-04 21:55 WIB · Guppy Jadi Banyak? Siapkan Jalur Jual dari Rumah
+- #508 · 2027-01-05 13:24 WIB · Mau Jual Lele dari Rumah? Cari Pembelinya Dulu
+
+Verifikasi D1: 1 cover dan 4 gambar inline per artikel, jadwal yang diperiksa memenuhi batas 10 artikel per hari dan jarak 90 menit. Seluruh 25 URL AVIF merespons HTTP 200. Tautan otomatis yang tidak sesuai topik dinonaktifkan setelah diperiksa.
+
+## 2027-01-02 (19:34 WIB) — GELOMBANG 17 HEWAN PELIHARAAN & BUDIDAYA RUMAHAN TUNTAS (`#509–#513` · `20` URL QUORA · `501` ARTIKEL)
+- **Kategori:** `#21 Hewan Peliharaan & Budidaya Rumahan` (`5` artikel, `>= 1.000` kata, `25` gambar Digen `krea-2` terinspeksi visual & R2 AVIF `200 OK`, jadwal jeda 1 hari merata dari `#508`):
+  - `#509` (`2027-01-06 10:15 WIB`): *Budikdamber Lele & Kangkung: Anti Bau & Aman dari Kucing!*
+  - `#510` (`2027-01-07 14:30 WIB`): *Kolam Koi Mini & Akuarium Keruh? Ini Rahasia Filter Jernih!*
+  - `#511` (`2027-01-08 11:20 WIB`): *Kandang Ayam Rumahan Anti Bau & Gak Ganggu Tetangga!*
+  - `#512` (`2027-01-09 16:40 WIB`): *Rawat Burung di Teras: Aman Kucing, Tikus & Cepat Gacor!*
+  - `#513` (`2027-01-10 09:50 WIB`): *Bulu Kucing Rontok & Bau Pesing di Sofa? Ini Trik Ampuhnya!*
+
 ## 2027-01-02 (18:10 WIB) — GUARD INLINE IMAGE, DEDUPLIKASI `#488–#502` & VERIFIKASI KATEGORI `#21`
 - **Guard Otomatis (`40ca024`):** Menambahkan validasi URL gambar inline di `scripts/gravy-post-template.mjs` agar menolak path lokal/non-`/media/`, `.jpg`/`.png`, maupun `undefined`.
 - **Deduplikasi D1:** Membersihkan duplikat gambar inline pada `#488–#492` dan `#498–#502` (`10 rows written`, masing-masing tepat `4` gambar inline `inline1.avif..inline4.avif`).

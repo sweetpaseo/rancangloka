@@ -886,6 +886,28 @@ skipped_off_niche: 7
 - https://id.quora.com/Bagaimana-mengatur-penempatan-jemuran-agar-rumah-tidak-terlihat-kumuh `#done` (`#502`)
 - https://id.quora.com/Apakah-saran-terbaik-untuk-desain-kamar-mandi-dan-jemuran-di-lahan-sempit `#done` (`#502`)
 
+### Gelombang 17 — Hewan Peliharaan & Budidaya Rumahan (`20` URL -> `#509–#513` · `#21 Hewan Peliharaan & Budidaya Rumahan`)
+- https://id.quora.com/Bagaimana-menurut-pendapat-anda-tentang-Budikdamber-Budidaya-Ikan-Dalam-Ember-Apa-anda-sudah-mencobanya `#done` (`#509`)
+- https://id.quora.com/Apa-pengalamanmu-melakukan-budidaya-ikan-dalam-ember `#done` (`#509`)
+- https://id.quora.com/Adakah-metode-ternak-lele-di-kolam-kecil-atau-lahan-terbatas `#done` (`#509`)
+- https://id.quora.com/Bagaimana-cara-termudah-untuk-memulai-cara-bercocok-tanam-secara-akuaponik `#done` (`#509`)
+- https://id.quora.com/Mengapa-ikan-koi-gampang-mati-di-kolam-baru `#done` (`#510`)
+- https://id.quora.com/Bagaimana-tips-memelihara-ikan-cupang `#done` (`#510`)
+- https://id.quora.com/Bagaimana-membuat-Air-di-aquarium-menjadi-jernih-tidak-berkabut-kaya-di-tukang-jual-ikan `#done` (`#510`)
+- https://id.quora.com/Apa-solusi-agar-akuarium-selalu-bersih-tanpa-rutin-dibersihkan `#done` (`#510`)
+- https://id.quora.com/Apakah-di-rumah-kalian-ada-kandang-ayam-apakah-secara-medis-bahaya-memelihara-ayam-di-belakang-rumah `#done` (`#511`)
+- https://id.quora.com/Apa-yang-perlu-dipertimbangkan-dan-cara-giat-dalam-mendalami-usaha-ayam-petelur-skala-rumahan `#done` (`#511`)
+- https://id.quora.com/Apa-yang-harus-saya-lakukan-terhadap-tetangga-yang-membangun-kandang-ayam-tanpa-izin-yang-menyebabkan-Lalat-dan-bau-dari-kandang-itu-menyebar-kepemukiman-penduduk-disekitarnya `#done` (`#511`)
+- https://id.quora.com/Bagaimana-cara-menjelaskan-pada-tetangga-saya-soal-ini-Tetangga-saya-membuat-kandang-unggas-yang-sangat-besar-dekat-kamar-saya-tiap-hari-saya-merasa-tidak-nyaman-dengan-bau-kotoran-unggas-yang-masuk-lewat-ventilasi `#done` (`#511`)
+- https://id.quora.com/Bagaimana-cara-merawat-burung-Love-Bird-dengan-benar `#done` (`#512`)
+- https://id.quora.com/Mengapa-burung-peliharaan-love-bird-berkicau-saat-malam-dan-dini-hari `#done` (`#512`)
+- https://id.quora.com/Bagaimana-cara-memancing-burung-love-bird-agar-terus-berkicau `#done` (`#512`)
+- https://id.quora.com/Bagaimana-cara-menjinakkan-burung-kicau-hasil-tangkapan-liar `#done` (`#512`)
+- https://id.quora.com/Bagaimana-cara-mengatasi-bulu-kucing-yang-mudah-rontok-1 `#done` (`#513`)
+- https://id.quora.com/Kenapa-Bulu-kucing-rontok-setelah-diberi-dryfood `#done` (`#513`)
+- https://id.quora.com/Bagaimana-cara-membersihkan-dan-menghilangkan-bau-kencing-kucing `#done` (`#513`)
+- https://id.quora.com/Bagaimana-cara-supaya-kucing-peliharaan-tidak-kencing-di-sofa `#done` (`#513`)
+
 ### Biologi Murni / Trivia Non-Hunian (`6` URL — Tetap `#skip-off-niche`)
 - `Jika-plankton-merupakan-penyumbang-Oksigen-terbesar-didunia-mengapa-masih-berharap-dengan-pohon` `#skip-off-niche`
 - `Apakah-pohon-penghasil-oksigen-terbesar-di-Bumi` `#skip-off-niche`
