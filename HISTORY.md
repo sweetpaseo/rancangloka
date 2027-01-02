@@ -38,6 +38,12 @@ Lima artikel kategori D1 #21 masuk produksi via Gravy Pipeline dengan status sch
 
 Verifikasi D1: 1 cover dan 4 gambar inline per artikel, jadwal yang diperiksa memenuhi batas 10 artikel per hari dan jarak 90 menit. Seluruh 25 URL AVIF merespons HTTP 200. Tautan otomatis yang tidak sesuai topik dinonaktifkan setelah diperiksa.
 
+## 2027-01-03 (02:48 WIB) — ARTIKEL KAKTUS HIAS TUNTAS (`#534` · `NATURAL-IMAGE-PROMPT` LENGKAP · `522` ARTIKEL)
+
+1. **Produksi 1 Artikel `#9 Taman & Berkebun` (`#534`, extra `#10`, `#7`):**
+   - `#534` `kaktus-hias-anti-busuk-rahasia-siram-pot-dan-cahaya` (`2027-03-30 10:15 WIB`, `1009` kata, `html_len=8871`, `+6` auto-links)
+2. **Verifikasi Media & D1:** `5/5` gambar Digen `krea-2` memakai rumus lengkap `NATURAL-IMAGE-PROMPT`, lulus inspeksi visual, dan terverifikasi live di R2 (`200|image/avif`, `R2_FAIL_COUNT=0`). Total D1 aktif: `522` artikel (`92 published`, `430 scheduled`).
+
 ## 2027-01-03 (02:18 WIB) — GELOMBANG 19 GUDANG & PENYIMPANAN BATCH 3 TUNTAS (`#529–#533` · `20` URL QUORA · `521` ARTIKEL)
 
 1. **Produksi 5 Artikel `#20 Gudang & Penyimpanan` Batch 3 (`#529–#533`):**
