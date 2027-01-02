@@ -19,6 +19,8 @@ import {
   validateArticle
 } from './gravy-post-template.mjs';
 
+const DAILY_ARTICLE_LIMIT = 10;
+
 const payloadPath = process.argv[2];
 if (!payloadPath) {
   console.error('Usage: node scripts/publish-gravy-local.mjs <payload.json>');
@@ -127,10 +129,10 @@ let pubAt = '';
 if (data.published_at && data.published_at !== 'auto') {
   pubAt = data.published_at.length === 10 ? randomPublishTime(data.published_at) : data.published_at;
 } else if (status === 'scheduled') {
-  const rawSched = execSync('npx wrangler d1 execute rancangloka_db --remote --command "SELECT published_at FROM articles WHERE status=\'scheduled\';" --json', { cwd: astroDir, encoding: 'utf8' });
+  const rawSched = execSync('npx wrangler d1 execute rancangloka_db --remote --command "SELECT published_at FROM articles WHERE status IN (\'scheduled\', \'published\');" --json', { cwd: astroDir, encoding: 'utf8' });
   const existing = JSON.parse(rawSched)[0]?.results?.map((r) => r.published_at) || [];
   const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
-  pubAt = allocateDailyScheduleSlot(existing, tomorrow, 3, 5);
+  pubAt = allocateDailyScheduleSlot(existing, tomorrow, DAILY_ARTICLE_LIMIT, DAILY_ARTICLE_LIMIT);
 }
 const esc = (s) => String(s ?? '').replace(/'/g, "''");
 
