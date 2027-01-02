@@ -2,6 +2,15 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2027-01-02 (14:25 WIB) — KATEGORI BARU `#20 GUDANG & PENYIMPANAN` & GELOMBANG 14 TUNTAS (`#478–#482` · `20` URL QUORA)
+- **Kategori Baru D1:** `id = 20` (`Gudang & Penyimpanan`, slug `gudang-penyimpanan`), sekaligus menautkan artikel penyimpanan lama (`#421, #432, #462, #477, #305`) via `article_categories`.
+- **Produksi 5 Artikel (`1.000–1.008` kata) & `25` Gambar Digen `krea-2` (Terinspeksi Visual & R2 AVIF `200 OK`):**
+  - `#478` (`2027-03-23 19:31 WIB`): *Desain Gudang Rumah Tropis: Lantai Dasar vs Loteng Panas!*
+  - `#479` (`2027-03-24 09:06 WIB`): *Gudang Bawah Tangga: Fungsi, Pintu & Ukuran Aman!*
+  - `#480` (`2027-03-24 20:23 WIB`): *Rak Besi Siku vs Holo & Kontainer Plastik: Mana Paling Awet?*
+  - `#481` (`2027-03-24 16:48 WIB`): *Gudang Bebas Tikus, Kecoa & Rayap: Tutup Celah 3 mm!*
+  - `#482` (`2027-03-24 18:40 WIB`): *Cara Decluttering Rumah: Batas 2 Tahun & Trik Pilah Barang!*
+
 ## 2027-01-02 (13:46 WIB) — GELOMBANG 13 GARASI & CARPORT BATCH 2 TUNTAS (`#473–#477` · `20` URL QUORA)
 
 * **Status:** **COMPLETE** (Produksi & Publish 5 Artikel Garasi & Carport (`#19`) via `QUORA-HARVEST-1`, `DAILY-CADENCE-3-5`, `UNCAPPED-SEO-DEPTH`, `INTERNAL-LINK-ENGINE-1`, `splitFatParagraphs` Rule 9.3, dan `ZERO-SOURCE-LEAK` Rule 9.20).

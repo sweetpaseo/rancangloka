@@ -419,3 +419,5 @@ Sepuluh artikel Gaya Hidup & Hunian (#397–#406) terverifikasi terjadwal di D1 
 
 
 - Batch Gravy Gaya Hidup & Hunian #468–#472 terverifikasi terjadwal di Cloudflare D1 pada 27 Februari–4 Maret 2027 WIB. Rincian ada di HISTORY.md.
+
+- Kategori baru `#20 Gudang & Penyimpanan` (`gudang-penyimpanan`) + Gelombang 14 (`#478–#482`) terverifikasi terjadwal di Cloudflare D1 pada 23–24 Maret 2027 WIB (`475` artikel aktif: `88 published`, `387 scheduled`). Rincian ada di HISTORY.md.

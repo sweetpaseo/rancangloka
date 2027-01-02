@@ -820,6 +820,28 @@ skipped_off_niche: 7
 - https://id.quora.com/Kenapa-mobil-parkir-yang-mesin-dan-AC-nya-dinyalakan-dan-jendela-tertutup-bisa-membuat-orang-di-dalamnya-meninggal-sementara-kalau-mobil-bergerak-dengan-AC-menyala-dan-jendela-tertutup-orang-di-dalamnya-tidak `#done` (`#477`)
 - https://id.quora.com/Mengapa-rumah-di-Indonesia-hampir-tidak-pernah-punya-attic-gudang-di-atas-plafon `#done` (`#477`)
 
+### Gelombang 14 — Gudang & Penyimpanan (`20` URL -> `#478–#482` · `#20 Gudang & Penyimpanan`)
+- https://id.quora.com/Mengapa-rumah-di-Indonesia-hampir-tidak-pernah-punya-attic-gudang-di-atas-plafon `#done` (`#478`)
+- https://id.quora.com/Bagaimana-kemungkinan-membangun-attic-room-di-rumah-tropis `#done` (`#478`)
+- https://id.quora.com/Mengapa-rumah-di-Indonesia-tidak-memanfaatkan-loteng-sebagai-ruangan-Bukankah-itu-menghemat-biaya-untuk-orang-yang-ingin-memiliki-rumah-2-lantai-dengan-uang-yang-pas-pasan-Apalagi-jika-tinggi-plafonnya-hanya-2-4-m `#done` (`#478`)
+- https://id.quora.com/Bagaimana-cara-membersihkan-dan-merapikan-barang-di-rumah-dengan-kondisi-rumah-yang-kecil-sehingga-tempat-penyimpanan-terbatas `#done` (`#478`)
+- https://id.quora.com/Apa-saja-cara-terbaik-untuk-memanfaatkan-ruang-kosong-di-bawah-tangga `#done` (`#479`)
+- https://id.quora.com/Bagaimana-cara-memanfaatkan-ruang-kosong-di-bawah-tangga `#done` (`#479`)
+- https://id.quora.com/Tangga-rumah-2-lantai-yang-sempit-model-apa-yang-paling-aman `#done` (`#479`)
+- https://id.quora.com/Apa-hal-hal-yang-perlu-dipikirkan-sebelum-merenovasi-rumah-menjadi-bertingkat `#done` (`#479`)
+- https://id.quora.com/Manakah-yang-lebih-baik-sebagai-bahan-rak-untuk-beban-berat-heavy-duty-besi-siku-atau-besi-holo `#done` (`#480`)
+- https://id.quora.com/Adakah-tips-membuat-rak-besi-untuk-toko-agar-ukurannya-proporsional-dan-maksimal-menyimpan-barang `#done` (`#480`)
+- https://id.quora.com/Rumah-saya-terletak-di-kaki-gunung-jika-membeli-perabotan-berbahan-kayu-pasti-lapuk-berjamur-Jika-memakai-perabotan-lemari-meja-tv-dsb-berbahan-plastik-apakah-akan-awet-Atau-adakah-solusi-lainnya `#done` (`#480`)
+- https://id.quora.com/Apa-merek-lemari-plastik-yang-akan-kamu-rekomendasikan `#done` (`#480`)
+- https://id.quora.com/Bagaimana-cara-agar-gudang-atau-toko-tidak-menjadi-sarang-tikus `#done` (`#481`)
+- https://id.quora.com/Saya-bekerja-di-Alfamart-yang-banyak-sekali-tikus-dalam-sebulan-kami-mengganti-kerugian-kurang-lebih-1-juta-dikarenakan-hama-tikus-adakah-yang-memiliki-tips-mengatasi-tikus-membandel-seperti-ini `#done` (`#481`)
+- https://id.quora.com/Bagaimana-cara-mengusir-kecoa-yang-ada-di-rumah-Adakah-trik-khusus `#done` (`#481`)
+- https://id.quora.com/Bagaimana-cara-membasmi-rayap-yang-suka-membuat-sarang-di-dalam-rumah `#done` (`#481`)
+- https://id.quora.com/Dalam-merapihkan-barang-yang-ada-di-di-rumah-mana-cara-yang-lebih-tepat-menjual-barang-yang-tidak-dibutuhkan-namun-masih-layak-pakai-atau-membiarkan-barang-tersebut-tersimpan-rapih-di-gudang-lantaran-suatu-waktu `#done` (`#482`)
+- https://id.quora.com/Bagaimana-cara-Anda-agar-ikhlas-merelakan-barang-barang-kesayangan-ketika-membereskan-rumah-kamar `#done` (`#482`)
+- https://id.quora.com/Apakah-yang-harus-dilakukan-terhadap-barang-yang-menumpuk-tetapi-sayang-untuk-dibuang-sehingga-membuat-rumah-terlihat-tidak-rapi `#done` (`#482`)
+- https://id.quora.com/Apa-saja-penyebab-barang-barang-yang-sudah-tidak-terpakai-menumpuk-di-rumah `#done` (`#482`)
+
 ### Biologi Murni / Trivia Non-Hunian (`6` URL — Tetap `#skip-off-niche`)
 - `Jika-plankton-merupakan-penyumbang-Oksigen-terbesar-didunia-mengapa-masih-berharap-dengan-pohon` `#skip-off-niche`
 - `Apakah-pohon-penghasil-oksigen-terbesar-di-Bumi` `#skip-off-niche`
