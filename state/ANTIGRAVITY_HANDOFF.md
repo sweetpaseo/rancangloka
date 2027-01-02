@@ -1043,3 +1043,6 @@ Sepuluh artikel Gaya Hidup & Hunian (#397–#406) terverifikasi terjadwal di D1 
 
 
 - Revisi bahasa untuk #385–#426 terverifikasi di D1 produksi. Status dan jadwal sama dengan sebelum revisi.
+
+
+- Batch Gravy Gaya Hidup & Hunian #448–#452 terverifikasi terjadwal di Cloudflare D1 pada 17–21 Februari 2027 WIB. Rincian ada di HISTORY.md.

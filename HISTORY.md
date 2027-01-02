@@ -5387,3 +5387,16 @@ Lima topik diperiksa terhadap 431 artikel D1 dan arsip backlog. Riset internal m
 ## Audit bahasa Gravy Gaya Hidup & Hunian (#385–#426)
 
 Sebanyak 42 artikel direvisi dengan kosakata sehari-hari yang sopan. Semua naskah lolos validator Gravy dan teks publik tidak memuat keterangan sumber. Perbandingan D1 produksi mengonfirmasi judul, slug, gambar sampul, status, dan jadwal tetap sama. Keempat gambar inline per artikel dipertahankan.
+
+
+## Gravy — Batch Gaya Hidup & Hunian (#448–#452)
+
+Lima topik ditinjau terhadap 440 artikel D1 dan backlog. Jawaban serta komentar forum dibaca untuk riset internal. Seluruh naskah lolos validator Gravy, tanpa keterangan sumber di artikel. D1 memberikan lima ID unik, dengan jadwal terverifikasi, satu cover dan empat gambar inline per artikel. Auto-linker tidak menambahkan tautan aktif untuk batch ini.
+
+| ID | Judul | Jadwal WIB |
+| --- | --- | --- |
+| 448 | Baju Kerja Belum Disetrika? Siapkan yang Dipakai Dulu | 2027-02-17 09:30 |
+| 451 | Makan Bareng tapi Sibuk Lihat HP? Coba Taruh Sebentar | 2027-02-18 13:45 |
+| 449 | Kipas Dipakai Bareng? Cari Arah Angin yang Pas | 2027-02-20 08:00 |
+| 450 | Kos Sudah Ada Isinya? Pilih Barang yang Perlu Dibawa | 2027-02-20 14:45 |
+| 452 | Mau Sewa Rumah Bareng Teman? Ngobrol Dulu soal Kebiasaan | 2027-02-21 08:00 |
