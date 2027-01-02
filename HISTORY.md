@@ -5443,3 +5443,16 @@ Lima topik diperiksa terhadap 445 artikel produksi dan backlog. Jawaban dan kome
 | 453 | Barang Pasangan Ikut Dirapikan? Bilang Pindah ke Mana | 2027-02-24 15:45 |
 | 456 | Uang Receh Numpuk di Laci? Siapkan buat ke Warung | 2027-02-26 08:00 |
 | 457 | Lampu Padam? Simpan Senter di Tempat yang Semua Tahu | 2027-02-26 11:30 |
+
+
+## Gravy — Batch Gaya Hidup & Hunian (#468–#472)
+
+Lima topik dicek terhadap 450 artikel produksi dan backlog, serta terhadap batch #458–#467 yang masuk bersamaan. Riset membaca jawaban dan komentar pembaca. D1 mengalokasikan lima ID unik. Kelima naskah dan HTML hasil render lolos pemeriksaan Rule 9.3 dan Rule 9.20, dengan 25 AVIF dan jadwal terverifikasi. Auto-linker tidak menambahkan tautan aktif.
+
+| ID | Judul | Jadwal WIB |
+| --- | --- | --- |
+| 468 | Bak Cuci Penuh Panci? Sisakan Tempat Buat yang Mau Cuci | 2027-02-27 08:00 |
+| 471 | Bekal Anak Sering Nggak Habis? Coba Tanya Bagian Ini | 2027-03-01 10:00 |
+| 469 | Buku Numpuk Belum Kebaca? Mulai dari Satu di Dekat Sofa | 2027-03-01 13:45 |
+| 470 | Sepatu Sekolah Masih Basah? Atur Giliran Cucinya | 2027-03-02 14:45 |
+| 472 | Tas Belanja Sering Ketinggalan? Taruh Dekat Tas Harian | 2027-03-04 11:00 |
