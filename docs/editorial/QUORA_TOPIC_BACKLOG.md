@@ -864,6 +864,28 @@ skipped_off_niche: 7
 - https://id.quora.com/Hal-apa-yang-susah-dilakukan-oleh-penyandang-disabilitas-tanpa-bantuan-orang-lain-ketika-di-masjid-atau-rumah-ibadah `#done` (`#492`)
 - https://id.quora.com/Mengapa-penyandang-disabilitas-masih-sering-kesulitan-mengakses-fasilitas-umum-dan-transportasi-publik-secara-mandiri `#done` (`#492`)
 
+### Gelombang 16 — Gudang & Penyimpanan Batch 2 (`20` URL -> `#498–#502` · `#20 Gudang & Penyimpanan`)
+- https://id.quora.com/Bagaimana-cara-menata-rumah-yang-sempit `#done` (`#498`)
+- https://id.quora.com/Adakah-saran-bagaimana-mengoptimalkan-rumah-tipe-36-agar-tetap-nyaman-dihuni-keluarga-dengan-4-orang-anak `#done` (`#498`)
+- https://id.quora.com/Bagaimana-caramu-menata-kamar-yang-berukuran-kecil `#done` (`#498`)
+- https://id.quora.com/Pintu-geser-vs-pintu-ayun-mana-yang-lebih-cocok-buat-kamar-mandi `#done` (`#498`)
+- https://id.quora.com/Bagaimana-cara-mengatasi-lemari-pakaian-yang-lembap-dan-berjamur `#done` (`#499`)
+- https://id.quora.com/Bagaimana-cara-menghilangkan-bau-tidak-enak-pada-lemari-pakaian `#done` (`#499`)
+- https://id.quora.com/Bagaimana-tips-agar-lemari-tidak-mudah-berjamur `#done` (`#499`)
+- https://id.quora.com/Bagaimana-cara-mengatasi-ruangan-yang-sangat-lembab-sehingga-membuat-dinding-serta-barang-barang-di-ruangan-tersebut-berjamur `#done` (`#499`)
+- https://id.quora.com/Kunci-atau-alat-tools-apa-yang-harus-ada-di-setiap-rumah `#done` (`#500`)
+- https://id.quora.com/Bagaimana-cara-mencegah-perkaratan-pada-logam `#done` (`#500`)
+- https://id.quora.com/Bagaimana-cara-menyimpan-koper-agar-tidak-berbau-saat-tidak-digunakan `#done` (`#500`)
+- https://id.quora.com/Bagaimana-cara-menyimpan-pakaian-yang-jarang-dipakai-agar-tidak-menjadi-berdebu-dan-gatal `#done` (`#500`)
+- https://id.quora.com/Bagaimana-penyimpanan-dokumen-fisik-di-rumah-agar-aman-dari-banjir-dan-kebakaran-seperti-shm-dan-ijazah `#done` (`#501`)
+- https://id.quora.com/Buku-buku-yang-saya-miliki-menguning-apa-yang-harus-saya-lakukan `#done` (`#501`)
+- https://id.quora.com/Bagaimana-cara-merawat-buku-supaya-awet-dan-tidak-kotor `#done` (`#501`)
+- https://id.quora.com/Bagaimana-cara-merawat-koleksi-buku-pribadi-dari-serangan-jamur `#done` (`#501`)
+- https://id.quora.com/Bagaimana-agar-kamar-kos-terlihat-mininalis `#done` (`#502`)
+- https://id.quora.com/Apa-saja-tips-agar-keadaan-rumah-tetap-rapi-dan-nyaman `#done` (`#502`)
+- https://id.quora.com/Bagaimana-mengatur-penempatan-jemuran-agar-rumah-tidak-terlihat-kumuh `#done` (`#502`)
+- https://id.quora.com/Apakah-saran-terbaik-untuk-desain-kamar-mandi-dan-jemuran-di-lahan-sempit `#done` (`#502`)
+
 ### Biologi Murni / Trivia Non-Hunian (`6` URL — Tetap `#skip-off-niche`)
 - `Jika-plankton-merupakan-penyumbang-Oksigen-terbesar-didunia-mengapa-masih-berharap-dengan-pohon` `#skip-off-niche`
 - `Apakah-pohon-penghasil-oksigen-terbesar-di-Bumi` `#skip-off-niche`
