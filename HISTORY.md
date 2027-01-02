@@ -5356,3 +5356,16 @@ Sepuluh artikel dijadwalkan lewat Gravy Pipeline dan statusnya diperiksa di Clou
 | 426 | Ulang Tahun di Rumah? Biar Tamu Nyaman Meski Kecil | 2027-02-11 09:30 |
 
 Audit produksi menonaktifkan 12 tautan otomatis yang tidak relevan.
+
+
+## Gravy — Batch Gaya Hidup & Hunian (#439–#443)
+
+Lima topik diperiksa terhadap 431 artikel D1 dan arsip backlog. Riset internal mencakup jawaban serta komentar pembaca. Naskah mengikuti validator Gravy dan tidak memuat keterangan sumber. Produksi terverifikasi memiliki 25 AVIF di R2, status scheduled, ID dari D1, dan jarak minimal 90 menit terhadap artikel produksi pada hari yang sama. Audit menonaktifkan 8 tautan otomatis yang melenceng.
+
+| ID | Judul | Slug | Jadwal WIB |
+| --- | --- | --- | --- |
+| 439 | Masak Berdua di Dapur Sempit? Satu di Meja, Satu di Kompor | `masak-berdua-di-dapur-sempit-bagi-tempat` | 2027-02-12 09:45 |
+| 440 | Foto Keluarga di Rumah? Ajak Semua Masuk Satu Bingkai | `foto-keluarga-di-rumah-satu-bingkai` | 2027-02-14 09:45 |
+| 441 | Dapat Kiriman Makanan? Biar Wadahnya Nggak Ikut Nginap | `kiriman-makanan-tetangga-kembalikan-wadah` | 2027-02-14 14:00 |
+| 442 | Kucing Tetangga Mampir ke Garasi? Mulai dari Jalurnya | `kucing-tetangga-mampir-ke-garasi-cek-jalur` | 2027-02-15 09:45 |
+| 443 | Dampingi Anak Bikin PR? Biar Orang Rumah Bisa Gantian | `dampingi-anak-bikin-pr-orang-rumah-gantian` | 2027-02-17 08:00 |
