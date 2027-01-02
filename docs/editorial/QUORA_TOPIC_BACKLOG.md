@@ -751,6 +751,29 @@ skipped_off_niche: 7
 - https://id.quora.com/Saya-ingin-membuka-cafe-di-garasi-rumah-saya-namun-daerah-rumah-saya-jauh-dari-jalan-raya-Bisakah-kamu-memberikan-saya-saran-Apakah-saya-harus-lanjut-atau-melupakan-keinginan-saya `#done` (`#447`)
 - https://id.quora.com/Bagaimana-solusi-memakai-menyambung-arus-listrik-dari-rumah-untuk-kios-yang-posisi-nya-jauh-di-depan-rumah-dari-rumah-dan-justru-toko-dekat-dengan-tiang-listrik-nya-apakah-bisa-dibuat-arus-ke-toko-dari-induk-yang `#done` (`#447`)
 
+### Gelombang 11 — Furnitur & Dekorasi (`20` URL — Kat `#10`, Tuntas `#458–#462`)
+
+- https://id.quora.com/Apakah-ada-gorden-yg-tidak-tembus-bayangan-saat-lampu-dalam-kamar-dinyalakan `#done` (`#458`)
+- https://id.quora.com/Bisakah-kamu-membagikan-tips-memasang-gorden-agar-terlihat-mewah `#done` (`#458`)
+- https://id.quora.com/Selain-hitam-pilihan-warna-gorden-apakah-yang-dapat-meminimalkan-masuknya-cahaya-matahari-ke-dalam-ruangan `#done` (`#458`)
+- https://id.quora.com/Apa-kelebihan-gorden-yang-dipasang-menggunakan-pipa-atas-gorden-yang-dipasang-menggunakan-rel `#done` (`#458`)
+- https://id.quora.com/Bagaimana-bersihin-ruang-tamu-yang-pakai-karpet-setiap-hari-di-bawah-meja-Apakah-dikibas-pagi-sore-atau-berapa-lama-pencucian-berkala-karpet-supaya-tidak-menimbulkan-debu `#done` (`#459`)
+- https://id.quora.com/Manakah-alas-lantai-yang-lebih-kamu-sukai-apakah-tikar-atau-karpet `#done` (`#459`)
+- https://id.quora.com/Mengapa-rata-rata-rumah-di-Eropa-Amerika-Utara-dan-Australia-menggunakan-karpet-sebagai-lantai `#done` (`#459`)
+- https://id.quora.com/Apa-desain-karpet-yang-unik `#done` (`#459`)
+- https://id.quora.com/Di-mana-saya-bisa-membeli-rak-buku-dengan-harga-murah-tapi-kualitas-tidak-murahan `#done` (`#462`)
+- https://id.quora.com/Maukah-kamu-membagikan-gambar-perpustakaanmu-atau-rak-bukumu `#done` (`#462`)
+- https://id.quora.com/Bagaimana-cara-mengatasi-lemari-pakaian-yang-lembap-dan-berjamur `#done` (`#462`)
+- https://id.quora.com/Bagaimana-cara-agar-tas-yang-disimpan-di-lemari-tidak-berjamur `#done` (`#462`)
+- https://id.quora.com/Apa-sebenarnya-fungsi-cermin-berukuran-sangat-besar-yang-kadang-menutupi-salah-satu-dinding-kamar-di-hotel `#done` (`#460`)
+- https://id.quora.com/Bagaimana-cara-menentukan-lampu-untuk-kamar-mandi-dapur-kamar-tidur-dan-ruang-tamu `#done` (`#460`)
+- https://id.quora.com/Apa-kelebihan-menggunakan-lampu-string-atau-lampu-hias-gantung-di-teras-rumah `#done` (`#460`)
+- https://id.quora.com/Mengapa-produk-kerajinan-tangan-seperti-lampu-hias-dari-pipa-PVC-jam-dinding-kustom-lukisan-hiasan-dinding-dll-kurang-begitu-laku-bila-dipasarkan-secara-daring `#done` (`#460`)
+- https://id.quora.com/Mengapa-rotan-menjadi-bahan-yang-populer-untuk-furnitur `#done` (`#461`)
+- https://id.quora.com/Mengapa-mebel-dari-kayu-jati-harganya-sangat-mahal `#done` (`#461`)
+- https://id.quora.com/Apakah-kayu-jati-yang-baik-merupakan-bahan-mebel-yang-terbaik-bagaimana-bahan-mebel-selain-kayu-jati `#done` (`#461`)
+- https://id.quora.com/Bagaimana-pendapat-Anda-tentang-furnitur-berbahan-kayu-partikel-yang-banyak-dijual-di-supermarket `#done` (`#461`)
+
 ### Biologi Murni / Trivia Non-Hunian (`6` URL — Tetap `#skip-off-niche`)
 - `Jika-plankton-merupakan-penyumbang-Oksigen-terbesar-didunia-mengapa-masih-berharap-dengan-pohon` `#skip-off-niche`
 - `Apakah-pohon-penghasil-oksigen-terbesar-di-Bumi` `#skip-off-niche`

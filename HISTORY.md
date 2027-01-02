@@ -2,6 +2,21 @@
 
 Dokumen ini mencatat seluruh riwayat permasalahan, akar penyebab, solusi teknis yang telah diterapkan, serta status progres terkini dari platform media editorial **RancangLoka**.
 
+## 2027-01-02 (08:43 WIB) — GELOMBANG 11 FURNITUR & DEKORASI TUNTAS (`#458–#462` · `20` URL QUORA)
+
+* **Status:** **COMPLETE** (Produksi & Publish 5 Artikel Furnitur & Dekorasi (`#10`) via `QUORA-HARVEST-1`, `DAILY-CADENCE-3-5`, `UNCAPPED-SEO-DEPTH`, `INTERNAL-LINK-ENGINE-1`, dan Rule 9.2 bahasa sehari-hari yang lebih luwes).
+* **Ringkasan Eksekusi:**
+  * Audit kategori tipis (`#10 Furnitur & Dekorasi` baru `12` artikel) + deduplikasi D1 + harvest `20` thread Quora Indonesia (`gorden/tirai`, `karpet`, `rak/lemari`, `cermin/lampu hias`, `rotan/kayu/particle board`) lengkap dengan komentar debat pembaca & perajin mebel Jepara.
+  * Seluruh `25` gambar Digen `krea-2` (`1003–1078` kata per artikel, nol em-dash, maksimal 2 kalimat per paragraf) lolos inspeksi visual, terunggah sebagai AVIF ke R2 (`R2_FAIL_COUNT=0`), dan ter-audit di D1 (`has_h2=1`, `fig_cnt=4`, `has_emdash=0`, `has_anda=0`).
+  * `#459` (`2027-03-20 08:08 WIB`): *Karpet Rumah vs Tikar: Trik Bersihkan Debu & Motif Aman!* (`karpet-rumah-vs-tikar-trik-bersihkan-debu-dan-motif-aman`).
+  * `#460` (`2027-03-20 12:18 WIB`): *Cermin Dinding Besar & Lampu Hias: Bikin Ruang Terasa Lega!* (`cermin-dinding-besar-dan-lampu-hias-bikin-ruang-lega`).
+  * `#461` (`2027-03-20 16:27 WIB`): *Furnitur Rotan, Jati, Multipleks atau Particle Board? Cek Ini!* (`furnitur-rotan-jati-multipleks-atau-particle-board-awet`).
+  * `#458` (`2027-03-20 19:35 WIB`): *Gorden Rumah Anti Tembus Pandang: Pipa vs Rel & Trik Adem!* (`gorden-rumah-anti-tembus-pandang-pipa-vs-rel-dan-trik-adem`).
+  * `#462` (`2027-03-21 19:20 WIB`): *Rak Buku & Lemari Bebas Jamur: Jangan Pakai Alas Koran!* (`rak-buku-dan-lemari-bebas-jamur-hindari-alas-koran`).
+* **Total Produksi D1 Terverifikasi:** `455` artikel aktif (`87 published`, `368 scheduled`, `1.558` tautan internal `ACTIVE`).
+
+---
+
 ## 2027-01-02 (07:40 WIB) — GELOMBANG 10 RUANG USAHA & KOMERSIAL TUNTAS (`#444–#447` · `16` URL QUORA)
 
 * **Status:** **COMPLETE** (Produksi & Publish 4 Artikel Ruang Usaha & Komersial (`#12`) via `QUORA-HARVEST-1`, `DAILY-CADENCE-3-5`, `UNCAPPED-SEO-DEPTH`, dan `INTERNAL-LINK-ENGINE-1`).

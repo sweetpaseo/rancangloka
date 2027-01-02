@@ -374,7 +374,13 @@ Dokumentasi infrastruktur web, edge computing, dan pipeline otomasi editorial:
     * `#447` (`2027-03-19 10:47 WIB`, Kat `#12`, multi `#8, #1`, Gabung 4 URL): *Buka Toko & Kafe di Garasi Rumah: Akses Pintu & Listrik Aman!*
     * `#446` (`2027-03-19 15:15 WIB`, Kat `#12`, multi `#1, #10`, Gabung 4 URL): *Desain Kafe Bikin Betah vs Tamu Numpang WiFi: Ini Triknya!*
     * `#445` (`2027-03-19 19:46 WIB`, Kat `#12`, multi `#3, #6`, Gabung 4 URL): *Tinggal di Ruko: Benturan Kedap Suara Jalan vs Ventilasi!*
-* **Total Artikel Produksi Aktif:** `440` artikel (`86 published`, `354 scheduled`, `1.534` tautan internal `ACTIVE`).
+  * **Gelombang 11 — Furnitur & Dekorasi (`#458–#462` · `20` URL Quora ✅ TUNTAS!):**
+    * `#459` (`2027-03-20 08:08 WIB`, Kat `#10`, multi `#1, #6, #18`, Gabung 4 URL): *Karpet Rumah vs Tikar: Trik Bersihkan Debu & Motif Aman!*
+    * `#460` (`2027-03-20 12:18 WIB`, Kat `#10`, multi `#1, #6, #18`, Gabung 4 URL): *Cermin Dinding Besar & Lampu Hias: Bikin Ruang Terasa Lega!*
+    * `#461` (`2027-03-20 16:27 WIB`, Kat `#10`, multi `#5, #1, #18`, Gabung 4 URL): *Furnitur Rotan, Jati, Multipleks atau Particle Board? Cek Ini!*
+    * `#458` (`2027-03-20 19:35 WIB`, Kat `#10`, multi `#1, #6, #16`, Gabung 4 URL): *Gorden Rumah Anti Tembus Pandang: Pipa vs Rel & Trik Adem!*
+    * `#462` (`2027-03-21 19:20 WIB`, Kat `#10`, multi `#1, #6, #16`, Gabung 4 URL): *Rak Buku & Lemari Bebas Jamur: Jangan Pakai Alas Koran!*
+* **Total Artikel Produksi Aktif:** `455` artikel (`87 published`, `368 scheduled`, `1.558` tautan internal `ACTIVE`).
 
 ## Checkpoint Gravy Gaya Hidup & Hunian (2027-01-01)
 
